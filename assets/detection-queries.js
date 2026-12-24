@@ -193,7 +193,8 @@ make("phish-delivered","Phishing verdict on delivered email","Email / SaaS","hig
 );
 
 cases.push(...extras);
-let initialized=false, filtered=[], page=1, searchTimer, imported=0;
+let initialized=false, filtered=[], page=1, searchTimer, imported=0, upstreamState="loading";
+const FILTER_IDS=["query-platform","query-category","query-severity","query-source"];
 const PAGE_SIZE=25, curatedCount=cases.length, sourceNotices=new Map();
 const available=c=>Object.keys(c.variants).map(Number);
 const total=()=>cases.reduce((n,c)=>n+available(c).length,0);
@@ -222,6 +223,34 @@ function getFiltered(){
    return ps.length?[{c,ps}]:[];
  });
 }
+function updateEmpty(resultCount){
+ const active=FILTER_IDS.filter(id=>$(id).value!=="").length;
+ $("query-active-filters").hidden=!active;
+ $("query-active-filters").textContent=active?active+" active":"";
+ const empty=$("query-empty"),request=$("query-request"),note=$("query-request-note"),retry=$("query-retry"),clear=$("query-clear-filters");
+ empty.hidden=resultCount>0;request.hidden=true;note.hidden=true;retry.hidden=true;clear.hidden=true;
+ if(resultCount)return;
+ const query=$("query-search").value.trim();
+ clear.hidden=!active;
+ if(upstreamState==="loading"){
+  $("query-empty-title").textContent="Searching the full catalog…";
+  $("query-empty-description").textContent="More detection rules are loading. Please wait for the complete search.";
+  return;
+ }
+ if(upstreamState!=="ready"){
+  $("query-empty-title").textContent="Catalog not fully loaded";
+  $("query-empty-description").textContent="No matching detections among the loaded rules. Reload the catalog to check all sources before raising a request.";
+  retry.hidden=false;return;
+ }
+ $("query-empty-title").textContent=query?"No detections found for “"+query+"”":"No detections match your filters";
+ $("query-empty-description").textContent=query?(active?"Try searching without filters, or request a detection for this search.":"Can't find the detection you need? Request a new SIEM rule."):"Remove the filters or enter a keyword to search for a detection.";
+ if(!query)return;
+ const platform=$("query-platform").value!==""?platformName($("query-platform").value):"Any / not specified";
+ const title="[Detection Request] "+query.replace(/\s+/g," ").slice(0,120);
+ const body=["### Requested detection",query,"","### SIEM platform",platform,"","### Category",$("query-category").value||"Any / not specified","","### Additional context (optional)","Describe the behavior or log source using public/non-confidential information only.","","---","Submitted from the Cyber AI Threat Daily News detection library."].join("\n");
+ request.href="https://github.com/Tejesh-Coder/cyber-brief/issues/new?"+new URLSearchParams({title,body}).toString();
+ request.hidden=false;note.hidden=false;
+}
 function updateToggle(){
  const d=[...$("query-list").querySelectorAll("details")];
  $("query-expand").textContent=d.length&&d.every(x=>x.open)?"Collapse page queries":"Expand page queries";
@@ -237,7 +266,7 @@ function render(reset=true){
  $("query-prev").disabled=page<=1;$("query-next").disabled=page>=pages;
  $("query-page-controls").hidden=!filtered.length;
  $("query-list").innerHTML=filtered.slice(start,end).map(({c,ps},i)=>caseHTML(c,ps,i===0||$("query-platform").value!==""||!!$("query-search").value.trim())).join("");
- $("query-empty").hidden=n>0;$("query-export").disabled=!n;$("query-expand").disabled=!n;
+ updateEmpty(n);$("query-export").disabled=!n;$("query-expand").disabled=!n;
  // A single platform filter shows its query inline for every matching detection.
  if($("query-platform").value!=="")for(const d of $("query-list").querySelectorAll(".query-variant"))d.open=true;
  else {const d=$("query-list").querySelector(".query-case[open] .query-variant");if(d)d.open=true}
@@ -282,20 +311,23 @@ async function loadUpstream(){
     ids.add(c.id);titles.add(t);cases.push(c);imported++;
    }
   }
-  refreshOptions();render(false);
+  upstreamState=failed?"partial":"ready";refreshOptions();render(false);
   status.textContent=imported.toLocaleString()+" attributed upstream rules + "+curatedCount+" curated use cases · Snapshot "+(manifest.generated||"date unavailable")+(failed?" · "+failed+" source files unavailable":"");
   if(failed)status.classList.add("query-source-warning");
- }catch(e){status.textContent="Upstream catalog could not load. Curated detections remain available; refresh to retry.";status.classList.add("query-source-warning")}
+ }catch(e){upstreamState="partial";status.textContent="Upstream catalog could not load. Curated detections remain available; refresh to retry.";status.classList.add("query-source-warning");render(false)}
 }
 function show(){
  if(initialized)return;initialized=true;
  refreshOptions();
  $("query-platform").innerHTML='<option value="">All platforms</option>'+platforms.map((p,i)=>'<option value="'+i+'">'+E(p)+'</option>').join("");
- for(const id of ["query-platform","query-category","query-severity","query-source"])$(id).addEventListener("change",()=>render());
+ for(const id of FILTER_IDS)$(id).addEventListener("change",()=>render());
+ $("query-search-form").addEventListener("submit",e=>{e.preventDefault();clearTimeout(searchTimer);render()});
+ $("query-clear-filters").addEventListener("click",()=>{for(const id of FILTER_IDS)$(id).value="";render()});
+ $("query-retry").addEventListener("click",()=>location.reload());
  $("query-search").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),100)});
  $("query-prev").addEventListener("click",()=>{page--;render(false)});
  $("query-next").addEventListener("click",()=>{page++;render(false)});
- $("query-reset").addEventListener("click",()=>{for(const id of ["query-platform","query-category","query-severity","query-source","query-search"])$(id).value="";render()});
+ $("query-reset").addEventListener("click",()=>{for(const id of [...FILTER_IDS,"query-search"])$(id).value="";clearTimeout(searchTimer);render()});
  $("query-expand").addEventListener("click",()=>{const d=[...$("query-list").querySelectorAll("details")],open=!d.every(x=>x.open);for(const item of d)item.open=open;updateToggle()});
  $("query-list").addEventListener("toggle",updateToggle,true);
  $("query-export").addEventListener("click",exportFiltered);

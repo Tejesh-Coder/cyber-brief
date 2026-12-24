@@ -71,3 +71,35 @@
 .query-sev.low,.query-sev.informational,.query-sev.unspecified{background:#65778b24;color:var(--text)}
 @media(max-width:1100px){.query-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.query-controls>.search-control:first-child{grid-column:1/-1}}
 @media(max-width:520px){.query-controls{grid-template-columns:1fr}.query-pagination{gap:8px}}
+/* One search field; additional controls are opt-in. */
+.query-controls-card{position:sticky;top:0;padding:18px!important}
+.query-search-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.query-search-row{display:flex;gap:10px;align-items:stretch}
+.query-search-field{display:flex;align-items:center;gap:14px;flex:1;min-width:0;padding:0 16px;border:1px solid var(--line);border-radius:9px;background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.query-search-field:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent)}
+.query-search-field input{min-width:0;flex:1;width:100%;font:inherit;font-size:16px;color:var(--ink);border:0!important;outline:0;background:transparent!important;padding:16px 0;box-shadow:none!important}
+.query-search-field input::placeholder{color:var(--mute)}
+.query-search-icon{position:relative;display:block;flex:none;width:16px;height:16px;border:2px solid currentColor;border-radius:50%;color:var(--mute);margin:0 4px 4px 0}
+.query-search-icon:after{content:"";position:absolute;top:11px;left:11px;width:8px;height:2px;background:currentColor;transform:rotate(45deg);transform-origin:left center;border-radius:2px}
+.query-search-submit{min-width:104px;font-size:15px!important;font-weight:700;border-radius:9px}
+.query-advanced{margin-top:11px}
+.query-advanced>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--acc);font-weight:650;font-size:13px;min-height:32px;width:fit-content}
+.query-advanced>summary::-webkit-details-marker{display:none}
+.query-advanced>summary:before{content:"";display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 3px}
+.query-advanced[open]>summary:before{transform:rotate(45deg);margin-top:-4px}
+.query-active-filters{font-size:11px;font-weight:650;background:var(--panel);color:var(--mute);padding:3px 7px;border-radius:5px}
+.query-controls{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0 0}
+.query-filter-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
+.query-toolbar{padding-top:11px;margin-top:4px;border-top:1px solid var(--line)}
+.query-toolbar .btn,.query-filter-actions .btn{font-size:12px;min-height:33px}
+.query-empty{text-align:center;padding:36px 18px!important;min-width:0}
+.query-empty-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--panel);color:var(--mute);margin:0 auto 14px}
+.query-empty h2{font-size:21px;line-height:1.35;color:var(--ink);margin:0 0 8px;overflow-wrap:anywhere}
+.query-empty>p{font-size:14px;line-height:1.5;color:var(--mute);max-width:620px;margin:0 auto 18px;overflow-wrap:anywhere}
+.query-empty-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.query-empty-actions .btn{min-height:42px;text-decoration:none}
+.query-empty .query-request-note{font-size:12px;max-width:680px;margin:15px auto 0;line-height:1.55}
+.query-empty[hidden],.query-empty [hidden],.query-active-filters[hidden]{display:none!important}
+@media(max-width:950px){.query-controls-card{position:static}.query-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.query-controls label:first-child{grid-column:auto}.query-controls-card{padding:13px!important}.query-search-field{padding:0 12px;gap:10px}.query-search-field input{font-size:14px;padding:15px 0}.query-search-submit{min-width:74px;padding:9px!important;font-size:13px!important}.query-empty{padding:26px 14px!important}}
+@media(max-width:420px){.query-controls{grid-template-columns:1fr}.query-search-field input::placeholder{font-size:12px}.query-empty h2{font-size:18px}}
