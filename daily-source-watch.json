@@ -1,1279 +1,1279 @@
 {
- "schema": 1,
- "sources": [
-  {
-   "id": "certin",
-   "name": "CERT-In",
-   "region": "India",
-   "kind": "official",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02"
-  },
-  {
-   "id": "certin-advisories",
-   "name": "CERT-In advisories",
-   "region": "India",
-   "kind": "official",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02"
-  },
-  {
-   "id": "cisa-kev",
-   "name": "CISA KEV",
-   "region": "United States",
-   "kind": "official",
-   "url": "https://github.com/cisagov/kev-data"
-  },
-  {
-   "id": "cisa",
-   "name": "CISA advisories",
-   "region": "United States",
-   "kind": "official",
-   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
-  },
-  {
-   "id": "canada",
-   "name": "Canadian Centre for Cyber Security",
-   "region": "Canada",
-   "kind": "official",
-   "url": "https://www.cyber.gc.ca/en/alerts-advisories"
-  },
-  {
-   "id": "cert-eu",
-   "name": "CERT-EU",
-   "region": "European Union",
-   "kind": "official",
-   "url": "https://cert.europa.eu/publications/security-advisories/"
-  },
-  {
-   "id": "enisa",
-   "name": "ENISA",
-   "region": "European Union",
-   "kind": "official",
-   "url": "https://www.enisa.europa.eu/"
-  },
-  {
-   "id": "uk",
-   "name": "UK NCSC",
-   "region": "United Kingdom",
-   "kind": "official",
-   "url": "https://www.ncsc.gov.uk/"
-  },
-  {
-   "id": "france",
-   "name": "CERT-FR",
-   "region": "France",
-   "kind": "official",
-   "url": "https://www.cert.ssi.gouv.fr/"
-  },
-  {
-   "id": "germany",
-   "name": "BSI / CERT-Bund",
-   "region": "Germany",
-   "kind": "official",
-   "url": "https://www.bsi.bund.de/"
-  },
-  {
-   "id": "netherlands",
-   "name": "NCSC Netherlands",
-   "region": "Netherlands",
-   "kind": "official",
-   "url": "https://www.ncsc.nl/"
-  },
-  {
-   "id": "italy",
-   "name": "CSIRT Italia",
-   "region": "Italy",
-   "kind": "official",
-   "url": "https://www.csirt.gov.it/"
-  },
-  {
-   "id": "spain",
-   "name": "INCIBE-CERT",
-   "region": "Spain",
-   "kind": "official",
-   "url": "https://www.incibe.es/incibe-cert"
-  },
-  {
-   "id": "belgium",
-   "name": "Centre for Cybersecurity Belgium",
-   "region": "Belgium",
-   "kind": "official",
-   "url": "https://ccb.belgium.be/"
-  },
-  {
-   "id": "switzerland",
-   "name": "Swiss NCSC",
-   "region": "Switzerland",
-   "kind": "official",
-   "url": "https://www.ncsc.admin.ch/"
-  },
-  {
-   "id": "finland",
-   "name": "NCSC-FI",
-   "region": "Finland",
-   "kind": "official",
-   "url": "https://www.kyberturvallisuuskeskus.fi/en"
-  },
-  {
-   "id": "poland",
-   "name": "CERT Polska",
-   "region": "Poland",
-   "kind": "official",
-   "url": "https://cert.pl/en/"
-  },
-  {
-   "id": "norway",
-   "name": "Norwegian National Security Authority",
-   "region": "Norway",
-   "kind": "official",
-   "url": "https://nsm.no/"
-  },
-  {
-   "id": "sweden",
-   "name": "CERT-SE",
-   "region": "Sweden",
-   "kind": "official",
-   "url": "https://www.cert.se/"
-  },
-  {
-   "id": "australia",
-   "name": "ASD ACSC",
-   "region": "Australia",
-   "kind": "official",
-   "url": "https://www.cyber.gov.au/"
-  },
-  {
-   "id": "newzealand",
-   "name": "NCSC New Zealand",
-   "region": "New Zealand",
-   "kind": "official",
-   "url": "https://www.ncsc.govt.nz/"
-  },
-  {
-   "id": "japan",
-   "name": "JPCERT/CC",
-   "region": "Japan",
-   "kind": "official",
-   "url": "https://www.jpcert.or.jp/english/"
-  },
-  {
-   "id": "singapore",
-   "name": "CSA / SingCERT",
-   "region": "Singapore",
-   "kind": "official",
-   "url": "https://www.csa.gov.sg/alerts-and-advisories/"
-  },
-  {
-   "id": "hongkong",
-   "name": "HKCERT",
-   "region": "Hong Kong",
-   "kind": "official",
-   "url": "https://www.hkcert.org/security-bulletin"
-  },
-  {
-   "id": "korea",
-   "name": "KrCERT / KISA",
-   "region": "South Korea",
-   "kind": "official",
-   "url": "https://www.krcert.or.kr/"
-  },
-  {
-   "id": "taiwan",
-   "name": "TWCERT/CC",
-   "region": "Taiwan",
-   "kind": "official",
-   "url": "https://www.twcert.org.tw/"
-  },
-  {
-   "id": "china",
-   "name": "CNCERT/CC",
-   "region": "China",
-   "kind": "official",
-   "url": "https://www.cert.org.cn/"
-  },
-  {
-   "id": "malaysia",
-   "name": "MyCERT",
-   "region": "Malaysia",
-   "kind": "official",
-   "url": "https://www.mycert.org.my/"
-  },
-  {
-   "id": "indonesia",
-   "name": "BSSN",
-   "region": "Indonesia",
-   "kind": "official",
-   "url": "https://www.bssn.go.id/"
-  },
-  {
-   "id": "thailand",
-   "name": "ThaiCERT",
-   "region": "Thailand",
-   "kind": "official",
-   "url": "https://www.thaicert.or.th/"
-  },
-  {
-   "id": "philippines",
-   "name": "DICT",
-   "region": "Philippines",
-   "kind": "official",
-   "url": "https://dict.gov.ph/"
-  },
-  {
-   "id": "vietnam",
-   "name": "VNCERT/CC",
-   "region": "Vietnam",
-   "kind": "official",
-   "url": "https://vncert.vn/"
-  },
-  {
-   "id": "pakistan",
-   "name": "National CERT",
-   "region": "Pakistan",
-   "kind": "official",
-   "url": "https://pkcert.gov.pk/"
-  },
-  {
-   "id": "bangladesh",
-   "name": "BGD e-GOV CIRT",
-   "region": "Bangladesh",
-   "kind": "official",
-   "url": "https://www.cirt.gov.bd/"
-  },
-  {
-   "id": "srilanka",
-   "name": "Sri Lanka CERT",
-   "region": "Sri Lanka",
-   "kind": "official",
-   "url": "https://www.cert.gov.lk/"
-  },
-  {
-   "id": "saudi",
-   "name": "Saudi CERT / NCA",
-   "region": "Saudi Arabia",
-   "kind": "official",
-   "url": "https://cert.gov.sa/"
-  },
-  {
-   "id": "uae",
-   "name": "UAE Cyber Security Council",
-   "region": "United Arab Emirates",
-   "kind": "official",
-   "url": "https://csc.gov.ae/"
-  },
-  {
-   "id": "qatar",
-   "name": "National Cyber Security Agency",
-   "region": "Qatar",
-   "kind": "official",
-   "url": "https://www.ncsa.gov.qa/"
-  },
-  {
-   "id": "oman",
-   "name": "Oman National CERT",
-   "region": "Oman",
-   "kind": "official",
-   "url": "https://cert.gov.om/"
-  },
-  {
-   "id": "bahrain",
-   "name": "National Cyber Security Centre",
-   "region": "Bahrain",
-   "kind": "official",
-   "url": "https://www.ncsc.gov.bh/"
-  },
-  {
-   "id": "israel",
-   "name": "Israel National Cyber Directorate",
-   "region": "Israel",
-   "kind": "official",
-   "url": "https://www.gov.il/en/departments/israel_national_cyber_directorate"
-  },
-  {
-   "id": "turkey",
-   "name": "USOM / TR-CERT",
-   "region": "Türkiye",
-   "kind": "official",
-   "url": "https://www.usom.gov.tr/"
-  },
-  {
-   "id": "brazil",
-   "name": "CERT.br",
-   "region": "Brazil",
-   "kind": "official",
-   "url": "https://cert.br/en/"
-  },
-  {
-   "id": "argentina",
-   "name": "CERT.ar",
-   "region": "Argentina",
-   "kind": "official",
-   "url": "https://www.argentina.gob.ar/jefatura/innovacion-publica/ssetic/direccion-nacional-ciberseguridad/cert-ar"
-  },
-  {
-   "id": "chile",
-   "name": "CSIRT Gobierno",
-   "region": "Chile",
-   "kind": "official",
-   "url": "https://www.csirt.gob.cl/"
-  },
-  {
-   "id": "colombia",
-   "name": "colCERT",
-   "region": "Colombia",
-   "kind": "official",
-   "url": "https://www.colcert.gov.co/"
-  },
-  {
-   "id": "southafrica",
-   "name": "Cybersecurity Hub",
-   "region": "South Africa",
-   "kind": "official",
-   "url": "https://www.cybersecurityhub.gov.za/"
-  },
-  {
-   "id": "kenya",
-   "name": "National KE-CIRT/CC",
-   "region": "Kenya",
-   "kind": "official",
-   "url": "https://www.ke-cirt.go.ke/"
-  },
-  {
-   "id": "egypt",
-   "name": "EG-CERT",
-   "region": "Egypt",
-   "kind": "official",
-   "url": "https://www.egcert.eg/"
-  },
-  {
-   "id": "nigeria",
-   "name": "ngCERT",
-   "region": "Nigeria",
-   "kind": "official",
-   "url": "https://www.cert.gov.ng/"
-  },
-  {
-   "id": "morocco",
-   "name": "DGSSI / maCERT",
-   "region": "Morocco",
-   "kind": "official",
-   "url": "https://www.dgssi.gov.ma/"
-  },
-  {
-   "id": "rbi",
-   "name": "Reserve Bank of India",
-   "region": "India",
-   "kind": "official",
-   "url": "https://www.rbi.org.in/"
-  },
-  {
-   "id": "nciipc",
-   "name": "NCIIPC",
-   "region": "India",
-   "kind": "official",
-   "url": "https://nciipc.gov.in/"
-  },
-  {
-   "id": "i4c",
-   "name": "Indian Cyber Crime Coordination Centre",
-   "region": "India",
-   "kind": "official",
-   "url": "https://i4c.mha.gov.in/"
-  },
-  {
-   "id": "sebi",
-   "name": "SEBI",
-   "region": "India",
-   "kind": "official",
-   "url": "https://www.sebi.gov.in/"
-  },
-  {
-   "id": "sama",
-   "name": "Saudi Central Bank",
-   "region": "Saudi Arabia",
-   "kind": "official",
-   "url": "https://www.sama.gov.sa/"
-  },
-  {
-   "id": "microsoft",
-   "name": "Microsoft MSRC",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://msrc.microsoft.com/update-guide/"
-  },
-  {
-   "id": "ms-threat",
-   "name": "Microsoft Security Blog",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://www.microsoft.com/en-us/security/blog/"
-  },
-  {
-   "id": "cisco",
-   "name": "Cisco PSIRT",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://sec.cloudapps.cisco.com/security/center/publicationListing.x"
-  },
-  {
-   "id": "paloalto",
-   "name": "Palo Alto Networks PSIRT",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://security.paloaltonetworks.com/"
-  },
-  {
-   "id": "fortinet",
-   "name": "Fortinet PSIRT",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://www.fortiguard.com/psirt"
-  },
-  {
-   "id": "google",
-   "name": "Google Threat Intelligence",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://cloud.google.com/blog/topics/threat-intelligence"
-  },
-  {
-   "id": "apple",
-   "name": "Apple security releases",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://support.apple.com/en-us/100100"
-  },
-  {
-   "id": "aws",
-   "name": "AWS Security Bulletins",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://aws.amazon.com/security/security-bulletins/"
-  },
-  {
-   "id": "oracle",
-   "name": "Oracle Security Alerts",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://www.oracle.com/security-alerts/"
-  },
-  {
-   "id": "cloudflare",
-   "name": "Cloudflare Blog",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://blog.cloudflare.com/"
-  },
-  {
-   "id": "f5",
-   "name": "F5 security advisories",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://my.f5.com/manage/s/security-advisories"
-  },
-  {
-   "id": "nvd",
-   "name": "NIST NVD",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://nvd.nist.gov/"
-  },
-  {
-   "id": "github-advisory",
-   "name": "GitHub Advisory Database",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://github.com/advisories"
-  },
-  {
-   "id": "unit42",
-   "name": "Unit 42",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://unit42.paloaltonetworks.com/"
-  },
-  {
-   "id": "crowdstrike",
-   "name": "CrowdStrike research",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://www.crowdstrike.com/en-us/blog/"
-  },
-  {
-   "id": "talos",
-   "name": "Cisco Talos",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://blog.talosintelligence.com/"
-  },
-  {
-   "id": "jfrog",
-   "name": "JFrog Security Research",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://research.jfrog.com/"
-  },
-  {
-   "id": "gitlab",
-   "name": "GitLab security releases",
-   "region": "Global",
-   "kind": "vendor",
-   "url": "https://docs.gitlab.com/releases/patches/"
-  },
-  {
-   "id": "thn",
-   "name": "The Hacker News",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://thehackernews.com/"
-  },
-  {
-   "id": "bleeping",
-   "name": "BleepingComputer",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://www.bleepingcomputer.com/news/security/"
-  },
-  {
-   "id": "securityweek",
-   "name": "SecurityWeek",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://www.securityweek.com/"
-  },
-  {
-   "id": "darkreading",
-   "name": "Dark Reading",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://www.darkreading.com/"
-  },
-  {
-   "id": "record",
-   "name": "The Record",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://therecord.media/"
-  },
-  {
-   "id": "krebsonsecurity",
-   "name": "KrebsOnSecurity",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://krebsonsecurity.com/"
-  },
-  {
-   "id": "infosecurity",
-   "name": "Infosecurity Magazine",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://www.infosecurity-magazine.com/"
-  },
-  {
-   "id": "helpnet",
-   "name": "Help Net Security",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://www.helpnetsecurity.com/"
-  },
-  {
-   "id": "cybernews",
-   "name": "Cybernews",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://cybernews.com/"
-  },
-  {
-   "id": "securityaffairs",
-   "name": "Security Affairs",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://securityaffairs.com/"
-  },
-  {
-   "id": "cyberscoop",
-   "name": "CyberScoop",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://cyberscoop.com/"
-  },
-  {
-   "id": "theregister",
-   "name": "The Register Security",
-   "region": "Global",
-   "kind": "news",
-   "url": "https://www.theregister.com/security/"
-  },
-  {
-   "id": "indianexpress",
-   "name": "The Indian Express",
-   "region": "India",
-   "kind": "news",
-   "url": "https://indianexpress.com/"
-  },
-  {
-   "id": "economictimes",
-   "name": "The Economic Times",
-   "region": "India",
-   "kind": "news",
-   "url": "https://economictimes.indiatimes.com/"
-  },
-  {
-   "id": "deccanchronicle",
-   "name": "Deccan Chronicle",
-   "region": "India",
-   "kind": "news",
-   "url": "https://www.deccanchronicle.com/"
-  },
-  {
-   "id": "financialexpress",
-   "name": "Financial Express",
-   "region": "India",
-   "kind": "news",
-   "url": "https://www.financialexpress.com/"
-  },
-  {
-   "id": "first",
-   "name": "FIRST global incident-response directory",
-   "region": "Worldwide",
-   "kind": "directory",
-   "url": "https://www.first.org/members/teams/"
-  },
-  {
-   "id": "itu",
-   "name": "ITU national CIRT directory",
-   "region": "Worldwide",
-   "kind": "directory",
-   "url": "https://www.itu.int/en/ITU-D/Cybersecurity/Pages/national-CIRT.aspx"
-  },
-  {
-   "id": "toi",
-   "name": "Times of India",
-   "region": "India",
-   "kind": "news",
-   "url": "https://timesofindia.indiatimes.com/"
-  }
- ],
- "latestScan": {
-  "date": "2026-12-25",
-  "from": "2026-12-24",
-  "to": "2026-12-25",
-  "status": "partial",
-  "note": "Full-registry retry: 91/91 publication sources attempted; 60/91 verified through dated official/original publications or listings; 19 inaccessible despite retry; 12 reachable or searched but without verified dated publication evidence (enisa, indonesia, vietnam, qatar, oman, israel, turkey, brazil, argentina, microsoft, nvd, securityweek). Earlier and retry checks combined. FIRST and ITU directories consulted separately. Added verified 24 December documents and reports; no 25 December publication verified in this early review. CISA KEV mirror last released 23 December; no new CVE dated 24–25 December in that snapshot. Partial coverage does not imply no incidents. Rechecked priority news and CISA KEV; duplicates skipped",
-  "checked": [
-   "apple",
-   "australia",
-   "aws",
-   "bangladesh",
-   "bleeping",
-   "canada",
-   "cert-eu",
-   "certin",
-   "certin-advisories",
-   "china",
-   "cisa-kev",
-   "cisco",
-   "cloudflare",
-   "colombia",
-   "crowdstrike",
-   "cybernews",
-   "cyberscoop",
-   "darkreading",
-   "deccanchronicle",
-   "economictimes",
-   "financialexpress",
-   "finland",
-   "france",
-   "github-advisory",
-   "gitlab",
-   "google",
-   "helpnet",
-   "hongkong",
-   "indianexpress",
-   "japan",
-   "jfrog",
-   "korea",
-   "krebsonsecurity",
-   "morocco",
-   "ms-threat",
-   "netherlands",
-   "newzealand",
-   "norway",
-   "oracle",
-   "pakistan",
-   "paloalto",
-   "poland",
-   "rbi",
-   "record",
-   "sama",
-   "saudi",
-   "sebi",
-   "securityaffairs",
-   "securityweek",
-   "singapore",
-   "srilanka",
-   "sweden",
-   "switzerland",
-   "taiwan",
-   "talos",
-   "thailand",
-   "theregister",
-   "thn",
-   "toi",
-   "uk",
-   "unit42"
+  "schema": 1,
+  "sources": [
+    {
+      "id": "certin",
+      "name": "CERT-In",
+      "region": "India",
+      "kind": "official",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02"
+    },
+    {
+      "id": "certin-advisories",
+      "name": "CERT-In advisories",
+      "region": "India",
+      "kind": "official",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02"
+    },
+    {
+      "id": "cisa-kev",
+      "name": "CISA KEV",
+      "region": "United States",
+      "kind": "official",
+      "url": "https://github.com/cisagov/kev-data"
+    },
+    {
+      "id": "cisa",
+      "name": "CISA advisories",
+      "region": "United States",
+      "kind": "official",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories"
+    },
+    {
+      "id": "canada",
+      "name": "Canadian Centre for Cyber Security",
+      "region": "Canada",
+      "kind": "official",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories"
+    },
+    {
+      "id": "cert-eu",
+      "name": "CERT-EU",
+      "region": "European Union",
+      "kind": "official",
+      "url": "https://cert.europa.eu/publications/security-advisories/"
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "region": "European Union",
+      "kind": "official",
+      "url": "https://www.enisa.europa.eu/"
+    },
+    {
+      "id": "uk",
+      "name": "UK NCSC",
+      "region": "United Kingdom",
+      "kind": "official",
+      "url": "https://www.ncsc.gov.uk/"
+    },
+    {
+      "id": "france",
+      "name": "CERT-FR",
+      "region": "France",
+      "kind": "official",
+      "url": "https://www.cert.ssi.gouv.fr/"
+    },
+    {
+      "id": "germany",
+      "name": "BSI / CERT-Bund",
+      "region": "Germany",
+      "kind": "official",
+      "url": "https://www.bsi.bund.de/"
+    },
+    {
+      "id": "netherlands",
+      "name": "NCSC Netherlands",
+      "region": "Netherlands",
+      "kind": "official",
+      "url": "https://www.ncsc.nl/"
+    },
+    {
+      "id": "italy",
+      "name": "CSIRT Italia",
+      "region": "Italy",
+      "kind": "official",
+      "url": "https://www.csirt.gov.it/"
+    },
+    {
+      "id": "spain",
+      "name": "INCIBE-CERT",
+      "region": "Spain",
+      "kind": "official",
+      "url": "https://www.incibe.es/incibe-cert"
+    },
+    {
+      "id": "belgium",
+      "name": "Centre for Cybersecurity Belgium",
+      "region": "Belgium",
+      "kind": "official",
+      "url": "https://ccb.belgium.be/"
+    },
+    {
+      "id": "switzerland",
+      "name": "Swiss NCSC",
+      "region": "Switzerland",
+      "kind": "official",
+      "url": "https://www.ncsc.admin.ch/"
+    },
+    {
+      "id": "finland",
+      "name": "NCSC-FI",
+      "region": "Finland",
+      "kind": "official",
+      "url": "https://www.kyberturvallisuuskeskus.fi/en"
+    },
+    {
+      "id": "poland",
+      "name": "CERT Polska",
+      "region": "Poland",
+      "kind": "official",
+      "url": "https://cert.pl/en/"
+    },
+    {
+      "id": "norway",
+      "name": "Norwegian National Security Authority",
+      "region": "Norway",
+      "kind": "official",
+      "url": "https://nsm.no/"
+    },
+    {
+      "id": "sweden",
+      "name": "CERT-SE",
+      "region": "Sweden",
+      "kind": "official",
+      "url": "https://www.cert.se/"
+    },
+    {
+      "id": "australia",
+      "name": "ASD ACSC",
+      "region": "Australia",
+      "kind": "official",
+      "url": "https://www.cyber.gov.au/"
+    },
+    {
+      "id": "newzealand",
+      "name": "NCSC New Zealand",
+      "region": "New Zealand",
+      "kind": "official",
+      "url": "https://www.ncsc.govt.nz/"
+    },
+    {
+      "id": "japan",
+      "name": "JPCERT/CC",
+      "region": "Japan",
+      "kind": "official",
+      "url": "https://www.jpcert.or.jp/english/"
+    },
+    {
+      "id": "singapore",
+      "name": "CSA / SingCERT",
+      "region": "Singapore",
+      "kind": "official",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/"
+    },
+    {
+      "id": "hongkong",
+      "name": "HKCERT",
+      "region": "Hong Kong",
+      "kind": "official",
+      "url": "https://www.hkcert.org/security-bulletin"
+    },
+    {
+      "id": "korea",
+      "name": "KrCERT / KISA",
+      "region": "South Korea",
+      "kind": "official",
+      "url": "https://www.krcert.or.kr/"
+    },
+    {
+      "id": "taiwan",
+      "name": "TWCERT/CC",
+      "region": "Taiwan",
+      "kind": "official",
+      "url": "https://www.twcert.org.tw/"
+    },
+    {
+      "id": "china",
+      "name": "CNCERT/CC",
+      "region": "China",
+      "kind": "official",
+      "url": "https://www.cert.org.cn/"
+    },
+    {
+      "id": "malaysia",
+      "name": "MyCERT",
+      "region": "Malaysia",
+      "kind": "official",
+      "url": "https://www.mycert.org.my/"
+    },
+    {
+      "id": "indonesia",
+      "name": "BSSN",
+      "region": "Indonesia",
+      "kind": "official",
+      "url": "https://www.bssn.go.id/"
+    },
+    {
+      "id": "thailand",
+      "name": "ThaiCERT",
+      "region": "Thailand",
+      "kind": "official",
+      "url": "https://www.thaicert.or.th/"
+    },
+    {
+      "id": "philippines",
+      "name": "DICT",
+      "region": "Philippines",
+      "kind": "official",
+      "url": "https://dict.gov.ph/"
+    },
+    {
+      "id": "vietnam",
+      "name": "VNCERT/CC",
+      "region": "Vietnam",
+      "kind": "official",
+      "url": "https://vncert.vn/"
+    },
+    {
+      "id": "pakistan",
+      "name": "National CERT",
+      "region": "Pakistan",
+      "kind": "official",
+      "url": "https://pkcert.gov.pk/"
+    },
+    {
+      "id": "bangladesh",
+      "name": "BGD e-GOV CIRT",
+      "region": "Bangladesh",
+      "kind": "official",
+      "url": "https://www.cirt.gov.bd/"
+    },
+    {
+      "id": "srilanka",
+      "name": "Sri Lanka CERT",
+      "region": "Sri Lanka",
+      "kind": "official",
+      "url": "https://www.cert.gov.lk/"
+    },
+    {
+      "id": "saudi",
+      "name": "Saudi CERT / NCA",
+      "region": "Saudi Arabia",
+      "kind": "official",
+      "url": "https://cert.gov.sa/"
+    },
+    {
+      "id": "uae",
+      "name": "UAE Cyber Security Council",
+      "region": "United Arab Emirates",
+      "kind": "official",
+      "url": "https://csc.gov.ae/"
+    },
+    {
+      "id": "qatar",
+      "name": "National Cyber Security Agency",
+      "region": "Qatar",
+      "kind": "official",
+      "url": "https://www.ncsa.gov.qa/"
+    },
+    {
+      "id": "oman",
+      "name": "Oman National CERT",
+      "region": "Oman",
+      "kind": "official",
+      "url": "https://cert.gov.om/"
+    },
+    {
+      "id": "bahrain",
+      "name": "National Cyber Security Centre",
+      "region": "Bahrain",
+      "kind": "official",
+      "url": "https://www.ncsc.gov.bh/"
+    },
+    {
+      "id": "israel",
+      "name": "Israel National Cyber Directorate",
+      "region": "Israel",
+      "kind": "official",
+      "url": "https://www.gov.il/en/departments/israel_national_cyber_directorate"
+    },
+    {
+      "id": "turkey",
+      "name": "USOM / TR-CERT",
+      "region": "Türkiye",
+      "kind": "official",
+      "url": "https://www.usom.gov.tr/"
+    },
+    {
+      "id": "brazil",
+      "name": "CERT.br",
+      "region": "Brazil",
+      "kind": "official",
+      "url": "https://cert.br/en/"
+    },
+    {
+      "id": "argentina",
+      "name": "CERT.ar",
+      "region": "Argentina",
+      "kind": "official",
+      "url": "https://www.argentina.gob.ar/jefatura/innovacion-publica/ssetic/direccion-nacional-ciberseguridad/cert-ar"
+    },
+    {
+      "id": "chile",
+      "name": "CSIRT Gobierno",
+      "region": "Chile",
+      "kind": "official",
+      "url": "https://www.csirt.gob.cl/"
+    },
+    {
+      "id": "colombia",
+      "name": "colCERT",
+      "region": "Colombia",
+      "kind": "official",
+      "url": "https://www.colcert.gov.co/"
+    },
+    {
+      "id": "southafrica",
+      "name": "Cybersecurity Hub",
+      "region": "South Africa",
+      "kind": "official",
+      "url": "https://www.cybersecurityhub.gov.za/"
+    },
+    {
+      "id": "kenya",
+      "name": "National KE-CIRT/CC",
+      "region": "Kenya",
+      "kind": "official",
+      "url": "https://www.ke-cirt.go.ke/"
+    },
+    {
+      "id": "egypt",
+      "name": "EG-CERT",
+      "region": "Egypt",
+      "kind": "official",
+      "url": "https://www.egcert.eg/"
+    },
+    {
+      "id": "nigeria",
+      "name": "ngCERT",
+      "region": "Nigeria",
+      "kind": "official",
+      "url": "https://www.cert.gov.ng/"
+    },
+    {
+      "id": "morocco",
+      "name": "DGSSI / maCERT",
+      "region": "Morocco",
+      "kind": "official",
+      "url": "https://www.dgssi.gov.ma/"
+    },
+    {
+      "id": "rbi",
+      "name": "Reserve Bank of India",
+      "region": "India",
+      "kind": "official",
+      "url": "https://www.rbi.org.in/"
+    },
+    {
+      "id": "nciipc",
+      "name": "NCIIPC",
+      "region": "India",
+      "kind": "official",
+      "url": "https://nciipc.gov.in/"
+    },
+    {
+      "id": "i4c",
+      "name": "Indian Cyber Crime Coordination Centre",
+      "region": "India",
+      "kind": "official",
+      "url": "https://i4c.mha.gov.in/"
+    },
+    {
+      "id": "sebi",
+      "name": "SEBI",
+      "region": "India",
+      "kind": "official",
+      "url": "https://www.sebi.gov.in/"
+    },
+    {
+      "id": "sama",
+      "name": "Saudi Central Bank",
+      "region": "Saudi Arabia",
+      "kind": "official",
+      "url": "https://www.sama.gov.sa/"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft MSRC",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://msrc.microsoft.com/update-guide/"
+    },
+    {
+      "id": "ms-threat",
+      "name": "Microsoft Security Blog",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.microsoft.com/en-us/security/blog/"
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco PSIRT",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://sec.cloudapps.cisco.com/security/center/publicationListing.x"
+    },
+    {
+      "id": "paloalto",
+      "name": "Palo Alto Networks PSIRT",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://security.paloaltonetworks.com/"
+    },
+    {
+      "id": "fortinet",
+      "name": "Fortinet PSIRT",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.fortiguard.com/psirt"
+    },
+    {
+      "id": "google",
+      "name": "Google Threat Intelligence",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence"
+    },
+    {
+      "id": "apple",
+      "name": "Apple security releases",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "id": "aws",
+      "name": "AWS Security Bulletins",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://aws.amazon.com/security/security-bulletins/"
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle Security Alerts",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.oracle.com/security-alerts/"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Blog",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://blog.cloudflare.com/"
+    },
+    {
+      "id": "f5",
+      "name": "F5 security advisories",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://my.f5.com/manage/s/security-advisories"
+    },
+    {
+      "id": "nvd",
+      "name": "NIST NVD",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://nvd.nist.gov/"
+    },
+    {
+      "id": "github-advisory",
+      "name": "GitHub Advisory Database",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://github.com/advisories"
+    },
+    {
+      "id": "unit42",
+      "name": "Unit 42",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://unit42.paloaltonetworks.com/"
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike research",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.crowdstrike.com/en-us/blog/"
+    },
+    {
+      "id": "talos",
+      "name": "Cisco Talos",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://blog.talosintelligence.com/"
+    },
+    {
+      "id": "jfrog",
+      "name": "JFrog Security Research",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://research.jfrog.com/"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab security releases",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://docs.gitlab.com/releases/patches/"
+    },
+    {
+      "id": "thn",
+      "name": "The Hacker News",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://thehackernews.com/"
+    },
+    {
+      "id": "bleeping",
+      "name": "BleepingComputer",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://www.bleepingcomputer.com/news/security/"
+    },
+    {
+      "id": "securityweek",
+      "name": "SecurityWeek",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://www.securityweek.com/"
+    },
+    {
+      "id": "darkreading",
+      "name": "Dark Reading",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://www.darkreading.com/"
+    },
+    {
+      "id": "record",
+      "name": "The Record",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://therecord.media/"
+    },
+    {
+      "id": "krebsonsecurity",
+      "name": "KrebsOnSecurity",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://krebsonsecurity.com/"
+    },
+    {
+      "id": "infosecurity",
+      "name": "Infosecurity Magazine",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://www.infosecurity-magazine.com/"
+    },
+    {
+      "id": "helpnet",
+      "name": "Help Net Security",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://www.helpnetsecurity.com/"
+    },
+    {
+      "id": "cybernews",
+      "name": "Cybernews",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://cybernews.com/"
+    },
+    {
+      "id": "securityaffairs",
+      "name": "Security Affairs",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://securityaffairs.com/"
+    },
+    {
+      "id": "cyberscoop",
+      "name": "CyberScoop",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://cyberscoop.com/"
+    },
+    {
+      "id": "theregister",
+      "name": "The Register Security",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://www.theregister.com/security/"
+    },
+    {
+      "id": "indianexpress",
+      "name": "The Indian Express",
+      "region": "India",
+      "kind": "news",
+      "url": "https://indianexpress.com/"
+    },
+    {
+      "id": "economictimes",
+      "name": "The Economic Times",
+      "region": "India",
+      "kind": "news",
+      "url": "https://economictimes.indiatimes.com/"
+    },
+    {
+      "id": "deccanchronicle",
+      "name": "Deccan Chronicle",
+      "region": "India",
+      "kind": "news",
+      "url": "https://www.deccanchronicle.com/"
+    },
+    {
+      "id": "financialexpress",
+      "name": "Financial Express",
+      "region": "India",
+      "kind": "news",
+      "url": "https://www.financialexpress.com/"
+    },
+    {
+      "id": "first",
+      "name": "FIRST global incident-response directory",
+      "region": "Worldwide",
+      "kind": "directory",
+      "url": "https://www.first.org/members/teams/"
+    },
+    {
+      "id": "itu",
+      "name": "ITU national CIRT directory",
+      "region": "Worldwide",
+      "kind": "directory",
+      "url": "https://www.itu.int/en/ITU-D/Cybersecurity/Pages/national-CIRT.aspx"
+    },
+    {
+      "id": "toi",
+      "name": "Times of India",
+      "region": "India",
+      "kind": "news",
+      "url": "https://timesofindia.indiatimes.com/"
+    }
   ],
-  "unavailable": [
-   "cisa",
-   "nciipc",
-   "i4c",
-   "infosecurity",
-   "uae",
-   "bahrain",
-   "fortinet",
-   "germany",
-   "italy",
-   "spain",
-   "belgium",
-   "malaysia",
-   "philippines",
-   "chile",
-   "southafrica",
-   "kenya",
-   "egypt",
-   "nigeria",
-   "f5"
+  "latestScan": {
+    "date": "2026-12-25",
+    "from": "2026-12-24",
+    "to": "2026-12-25",
+    "status": "partial",
+    "note": "Full-registry retry: 91/91 publication sources attempted; 60/91 verified through dated official/original publications or listings; 19 inaccessible despite retry; 12 reachable or searched but without verified dated publication evidence (enisa, indonesia, vietnam, qatar, oman, israel, turkey, brazil, argentina, microsoft, nvd, securityweek). Earlier and retry checks combined. FIRST and ITU directories consulted separately. Added verified 24 December documents and reports; no 25 December publication verified in this early review. CISA KEV mirror last released 23 December; no new CVE dated 24–25 December in that snapshot. Partial coverage does not imply no incidents. Rechecked priority news and CISA KEV; duplicates skipped",
+    "checked": [
+      "apple",
+      "australia",
+      "aws",
+      "bangladesh",
+      "bleeping",
+      "canada",
+      "cert-eu",
+      "certin",
+      "certin-advisories",
+      "china",
+      "cisa-kev",
+      "cisco",
+      "cloudflare",
+      "colombia",
+      "crowdstrike",
+      "cybernews",
+      "cyberscoop",
+      "darkreading",
+      "deccanchronicle",
+      "economictimes",
+      "financialexpress",
+      "finland",
+      "france",
+      "github-advisory",
+      "gitlab",
+      "google",
+      "helpnet",
+      "hongkong",
+      "indianexpress",
+      "japan",
+      "jfrog",
+      "korea",
+      "krebsonsecurity",
+      "morocco",
+      "ms-threat",
+      "netherlands",
+      "newzealand",
+      "norway",
+      "oracle",
+      "pakistan",
+      "paloalto",
+      "poland",
+      "rbi",
+      "record",
+      "sama",
+      "saudi",
+      "sebi",
+      "securityaffairs",
+      "securityweek",
+      "singapore",
+      "srilanka",
+      "sweden",
+      "switzerland",
+      "taiwan",
+      "talos",
+      "thailand",
+      "theregister",
+      "thn",
+      "toi",
+      "uk",
+      "unit42"
+    ],
+    "unavailable": [
+      "cisa",
+      "nciipc",
+      "i4c",
+      "infosecurity",
+      "uae",
+      "bahrain",
+      "fortinet",
+      "germany",
+      "italy",
+      "spain",
+      "belgium",
+      "malaysia",
+      "philippines",
+      "chile",
+      "southafrica",
+      "kenya",
+      "egypt",
+      "nigeria",
+      "f5"
+    ]
+  },
+  "records": [
+    {
+      "id": "nl-ncsc-ibm-verify-access-20261224",
+      "date": "2026-12-24",
+      "source": "netherlands",
+      "kind": "advisory",
+      "title": "IBM Security Verify Access and Verify Identity Access vulnerabilities",
+      "url": "https://www.ncsc.nl/alerts/kwetsbaarheden-in-ibm-security-verify-access-en-verify-identity-access-update-nu",
+      "topics": [
+        "vulnerabilities",
+        "identity"
+      ],
+      "region": "Netherlands / Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "NCSC Netherlands warns of multiple vulnerabilities in IBM identity access products, including critical flaws that could permit unauthorized access; it reports no evidence of active exploitation at publication. Apply the vendor's corrected releases and review exposure.",
+      "cves": [
+        "CVE-2026-17205"
+      ]
+    },
+    {
+      "id": "kr-kisa-73345",
+      "date": "2026-12-24",
+      "source": "korea",
+      "kind": "advisory",
+      "title": "KISA year-end holiday cybersecurity precautions",
+      "url": "https://www.krcert.or.kr/kr/bbs/view.do?bbsId=B0000133&categoryCode=&menuNo=205020&nttId=73345&pageIndex=1&searchCnd=&searchWrd=",
+      "topics": [
+        "malware",
+        "fraud",
+        "identity",
+        "policy"
+      ],
+      "region": "South Korea",
+      "sector": "",
+      "severity": "",
+      "summary": "KrCERT/CC recommends strengthening defenses during the year-end and Lunar New Year holiday period, with particular attention to account and credential theft, ransomware, smishing, backup separation and unnecessary third-party VPN access.",
+      "cves": []
+    },
+    {
+      "id": "CERTFR-2026-ALE-025",
+      "date": "2026-12-24",
+      "source": "france",
+      "kind": "advisory",
+      "title": "PaperCut NG/MF targeted exploitation alert",
+      "url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
+      "topics": [
+        "vulnerabilities",
+        "exploitation",
+        "ai"
+      ],
+      "region": "France / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "CERT-FR reports targeted attacks on internet-exposed PaperCut print-management servers. Block external access, review administrative changes and prepare to install the planned security update. CVE identifiers have not yet been released.",
+      "cves": []
+    },
+    {
+      "id": "AV26-1302",
+      "date": "2026-12-24",
+      "source": "canada",
+      "kind": "advisory",
+      "title": "Tanium security advisory",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/tanium-security-advisory-av26-1302",
+      "topics": [
+        "vulnerabilities",
+        "supply"
+      ],
+      "region": "Canada",
+      "sector": "",
+      "severity": "",
+      "summary": "The Canadian Cyber Centre highlights vulnerabilities across multiple Tanium endpoint and server components. Compare deployed versions with the vendor advisory and apply applicable updates.",
+      "cves": []
+    },
+    {
+      "id": "news-partyline-payment-skimming-20261224",
+      "date": "2026-12-24",
+      "source": "thn",
+      "kind": "news",
+      "title": "Card-skimming campaign affects hundreds of payment pages",
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "topics": [
+        "fraud",
+        "malware",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "finance",
+      "severity": "",
+      "summary": "Guardio research reported by The Hacker News connects more than 300 payment pages across eight countries to a broader skimming operation. Payment providers should review third-party checkout scripts and unauthorized script changes.",
+      "cves": []
+    },
+    {
+      "id": "news-zscaler-android-malware-20261224",
+      "date": "2026-12-24",
+      "source": "helpnet",
+      "kind": "news",
+      "title": "Mobile threat report finds AI-assisted Android malware and financial fraud",
+      "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/",
+      "topics": [
+        "ai",
+        "malware",
+        "fraud",
+        "research"
+      ],
+      "region": "Global",
+      "sector": "finance",
+      "severity": "",
+      "summary": "Help Net Security summarizes Zscaler's research on AI-assisted malware development and device manipulation, including threats targeting financial transactions. Review mobile app provenance, accessibility abuse and mobile fraud monitoring.",
+      "cves": []
+    },
+    {
+      "id": "news-huggingface-model-ingestion-20261224",
+      "date": "2026-12-24",
+      "source": "thn",
+      "kind": "news",
+      "title": "Hugging Face repositories used to probe AI model infrastructure",
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+      "topics": [
+        "ai",
+        "supply",
+        "cloud"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "The reporting describes JFrog research into suspicious model repositories and potential model-ingestion security weaknesses.",
+      "cves": []
+    },
+    {
+      "id": "news-026",
+      "date": "2026-12-24",
+      "source": "toi",
+      "kind": "news",
+      "title": "Bank of India and CSB Bank disclose suspected incidents",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/boi-csb-latest-to-report-cyber-incidents/articleshow/137020234.cms",
+      "topics": [
+        "breach",
+        "fraud",
+        "identity"
+      ],
+      "region": "India",
+      "sector": "finance",
+      "severity": "",
+      "summary": "",
+      "archiveId": "news-026",
+      "cves": []
+    },
+    {
+      "id": "news-025",
+      "date": "2026-12-24",
+      "source": "toi",
+      "kind": "news",
+      "title": "Indian Bank reports malicious traffic disruption",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/net-banking-hit-by-malicious-traffic-says-indian-bank/articleshow/137000509.cms",
+      "topics": [
+        "malware",
+        "fraud"
+      ],
+      "region": "India",
+      "sector": "finance",
+      "severity": "",
+      "summary": "",
+      "archiveId": "news-025",
+      "cves": []
+    },
+    {
+      "id": "CIVN-2026-0630",
+      "date": "2026-12-24",
+      "source": "certin",
+      "kind": "advisory",
+      "title": "GitLab CE and EE multiple vulnerabilities",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0630&pageid=PUBVLNOTES01",
+      "topics": [
+        "vulnerabilities",
+        "supply"
+      ],
+      "region": "India",
+      "sector": "",
+      "severity": "high",
+      "summary": "",
+      "cves": [],
+      "archiveId": "CIVN-2026-0630"
+    },
+    {
+      "id": "CIVN-2026-0629",
+      "date": "2026-12-24",
+      "source": "certin",
+      "kind": "advisory",
+      "title": "UX4G Web Components vulnerabilities",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0629&pageid=PUBVLNOTES01",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "India",
+      "sector": "",
+      "severity": "",
+      "summary": "",
+      "cves": []
+    },
+    {
+      "id": "CIVN-2026-0628",
+      "date": "2026-12-24",
+      "source": "certin",
+      "kind": "advisory",
+      "title": "IBM WebSphere product vulnerabilities",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0628&pageid=PUBVLNOTES01",
+      "topics": [
+        "vulnerabilities",
+        "cloud"
+      ],
+      "region": "India",
+      "sector": "",
+      "severity": "",
+      "summary": "",
+      "cves": []
+    },
+    {
+      "id": "CIVN-2026-0627",
+      "date": "2026-12-24",
+      "source": "certin",
+      "kind": "advisory",
+      "title": "Ping Identity PingAM privilege escalation",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0627&pageid=PUBVLNOTES01",
+      "topics": [
+        "vulnerabilities",
+        "identity",
+        "exploitation"
+      ],
+      "region": "India",
+      "sector": "",
+      "severity": "critical",
+      "summary": "",
+      "cves": [
+        "CVE-2026-133146"
+      ]
+    },
+    {
+      "id": "singapore-2026-12-23-letter",
+      "date": "2026-12-23",
+      "source": "singapore",
+      "kind": "advisory",
+      "title": "Singapore CSA urges organizations to strengthen cyber defences",
+      "url": "https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/",
+      "topics": [
+        "policy",
+        "exploitation"
+      ],
+      "region": "Singapore",
+      "sector": "",
+      "severity": "",
+      "summary": "CSA urges prompt patching and incident readiness amid a heightened national threat alert.",
+      "cves": []
+    },
+    {
+      "id": "news-yotpo-casio-20261223",
+      "date": "2026-12-23",
+      "source": "bleeping",
+      "kind": "news",
+      "title": "Casio reports potential customer data exposure via Yotpo",
+      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "topics": [
+        "breach",
+        "supply"
+      ],
+      "region": "Japan / Global",
+      "sector": "retail",
+      "severity": "",
+      "summary": "Casio reported potentially exposed customer contact records following a third-party provider breach; it reported no payment-card exposure.",
+      "cves": []
+    },
+    {
+      "id": "news-india-bank-artex-20261223",
+      "date": "2026-12-23",
+      "source": "indianexpress",
+      "kind": "news",
+      "title": "Indian bank cyberattack risks and AI-enabled fraud",
+      "url": "https://indianexpress.com/article/explained/explained-ai/how-ai-powered-hacking-tools-like-artex-threaten-banks-and-financial-institutions-11017927/",
+      "topics": [
+        "ai",
+        "fraud"
+      ],
+      "region": "India",
+      "sector": "finance",
+      "severity": "",
+      "summary": "The Indian Express reports a Bengaluru bank faced repeated attempted theft and discusses AI-assisted attack risks for financial institutions.",
+      "cves": []
+    },
+    {
+      "id": "news-hunt-aerospace-ai-20261223",
+      "date": "2026-12-23",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "AI-assisted campaign targets US and European aerospace organizations",
+      "url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/",
+      "topics": [
+        "ai",
+        "research"
+      ],
+      "region": "United States / Europe",
+      "sector": "government",
+      "severity": "",
+      "summary": "SecurityWeek reports Hunt.io findings of AI-assisted reconnaissance and security testing targeting aerospace and defence entities. Targeting does not imply compromise of all organizations.",
+      "cves": []
+    },
+    {
+      "id": "news-024",
+      "date": "2026-12-23",
+      "source": "financialexpress",
+      "kind": "news",
+      "title": "Punjab & Sind Bank reports attempted cyber incident",
+      "url": "https://www.financialexpress.com/business/industry-4th-bank-cyber-alert-in-december-punjab-sind-bank-reports-attempt-no-loss-found-4417570/",
+      "topics": [
+        "fraud",
+        "breach"
+      ],
+      "region": "India",
+      "sector": "finance",
+      "severity": "",
+      "summary": "",
+      "archiveId": "news-024",
+      "cves": []
+    },
+    {
+      "id": "CVE-2026-156442",
+      "date": "2026-12-23",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Quantum CatDV Server SQL injection",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "",
+      "cves": [
+        "CVE-2026-156442"
+      ],
+      "archiveId": "CVE-2026-156442"
+    },
+    {
+      "id": "CVE-2026-156441",
+      "date": "2026-12-23",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Quantum CatDV Server missing authentication",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "",
+      "cves": [
+        "CVE-2026-156441"
+      ],
+      "archiveId": "CVE-2026-156441"
+    },
+    {
+      "id": "CVE-2026-144980",
+      "date": "2026-12-23",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Movable Type information exposure",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "",
+      "cves": [
+        "CVE-2026-144980"
+      ],
+      "archiveId": "CVE-2026-144980"
+    },
+    {
+      "id": "CVE-2026-125615",
+      "date": "2026-12-23",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Movable Type command injection",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "",
+      "cves": [
+        "CVE-2026-125615"
+      ],
+      "archiveId": "CVE-2026-125615"
+    },
+    {
+      "id": "AV26-1301",
+      "date": "2026-12-23",
+      "source": "canada",
+      "kind": "advisory",
+      "title": "MongoDB security advisory",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301",
+      "topics": [
+        "vulnerabilities",
+        "cloud"
+      ],
+      "region": "Canada",
+      "sector": "",
+      "severity": "",
+      "summary": "Review the Cyber Centre notice and vendor updates for the affected MongoDB product.",
+      "cves": []
+    },
+    {
+      "id": "CVE-2026-145459",
+      "date": "2026-12-22",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Apple iOS / iPadOS SQL injection",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "",
+      "archiveId": "CVE-2026-145459",
+      "cves": [
+        "CVE-2026-145459"
+      ]
+    },
+    {
+      "id": "CVE-2026-138442",
+      "date": "2026-12-22",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "ServiceNow AI Platform unsafe reflection",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "topics": [
+        "ai",
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "",
+      "archiveId": "CVE-2026-138442",
+      "cves": [
+        "CVE-2026-138442"
+      ]
+    },
+    {
+      "id": "CIVN-2026-0626",
+      "date": "2026-12-22",
+      "source": "certin",
+      "kind": "advisory",
+      "title": "Linux kernel access bypass",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0626&pageid=PUBVLNOTES01",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "India",
+      "sector": "",
+      "severity": "critical",
+      "summary": "",
+      "cves": [],
+      "archiveId": "CIVN-2026-0626"
+    },
+    {
+      "id": "CIVN-2026-0625",
+      "date": "2026-12-22",
+      "source": "certin",
+      "kind": "advisory",
+      "title": "Cisco ASA and FTD vulnerabilities",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0625&pageid=PUBVLNOTES01",
+      "topics": [
+        "vulnerabilities",
+        "network"
+      ],
+      "region": "India",
+      "sector": "",
+      "severity": "critical",
+      "summary": "",
+      "cves": [],
+      "archiveId": "CIVN-2026-0625"
+    },
+    {
+      "id": "AV26-1293",
+      "date": "2026-12-22",
+      "source": "canada",
+      "kind": "advisory",
+      "title": "Trellix HX exploitation warning",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "Canada",
+      "sector": "",
+      "severity": "",
+      "summary": "Canada's Cyber Centre cites vendor-confirmed exploitation of a Trellix HX flaw and recommends applying the relevant updates.",
+      "cves": []
+    },
+    {
+      "id": "cyberscoop-2026-12-24-ai-agents-us-government",
+      "date": "2026-12-24",
+      "source": "cyberscoop",
+      "kind": "news",
+      "title": "Exposed attacker servers show AI agents doing most of the work against US government targets",
+      "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers",
+      "topics": [
+        "ai",
+        "exploitation",
+        "research"
+      ],
+      "region": "United States",
+      "sector": "government",
+      "severity": "high",
+      "summary": "Recovered attacker workspaces document five campaigns in which humans chose targets and AI agents carried out much of the intrusion work, reaching 51 US government organizations and defense suppliers.",
+      "cves": []
+    }
   ]
- },
- "records": [
-  {
-   "id": "nl-ncsc-ibm-verify-access-20261224",
-   "date": "2026-12-24",
-   "source": "netherlands",
-   "kind": "advisory",
-   "title": "IBM Security Verify Access and Verify Identity Access vulnerabilities",
-   "url": "https://www.ncsc.nl/alerts/kwetsbaarheden-in-ibm-security-verify-access-en-verify-identity-access-update-nu",
-   "topics": [
-    "vulnerabilities",
-    "identity"
-   ],
-   "region": "Netherlands / Global",
-   "sector": "",
-   "severity": "high",
-   "summary": "NCSC Netherlands warns of multiple vulnerabilities in IBM identity access products, including critical flaws that could permit unauthorized access; it reports no evidence of active exploitation at publication. Apply the vendor's corrected releases and review exposure.",
-   "cves": [
-    "CVE-2026-17205"
-   ]
-  },
-  {
-   "id": "kr-kisa-73345",
-   "date": "2026-12-24",
-   "source": "korea",
-   "kind": "advisory",
-   "title": "KISA year-end holiday cybersecurity precautions",
-   "url": "https://www.krcert.or.kr/kr/bbs/view.do?bbsId=B0000133&categoryCode=&menuNo=205020&nttId=73345&pageIndex=1&searchCnd=&searchWrd=",
-   "topics": [
-    "malware",
-    "fraud",
-    "identity",
-    "policy"
-   ],
-   "region": "South Korea",
-   "sector": "",
-   "severity": "",
-   "summary": "KrCERT/CC recommends strengthening defenses during the year-end and Lunar New Year holiday period, with particular attention to account and credential theft, ransomware, smishing, backup separation and unnecessary third-party VPN access.",
-   "cves": []
-  },
-  {
-   "id": "CERTFR-2026-ALE-025",
-   "date": "2026-12-24",
-   "source": "france",
-   "kind": "advisory",
-   "title": "PaperCut NG/MF targeted exploitation alert",
-   "url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
-   "topics": [
-    "vulnerabilities",
-    "exploitation",
-    "ai"
-   ],
-   "region": "France / Global",
-   "sector": "",
-   "severity": "",
-   "summary": "CERT-FR reports targeted attacks on internet-exposed PaperCut print-management servers. Block external access, review administrative changes and prepare to install the planned security update. CVE identifiers have not yet been released.",
-   "cves": []
-  },
-  {
-   "id": "AV26-1302",
-   "date": "2026-12-24",
-   "source": "canada",
-   "kind": "advisory",
-   "title": "Tanium security advisory",
-   "url": "https://www.cyber.gc.ca/en/alerts-advisories/tanium-security-advisory-av26-1302",
-   "topics": [
-    "vulnerabilities",
-    "supply"
-   ],
-   "region": "Canada",
-   "sector": "",
-   "severity": "",
-   "summary": "The Canadian Cyber Centre highlights vulnerabilities across multiple Tanium endpoint and server components. Compare deployed versions with the vendor advisory and apply applicable updates.",
-   "cves": []
-  },
-  {
-   "id": "news-partyline-payment-skimming-20261224",
-   "date": "2026-12-24",
-   "source": "thn",
-   "kind": "news",
-   "title": "Card-skimming campaign affects hundreds of payment pages",
-   "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-   "topics": [
-    "fraud",
-    "malware",
-    "supply"
-   ],
-   "region": "Global",
-   "sector": "finance",
-   "severity": "",
-   "summary": "Guardio research reported by The Hacker News connects more than 300 payment pages across eight countries to a broader skimming operation. Payment providers should review third-party checkout scripts and unauthorized script changes.",
-   "cves": []
-  },
-  {
-   "id": "news-zscaler-android-malware-20261224",
-   "date": "2026-12-24",
-   "source": "helpnet",
-   "kind": "news",
-   "title": "Mobile threat report finds AI-assisted Android malware and financial fraud",
-   "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/",
-   "topics": [
-    "ai",
-    "malware",
-    "fraud",
-    "research"
-   ],
-   "region": "Global",
-   "sector": "finance",
-   "severity": "",
-   "summary": "Help Net Security summarizes Zscaler's research on AI-assisted malware development and device manipulation, including threats targeting financial transactions. Review mobile app provenance, accessibility abuse and mobile fraud monitoring.",
-   "cves": []
-  },
-  {
-   "id": "news-huggingface-model-ingestion-20261224",
-   "date": "2026-12-24",
-   "source": "thn",
-   "kind": "news",
-   "title": "Hugging Face repositories used to probe AI model infrastructure",
-   "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
-   "topics": [
-    "ai",
-    "supply",
-    "cloud"
-   ],
-   "region": "Global",
-   "sector": "",
-   "severity": "",
-   "summary": "The reporting describes JFrog research into suspicious model repositories and potential model-ingestion security weaknesses.",
-   "cves": []
-  },
-  {
-   "id": "news-026",
-   "date": "2026-12-24",
-   "source": "toi",
-   "kind": "news",
-   "title": "Bank of India and CSB Bank disclose suspected incidents",
-   "url": "https://timesofindia.indiatimes.com/business/india-business/boi-csb-latest-to-report-cyber-incidents/articleshow/137020234.cms",
-   "topics": [
-    "breach",
-    "fraud",
-    "identity"
-   ],
-   "region": "India",
-   "sector": "finance",
-   "severity": "",
-   "summary": "",
-   "archiveId": "news-026",
-   "cves": []
-  },
-  {
-   "id": "news-025",
-   "date": "2026-12-24",
-   "source": "toi",
-   "kind": "news",
-   "title": "Indian Bank reports malicious traffic disruption",
-   "url": "https://timesofindia.indiatimes.com/business/india-business/net-banking-hit-by-malicious-traffic-says-indian-bank/articleshow/137000509.cms",
-   "topics": [
-    "malware",
-    "fraud"
-   ],
-   "region": "India",
-   "sector": "finance",
-   "severity": "",
-   "summary": "",
-   "archiveId": "news-025",
-   "cves": []
-  },
-  {
-   "id": "CIVN-2026-0630",
-   "date": "2026-12-24",
-   "source": "certin",
-   "kind": "advisory",
-   "title": "GitLab CE and EE multiple vulnerabilities",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0630&pageid=PUBVLNOTES01",
-   "topics": [
-    "vulnerabilities",
-    "supply"
-   ],
-   "region": "India",
-   "sector": "",
-   "severity": "high",
-   "summary": "",
-   "cves": [],
-   "archiveId": "CIVN-2026-0630"
-  },
-  {
-   "id": "CIVN-2026-0629",
-   "date": "2026-12-24",
-   "source": "certin",
-   "kind": "advisory",
-   "title": "UX4G Web Components vulnerabilities",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0629&pageid=PUBVLNOTES01",
-   "topics": [
-    "vulnerabilities"
-   ],
-   "region": "India",
-   "sector": "",
-   "severity": "",
-   "summary": "",
-   "cves": []
-  },
-  {
-   "id": "CIVN-2026-0628",
-   "date": "2026-12-24",
-   "source": "certin",
-   "kind": "advisory",
-   "title": "IBM WebSphere product vulnerabilities",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0628&pageid=PUBVLNOTES01",
-   "topics": [
-    "vulnerabilities",
-    "cloud"
-   ],
-   "region": "India",
-   "sector": "",
-   "severity": "",
-   "summary": "",
-   "cves": []
-  },
-  {
-   "id": "CIVN-2026-0627",
-   "date": "2026-12-24",
-   "source": "certin",
-   "kind": "advisory",
-   "title": "Ping Identity PingAM privilege escalation",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0627&pageid=PUBVLNOTES01",
-   "topics": [
-    "vulnerabilities",
-    "identity",
-    "exploitation"
-   ],
-   "region": "India",
-   "sector": "",
-   "severity": "critical",
-   "summary": "",
-   "cves": [
-    "CVE-2026-133146"
-   ]
-  },
-  {
-   "id": "singapore-2026-12-23-letter",
-   "date": "2026-12-23",
-   "source": "singapore",
-   "kind": "advisory",
-   "title": "Singapore CSA urges organizations to strengthen cyber defences",
-   "url": "https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/",
-   "topics": [
-    "policy",
-    "exploitation"
-   ],
-   "region": "Singapore",
-   "sector": "",
-   "severity": "",
-   "summary": "CSA urges prompt patching and incident readiness amid a heightened national threat alert.",
-   "cves": []
-  },
-  {
-   "id": "news-yotpo-casio-20261223",
-   "date": "2026-12-23",
-   "source": "bleeping",
-   "kind": "news",
-   "title": "Casio reports potential customer data exposure via Yotpo",
-   "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-   "topics": [
-    "breach",
-    "supply"
-   ],
-   "region": "Japan / Global",
-   "sector": "retail",
-   "severity": "",
-   "summary": "Casio reported potentially exposed customer contact records following a third-party provider breach; it reported no payment-card exposure.",
-   "cves": []
-  },
-  {
-   "id": "news-india-bank-artex-20261223",
-   "date": "2026-12-23",
-   "source": "indianexpress",
-   "kind": "news",
-   "title": "Indian bank cyberattack risks and AI-enabled fraud",
-   "url": "https://indianexpress.com/article/explained/explained-ai/how-ai-powered-hacking-tools-like-artex-threaten-banks-and-financial-institutions-11017927/",
-   "topics": [
-    "ai",
-    "fraud"
-   ],
-   "region": "India",
-   "sector": "finance",
-   "severity": "",
-   "summary": "The Indian Express reports a Bengaluru bank faced repeated attempted theft and discusses AI-assisted attack risks for financial institutions.",
-   "cves": []
-  },
-  {
-   "id": "news-hunt-aerospace-ai-20261223",
-   "date": "2026-12-23",
-   "source": "securityweek",
-   "kind": "news",
-   "title": "AI-assisted campaign targets US and European aerospace organizations",
-   "url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/",
-   "topics": [
-    "ai",
-    "research"
-   ],
-   "region": "United States / Europe",
-   "sector": "government",
-   "severity": "",
-   "summary": "SecurityWeek reports Hunt.io findings of AI-assisted reconnaissance and security testing targeting aerospace and defence entities. Targeting does not imply compromise of all organizations.",
-   "cves": []
-  },
-  {
-   "id": "news-024",
-   "date": "2026-12-23",
-   "source": "financialexpress",
-   "kind": "news",
-   "title": "Punjab & Sind Bank reports attempted cyber incident",
-   "url": "https://www.financialexpress.com/business/industry-4th-bank-cyber-alert-in-december-punjab-sind-bank-reports-attempt-no-loss-found-4417570/",
-   "topics": [
-    "fraud",
-    "breach"
-   ],
-   "region": "India",
-   "sector": "finance",
-   "severity": "",
-   "summary": "",
-   "archiveId": "news-024",
-   "cves": []
-  },
-  {
-   "id": "CVE-2026-156442",
-   "date": "2026-12-23",
-   "source": "cisa-kev",
-   "kind": "kev",
-   "title": "Quantum CatDV Server SQL injection",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "topics": [
-    "exploitation",
-    "vulnerabilities"
-   ],
-   "region": "United States",
-   "sector": "",
-   "severity": "known exploited",
-   "summary": "",
-   "cves": [
-    "CVE-2026-156442"
-   ],
-   "archiveId": "CVE-2026-156442"
-  },
-  {
-   "id": "CVE-2026-156441",
-   "date": "2026-12-23",
-   "source": "cisa-kev",
-   "kind": "kev",
-   "title": "Quantum CatDV Server missing authentication",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "topics": [
-    "exploitation",
-    "vulnerabilities"
-   ],
-   "region": "United States",
-   "sector": "",
-   "severity": "known exploited",
-   "summary": "",
-   "cves": [
-    "CVE-2026-156441"
-   ],
-   "archiveId": "CVE-2026-156441"
-  },
-  {
-   "id": "CVE-2026-144980",
-   "date": "2026-12-23",
-   "source": "cisa-kev",
-   "kind": "kev",
-   "title": "Movable Type information exposure",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "topics": [
-    "exploitation",
-    "vulnerabilities"
-   ],
-   "region": "United States",
-   "sector": "",
-   "severity": "known exploited",
-   "summary": "",
-   "cves": [
-    "CVE-2026-144980"
-   ],
-   "archiveId": "CVE-2026-144980"
-  },
-  {
-   "id": "CVE-2026-125615",
-   "date": "2026-12-23",
-   "source": "cisa-kev",
-   "kind": "kev",
-   "title": "Movable Type command injection",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "topics": [
-    "exploitation",
-    "vulnerabilities"
-   ],
-   "region": "United States",
-   "sector": "",
-   "severity": "known exploited",
-   "summary": "",
-   "cves": [
-    "CVE-2026-125615"
-   ],
-   "archiveId": "CVE-2026-125615"
-  },
-  {
-   "id": "AV26-1301",
-   "date": "2026-12-23",
-   "source": "canada",
-   "kind": "advisory",
-   "title": "MongoDB security advisory",
-   "url": "https://www.cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301",
-   "topics": [
-    "vulnerabilities",
-    "cloud"
-   ],
-   "region": "Canada",
-   "sector": "",
-   "severity": "",
-   "summary": "Review the Cyber Centre notice and vendor updates for the affected MongoDB product.",
-   "cves": []
-  },
-  {
-   "id": "CVE-2026-145459",
-   "date": "2026-12-22",
-   "source": "cisa-kev",
-   "kind": "kev",
-   "title": "Apple iOS / iPadOS SQL injection",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "topics": [
-    "vulnerabilities",
-    "exploitation"
-   ],
-   "region": "United States",
-   "sector": "",
-   "severity": "known exploited",
-   "summary": "",
-   "archiveId": "CVE-2026-145459",
-   "cves": [
-    "CVE-2026-145459"
-   ]
-  },
-  {
-   "id": "CVE-2026-138442",
-   "date": "2026-12-22",
-   "source": "cisa-kev",
-   "kind": "kev",
-   "title": "ServiceNow AI Platform unsafe reflection",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "topics": [
-    "ai",
-    "vulnerabilities",
-    "exploitation"
-   ],
-   "region": "United States",
-   "sector": "",
-   "severity": "known exploited",
-   "summary": "",
-   "archiveId": "CVE-2026-138442",
-   "cves": [
-    "CVE-2026-138442"
-   ]
-  },
-  {
-   "id": "CIVN-2026-0626",
-   "date": "2026-12-22",
-   "source": "certin",
-   "kind": "advisory",
-   "title": "Linux kernel access bypass",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0626&pageid=PUBVLNOTES01",
-   "topics": [
-    "vulnerabilities"
-   ],
-   "region": "India",
-   "sector": "",
-   "severity": "critical",
-   "summary": "",
-   "cves": [],
-   "archiveId": "CIVN-2026-0626"
-  },
-  {
-   "id": "CIVN-2026-0625",
-   "date": "2026-12-22",
-   "source": "certin",
-   "kind": "advisory",
-   "title": "Cisco ASA and FTD vulnerabilities",
-   "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0625&pageid=PUBVLNOTES01",
-   "topics": [
-    "vulnerabilities",
-    "network"
-   ],
-   "region": "India",
-   "sector": "",
-   "severity": "critical",
-   "summary": "",
-   "cves": [],
-   "archiveId": "CIVN-2026-0625"
-  },
-  {
-   "id": "AV26-1293",
-   "date": "2026-12-22",
-   "source": "canada",
-   "kind": "advisory",
-   "title": "Trellix HX exploitation warning",
-   "url": "https://www.cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293",
-   "topics": [
-    "exploitation",
-    "vulnerabilities"
-   ],
-   "region": "Canada",
-   "sector": "",
-   "severity": "",
-   "summary": "Canada's Cyber Centre cites vendor-confirmed exploitation of a Trellix HX flaw and recommends applying the relevant updates.",
-   "cves": []
-  },
-  {
-   "id": "cyberscoop-2026-12-24-ai-agents-us-government",
-   "date": "2026-12-24",
-   "source": "cyberscoop",
-   "kind": "news",
-   "title": "Exposed attacker servers show AI agents doing most of the work against US government targets",
-   "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers",
-   "topics": [
-    "ai",
-    "exploitation",
-    "research"
-   ],
-   "region": "United States",
-   "sector": "government",
-   "severity": "high",
-   "summary": "Recovered attacker workspaces document five campaigns in which humans chose targets and AI agents carried out much of the intrusion work, reaching 51 US government organizations and defense suppliers.",
-   "cves": []
-  }
- ]
 }
