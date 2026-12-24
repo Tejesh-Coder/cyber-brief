@@ -17,7 +17,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=1">
-<link rel="stylesheet" href="assets/detection-studio.css?v=4">
+<link rel="stylesheet" href="assets/detection-studio.css?v=5">
 </head>
 <body class="portal detection-page">
 <a class="skip" href="#detection-query-library">Skip to query library</a>
@@ -34,19 +34,22 @@
      <label class="search-control"><span>Search queries</span><input type="search" id="query-search" placeholder="Keyword, event ID, MITRE technique…"></label>
      <label class="search-control"><span>SIEM / platform</span><select id="query-platform"></select></label>
      <label class="search-control"><span>Category</span><select id="query-category"></select></label>
-     <label class="search-control"><span>Severity</span><select id="query-severity"><option value="">All severities</option><option value="high">High</option><option value="medium">Medium</option></select></label>
+     <label class="search-control"><span>Severity</span><select id="query-severity"><option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="informational">Informational</option><option value="unspecified">Not specified</option></select></label>
+     <label class="search-control"><span>Rule source</span><select id="query-source"></select></label>
     </div>
-    <div class="query-toolbar"><p id="query-count" aria-live="polite"></p><div class="query-actions"><button id="query-reset" class="btn" type="button">Reset filters</button><button id="query-expand" class="btn" type="button">Expand all queries</button><button id="query-export" class="btn primary" type="button">Download results</button></div></div>
+    <div class="query-toolbar"><p id="query-count" aria-live="polite"></p><div class="query-actions"><button id="query-reset" class="btn" type="button">Reset filters</button><button id="query-expand" class="btn" type="button">Expand page queries</button><button id="query-export" class="btn primary" type="button">Download results</button></div></div>
    </div>
    <p class="query-note">Templates and rule specifications for authorized defensive use. Verify field mappings, log sources, thresholds and native syntax before deployment.</p>
+   <p id="query-source-status" class="query-note" aria-live="polite">Loading attributed upstream rules…</p>
    <p id="query-feedback" role="status" class="note"></p>
    <div id="query-list" class="query-catalog"></div>
+   <div id="query-page-controls" class="query-pagination" aria-label="Results pagination"><button id="query-prev" class="btn" type="button">Previous</button><span id="query-page-status" aria-live="polite"></span><button id="query-next" class="btn" type="button">Next</button></div>
    <div id="query-empty" class="card query-empty" hidden>No matching queries. Try another keyword or reset the filters.</div>
   </section>
  </div>
 </main>
 <footer><div class="wrap"><b>Detection Engineering Studio</b><p class="flinks"><a href="./">Cyber news</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
-<script src="assets/detection-queries.js?v=2" defer></script>
+<script src="assets/detection-queries.js?v=3" defer></script>
 <script src="assets/detection-page.js?v=2" defer></script>
 </body>
 </html>
