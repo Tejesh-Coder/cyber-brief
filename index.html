@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/dashboard.css">
+<link rel="stylesheet" href="assets/dashboard.css?v=3">
 </head>
 <body>
 <a class="skip" href="#overview">Skip to the briefing</a>
@@ -31,12 +31,12 @@
     <button class="control" id="share" aria-label="Copy link to current edition">Share edition</button>
   </div>
 </div></header>
-<nav class="section-nav" aria-label="Dashboard sections"><div class="wrap">
-  <div class="nav-links"><a href="#overview" aria-current="location">Overview</a><a href="#analytics">Threat analytics</a><a href="#vulns">Vulnerability ledger</a><a href="#news">News intelligence</a><a href="#posts">LinkedIn ideas</a><a href="#archive">Archive</a></div>
-  <a class="external" href="about.html">About the publication</a>
-</div></nav>
-<div class="brief-head" id="overview"><div class="wrap"><div class="sub"><div><h1>Daily threat briefing</h1><span id="dd">Loading the latest edition…</span></div><span class="lvl" id="dm" title="Editorial severity for this edition, based on its number of critical stories">Edition threat level</span></div></div></div>
-<section class="hero" ><div class="wrap">
+<nav class="section-nav workspace-nav" aria-label="Intelligence workspaces">
+  <div class="wrap workspace-nav-inner"><div class="primary-tabbar" id="primary-tabs" role="tablist" aria-label="Main intelligence sections"></div><a class="external" href="about.html">About</a></div>
+  <div class="subnav"><div class="wrap"><div id="sub-tabs" class="secondary-tabbar" role="tablist" aria-label="Section views"></div></div></div>
+</nav>
+<div class="brief-head" id="overview"><div class="wrap"><div class="sub"><div><h1 id="workspace-title">Daily threat briefing</h1><span id="dd">Loading the latest edition…</span></div><span class="lvl" id="dm" title="Editorial severity for this edition, based on its number of critical stories">Edition threat level</span></div></div></div>
+<main id="workspace" aria-labelledby="tab-overview"><section class="hero"><div class="wrap">
   <article class="card" id="lead"><span class="kicker">Headline finding</span><h2>Loading the latest edition</h2><p class="sum">The dashboard fills in as soon as the data loads.</p></article>
   <div class="kpis" id="stats"></div>
   <div class="card vsc"><h2>Vulnerability status<small>Flaws in the ledger this edition</small></h2><div class="hb" id="vstat"></div><div class="patch-list" id="top"></div></div>
@@ -65,7 +65,7 @@
   <div class="chips" id="chips" role="toolbar" aria-label="Filter stories by topic"></div>
   <input id="q" type="search" placeholder="Search this edition" aria-label="Search this edition">
 </div></div></div></section>
-<main class="feed"><div class="wrap" id="feed"></div></main>
+<section class="feed"><div class="wrap" id="feed"></div></section>
 <section class="sec2" id="posts"><div class="wrap">
   <div class="head"><div><h2>LinkedIn post ideas</h2><p>Angles from this edition. Copy one, then add your own take.</p></div></div>
   <div class="posts" id="post"></div>
@@ -73,172 +73,17 @@
 
 
 <section class="arch" id="archive"><div class="wrap"><div class="head"><div><h2>Back issues</h2><p>Every edition by year, month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
+<section id="catalog" class="workspace-panel" hidden><div class="wrap">
+  <div class="head"><div><h2 id="catalog-title">Stories</h2><p id="catalog-desc"></p></div><label class="search-control"><span>Search stories</span><input type="search" id="catalog-q" placeholder="Search title, topic or source"></label></div>
+  <p class="result-count workspace-count" id="catalog-count" aria-live="polite"></p><div id="catalog-grid" class="catalog-grid"></div>
+</div></section>
+<section id="insights" class="workspace-panel" hidden><div class="wrap insight-grid"><div id="topic-insight" class="card"></div><div id="status-insight" class="card"></div></div></section>
+<section id="resource-panel" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Source directory</h2><p>Original references organised by publication in the selected edition.</p></div><div class="result-count" id="resource-count"></div></div><div class="catalog-grid" id="resource-grid"></div></div></section>
+<section id="brief-export" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Export the daily briefing</h2><p id="export-summary"></p></div><div class="export-actions"><button id="copy-brief" class="btn">Copy briefing</button><button id="download-brief" class="btn primary">Download Markdown</button><button id="export-ledger-link" class="btn">Vulnerability CSV</button></div></div><div class="card preview-card"><h3>Briefing preview</h3><pre id="export-preview"></pre></div></div></section>
+<section id="archive-search" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Search all editions</h2><p>Find stories across your published briefing history.</p></div><div class="archive-controls"><label class="search-control"><span>Search archive</span><input id="archive-q" type="search" placeholder="Keyword, product, source or date"></label><label class="search-control"><span>Topic</span><select id="archive-topic"><option value="all">All topics</option><option value="lead">Lead stories</option><option value="exploited">Exploited and patch now</option><option value="breach">Breaches</option><option value="ai">AI and agents</option><option value="research">Research and threat intel</option><option value="policy">Policy and regulation</option></select></label></div></div><div class="result-count workspace-count" id="archive-count" aria-live="polite"></div><div class="catalog-grid" id="archive-results"></div></div></section>
+</main>
 <footer><div class="wrap"><b>Cyber AI Threat Daily News</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a> <a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></p></div></footer>
 
-<script>
-new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const url=u=>/^https:\/\//.test(String(u||''))?String(u):'';
-const CATS=[['exploited','Exploited and patch now','Exploited','var(--hot)'],['breach','Breaches','Breaches','var(--warm)'],['ai','AI and agents','AI','var(--acc)'],['research','Research and threat intel','Research','#7c8aa5'],['policy','Policy, regulation and quantum','Policy','#a78bfa']];
-const VST={'zero-day':['Zero-day',0],exploited:['Exploited',1],suspected:['Suspected',2],poc:['Public exploit',3],'not-exploited':['Not known exploited',4]};
-const VF=[['all','All'],['zero-day','Zero-days'],['exploited','Exploited'],['critical','CVSS 9+'],['not-exploited','Not yet exploited']];
-let briefs=[],cur=null,cat='all',q='',vf='all',vq='';
-const dt=d=>{const [y,m,dd]=String(d).split('-').map(Number);return new Date(y,(m||1)-1,dd||1)};
-const fmt=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-const short=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
-const link=(u,s)=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(s||'Source')} ↗</a>`:esc(s||'');
-function pickers(){
-  const o=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
-  if(!briefs.length){$('#py').innerHTML=o('','Year');$('#pm').innerHTML=o('','Month');$('#pd').innerHTML=o('','Date');return}
-  const y=cur.date.slice(0,4),ym=cur.date.slice(0,7);
-  const ys=[...new Set(briefs.map(b=>b.date.slice(0,4)))];
-  const ms=[...new Set(briefs.filter(b=>b.date.slice(0,4)===y).map(b=>b.date.slice(0,7)))];
-  const ds=briefs.filter(b=>b.date.slice(0,7)===ym);
-  $('#py').innerHTML=ys.map(v=>o(v,v,v===y)).join('');
-  $('#pm').innerHTML=ms.map(v=>o(v,dt(v+'-01').toLocaleDateString(undefined,{month:'short'}),v===ym)).join('');
-  $('#pd').innerHTML=ds.map(b=>o(b.date,dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})+(b===briefs[0]?' · latest':''),b===cur)).join('');
-}
-const months=()=>{const g=new Map();briefs.forEach(b=>{const d=dt(b.date),k=isNaN(d)?'Undated':d.toLocaleDateString(undefined,{month:'long',year:'numeric'});if(!g.has(k))g.set(k,[]);g.get(k).push(b)});return [...g]};
-const posts=()=>{const p=cur?.posts;if(Array.isArray(p)&&p.length)return p;return cur?.post?.hook?[cur.post]:[]};
-const vulns=()=>{const v=cur?.vulns;if(Array.isArray(v)&&v.length)return v;return (cur?.patch||[]).map(p=>({cve:p.cve,product:p.product,flaw:'',cvss:'',status:/not known/i.test(p.status||'')?'not-exploited':/exploit/i.test(p.status||'')?'exploited':'poc',kev:'',fix:p.fix,seen:cur.date}))};
-
-function chips(){$('#chips').innerHTML=[['all','All topics'],...CATS].map(([k,l])=>`<button data-c="${k}" aria-pressed="${cat===k}">${esc(l)}</button>`).join('')}
-function radar(items){
-  const C=200,R=124,n=CATS.length;
-  let g='';
-  [1,.66,.33].forEach((f,i)=>g+=`<circle class="t-ring${i?' in':''}" cx="${C}" cy="${C}" r="${R*f}"/>`);
-  CATS.forEach(([k,,s],i)=>{
-    const a0=-Math.PI/2+i*2*Math.PI/n,am=a0+Math.PI/n;
-    g+=`<line class="t-spoke" x1="${C}" y1="${C}" x2="${C+R*Math.cos(a0)}" y2="${C+R*Math.sin(a0)}"/>`;
-    g+=`<text class="t-lab" x="${C+(R+42)*Math.cos(am)}" y="${C+(R+42)*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle">${esc(s)}</text>`;
-  });
-  g+=`<circle class="t-bull" cx="${C}" cy="${C}" r="9"/>`;
-  CATS.forEach(([k],i)=>{
-    const xs=items.map((x,j)=>[x,j]).filter(([x])=>x.cat===k),a0=-Math.PI/2+i*2*Math.PI/n,w=2*Math.PI/n;
-    xs.forEach(([x,j],m)=>{
-      const a=a0+w*(m+1)/(xs.length+1),f=x.sev==='critical'?.22:x.sev==='high'?.50:.78,r=R*(f+(m%3)*.035);
-      g+=`<circle class="t-dot ${x.sev==='critical'?'critical':x.sev==='high'?'high':'info'}" tabindex="0" role="button" aria-label="${esc(x.title)}" data-i="${j}" cx="${C+r*Math.cos(a)}" cy="${C+r*Math.sin(a)}" r="9"><title>${esc(x.title)}</title></circle>`;
-    });
-  });
-  $('#radar').innerHTML=g;
-}
-function pick(){const h=location.hash.slice(1);cur=briefs.find(b=>b.date===h)||briefs[0]||null}
-function render(){
-  chips();
-  const i=briefs.indexOf(cur);
-  $('#prev').disabled=!cur||i>=briefs.length-1;$('#next').disabled=!cur||i<=0;
-  pickers();
-  if(!cur){$('#issue').textContent='No editions yet';$('#lead').innerHTML='<h2>No editions available</h2><p class="sum">Check back after the next published briefing.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);return}
-  const x=dt(cur.date);
-  $('#issue').textContent=`Edition ${briefs.length-i}${i===0?' · latest':''}`;
-  $('#dd').textContent=isNaN(x)?String(cur.date):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const items=cur.items||[],crit=items.filter(y=>y.sev==='critical').length;
-  const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
-  $('#dm').textContent='Edition threat level: '+lvl;$('#dm').className='lvl '+(lvl!=='Guarded'?'sev':'guarded');$('#share').disabled=false;
-  const L=cur.lead||{};
-  $('#lead').innerHTML=`<span class="kicker">${esc(L.kicker||'Lead story')}</span><h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div>`+(()=>{const sv={critical:0,high:1};const xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,6);return xs.length?`<div class="also"><h3>Also in this edition</h3><ul>${xs.map(([y,j])=>`<li><button data-j="${j}" data-sev="${esc(y.sev||'')}"><small>${esc(y.tag||'')}</small>${esc(y.title)}</button></li>`).join('')}</ul></div>`:''})();
-  radar(items);
-  const cnt=k=>items.filter(y=>y.cat===k).length,V=vulns();
-  const pv=briefs[i+1],PV=pv?(Array.isArray(pv.vulns)?pv.vulns:[]):null,pc=k=>pv?(pv.items||[]).filter(y=>y.cat===k).length:null;
-  const K=[['r','Zero-days tracked',V.filter(y=>y.status==='zero-day').length,PV&&PV.filter(y=>y.status==='zero-day').length],['','Exploited flaws',V.filter(y=>y.status==='exploited').length,PV&&PV.filter(y=>y.status==='exploited').length],['','Breach reports',cnt('breach'),pc('breach')],['','AI and agent stories',cnt('ai'),pc('ai')]];
-  $('#stats').innerHTML=K.map(([c,l,n,p])=>{const d=p==null?null:n-p;return `<div class="fig ${c}"><span>${esc(l)}</span><b>${n}</b><em class="${d>0?'up':d<0?'down':''}">${d==null?'first edition':d===0?'no change':(d>0?'▲ ':'▼ ')+Math.abs(d)+' vs previous'}</em></div>`}).join('');
-  charts(i);
-  vrender();
-  const rk=x=>(VST[x.status]||['',9])[1];
-  const top=V.slice().sort((a,b)=>(rk(a)-rk(b))||String(b.seen||'').localeCompare(String(a.seen||''))).slice(0,4);
-  $('#top').innerHTML=top.length?'<h3>Priority patch queue</h3>'+top.map(x=>`<a href="#vulns"><b>${esc(x.product)}</b><span class="pill ${esc(x.status||'')}">${esc((VST[x.status]||[x.status])[0])}</span><small>${esc(x.cve)} · ${esc(x.fix)}</small></a>`).join(''):'';
-  const PS=posts();
-  $('#post').innerHTML=PS.map((p,k)=>`<article class="pc">${p.format?`<span class="fmt">${esc(p.format)}</span>`:''}<h3 class="hook">${esc(p.hook)}</h3><p>${esc(p.angle)}</p>${p.story?`<p class="from">Based on: ${esc(p.story)}</p>`:''}${p.tags?`<div class="tags">${esc(p.tags)}</div>`:''}<button class="copy" data-k="${k}">Copy idea</button></article>`).join('')||'<p class="empty">No post ideas in this edition.</p>';
-  const t=q.toLowerCase();
-  const show=items.map((y,j)=>[y,j]).filter(([y])=>(cat==='all'||y.cat===cat)&&(!t||[y.title,y.summary,y.action,y.source].join(' ').toLowerCase().includes(t)));
-  $('#ncount').textContent=show.length+' of '+items.length+' stories';
-  $('#feed').innerHTML=CATS.filter(([k])=>cat==='all'||cat===k).map(([k,l,,col])=>{const xs=show.filter(([y])=>y.cat===k);if(!xs.length)return '';return `<section class="sec" style="--c:${col}"><h2><i></i>${esc(l)}</h2><div class="items">${xs.map(([y,j])=>`<article class="it" id="it-${j}">${y.tag?`<span class="tag ${esc(y.sev||'')}">${esc(y.tag)}</span>`:''}<h3>${esc(y.title)}</h3><p>${esc(y.summary)}</p>${y.action?`<p class="act"><b>Do:</b> ${esc(y.action)}</p>`:''}<div class="src">${link(y.url,y.source)}</div></article>`).join('')}</div></section>`}).join('')||'<p class="empty">Nothing matches that filter.</p>';
-  $('#arch').innerHTML=months().map(([m,bs])=>{const zd=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='zero-day').map(v=>v.cve))).size,ex=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='exploited').map(v=>v.cve))).size,st=bs.reduce((n,b)=>n+(b.items||[]).length,0);return `<section class="mon"><div class="mh"><h3>${esc(m)}</h3><p>${bs.length} issue${bs.length>1?'s':''} · ${st} stories · ${zd} zero-day${zd===1?'':'s'} · ${ex} exploited flaws</p></div><ol>${bs.map(b=>{const d=dt(b.date);return `<li><a href="#${esc(b.date)}" aria-current="${b===cur}"><b>${esc(isNaN(d)?'':d.getDate())}</b><span><small>${esc(d.toLocaleDateString(undefined,{weekday:'long'}))} · ${(b.items||[]).length} stories</small>${esc(b.lead?.title||'')}</span></a></li>`}).join('')}</ol></section>`}).join('');
-}
-function charts(i){
-  const days=briefs.slice(i,i+7).reverse(),max=Math.max(1,...days.map(b=>(b.items||[]).length));
-  $('#trend').innerHTML=`<div class="bars">${days.map(b=>`<button class="bar${b===cur?' on':''}" data-d="${esc(b.date)}" data-count="${(b.items||[]).length}" aria-label="${esc(short(b.date))}: ${(b.items||[]).length} stories" style="height:${(b.items||[]).length/max*100}%">${CATS.map(([k,,,c])=>{const n=(b.items||[]).filter(y=>y.cat===k).length;return n?`<i style="height:${n/((b.items||[]).length||1)*100}%;background:${c}"></i>`:''}).join('')}</button>`).join('')}</div><div class="bx">${days.map(b=>`<span>${esc(dt(b.date).toLocaleDateString(undefined,{day:'numeric',month:'short'}))}</span>`).join('')}</div><div class="lg">${CATS.map(([,l,,c])=>`<span style="--c:${c}">${esc(l)}</span>`).join('')}</div>`;
-  const V=vulns(),S=[['zero-day','Zero-day','var(--hot)'],['exploited','Exploited','color-mix(in srgb,var(--hot) 55%,transparent)'],['suspected','Suspected','var(--warm)'],['poc','Public exploit','var(--acc)'],['not-exploited','Not exploited','var(--ok)']],vm=Math.max(1,...S.map(([k])=>V.filter(v=>v.status===k).length));
-  $('#vstat').innerHTML=S.map(([k,l,c])=>{const n=V.filter(v=>v.status===k).length;return `<div style="--c:${c}"><span>${esc(l)}</span><span class="track"><i style="width:${n?n/vm*100:0}%"></i></span><b>${n}</b></div>`}).join('');
-}
-const vMatch=(x,k)=>k==='all'||(k==='critical'?parseFloat(x.cvss)>=9:x.status===k);
-function filteredVulns(){
-  const cv=x=>parseFloat(x.cvss)||0,rk=x=>(VST[x.status]||['',9])[1],term=vq.trim().toLowerCase();
-  return vulns().filter(x=>vMatch(x,vf)&&(!term||[x.cve,x.product,x.flaw,x.fix,x.kev,x.status].join(' ').toLowerCase().includes(term))).sort((a,b)=>rk(a)-rk(b)||String(b.seen||'').localeCompare(String(a.seen||''))||cv(b)-cv(a));
-}
-function vrender(){
-  $('#vf').innerHTML=VF.map(([k,l])=>`<button data-v="${k}" aria-pressed="${vf===k}">${esc(l)}<span>${vulns().filter(x=>vMatch(x,k)).length}</span></button>`).join('');
-  const rows=filteredVulns(),cv=x=>parseFloat(x.cvss)||0;
-  $('#vcount').textContent=rows.length+' of '+vulns().length+' vulnerabilities';
-  $('#export').disabled=!rows.length;
-  $('#vtable').innerHTML=rows.map(x=>{const st=VST[x.status]||[x.status||'Unknown'];return `<tr><td><span class="pill ${esc(x.status||'')}">${esc(st[0])}</span>${x.kev?`<span class="kev">${esc(x.kev)}</span>`:''}</td><td class="cve">${url(x.url)?`<a href="${esc(url(x.url))}" target="_blank" rel="noopener">${esc(x.cve||'No CVE')}</a>`:esc(x.cve||'No CVE')}</td><td class="prod"><b>${esc(x.product)}</b><span>${esc(x.flaw)}</span></td><td class="cvss${cv(x)>=9?' c':''}">${esc(x.cvss||'–')}</td><td>${esc(x.fix)}</td><td class="when">${esc(x.seen?short(x.seen):'')}</td></tr>`}).join('')||'<tr><td colspan="6">Nothing matches that filter.</td></tr>';
-}
-function jump(j){
-  const x=(cur.items||[])[j];if(!x)return;
-  if((cat!=='all'&&cat!==x.cat)||q){cat='all';q='';$('#q').value='';render()}
-  const el=document.getElementById('it-'+j);if(!el)return;
-  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
-  $('#tip').innerHTML='<b>'+esc(x.title)+'</b>';
-}
-function go(d){const i=briefs.indexOf(cur)+d;if(briefs[i])location.hash=briefs[i].date}
-function go2(list){if(list[0])location.hash=list[0].date}
-$('#py').addEventListener('change',e=>go2(briefs.filter(b=>b.date.slice(0,4)===e.target.value)));
-$('#pm').addEventListener('change',e=>go2(briefs.filter(b=>b.date.slice(0,7)===e.target.value)));
-$('#pd').addEventListener('change',e=>{if(e.target.value)location.hash=e.target.value});
-$('#prev').addEventListener('click',()=>go(1));
-$('#next').addEventListener('click',()=>go(-1));
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
-$('#vf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vf=b.dataset.v;vrender()}});
-$('#q').addEventListener('input',e=>{q=e.target.value;render()});
-$('#vq').addEventListener('input',e=>{vq=e.target.value;vrender()});
-$('#export').addEventListener('click',()=>{
-  if(!cur)return;
-  const cell=v=>{let t=String(v??'');if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
-  const rows=[['Status','CVE','Product','Flaw','CVSS','Fix','Seen','Source'],...filteredVulns().map(x=>[(VST[x.status]||[x.status])[0],x.cve,x.product,x.flaw,x.cvss,x.fix,x.seen,x.url])];
-  const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='cyber-threats-'+cur.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
-});
-const themeBtn=$('#theme');
-function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.querySelector('.theme-label').textContent=t==='light'?'Dark':'Light';themeBtn.querySelector('.theme-glyph').textContent=t==='light'?'☾':'☀';themeBtn.setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' theme');try{localStorage.setItem('cyber-theme',t)}catch{}}
-let saved='dark';try{saved=localStorage.getItem('cyber-theme')||'dark'}catch{}
-setTheme(saved==='light'?'light':'dark');themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-$('#share').disabled=true;
-$('#share').addEventListener('click',async()=>{
-  if(!cur)return;
-  const target=new URL(location.href);target.hash=cur.date;
-  try{await navigator.clipboard.writeText(target.href);$('#share').textContent='Link copied';setTimeout(()=>{$('#share').textContent='Share edition'},1800)}
-  catch{prompt('Copy this edition link:',target.href)}
-});
-const sections=[...document.querySelectorAll('.nav-links a')];function activeSection(){
-  const selected=sections.filter(a=>{const el=document.querySelector(a.getAttribute('href'));return el&&el.getBoundingClientRect().top<=125}).at(-1)||sections[0];
-  sections.forEach(a=>{if(a===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-}
-addEventListener('scroll',activeSection,{passive:true});activeSection();
-$('#trend').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)location.hash=b.dataset.d});
-$('#lead').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jump(+b.dataset.j)});
-$('#radar').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)jump(+c.dataset.i)});
-$('#radar').addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jump(+c.dataset.i)}});
-$('#post').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const P=posts()[+b.dataset.k];if(!P)return;try{await navigator.clipboard.writeText([P.hook,P.angle,P.tags].filter(Boolean).join('\n\n'));b.textContent='Copied'}catch{b.textContent='Copy blocked: select the text instead'}});
-addEventListener('hashchange',()=>{
-  if(/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)){
-    pick();cat='all';q='';vf='all';vq='';$('#q').value='';$('#vq').value='';render();scrollTo({top:0,behavior:'instant'});
-  }
-});
-chips();radar([]);
-(async()=>{
-  const timer=setTimeout(()=>{$('#issue').textContent='Still loading, try reloading'},10000);
-  try{
-    const r=await fetch('briefs.json?v='+Date.now(),{cache:'no-store'});
-    if(!r.ok)throw new Error(r.status);
-    const data=await r.json();clearTimeout(timer);
-    briefs=(Array.isArray(data)?data:[]).filter(b=>b&&b.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-    pick();render();if(location.hash&&!/^#\d{4}-\d{2}-\d{2}$/.test(location.hash)){const el=document.getElementById(location.hash.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
-  }catch(e){clearTimeout(timer);$('#issue').textContent='Could not load the edition, try reloading';$('#lead').innerHTML='<h2>Unable to load the briefing</h2><p class="sum">Check your connection and refresh the page.</p><button class="btn" id="reload">Reload</button>';$('#reload').onclick=()=>location.reload()}
-})();
-}
-</script>
+<script src="assets/dashboard.js?v=3" defer></script>
 </body>
 </html>
