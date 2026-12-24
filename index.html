@@ -19,7 +19,7 @@
 
 <link rel="stylesheet" href="assets/dashboard.css?v=20261224c">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=20261224c">
-<link rel="stylesheet" href="assets/source-watch.css?v=20261224c">
+<link rel="stylesheet" href="assets/source-watch.css?v=20261224g">
 <link rel="stylesheet" href="assets/dashboard-motion.css?v=20261224c">
 <script>function redirectLegacyDetection(){if(/^#(?:\d{4}-\d{2}-\d{2}\/)?tools\/detection\/?$/.test(location.hash)){location.replace("detection-engineering.html");}}redirectLegacyDetection();addEventListener("hashchange",redirectLegacyDetection);</script>
 </head>
@@ -54,7 +54,7 @@
  <div id="daily-number-grid" class="number-grid" aria-live="polite"></div>
 </div></section>
 <section id="source-watch-panel" class="workspace-panel" hidden><div class="wrap">
- <div class="history-heading"><div><h2 id="watch-title">Daily source watch</h2><p id="watch-status" role="status">Loading…</p></div><button id="watch-export" class="btn primary" type="button" disabled>Export CSV</button></div>
+ <div class="history-heading"><div><h2 id="watch-title">Daily source watch</h2><p id="watch-status" role="status">Loading…</p></div><div class="watch-actions"><button id="watch-copy" class="btn" type="button" disabled>Copy to clipboard</button><button id="watch-xlsx" class="btn primary" type="button" disabled>Download Excel</button><button id="watch-export" class="btn" type="button" disabled>CSV</button></div></div>
  <div class="history-metrics" id="watch-metrics"></div>
  <div class="watch-controls">
   <label class="search-control"><span>Search intelligence</span><input type="search" id="watch-q" placeholder="CVE, organization, headline…"></label>
@@ -142,7 +142,7 @@
 </div>
 
 <script src="assets/intelligence-history.js?v=20261224c" defer></script>
-<script src="assets/source-watch.js?v=20261224c" defer></script>
+<script src="assets/source-watch.js?v=20261224h" defer></script>
 <script src="assets/dashboard.js?v=20261224f" defer></script>
 </body>
 </html>

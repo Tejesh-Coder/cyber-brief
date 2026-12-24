@@ -23,3 +23,4 @@
 @media(max-width:800px){.number-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-controls>label:first-child{grid-column:span 2}}
 @media(max-width:500px){.watch-source-grid{grid-template-columns:1fr}.source-numbers .number-grid>a{padding:9px 11px}.source-numbers .number-grid strong{font-size:23px}}
 .number-heading span[id$="-label"]{font-size:13px;color:var(--ink);font-weight:750}
+.watch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}

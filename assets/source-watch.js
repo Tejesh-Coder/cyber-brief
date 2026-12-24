@@ -4,6 +4,21 @@
 const $=id=>document.getElementById(id), E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=x=>{try{const u=new URL(x);return u.protocol==="https:"?u.href:""}catch{return ""}};
 const kindName={advisory:"Official advisory",kev:"CISA KEV",vendor:"Vendor research / advisory",news:"Reported news"};
+function remediation(r){
+ if(r.action)return r.action;
+ const t=(r.title+" "+(r.summary||"")).toLowerCase(),cv=(r.cves||[]).length?" ("+r.cves.join(", ")+")":"";
+ if(r.kind==="kev")return "Known exploited: patch or apply the vendor mitigation"+cv+" now, prioritising internet-facing systems. If no fix is available, follow the vendor workaround or take the product offline. Hunt for signs of compromise on exposed instances.";
+ if(r.kind==="advisory"){
+  if(/ransomware/.test(t))return "Check offline backups are recent and restorable, enforce MFA on remote access, and review the advisory's indicators against EDR and network logs.";
+  if(/phish|social engineering|scam/.test(t))return "Warn users about the lure, block the listed domains and senders, and enforce phishing-resistant MFA.";
+  return "Read the advisory, identify affected products and versions in your estate, and apply the listed fixes"+cv+". Prioritise internet-facing and critical systems; apply workarounds where patches are not yet available.";
+ }
+ if(r.kind==="vendor")return "Apply the vendor's update or mitigation"+cv+", confirm affected versions in your inventory, and monitor for exploitation attempts.";
+ if(/breach|leak|stolen|exposed/.test(t))return "Check whether you use the affected service or vendor, rotate exposed credentials or keys, and watch for follow-on phishing and fraud.";
+ if(/ransomware/.test(t))return "Verify offline backups, restrict remote access with MFA, and hunt for the group's known tools and techniques.";
+ if(/ai|llm|model|agent/.test(t))return "Review AI tools and integrations in use, restrict model and agent permissions, and log prompts, tool calls and data access.";
+ return "Review the report, check whether your organisation uses the affected products or services, and apply vendor guidance.";
+}
 let data,pending,context="",filtered=[],selectedDay="";
 const validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||"");
 function load(){
@@ -72,7 +87,7 @@ function sourceLink(r){
 function card(r){
  const archive=r.archiveId?'<a href="'+(r.kind==="news"?"#news/history":r.kind==="kev"?"#advisories/cisa":"#advisories/india")+'">Six-month archive ↗</a>':"";
  const cves=(r.cves||[]).join(", ");
- return '<article class="history-item card"><div class="history-item-meta"><span class="history-kind '+E(r.kind)+'">'+E(kindName[r.kind])+'</span>'+ (r.severity?'<span class="history-severity '+E(r.severity==='known exploited'?'exploited':r.severity)+'">'+E(r.severity)+'</span>':"")+'<span>'+E(r.date)+'</span></div><div class="history-item-id">'+E(r.region)+' · '+E(r.kind==="kev"||r.kind==="advisory"?r.id:data.sourceMap.get(r.source).name)+'</div><h3>'+E(r.title)+'</h3>'+(r.summary?'<p class="history-summary">'+E(r.summary)+'</p>':"")+(cves?'<p class="history-cve"><b>CVEs:</b> '+E(cves)+'</p>':"")+'<div class="history-tags">'+(r.topics||[]).map(t=>'<span>'+E(t)+'</span>').join("")+(r.sector?'<span>'+E(r.sector)+'</span>':"")+'</div><div class="history-item-footer">'+sourceLink(r)+archive+'</div></article>';
+ return '<article class="history-item card"><div class="history-item-meta"><span class="history-kind '+E(r.kind)+'">'+E(kindName[r.kind])+'</span>'+ (r.severity?'<span class="history-severity '+E(r.severity==='known exploited'?'exploited':r.severity)+'">'+E(r.severity)+'</span>':"")+'<span>'+E(r.date)+'</span></div><div class="history-item-id">'+E(r.region)+' · '+E(r.kind==="kev"||r.kind==="advisory"?r.id:data.sourceMap.get(r.source).name)+'</div><h3>'+E(r.title)+'</h3>'+(r.summary?'<p class="history-summary">'+E(r.summary)+'</p>':"")+(cves?'<p class="history-cve"><b>CVEs:</b> '+E(cves)+'</p>':"")+'<div class="history-tags">'+(r.topics||[]).map(t=>'<span>'+E(t)+'</span>').join("")+(r.sector?'<span>'+E(r.sector)+'</span>':"")+'</div><details class="history-action"><summary>Remediation</summary><p>'+E(remediation(r))+'</p></details><div class="history-item-footer">'+sourceLink(r)+archive+'</div></article>';
 }
 function render(){
  if(!data||$("source-watch-panel").hidden)return;
@@ -82,19 +97,65 @@ function render(){
  $("watch-metrics").innerHTML=m.map(([l,n])=>'<div><span>'+E(l)+'</span><strong>'+n+'</strong></div>').join("");
  $("watch-count").textContent=filtered.length+" matching records"+(filtered.length>120?" · showing newest 120; use filters or CSV for all":"");
  $("watch-grid").innerHTML=filtered.length?filtered.slice(0,120).map(card).join(""):'<div class="catalog-empty"><h3>No matching verified records</h3><p>Try another date or source. This does not mean there were no threats.</p></div>';
- $("watch-export").disabled=!filtered.length;
+ for(const id of ["watch-export","watch-copy","watch-xlsx"])$(id).disabled=!filtered.length;
 }
 function reset(){
  for(const id of ["watch-q","watch-date","watch-region","watch-source","watch-kind"])$(id).value="";
  render()
 }
+const HEAD=["ID","Published date","Source","Type","Region","Title","Severity","CVEs","Remediation","Summary","Topics","Sector","URL"];
+const rowOf=r=>[r.id,r.date,data.sourceMap.get(r.source).name,kindName[r.kind],r.region||"",r.title,r.severity||"",(r.cves||[]).join("; "),remediation(r),r.summary||"",(r.topics||[]).join("; "),r.sector||"",safe(r.url)];
+const fname=ext=>"source-coverage"+($("watch-date").value?"-"+$("watch-date").value:selectedDay?"-"+selectedDay:"")+"."+ext;
+function download(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function flash(btn,msg){const t=btn.textContent;btn.textContent=msg;setTimeout(()=>{btn.textContent=t},1800)}
 function exportCSV(){
  const cell=x=>{let t=String(x??"");if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
- const rows=[["ID","Published date","Source","Type","Region","Title","Severity","CVEs","Topics","Sector","Summary","URL"],...filtered.map(r=>[r.id,r.date,data.sourceMap.get(r.source).name,kindName[r.kind],r.region,r.title,r.severity,(r.cves||[]).join(";"),(r.topics||[]).join(";"),r.sector,r.summary,r.url])];
- const a=document.createElement("a"),u=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="daily-source-watch.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ const rows=[HEAD,...filtered.map(rowOf)];
+ download(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),fname("csv"));
+}
+function copyRows(e){
+ const btn=e.currentTarget;
+ const text=filtered.map((r,i)=>{const x=rowOf(r);return (i+1)+". "+x[5]+"\n   "+x[1]+" · "+x[2]+" · "+x[3]+(x[6]?" · "+x[6]:"")+(x[7]?"\n   CVEs: "+x[7]:"")+"\n   Remediation: "+x[8]+"\n   Source: "+x[12]}).join("\n\n");
+ const header="Cyber AI Threat Daily News · source coverage"+($("watch-date").value?" · "+$("watch-date").value:"")+" · "+filtered.length+" records\n\n";
+ const done=()=>flash(btn,"Copied ✓"),fail=()=>flash(btn,"Copy blocked");
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(header+text).then(done,fail);
+ else{const ta=document.createElement("textarea");ta.value=header+text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch{fail()}ta.remove()}
+}
+/* Minimal .xlsx writer: one sheet, inline strings, stored (uncompressed) zip. */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){
+ const enc=new TextEncoder(),parts=[],central=[];let off=0;
+ for(const [name,str] of files){
+  const n=enc.encode(name),d=enc.encode(str),c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);
+  parts.push(new Uint8Array(h.buffer),n,d);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,n.length,true);ch.setUint32(42,off,true);
+  central.push(new Uint8Array(ch.buffer),n);off+=30+n.length+d.length;
+ }
+ const size=central.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function exportXLSX(){
+ const X=v=>String(v??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const col=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ const rows=[HEAD,...filtered.map(rowOf)];
+ const widths=[24,13,22,18,14,50,14,26,70,60,24,16,50];
+ const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>'+
+  rows.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>'<c r="'+col(ci)+(ri+1)+'" t="inlineStr"'+(ri===0?' s="1"':' s="2"')+'><is><t xml:space="preserve">'+X(v)+'</t></is></c>').join("")+'</row>').join("")+
+  '</sheetData><autoFilter ref="A1:'+col(HEAD.length-1)+rows.length+'"/></worksheet>';
+ const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ download(zip([
+  ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+  ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Source coverage" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'Source coverage\'!$A$1:$'+col(HEAD.length-1)+'$'+rows.length+'</definedName></definedNames></workbook>'],
+  ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+  ["xl/styles.xml",styles],["xl/worksheets/sheet1.xml",sheet]
+ ]),fname("xlsx"));
 }
 for(const id of ["watch-date","watch-region","watch-source","watch-kind"])$(id).addEventListener("change",render);
-$("watch-q").addEventListener("input",render);$("watch-reset").addEventListener("click",reset);$("watch-export").addEventListener("click",exportCSV);
+$("watch-q").addEventListener("input",render);$("watch-reset").addEventListener("click",reset);$("watch-export").addEventListener("click",exportCSV);$("watch-copy").addEventListener("click",copyRows);$("watch-xlsx").addEventListener("click",exportXLSX);
 window.sourceWatch={numbers,show(v,s,date=""){
  const next=v+"/"+s, changed=context!==next||selectedDay!==date;context=next;selectedDay=date;
  $("watch-title").textContent=s==="daily-india"?"India daily source watch":s==="daily-cisa"?"CISA daily KEV watch":v==="tools"?"Worldwide source coverage":v==="news"?"Daily news source watch":v==="ai"?"Daily AI security watch":v==="industry"?"Daily industry intelligence":v==="vulnerabilities"?"Daily vulnerability watch":v==="threats"?"Daily threat watch":"Worldwide daily advisories";
