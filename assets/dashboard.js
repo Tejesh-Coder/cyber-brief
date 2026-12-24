@@ -159,7 +159,7 @@ addEventListener('hashchange',()=>{
 });
 /* Intelligence workspaces. All content comes from the selected edition and its existing archive. */
 const TABS=[
-  ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status'],['history','Six-month trends']]],
+  ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status'],['history','Six-month trends'],['coverage','Global source coverage'],['export','Briefing export'],['histexport','Historical export']]],
   ['overview','Overview',[['dashboard','Daily brief'],['executive','Executive analysis'],['patch','Patch priorities'],['history','Six-month pulse']]],
   ['news','Cyber news',[['all','All news'],['exploited','Vulnerabilities'],['breach','Breaches'],['research','Threat research'],['policy','Policy & regulation'],['ai','AI & agents'],['daily','Daily source watch'],['history','Six-month news']]],
   ['threats','Threat themes',[['all','All themes'],['ransomware','Ransomware'],['phishing','Phishing & social engineering'],['malware','Malware & botnets'],['identity','Identity & credentials'],['supply','Supply chain'],['exploitation','Active exploitation'],['daily','Daily source watch'],['history','Six-month threats']]],
@@ -246,8 +246,17 @@ function renderNav(){
   for(const id of ['#primary-tabs','#sub-tabs']){const rail=$(id),active=rail.querySelector('[aria-selected=true]');if(active){const a=active.getBoundingClientRect(),r=rail.getBoundingClientRect();if(a.left<r.left)rail.scrollLeft-=r.left-a.left+6;else if(a.right>r.right)rail.scrollLeft+=a.right-r.right+6}}
 }
 const visible=(s,on)=>{const x=$(s);if(x)x.hidden=!on};
+const ANALYTICS_ALIAS={coverage:['tools','daily'],export:['tools','export'],histexport:['tools','history']};
 function renderWorkspace(){
   renderNav();
+  const al=view==='analytics'&&ANALYTICS_ALIAS[subview];
+  if(!al)return renderWorkspaceInner();
+  const v0=view,s0=subview;[view,subview]=al;
+  try{renderWorkspaceInner()}finally{view=v0;subview=s0}
+  $('#workspace').setAttribute('aria-labelledby','tab-analytics');
+  if(subview!=='coverage')$('#workspace-title').textContent='Analytics';
+}
+function renderWorkspaceInner(){
   const watch=subview.startsWith('daily');
   const archiveOnly=!cur&&dateScoped&&!['tools','archive'].includes(view);
   const historicalOverview=view==='overview'&&['executive','patch','history'].includes(subview);
