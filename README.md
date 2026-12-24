@@ -1,4 +1,6 @@
-# Daily cyber brief
+# Cyber AI Threat Daily News
+
+Live at https://cyberaithreatdailynews.news
 
 A daily cybersecurity news briefing: lead story, threat radar, vulnerabilities and zero-days tracker, news by topic, and LinkedIn post ideas.
 

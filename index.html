@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily cyber brief</title>
+<title>Cyber AI Threat Daily News · threat dashboard</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="A daily cybersecurity threat dashboard: the day's headline finding, key figures with change from the previous edition, a seven-day trend chart by topic, vulnerability status breakdown, a severity map, a zero-day ledger, LinkedIn post ideas, news cards and back issues by year, month and date. Also called a threat intel dashboard or SOC morning brief.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +46,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,ci
 .lvl.sev::before{background:var(--hot)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="brand"><i aria-hidden="true">C</i><div><b>The Daily Cyber Brief</b><span id="issue">Threat dashboard</span></div></div>
+  <div class="brand"><img src="icon-64.png" width="34" height="34" alt="" style="border-radius:8px;display:block"><div><b>Cyber AI Threat Daily News</b><span id="issue">Threat dashboard</span></div></div>
   <div class="nav"><button id="prev" aria-label="Older edition">‹</button><select id="py" aria-label="Year"><option>Year</option></select><select id="pm" aria-label="Month"><option>Month</option></select><select id="pd" aria-label="Date"><option>Date</option></select><button id="next" aria-label="Newer edition">›</button></div>
 </div></header>
 <div class="wrap"><div class="sub"><span id="dd">Loading the latest edition…</span><span class="lvl" id="dm">Threat level</span></div></div>
@@ -215,7 +216,7 @@ footer p{margin:4px 0 0}
 footer .flinks a{font-weight:600}
 </style>
 <section class="arch"><div class="wrap"><div class="head"><div><h2>Back issues</h2><p>Every edition by year, month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
-<footer><div class="wrap"><b>The Daily Cyber Brief</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></p></div></footer>
+<footer><div class="wrap"><b>Cyber AI Threat Daily News</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></p></div></footer>
 
 <script>
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
