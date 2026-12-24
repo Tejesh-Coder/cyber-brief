@@ -9,22 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d0f17);--card:light-dark(#ffffff,#151826);--ink:light-dark(#141726,#eef0ff);--mute:light-dark(#5b6178,#a3a8c3);--line:light-dark(#e2e5ef,#262a3e);--acc:light-dark(#1d6fd8,#5fb8ff);--teal:#38e1c6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
-a{color:var(--acc);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.pg{max-width:760px;margin:24px auto 50px;padding:28px 26px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.pg .mh{padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--line)}
-.pg .mh a{color:var(--ink);font-weight:800;font-size:clamp(20px,4vw,26px);text-decoration:none}
-.pg h1{font-size:clamp(28px,5vw,38px);font-weight:800;margin:0 0 14px;line-height:1.15}
-.pg h2{font-size:21px;font-weight:800;margin:26px 0 8px}
-.pg p,.pg li{font-size:17px}
-.pg .meta{font-size:13px;color:var(--mute)}
-.pg nav{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);margin-top:34px;padding-top:14px}
-.blank{background:var(--bg);border:1px dashed var(--mute);padding:2px 8px;font-size:15px}
-</style>
+<link rel="stylesheet" href="assets/dashboard.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-theme")==="light"?"light":"dark"}catch{}</script>
 </head>
 <body>
 <div class="pg"><div class="mh"><a href="./"><img src="icon-64.png" width="40" height="40" alt="" style="vertical-align:-8px;border-radius:9px;margin-right:12px">Cyber AI Threat Daily News</a></div>
