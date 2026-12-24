@@ -144,7 +144,7 @@
     if(!dataset||$("history-panel").hidden)return;
     const scope=scopeRows(dataset),base=scope.filter(r=>baseMatch(r,context.view,context.sub));
     const range=state.scope==="day"?dateLabel(context.date||dataset.to):state.scope==="month"?monthLabels[(context.date||dataset.to).slice(0,7)]||dateLabel(context.date||dataset.to):dateLabel(dataset.rangeFrom)+" – "+dateLabel(dataset.to);
-    $("history-period").textContent=range+(context.noEdition&&state.scope==="day"?" · archived records; no curated daily edition":" · source publication dates");
+    $("history-period").textContent=range+(context.noEdition&&state.scope==="day"?" · archived records; no daily briefing":" · source publication dates");
     $("history-status").textContent=scope.length+" distinct records in the selected period · "+new Set(scope.map(r=>r.date)).size+" publication dates · verified backfill + daily source watch (partial coverage)";
     const extra=$("history-overview-extra"),overview=context.view==="overview"&&["executive","patch","history","dashboard"].includes(context.sub);
     extra.hidden=!overview;

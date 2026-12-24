@@ -244,7 +244,7 @@ function buildDays(){
  for(const d of days){
   const m=d.slice(0,7);
   if(m!==month){if(month)html+="</optgroup>";html+=`<optgroup label="${E(fmt(d,{month:"long",year:"numeric"}))}">`;month=m}
-  html+=`<option value="${d}">${E(fmt(d,{weekday:"short",day:"numeric",month:"short"}))}${eds.has(d)?" · full edition":" · "+counts[d]+" alerts"}</option>`;
+  html+=`<option value="${d}">${E(fmt(d,{weekday:"short",day:"numeric",month:"short"}))}${eds.has(d)?" · full brief":" · "+counts[d]+" alerts"}</option>`;
  }
  $("#day").innerHTML=html+"</optgroup>";
 }
@@ -265,8 +265,8 @@ function render(){
   ${safe(L.url)?`<a class="src" href="${E(safe(L.url))}" target="_blank" rel="noopener">Source: ${E(L.source||"read more")} ↗</a>`:""}
   ${b.note?`<p class="hint" style="margin-top:12px"><b>Editor's note:</b> ${E(b.note)}</p>`:""}`;
  }else{
-  $("#lead").innerHTML=`<div class="dayline"><h1>${E(long(day))}</h1></div><h3 style="font-size:24px;margin:0 0 8px">No full edition on this date</h3>
-  <p class="empty">Daily editions with headline analysis started on ${E(fmt(briefs[briefs.length-1]?.date||day,{day:"numeric",month:"long",year:"numeric"}))}. Below are the official alerts and CISA known-exploited entries published on this day.</p>`;
+  $("#lead").innerHTML=`<div class="dayline"><h1>${E(long(day))}</h1></div><h3 style="font-size:24px;margin:0 0 8px">No full briefing on this date</h3>
+  <p class="empty">Daily briefings with headline analysis started on ${E(fmt(briefs[briefs.length-1]?.date||day,{day:"numeric",month:"long",year:"numeric"}))}. Below are the official alerts and CISA known-exploited entries published on this day.</p>`;
  }
 
  /* numbers */
@@ -315,12 +315,12 @@ function render(){
 
  /* ideas */
  const I=$("#ideas"),posts=b?.posts||[];
- if(posts.length){I.hidden=false;I.innerHTML=`<details class="fold"><summary>LinkedIn post ideas from this edition <span class="hint" style="margin:0;font-weight:500">${posts.length} ideas</span></summary><div class="in">${posts.map((p,k)=>`<div class="post"><span class="hint" style="margin:0">${E(p.format||"Post")} · ${E(p.story||"")}</span><b>${E(p.hook)}</b><p>${E(p.angle)}</p><div class="tags">${E(p.tags||"")}</div><button class="copy" data-k="${k}" style="margin-top:8px">Copy</button></div>`).join("")}</div></details>`;
+ if(posts.length){I.hidden=false;I.innerHTML=`<details class="fold"><summary>LinkedIn post ideas for this day <span class="hint" style="margin:0;font-weight:500">${posts.length} ideas</span></summary><div class="in">${posts.map((p,k)=>`<div class="post"><span class="hint" style="margin:0">${E(p.format||"Post")} · ${E(p.story||"")}</span><b>${E(p.hook)}</b><p>${E(p.angle)}</p><div class="tags">${E(p.tags||"")}</div><button class="copy" data-k="${k}" style="margin-top:8px">Copy</button></div>`).join("")}</div></details>`;
   I.querySelectorAll(".copy").forEach(btn=>btn.onclick=()=>{const p=posts[+btn.dataset.k];navigator.clipboard?.writeText(p.hook+"\n\n"+p.angle+"\n\n"+(p.tags||"")).then(()=>toast("Copied"),()=>toast("Copy not allowed here"))});
  }else{I.hidden=true;I.innerHTML=""}
 
  /* archive */
- $("#archive").innerHTML=`<div class="shead"><div><h2>Recent editions</h2><p class="hint">Tap a day to open it. Use the date picker at the top for older days.</p></div></div>
+ $("#archive").innerHTML=`<div class="shead"><div><h2>Recent days</h2><p class="hint">Tap a day to open it. Use the date picker at the top for older days.</p></div></div>
  <div class="eds">${briefs.slice(0,8).map(x=>`<a class="ed" href="#${x.date}"${x.date===day?' aria-current="true"':""}><span>${E(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><b>${E(x.lead?.title||"")}</b></a>`).join("")}</div>
  <div class="links"><a class="btn pri" href="./">Open the full dashboard →</a><a class="btn" href="detection-engineering.html">Detection Studio →</a></div>`;
 

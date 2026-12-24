@@ -57,13 +57,13 @@ function render(){
   chips();
   const i=briefs.indexOf(cur);
   pickers();
-  if(!cur){$('#issue').textContent='Daily threat intelligence';$('#dd').textContent=selectedDate?fmt(selectedDate):'No editions';$('#share').disabled=!selectedDate;$('#lead').innerHTML='<h2>No curated edition for this date</h2><p class="sum">Source-attributed historical records are available in the archive where collected.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
+  if(!cur){$('#issue').textContent='Daily threat intelligence';$('#dd').textContent=selectedDate?fmt(selectedDate):'No briefings';$('#share').disabled=!selectedDate;$('#lead').innerHTML='<h2>No daily briefing for this date</h2><p class="sum">Source-attributed historical records are available in the archive where collected.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
   const x=dt(cur.date);
   $('#issue').textContent='Daily threat intelligence';
   $('#dd').textContent=isNaN(x)?String(cur.date):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const items=cur.items||[],crit=items.filter(y=>y.sev==='critical').length;
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
-  $('#dm').textContent='Edition threat level: '+lvl;$('#dm').className='lvl '+(lvl!=='Guarded'?'sev':'guarded');$('#share').disabled=false;
+  $('#dm').textContent='Threat level: '+lvl;$('#dm').className='lvl '+(lvl!=='Guarded'?'sev':'guarded');$('#share').disabled=false;
   const L=cur.lead||{};
   $('#lead').innerHTML=`<figure class="feature-visual"><img src="assets/editorial-datacenter.webp" alt="Illustrative enterprise data centre" width="1180" height="666"><figcaption>Editorial illustration</figcaption></figure><div class="feature-copy"><span class="kicker">${esc(L.kicker||'Lead story')}</span><h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div>${window.attackChain?window.attackChain({...L,tag:L.kicker,cat:'lead'},{open:true}):''}<div class="src">${link(L.url,L.source)}</div></div>`;
   const sv={critical:0,high:1},xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,5);
@@ -72,14 +72,14 @@ function render(){
   const cnt=k=>items.filter(y=>y.cat===k).length,V=vulns();
   const pv=briefs[i+1],PV=pv?(Array.isArray(pv.vulns)?pv.vulns:[]):null,pc=k=>pv?(pv.items||[]).filter(y=>y.cat===k).length:null;
   const K=[['r','Zero-days tracked',V.filter(y=>y.status==='zero-day').length,PV&&PV.filter(y=>y.status==='zero-day').length],['','Exploited flaws',V.filter(y=>y.status==='exploited').length,PV&&PV.filter(y=>y.status==='exploited').length],['','Breach reports',cnt('breach'),pc('breach')],['','AI and agent stories',cnt('ai'),pc('ai')]];
-  $('#stats').innerHTML=K.map(([c,l,n,p])=>{const d=p==null?null:n-p;return `<div class="fig ${c}"><span>${esc(l)}</span><b>${n}</b><em class="${d>0?'up':d<0?'down':''}">${d==null?'first edition':d===0?'no change':(d>0?'▲ ':'▼ ')+Math.abs(d)+' vs previous'}</em></div>`}).join('');
+  $('#stats').innerHTML=K.map(([c,l,n,p])=>{const d=p==null?null:n-p;return `<div class="fig ${c}"><span>${esc(l)}</span><b>${n}</b><em class="${d>0?'up':d<0?'down':''}">${d==null?'first day':d===0?'no change':(d>0?'▲ ':'▼ ')+Math.abs(d)+' vs previous'}</em></div>`}).join('');
   charts(i);
   vrender();
   const rk=x=>(VST[x.status]||['',9])[1];
   const top=V.slice().sort((a,b)=>(rk(a)-rk(b))||String(b.seen||'').localeCompare(String(a.seen||''))).slice(0,4);
   $('#top').innerHTML=top.length?'<h3>Priority patch queue</h3>'+top.map(x=>`<a href="#${esc(cur.date)}/vulnerabilities/all"><b>${esc(x.product)}</b><span class="pill ${esc(x.status||'')}">${esc((VST[x.status]||[x.status])[0])}</span><small>${esc(x.cve)} · ${esc(x.fix)}</small></a>`).join(''):'';
   const PS=posts();
-  $('#post').innerHTML=PS.map((p,k)=>`<article class="pc">${p.format?`<span class="fmt">${esc(p.format)}</span>`:''}<h3 class="hook">${esc(p.hook)}</h3><p>${esc(p.angle)}</p>${p.story?`<p class="from">Based on: ${esc(p.story)}</p>`:''}${p.tags?`<div class="tags">${esc(p.tags)}</div>`:''}<button class="copy" data-k="${k}">Copy idea</button></article>`).join('')||'<p class="empty">No post ideas in this edition.</p>';
+  $('#post').innerHTML=PS.map((p,k)=>`<article class="pc">${p.format?`<span class="fmt">${esc(p.format)}</span>`:''}<h3 class="hook">${esc(p.hook)}</h3><p>${esc(p.angle)}</p>${p.story?`<p class="from">Based on: ${esc(p.story)}</p>`:''}${p.tags?`<div class="tags">${esc(p.tags)}</div>`:''}<button class="copy" data-k="${k}">Copy idea</button></article>`).join('')||'<p class="empty">No post ideas for this day.</p>';
   const t=q.toLowerCase();
   const show=items.map((y,j)=>[y,j]).filter(([y])=>(cat==='all'||y.cat===cat)&&(!t||[y.title,y.summary,y.action,y.source].join(' ').toLowerCase().includes(t)));
   $('#ncount').textContent=show.length+' of '+items.length+' stories';
@@ -144,7 +144,7 @@ $('#share').addEventListener('click',async()=>{
   if(!selectedDate)return;
   const target=new URL(location.href);target.hash=[dateScoped?selectedDate:'',view,subview].filter(Boolean).join('/');
   try{await navigator.clipboard.writeText(target.href);$('#share').textContent='Link copied';setTimeout(()=>{$('#share').textContent='Share'},1800)}
-  catch{prompt('Copy this edition link:',target.href)}
+  catch{prompt('Copy this link:',target.href)}
 });
 $('#trend').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)navigate(view,subview,b.dataset.d)});
 $('#latest').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jump(+b.dataset.j)});
@@ -167,8 +167,8 @@ const TABS=[
   ['advisories','Advisories',[['all','All advisories'],['europe','CERT-EU'],['daily','Worldwide daily watch'],['daily-india','Daily India'],['daily-cisa','Daily CISA KEV'],['india','India / CERT-In'],['cisa','CISA KEV'],['bfsi','India BFSI'],['network','Network & cloud'],['ai','AI security'],['ransomware','Ransomware']]],
   ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance'],['daily','Daily source watch'],['history','Six-month AI']]],
   ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services'],['daily','Daily source watch'],['history','Six-month sectors']]],
-  ['tools','Analyst tools',[['posts','LinkedIn ideas'],['sources','Source directory'],['daily','Global source coverage'],['export','Briefing export'],['history','Historical export']]],
-  ['archive','Archives',[['editions','Edition library'],['search','Search all editions'],['history','Six-month archive']]]
+  ['tools','Resources',[['posts','LinkedIn ideas'],['sources','Source directory'],['daily','Global source coverage'],['export','Briefing export'],['history','Historical export']]],
+  ['archive','Archives',[['editions','Daily library'],['search','Search the archive'],['history','Six-month archive']]]
 ];
 const TAB_LOOKUP=Object.fromEntries(TABS.map(([id,title,subs])=>[id,{title,subs}]));
 const THEME_TERMS={
@@ -280,7 +280,7 @@ function renderWorkspaceInner(){
   const archive=view==='archive',tools=view==='tools';
   $('#workspace').setAttribute('aria-labelledby','tab-'+view);
   $('#workspace-title').textContent=overview?'Daily threat briefing':TAB_LOOKUP[view].title;
-  if(!cur&&selectedDate)$('#dd').textContent=fmt(selectedDate)+' · no curated edition';
+  if(!cur&&selectedDate)$('#dd').textContent=fmt(selectedDate)+' · no daily briefing';
   visible('.hero',overview);
   $('.hero').classList.toggle('patch-view',patch);
   visible('#lead',!patch);visible('#latest',full);visible('.vsc',true);visible('#stats',true);
@@ -297,7 +297,7 @@ function renderWorkspaceInner(){
   visible('#brief-export',tools&&subview==='export');
   visible('#archive',archive&&subview==='editions');
   visible('#archive-search',archive&&subview==='search');
-  if(!cur){if(archive&&subview==='search')renderArchiveSearch();if(archive&&subview==='editions')renderEditionLibrary();if(tools&&subview==='sources')renderSources();if(tools&&subview==='export'){$('#export-preview').textContent='No curated edition exists for this date. Open the historical export for available source records.';$('#export-summary').textContent='Historical date — select a curated edition to export.';}return;}
+  if(!cur){if(archive&&subview==='search')renderArchiveSearch();if(archive&&subview==='editions')renderEditionLibrary();if(tools&&subview==='sources')renderSources();if(tools&&subview==='export'){$('#export-preview').textContent='No daily briefing exists for this date. Open the historical export for available source records.';$('#export-summary').textContent='Historical date — select a briefing day to export.';}return;}
   if(isVuln){vf=subview;vrender()}
   if(patch){vf='all';vrender()}
   if(isCatalog)renderCatalog();
@@ -322,23 +322,23 @@ function storyCard(x,{includeDate=false}={}){
     <div class="story-meta"><span class="tag ${esc(x.sev||'')}">${esc(x.tag||category)}</span>${x.isLead?'<span class="lead-label">Lead story</span>':''}${includeDate?`<span class="story-date">${esc(short(x.date))}</span>`:''}</div>
     <h3>${esc(x.title)}</h3><p>${esc(x.summary||'')}</p>
     ${x.why?`<p class="catalog-why"><strong>Why it matters:</strong> ${esc(x.why)}</p>`:''}${x.action?`<p class="act"><b>Recommended action:</b> ${esc(x.action)}</p>`:''}${window.attackChain?window.attackChain(x):''}
-    <div class="catalog-footer"><div class="src">${link(x.url,x.source)}</div>${includeDate?`<a href="#${esc(x.date)}/overview/dashboard" class="edition-link">Read edition</a>`:''}</div></article>`;
+    <div class="catalog-footer"><div class="src">${link(x.url,x.source)}</div>${includeDate?`<a href="#${esc(x.date)}/overview/dashboard" class="edition-link">Open day</a>`:''}</div></article>`;
 }
 function renderCatalog(){
   const rows=storyRecords().filter(x=>matchesCatalog(x,view,subview));
   const q=catalogQuery.trim().toLowerCase(),filtered=rows.filter(x=>!q||[storyText(x),x.source].join(' ').toLowerCase().includes(q));
   const title=TAB_LOOKUP[view].subs.find(([k])=>k===subview)?.[1]||'Stories';
   $('#catalog-title').textContent=title;
-  $('#catalog-desc').textContent=view==='industry'?'Keyword-matched sector coverage in the selected edition; not a verified map of affected organisations.':view==='threats'?'Keyword-matched threat themes in the selected edition. Stories may appear under multiple themes.':view==='ai'?'AI-related stories and keyword-matched subtopics in the selected edition.':'Published stories and the lead briefing for this edition.';
+  $('#catalog-desc').textContent=view==='industry'?'Keyword-matched sector coverage for the selected day; not a verified map of affected organisations.':view==='threats'?'Keyword-matched threat themes for the selected day. Stories may appear under multiple themes.':view==='ai'?'AI-related stories and keyword-matched subtopics for the selected day.':'Published stories and the lead briefing for this day.';
   $('#catalog-count').textContent=filtered.length+' of '+rows.length+' matching stories';
-  $('#catalog-grid').innerHTML=filtered.length?filtered.map(x=>storyCard(x)).join(''):'<div class="catalog-empty"><h3>No matching stories in this edition</h3><p>Choose another subtab or edition, clear your search, or search across the archive.</p><button class="btn" data-archive-search>Search all editions</button></div>';
+  $('#catalog-grid').innerHTML=filtered.length?filtered.map(x=>storyCard(x)).join(''):'<div class="catalog-empty"><h3>No matching stories for this day</h3><p>Choose another subtab or date, clear your search, or search across the archive.</p><button class="btn" data-archive-search>Search the archive</button></div>';
 }
 function renderInsights(){
   const records=cur.items||[],V=vulns(),n=records.length;
   const topic=CATS.map(([k,l,,color])=>({label:l,n:records.filter(r=>r.cat===k).length,color}));
   const status=Object.entries(VST).map(([k,[label]])=>({label,n:V.filter(r=>r.status===k).length,color:k==='zero-day'?'var(--hot)':k==='exploited'?'#e38a8a':k==='suspected'?'var(--warm)':k==='poc'?'var(--acc)':'var(--ok)'}));
   const list=(rows,max)=>rows.map(r=>`<div class="insight-row"><div><span>${esc(r.label)}</span><b>${r.n}</b></div><span class="insight-track"><i style="width:${max?r.n/max*100:0}%;background:${r.color}"></i></span></div>`).join('');
-  $('#topic-insight').innerHTML=`<h2>Story topic breakdown <small>${n} articles in this edition (excluding lead story)</small></h2>${list(topic,n)}`;
+  $('#topic-insight').innerHTML=`<h2>Story topic breakdown <small>${n} articles on this day (excluding lead story)</small></h2>${list(topic,n)}`;
   $('#status-insight').innerHTML=`<h2>Vulnerability status breakdown <small>${V.length} ledger entries, not unique global CVEs</small></h2>${list(status,V.length)}`;
   visible('#topic-insight',subview!=='status');visible('#status-insight',subview!=='topics');
   $('#insights').classList.toggle('single-chart',subview!=='all');
@@ -350,8 +350,8 @@ function renderSources(){
     if(!by.has(k))by.set(k,{name,links:[]});
     by.get(k).links.push(x);
   }
-  $('#resource-count').textContent=by.size+' sources in this edition';
-  $('#resource-grid').innerHTML=[...by.values()].sort((a,b)=>b.links.length-a.links.length||a.name.localeCompare(b.name)).map(({name,links})=>`<article class="card source-card"><h3>${esc(name)}</h3><p>${links.length} referenced ${links.length===1?'story':'stories'}</p><ul>${links.map(x=>`<li>${link(x.url,x.title)}</li>`).join('')}</ul></article>`).join('')||'<p class="empty">No source links in this edition.</p>';
+  $('#resource-count').textContent=by.size+' sources for this day';
+  $('#resource-grid').innerHTML=[...by.values()].sort((a,b)=>b.links.length-a.links.length||a.name.localeCompare(b.name)).map(({name,links})=>`<article class="card source-card"><h3>${esc(name)}</h3><p>${links.length} referenced ${links.length===1?'story':'stories'}</p><ul>${links.map(x=>`<li>${link(x.url,x.title)}</li>`).join('')}</ul></article>`).join('')||'<p class="empty">No source links for this day.</p>';
 }
 function briefingText(){
   if(!cur)return '';
@@ -369,7 +369,7 @@ function downloadBrief(){
 function renderArchiveSearch(){
   const term=archiveQuery.trim().toLowerCase();
   const out=briefs.flatMap(b=>storyRecords(b).filter(x=>(archiveKind==='all'||x.cat===archiveKind)&&(!term||[storyText(x),x.source,x.date].join(' ').toLowerCase().includes(term))));
-  $('#archive-count').textContent=out.length+' stories across '+briefs.length+' published editions';
+  $('#archive-count').textContent=out.length+' stories across '+briefs.length+' published days';
   $('#archive-results').innerHTML=out.length?out.slice(0,120).map(x=>storyCard(x,{includeDate:true})).join(''):'<div class="catalog-empty"><h3>No matching archived stories</h3><p>Try a different search term or topic.</p></div>';
   if(out.length>120)$('#archive-count').textContent+=' · Showing first 120; narrow the search to see others.';
 }
@@ -406,6 +406,6 @@ renderNav();chips();radar([]);
     briefs=(Array.isArray(data)?data:[]).filter(b=>b&&b.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     try{archiveCalendar=await window.intelHistory?.calendar()||archiveCalendar}catch{}
     buildCalendar();pick();const initial=route();view=initial.v;subview=initial.s;render();
-  }catch(e){clearTimeout(timer);$('#issue').textContent='Could not load the edition, try reloading';$('#lead').innerHTML='<h2>Unable to load the briefing</h2><p class="sum">Check your connection and refresh the page.</p><button class="btn" id="reload">Reload</button>';$('#reload').onclick=()=>location.reload()}
+  }catch(e){clearTimeout(timer);$('#issue').textContent='Could not load the briefing, try reloading';$('#lead').innerHTML='<h2>Unable to load the briefing</h2><p class="sum">Check your connection and refresh the page.</p><button class="btn" id="reload">Reload</button>';$('#reload').onclick=()=>location.reload()}
 })();
 }
