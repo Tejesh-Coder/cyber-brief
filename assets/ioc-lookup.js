@@ -54,7 +54,7 @@ function reserved(v,type){
 }
 
 /* ---------- enrichment ---------- */
-async function getJSON(url,opt){const r=await fetch(url,{...opt,cache:"no-store"});if(r.status===404)return {__404:true};if(!r.ok)throw new Error(r.status);return r.json()}
+async function getJSON(url,opt){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);let r;try{r=await fetch(url,{...opt,cache:"no-store",signal:ac.signal})}finally{clearTimeout(tm)}if(r.status===404)return {__404:true};if(!r.ok)throw new Error(r.status);return r.json()}
 const BAD_TAGS=new Set(["malware","c2","compromised","botnet"]),WATCH_TAGS=new Set(["tor","scanner","proxy","vpn","honeypot","starlink"]);
 async function enrichIP(row,opt){
  if(opt.geo){
@@ -93,6 +93,70 @@ async function enrichHash(row){
 }
 async function pool(items,n,fn,onDone){let i=0;const w=async()=>{while(i<items.length){const it=items[i++];await fn(it);onDone()}};await Promise.all(Array.from({length:Math.min(n,items.length)},w))}
 
+
+/* ---------- reputation tags (local knowledge + source signals) ---------- */
+const RESOLVERS=new Set(["8.8.8.8","8.8.4.4","1.1.1.1","1.0.0.1","9.9.9.9","149.112.112.112","208.67.222.222","208.67.220.220","94.140.14.14","94.140.15.15","2001:4860:4860::8888","2001:4860:4860::8844","2606:4700:4700::1111","2606:4700:4700::1001","2620:fe::fe"]);
+const CLOUD=/amazon|aws|google|microsoft|azure|cloudflare|digitalocean|ovh|hetzner|linode|akamai|vultr|oracle|alibaba|tencent|cloud\.ru|choopa|contabo|leaseweb|scaleway|fastly|m247|datacamp|ionos|godaddy|hostinger|namecheap/i;
+const ITAG={tor:["Tor exit node","warn"],vpn:["VPN endpoint","warn"],proxy:["Proxy","warn"],scanner:["Internet scanner","warn"],honeypot:["Honeypot","info"],c2:["Command & control","bad"],malware:["Malware host","bad"],compromised:["Compromised host","bad"],botnet:["Botnet","bad"],cdn:["CDN","info"],cloud:["Cloud","info"],"self-signed":["Self-signed TLS","info"],"eol-os":["End-of-life OS","warn"],"eol-product":["End-of-life software","warn"],database:["Exposed database","warn"],ics:["Exposed ICS/OT","warn"],iot:["IoT device","info"],starlink:["Satellite ISP","info"],vulnerable:["Vulnerable","warn"]};
+const BRANDS=["microsoft","office365","outlook","onedrive","sharepoint","paypal","google","gmail","apple","icloud","amazon","netflix","facebook","instagram","whatsapp","linkedin","dhl","fedex","ups","docusign","adobe","dropbox","binance","coinbase","metamask","alrajhi","alinma","snb","riyadbank","stc","absher","tawakkalna","aramco","emirates","etisalat"];
+const PHISH_WORDS=/login|log-in|signin|sign-in|verify|verification|secure|update|account|support|billing|invoice|wallet|recover|unlock|confirm|webscr|auth|password|reset/i;
+const RISKY_TLD=new Set(["zip","mov","top","xyz","click","link","icu","buzz","rest","cfd","sbs","lol","quest","country","work","gq","tk","ml","cf","ga"]);
+const FREE_MAIL=new Set(["gmail.com","outlook.com","hotmail.com","live.com","yahoo.com","proton.me","protonmail.com","icloud.com","aol.com","gmx.com","mail.com","yandex.ru","zoho.com"]);
+const KNOWN_HASH={"44d88612fea8a8f36de82e1278abb02f":"EICAR test file","3395856ce81f2b7382dee72602f798b642f14140":"EICAR test file","275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f":"EICAR test file"};
+const unleet=x=>x.replace(/0/g,"o").replace(/1/g,"l").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/rn/g,"m").replace(/vv/g,"w");
+let siteIntel=null;
+async function loadSiteIntel(){
+ if(siteIntel)return siteIntel;siteIntel={kev:new Set(),ledger:new Map()};
+ try{const b=await getJSON("briefs.json");(Array.isArray(b)?b:[]).slice(0,30).forEach(e=>(e.vulns||[]).forEach(v=>String(v.cve||"").split(/[,\s]+/).forEach(c=>{if(/^CVE-/i.test(c)&&!siteIntel.ledger.has(c.toUpperCase()))siteIntel.ledger.set(c.toUpperCase(),v.status)})))}catch{}
+ try{const h=await getJSON("intelligence-history.json");(h.records||[]).forEach(r=>{if(r.kind==="kev")(r.cves||[]).forEach(c=>siteIntel.kev.add(String(c).toUpperCase()))})}catch{}
+ return siteIntel;
+}
+function domainTags(d,resolvedNone){
+ const t=[],host=d.toLowerCase(),labels=host.split("."),tld=labels[labels.length-1],sld=labels.slice(-2).join(".");
+ const flat=unleet(host.replace(/[-.]/g,""));
+ const brand=BRANDS.find(b=>flat.includes(b));
+ if(brand&&!host.split(/[.-]/).includes(brand)&&!new RegExp("(^|\\.)"+brand+"\\.(com|net|org|sa|ae|co)$").test(host))t.push(["Brand look-alike: "+brand,"bad"]);
+ else if(brand&&PHISH_WORDS.test(host)&&!new RegExp("(^|\\.)"+brand+"\\.(com|net|org)$").test(host))t.push(["Brand + login words","bad"]);
+ if(PHISH_WORDS.test(host))t.push(["Phishing keywords","warn"]);
+ if(RISKY_TLD.has(tld))t.push(["High-abuse TLD (."+tld+")","warn"]);
+ if((host.match(/-/g)||[]).length>=3||labels.length>=5)t.push(["Unusual structure","warn"]);
+ if(resolvedNone)t.push(["Not resolving (new, parked or taken down)","info"]);
+ if(FREE_MAIL.has(sld))t.push(["Free email provider","info"]);
+ return t;
+}
+function reputation(r){
+ const t=[];
+ if(r.reserved&&r.reserved!=="Bogon")return [["Internal / reserved","info"]];
+ if(r.type==="ipv4"||r.type==="ipv6"){
+  if(RESOLVERS.has(r.v))t.push(["Public DNS resolver","ok"]);
+  if(r.org&&CLOUD.test(r.org))t.push(["Cloud / hosting provider","info"]);
+  (r.tags||[]).forEach(x=>{if(ITAG[x])t.push(ITAG[x])});
+  if(r.vulns?.length)t.push([`Vulnerable: ${r.vulns.length} CVE${r.vulns.length>1?"s":""}`,"warn"]);
+  const p=new Set(r.ports||[]);
+  if([23,3389,5900,445,135].some(x=>p.has(x)))t.push(["Risky service exposed ("+[23,3389,5900,445,135].filter(x=>p.has(x)).join(", ")+")","warn"]);
+  else if(p.has(22))t.push(["SSH exposed","info"]);
+  if(r.reserved==="Bogon")t.push(["Bogon (should not be routed)","warn"]);
+ }
+ if(r.type==="domain")t.push(...domainTags(r.v,r.verdict?.[0]==="Does not resolve"));
+ if(r.type==="url"){try{const u=new URL(r.v);if(/^\d+(\.\d+){3}$/.test(u.hostname))t.push(["IP-based URL","warn"]);t.push(...domainTags(u.hostname,false).filter(x=>!/Free email/.test(x[0])));if(/\.(exe|scr|js|vbs|hta|iso|img|zip|rar|msi|lnk|ps1)(\?|$)/i.test(u.pathname))t.push(["Downloads an executable/archive","warn"]);if(u.username||u.password)t.push(["Credentials in URL","bad"])}catch{}}
+ if(r.type==="email"){const dom=r.v.split("@")[1]||"";t.push(...domainTags(dom,false))}
+ if(["md5","sha1","sha256"].includes(r.type)&&KNOWN_HASH[r.v])t.push([KNOWN_HASH[r.v]+" (harmless, used to test antivirus)","info"]);
+ if(r.type==="cve"&&siteIntel){if(siteIntel.kev.has(r.v))t.push(["In CISA KEV (known exploited)","bad"]);const st=siteIntel.ledger.get(r.v);if(st)t.push(["In our vulnerability ledger: "+st,["zero-day","exploited"].includes(st)?"bad":"warn"]);if(!t.length)t.push(["Not in KEV or our ledger","info"])}
+ const seen=new Set();return t.filter(([l])=>!seen.has(l)&&seen.add(l));
+}
+function applyReputation(r){
+ r.rep=reputation(r);
+ if(r.reserved&&r.reserved!=="Bogon")return;
+ const bad=r.rep.filter(x=>x[1]==="bad"),warn=r.rep.filter(x=>x[1]==="warn");
+ if(r.type==="cve"){r.verdict=bad.length?["Known exploited","bad"]:warn.length?["Tracked","warn"]:["Check NVD / KEV","muted"];return}
+ if(KNOWN_HASH[r.v]){r.verdict=["Harmless test file","ok"];return}
+ if(bad.length)r.verdict=["Suspicious","bad"];
+ else if(!r.verdict||["Not checked","Check with pivot links"].includes(r.verdict[0])){
+  if(warn.length)r.verdict=["Review","warn"];
+  else if(r.rep.some(x=>x[1]==="ok"))r.verdict=["Likely benign","ok"];
+ }
+}
+
 /* ---------- pivots ---------- */
 function pivots(r){
  const v=encodeURIComponent(r.v),L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>`;
@@ -127,7 +191,7 @@ function intel(r){
 }
 function render(){
  const list=visible();
- $("ioc-rows").innerHTML=list.map(r=>`<tr><td class="ioc-v"><code>${E(r.v)}</code></td><td>${TYPE[r.type]}</td><td><span class="verdict ${r.verdict?.[1]||"muted"}">${E(r.reserved&&r.reserved!=="Bogon"?r.reserved:r.verdict?.[0]||(r.pending?"Checking…":"Not checked"))}</span></td><td>${E([r.city,r.country].filter(Boolean).join(", "))}${r.org?`<span class="sub">${E(r.org)}</span>`:""}</td><td>${intel(r)}</td><td class="ioc-piv">${pivots(r)}</td></tr>`).join("")||(()=>{const hid=rows.filter(r=>r.reserved&&r.reserved!=="Bogon").length;return hid&&$("opt-private").checked?`<tr><td colspan="6" class="muted">${hid} private or reserved address${hid>1?"es are":" is"} hidden. <button type="button" class="btn" id="ioc-showpriv">Show them</button></td></tr>`:`<tr><td colspan="6" class="muted">Nothing matches this filter.</td></tr>`})();
+ $("ioc-rows").innerHTML=list.map(r=>`<tr><td class="ioc-v"><code>${E(r.v)}</code></td><td>${TYPE[r.type]}</td><td><span class="verdict ${r.verdict?.[1]||"muted"}">${E(r.reserved&&r.reserved!=="Bogon"?r.reserved:r.verdict?.[0]||(r.pending?"Checking…":"Not checked"))}</span>${(r.rep||[]).length?`<div class="rep">${r.rep.map(([l,c])=>`<span class="rtag ${c}">${E(l)}</span>`).join("")}</div>`:""}</td><td>${E([r.city,r.country].filter(Boolean).join(", "))}${r.org?`<span class="sub">${E(r.org)}</span>`:""}</td><td>${intel(r)}</td><td class="ioc-piv">${pivots(r)}</td></tr>`).join("")||(()=>{const hid=rows.filter(r=>r.reserved&&r.reserved!=="Bogon").length;return hid&&$("opt-private").checked?`<tr><td colspan="6" class="muted">${hid} private or reserved address${hid>1?"es are":" is"} hidden. <button type="button" class="btn" id="ioc-showpriv">Show them</button></td></tr>`:`<tr><td colspan="6" class="muted">Nothing matches this filter.</td></tr>`})();
  $("ioc-showpriv")?.addEventListener("click",()=>{$("opt-private").checked=false;render()});
  const c=k=>rows.filter(r=>k==="all"||group(r.type)===k).length;
  $("ioc-filter").innerHTML=[["all","All"],["ip","IPs"],["domain","Domains"],["url","URLs"],["hash","Hashes"],["email","Emails"],["cve","CVEs"]].filter(([k])=>k==="all"||c(k)).map(([k,l])=>`<button class="pill" type="button" data-f="${k}" aria-pressed="${filter===k}">${l} ${c(k)}</button>`).join("");
@@ -147,6 +211,7 @@ async function run(){
  running=true;$("ioc-run").disabled=true;
  const found=extract(text.slice(0,500000));
  rows=found.map(x=>({...x,reserved:reserved(x.v,x.type),errs:[]}));
+ rows.forEach(applyReputation);
  $("ioc-results").hidden=false;filter="all";render();
  const opt={geo:$("opt-geo").checked,ports:$("opt-ports").checked};
  const ips=rows.filter(r=>group(r.type)==="ip"&&!r.reserved).slice(0,LIMITS.ip);
@@ -159,14 +224,20 @@ async function run(){
  const tick=()=>{done++;$("ioc-bar").style.width=(done/jobs.length*100).toFixed(1)+"%";$("ioc-status").textContent=`Checked ${done} of ${jobs.length}…`;if(done%5===0||done===jobs.length)render()};
  $("ioc-status").textContent=`Found ${rows.length} indicators. Checking ${jobs.length}…`;
  await pool(jobs,4,async([k,r])=>{try{if(k==="ip")await enrichIP(r,opt);else if(k==="dom")await enrichDomain(r);else await enrichHash(r)}finally{r.pending=false}},tick);
+
+ if(rows.some(r=>r.type==="cve"))await loadSiteIntel();
+ rows.forEach(applyReputation);
+ const net=jobs.filter(([k])=>k!=="hash"),tried=net.length,failed=net.filter(([,r])=>r.errs?.length&&r.verdict?.[0]==="Lookup failed").length;
+ if(tried&&failed===tried)$("ioc-status").dataset.warn="1";else delete $("ioc-status").dataset.warn;
  prog.hidden=true;running=false;$("ioc-run").disabled=false;
  $("ioc-status").textContent=`Done: ${rows.length} indicators${jobs.length?`, ${jobs.length} checked`:""}${cut?` (first ${LIMITS.ip} public IPs enriched)`:""}.`;
+ if($("ioc-status").dataset.warn)$("ioc-status").textContent+=" Online lookups were blocked, probably by your network or browser. Reputation tags from built-in checks are still shown; try from another network for geo, ports and DNS.";
  render();
 }
 
 /* ---------- export ---------- */
-const HEAD=["Indicator","Type","Verdict","Country","City / region","Owner / ASN","Hostname","Open ports","Tags","CVEs","Resolves to","Private / reserved"];
-const rowOf=r=>[r.v,TYPE[r.type],r.verdict?.[0]||"",r.country||"",r.city||"",r.org||"",r.host||"",(r.ports||[]).join(" "),(r.tags||[]).join(" "),(r.vulns||[]).join(" "),(r.resolved||[]).join(" "),r.reserved||""];
+const HEAD=["Indicator","Type","Verdict","Reputation tags","Country","City / region","Owner / ASN","Hostname","Open ports","Tags","CVEs","Resolves to","Private / reserved"];
+const rowOf=r=>[r.v,TYPE[r.type],r.verdict?.[0]||"",(r.rep||[]).map(x=>x[0]).join("; "),r.country||"",r.city||"",r.org||"",r.host||"",(r.ports||[]).join(" "),(r.tags||[]).join(" "),(r.vulns||[]).join(" "),(r.resolved||[]).join(" "),r.reserved||""];
 function download(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 const stamp=()=>new Date().toISOString().slice(0,10);
 $("ioc-csv").onclick=()=>{const cell=x=>{let t=String(x??"");if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};download(new Blob(["\ufeff"+[HEAD,...visible().map(rowOf)].map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),`ioc-lookup-${stamp()}.csv`)};
@@ -182,7 +253,7 @@ function zip(files){const enc=new TextEncoder(),parts=[],central=[];let off=0;
 $("ioc-xlsx").onclick=()=>{
  const X=v=>String(v??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const col=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
- const data=[HEAD,...visible().map(rowOf)],W=[42,10,26,8,22,34,30,22,24,30,30,20];
+ const data=[HEAD,...visible().map(rowOf)],W=[42,10,22,40,8,22,34,30,22,24,30,30,20];
  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+W.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")+'</cols><sheetData>'+data.map((r,ri)=>`<row r="${ri+1}">`+r.map((v,ci)=>`<c r="${col(ci)}${ri+1}" t="inlineStr" s="${ri?2:1}"><is><t xml:space="preserve">${X(v)}</t></is></c>`).join("")+"</row>").join("")+`</sheetData><autoFilter ref="A1:${col(HEAD.length-1)}${data.length}"/></worksheet>`;
  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
  download(zip([["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
