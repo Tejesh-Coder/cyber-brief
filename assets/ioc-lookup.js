@@ -149,7 +149,7 @@ async function run(){
  const opt={geo:$("opt-geo").checked,ports:$("opt-ports").checked};
  const ips=rows.filter(r=>group(r.type)==="ip"&&!r.reserved).slice(0,LIMITS.ip);
  const doms=$("opt-dns").checked?rows.filter(r=>r.type==="domain").slice(0,LIMITS.domain):[];
- const hashes=$("opt-hash").checked?rows.filter(r=>group(r.type)==="hash").slice(0,LIMITS.hash):[];
+ const hashes=[];rows.filter(r=>group(r.type)==="hash").forEach(r=>r.verdict=["Check with pivot links","muted"]);
  const jobs=[...((opt.geo||opt.ports)?ips.map(r=>["ip",r]):[]),...doms.map(r=>["dom",r]),...hashes.map(r=>["hash",r])];
  jobs.forEach(([,r])=>r.pending=true);
  const cut=rows.filter(r=>group(r.type)==="ip"&&!r.reserved).length>LIMITS.ip;
@@ -197,7 +197,6 @@ fw: ALLOW TCP 10.20.4.17:51544 -> 8.8.8.8:53
 proxy: user j.doe GET hxxps://login-micros0ft-support[.]com/auth?id=88 (blocked)
 EDR: suspicious file invoice_2026.exe SHA256 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
 EDR: test file eicar.com MD5 44d88612fea8a8f36de82e1278abb02f
-EDR: system manifest MD5 8ED4B4ED952526D89899E723F3488DE4
 netstat: ESTABLISHED 192.168.1.20:49832 1.1.1.1:443  2001:4860:4860::8888
 ticket: user reported email from billing@invoices-update[.]net about CVE-2026-131524`;
 $("ioc-sample").onclick=()=>{$("ioc-input").value=SAMPLE;$("ioc-chars").textContent=`(${SAMPLE.length.toLocaleString()} characters)`};

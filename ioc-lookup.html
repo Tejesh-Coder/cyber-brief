@@ -42,7 +42,6 @@
    <label><input type="checkbox" id="opt-geo" checked> Geo &amp; ASN</label>
    <label><input type="checkbox" id="opt-ports" checked> Open ports, tags &amp; CVEs</label>
    <label><input type="checkbox" id="opt-dns" checked> Resolve domains</label>
-   <label><input type="checkbox" id="opt-hash" checked> Known-good hash check</label>
    <label class="ioc-ex">Exclude countries <input id="opt-cc" placeholder="e.g. SA, AE" maxlength="60"></label>
   </div>
   <div class="ioc-actions">
@@ -71,7 +70,7 @@
    <li><b>Geolocation &amp; ASN:</b> ipwho.is, with ipinfo.io as a fallback (both rate-limited free services).</li>
    <li><b>Open ports, tags (cloud, VPN, Tor, scanner…) and known CVEs:</b> Shodan InternetDB, free for non-commercial use.</li>
    <li><b>Domain resolution:</b> Google Public DNS over HTTPS.</li>
-   <li><b>Known-good hashes:</b> CIRCL hashlookup (NSRL and other known-software sets). A miss does <em>not</em> mean a file is malicious.</li>
+   <li><b>File hashes</b> (MD5, SHA-1, SHA-256) are extracted and de-duplicated; free hash-reputation services don't allow lookups straight from a web page, so use the one-click VirusTotal, MalwareBazaar and OTX links for each hash.</li>
    <li><b>Private, reserved and documentation ranges</b> are detected locally.</li>
    <li><b>Pivot links</b> open VirusTotal, AbuseIPDB, GreyNoise, Talos, AlienVault OTX, urlscan, URLhaus and MalwareBazaar in a new tab for a full reputation verdict.</li>
   </ul>
@@ -80,7 +79,7 @@
 </main>
 
 <footer><div class="wrap"><b>IOC Reputation Lookup</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
-<script src="assets/ioc-lookup.js?v=2" defer></script>
+<script src="assets/ioc-lookup.js?v=3" defer></script>
 <script src="assets/polish.js?v=3" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
 </body>
