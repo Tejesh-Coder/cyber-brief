@@ -1,1 +1,8 @@
-# cyber-brief
+# Daily cyber brief
+
+A daily cybersecurity news briefing: lead story, threat radar, vulnerabilities and zero-days tracker, news by topic, and LinkedIn post ideas.
+
+- `index.html` is the page.
+- `briefs.json` holds the news: an array of daily briefs, newest first. Updating this file updates the site.
+
+Hosted with GitHub Pages. Briefs are researched and written by Claude from public sources; check the linked source before acting on any item.
