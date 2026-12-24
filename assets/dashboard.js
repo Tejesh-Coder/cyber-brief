@@ -188,7 +188,7 @@ const SECTOR_TERMS={
  telecom:/\btelecom(munication)?[s]?\b|\bcommunications provider\b|\bnetwork operator\b|\bmobile operator\b|\bMitel\b|\bVoIP\b/i,
  supply:/\bretail\b|\bretailer[s]?\b|\bthird[- ]party\b|\bvendor breach\b|\bservice provider\b|\bGuitar Center\b|\bHostelworld\b|\bAldi\b|\bKmart\b/i
 };
-let view='overview',subview='dashboard',catalogQuery='',archiveQuery='',archiveKind='all';
+let view='analytics',subview='all',catalogQuery='',archiveQuery='',archiveKind='all';
 const routeDate=()=>selectedDate||briefs[0]?.date||'';
 const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 function route(){
@@ -196,7 +196,7 @@ function route(){
   const old={overview:['overview','dashboard'],analytics:['analytics','all'],vulns:['vulnerabilities','all'],news:['news','all'],posts:['tools','posts'],archive:['archive','editions']};
   let d=validDate(p[0])?p.shift():'',v=p[0],s=p[1];
   if(old[raw]&&!d){[v,s]=old[raw]}
-  if(!TAB_LOOKUP[v])v='overview';
+  if(!TAB_LOOKUP[v])v='analytics';
   if(!TAB_LOOKUP[v].subs.some(([k])=>k===s))s=TAB_LOOKUP[v].subs[0][0];
   return {d,v,s};
 }
