@@ -6,21 +6,27 @@ const url=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const CATS=[['exploited','Exploited and patch now','Exploited','var(--hot)'],['breach','Breaches','Breaches','var(--warm)'],['ai','AI and agents','AI','var(--acc)'],['research','Research and threat intel','Research','#7c8aa5'],['policy','Policy, regulation and quantum','Policy','#a78bfa']];
 const VST={'zero-day':['Zero-day',0],exploited:['Exploited',1],suspected:['Suspected',2],poc:['Public exploit',3],'not-exploited':['Not known exploited',4]};
 const VF=[['all','All'],['zero-day','Zero-days'],['exploited','Exploited'],['suspected','Suspected'],['poc','Public exploit'],['critical','CVSS 9+'],['not-exploited','Not yet exploited']];
-let briefs=[],cur=null,cat='all',q='',vf='all',vq='';
+let briefs=[],cur=null,cat='all',q='',vf='all',vq='',selectedDate='',dateScoped=false,archiveCalendar={from:'',to:'',counts:{}},calendarDays=[];
 const dt=d=>{const [y,m,dd]=String(d).split('-').map(Number);return new Date(y,(m||1)-1,dd||1)};
 const fmt=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const short=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
 const link=(u,s)=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(s||'Source')} ↗</a>`:esc(s||'');
+function buildCalendar(){
+  const all=[...briefs.map(b=>b.date),archiveCalendar.from,archiveCalendar.to].filter(Boolean).sort();
+  const lo=all[0],hi=all.at(-1);calendarDays=[];if(!lo||!hi)return;
+  for(let d=new Date(lo+'T00:00:00Z'),end=new Date(hi+'T00:00:00Z');d<=end;d.setUTCDate(d.getUTCDate()+1))calendarDays.push(d.toISOString().slice(0,10));calendarDays.reverse();
+}
 function pickers(){
   const o=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
-  if(!briefs.length){$('#py').innerHTML=o('','Year');$('#pm').innerHTML=o('','Month');$('#pd').innerHTML=o('','Date');return}
-  const y=cur.date.slice(0,4),ym=cur.date.slice(0,7);
-  const ys=[...new Set(briefs.map(b=>b.date.slice(0,4)))];
-  const ms=[...new Set(briefs.filter(b=>b.date.slice(0,4)===y).map(b=>b.date.slice(0,7)))];
-  const ds=briefs.filter(b=>b.date.slice(0,7)===ym);
+  if(!calendarDays.length){$('#py').innerHTML=o('','Year');$('#pm').innerHTML=o('','Month');$('#pd').innerHTML=o('','Date');return}
+  const y=selectedDate.slice(0,4),ym=selectedDate.slice(0,7);
+  const ys=[...new Set(calendarDays.map(d=>d.slice(0,4)))],ms=[...new Set(calendarDays.filter(d=>d.startsWith(y)).map(d=>d.slice(0,7)))],ds=calendarDays.filter(d=>d.startsWith(ym));
+  const published=new Set(briefs.map(b=>b.date));
   $('#py').innerHTML=ys.map(v=>o(v,v,v===y)).join('');
-  $('#pm').innerHTML=ms.map(v=>o(v,dt(v+'-01').toLocaleDateString(undefined,{month:'short'}),v===ym)).join('');
-  $('#pd').innerHTML=ds.map(b=>o(b.date,dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})+(b===briefs[0]?' · latest':''),b===cur)).join('');
+  $('#pm').innerHTML=ms.map(v=>o(v,dt(v+'-01').toLocaleDateString(undefined,{month:'long'}),v===ym)).join('');
+  $('#pd').innerHTML=ds.map(d=>{const c=archiveCalendar.counts[d]||0;return o(d,dt(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})+(published.has(d)?' · edition':c?' · '+c+' records':' · no records'),d===selectedDate)}).join('');
+  const i=calendarDays.indexOf(selectedDate);$('#prev').disabled=i<0||i>=calendarDays.length-1;$('#next').disabled=i<=0;
+  for(const id of ['#py','#pm','#pd'])$(id).disabled=false;
 }
 const months=()=>{const g=new Map();briefs.forEach(b=>{const d=dt(b.date),k=isNaN(d)?'Undated':d.toLocaleDateString(undefined,{month:'long',year:'numeric'});if(!g.has(k))g.set(k,[]);g.get(k).push(b)});return [...g]};
 const posts=()=>{const p=cur?.posts;if(Array.isArray(p)&&p.length)return p;return cur?.post?.hook?[cur.post]:[]};
@@ -46,13 +52,12 @@ function radar(items){
   });
   $('#radar').innerHTML=g;
 }
-function pick(){const {d}=route();cur=briefs.find(b=>b.date===d)||cur||briefs[0]||null}
+function pick(){const {d}=route();dateScoped=!!d&&calendarDays.includes(d);selectedDate=dateScoped?d:(briefs[0]?.date||calendarDays[0]||'');cur=briefs.find(b=>b.date===selectedDate)||null;}
 function render(){
   chips();
   const i=briefs.indexOf(cur);
-  $('#prev').disabled=!cur||i>=briefs.length-1;$('#next').disabled=!cur||i<=0;
   pickers();
-  if(!cur){$('#issue').textContent='No editions yet';$('#lead').innerHTML='<h2>No editions available</h2><p class="sum">Check back after the next published briefing.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
+  if(!cur){$('#issue').textContent=selectedDate?'Historical date':'No editions yet';$('#dd').textContent=selectedDate?fmt(selectedDate):'No editions';$('#share').disabled=!selectedDate;$('#lead').innerHTML='<h2>No curated edition for this date</h2><p class="sum">Source-attributed historical records are available in the archive where collected.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
   const x=dt(cur.date);
   $('#issue').textContent=`Edition ${briefs.length-i}${i===0?' · latest':''}`;
   $('#dd').textContent=isNaN(x)?String(cur.date):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -79,8 +84,11 @@ function render(){
   const show=items.map((y,j)=>[y,j]).filter(([y])=>(cat==='all'||y.cat===cat)&&(!t||[y.title,y.summary,y.action,y.source].join(' ').toLowerCase().includes(t)));
   $('#ncount').textContent=show.length+' of '+items.length+' stories';
   $('#feed').innerHTML=CATS.filter(([k])=>cat==='all'||cat===k).map(([k,l,,col])=>{const xs=show.filter(([y])=>y.cat===k);if(!xs.length)return '';return `<section class="sec" style="--c:${col}"><h2><i></i>${esc(l)}</h2><div class="items">${xs.map(([y,j])=>`<article class="it" id="it-${j}">${y.tag?`<span class="tag ${esc(y.sev||'')}">${esc(y.tag)}</span>`:''}<h3>${esc(y.title)}</h3><p>${esc(y.summary)}</p>${y.action?`<p class="act"><b>Do:</b> ${esc(y.action)}</p>`:''}<div class="src">${link(y.url,y.source)}</div></article>`).join('')}</div></section>`}).join('')||'<p class="empty">Nothing matches that filter.</p>';
-  $('#arch').innerHTML=months().map(([m,bs])=>{const zd=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='zero-day').map(v=>v.cve))).size,ex=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='exploited').map(v=>v.cve))).size,st=bs.reduce((n,b)=>n+(b.items||[]).length,0);return `<section class="mon"><div class="mh"><h3>${esc(m)}</h3><p>${bs.length} issue${bs.length>1?'s':''} · ${st} stories · ${zd} zero-day${zd===1?'':'s'} · ${ex} exploited flaws</p></div><ol>${bs.map(b=>{const d=dt(b.date);return `<li><a href="#${esc(b.date)}" aria-current="${b===cur}"><b>${esc(isNaN(d)?'':d.getDate())}</b><span><small>${esc(d.toLocaleDateString(undefined,{weekday:'long'}))} · ${(b.items||[]).length} stories</small>${esc(b.lead?.title||'')}</span></a></li>`}).join('')}</ol></section>`}).join('');
+  renderEditionLibrary();
   renderWorkspace();
+}
+function renderEditionLibrary(){
+  $('#arch').innerHTML=months().map(([m,bs])=>{const zd=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='zero-day').map(v=>v.cve))).size,ex=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='exploited').map(v=>v.cve))).size,st=bs.reduce((n,b)=>n+(b.items||[]).length,0);return `<section class="mon"><div class="mh"><h3>${esc(m)}</h3><p>${bs.length} issue${bs.length>1?'s':''} · ${st} stories · ${zd} zero-day${zd===1?'':'s'} · ${ex} exploited flaws</p></div><ol>${bs.map(b=>{const d=dt(b.date);return `<li><a href="#${esc(b.date)}" aria-current="${b===cur}"><b>${esc(isNaN(d)?'':d.getDate())}</b><span><small>${esc(d.toLocaleDateString(undefined,{weekday:'long'}))} · ${(b.items||[]).length} stories</small>${esc(b.lead?.title||'')}</span></a></li>`}).join('')}</ol></section>`}).join('');
 }
 function charts(i){
   const days=briefs.slice(i,i+7).reverse(),max=Math.max(1,...days.map(b=>(b.items||[]).length));
@@ -109,10 +117,10 @@ function jump(j){
   el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
   $('#tip').innerHTML='<b>'+esc(x.title)+'</b>';
 }
-function go(d){const i=briefs.indexOf(cur)+d;if(briefs[i])navigate(view,subview,briefs[i].date)}
-function go2(list){if(list[0])navigate(view,subview,list[0].date)}
-$('#py').addEventListener('change',e=>go2(briefs.filter(b=>b.date.slice(0,4)===e.target.value)));
-$('#pm').addEventListener('change',e=>go2(briefs.filter(b=>b.date.slice(0,7)===e.target.value)));
+function go(d){const i=calendarDays.indexOf(selectedDate)+d;if(calendarDays[i])navigate(view,subview,calendarDays[i])}
+function go2(list){if(list[0])navigate(view,subview,list[0])}
+$('#py').addEventListener('change',e=>go2(calendarDays.filter(d=>d.startsWith(e.target.value))));
+$('#pm').addEventListener('change',e=>go2(calendarDays.filter(d=>d.startsWith(e.target.value))));
 $('#pd').addEventListener('change',e=>{if(e.target.value)navigate(view,subview,e.target.value)});
 $('#prev').addEventListener('click',()=>go(1));
 $('#next').addEventListener('click',()=>go(-1));
@@ -133,8 +141,8 @@ let saved='light';try{saved=localStorage.getItem('cyber-portal-theme')||'light'}
 setTheme(saved==='light'?'light':'dark');themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 $('#share').disabled=true;
 $('#share').addEventListener('click',async()=>{
-  if(!cur)return;
-  const target=new URL(location.href);target.hash=cur.date+'/'+view+'/'+subview;
+  if(!selectedDate)return;
+  const target=new URL(location.href);target.hash=[dateScoped?selectedDate:'',view,subview].filter(Boolean).join('/');
   try{await navigator.clipboard.writeText(target.href);$('#share').textContent='Link copied';setTimeout(()=>{$('#share').textContent='Share edition'},1800)}
   catch{prompt('Copy this edition link:',target.href)}
 });
@@ -144,8 +152,8 @@ $('#radar').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if
 $('#radar').addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jump(+c.dataset.i)}});
 $('#post').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const P=posts()[+b.dataset.k];if(!P)return;try{await navigator.clipboard.writeText([P.hook,P.angle,P.tags].filter(Boolean).join('\n\n'));b.textContent='Copied'}catch{b.textContent='Copy blocked: select the text instead'}});
 addEventListener('hashchange',()=>{
-  const {d,v,s}=route(),previous=cur?.date;if(d)pick();
-  const focused=document.activeElement?.id||'';switchView(v,s,{dateChanged:previous!==cur?.date});
+  const {v,s}=route(),previous=selectedDate;pick();
+  const focused=document.activeElement?.id||'';switchView(v,s,{dateChanged:previous!==selectedDate});
   if(focused.startsWith('tab-'))document.getElementById('tab-'+view)?.focus({preventScroll:true});
   else if(focused.startsWith('sub-'))document.getElementById('sub-'+view+'-'+subview)?.focus({preventScroll:true});
 });
@@ -155,11 +163,11 @@ const TABS=[
   ['news','Cyber news',[['all','All news'],['exploited','Vulnerabilities'],['breach','Breaches'],['research','Threat research'],['policy','Policy & regulation'],['ai','AI & agents'],['daily','Daily source watch'],['history','Six-month news']]],
   ['threats','Threat themes',[['all','All themes'],['ransomware','Ransomware'],['phishing','Phishing & social engineering'],['malware','Malware & botnets'],['identity','Identity & credentials'],['supply','Supply chain'],['exploitation','Active exploitation'],['daily','Daily source watch'],['history','Six-month threats']]],
   ['vulnerabilities','Vulnerabilities',[['all','All vulnerabilities'],['zero-day','Zero-days'],['exploited','Known exploited'],['suspected','Suspected exploitation'],['poc','Public exploit'],['critical','CVSS 9+'],['not-exploited','Not known exploited'],['daily','Daily source watch'],['history','Six-month CVEs']]],
-  ['advisories','Advisories',[['all','All advisories'],['daily','Worldwide daily watch'],['daily-india','Daily India'],['daily-cisa','Daily CISA KEV'],['india','India / CERT-In'],['cisa','CISA KEV'],['bfsi','India BFSI'],['network','Network & cloud'],['ai','AI security'],['ransomware','Ransomware']]],
+  ['advisories','Advisories',[['all','All advisories'],['europe','CERT-EU'],['daily','Worldwide daily watch'],['daily-india','Daily India'],['daily-cisa','Daily CISA KEV'],['india','India / CERT-In'],['cisa','CISA KEV'],['bfsi','India BFSI'],['network','Network & cloud'],['ai','AI security'],['ransomware','Ransomware']]],
   ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance'],['daily','Daily source watch'],['history','Six-month AI']]],
   ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services'],['daily','Daily source watch'],['history','Six-month sectors']]],
   ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status'],['history','Six-month trends']]],
-  ['tools','Analyst tools',[['posts','LinkedIn ideas'],['sources','Source directory'],['daily','Global source coverage'],['export','Briefing export'],['history','Historical export']]],
+  ['tools','Analyst tools',[['detection','Detection engineering'],['posts','LinkedIn ideas'],['sources','Source directory'],['daily','Global source coverage'],['export','Briefing export'],['history','Historical export']]],
   ['archive','Archives',[['editions','Edition library'],['search','Search all editions'],['history','Six-month archive']]]
 ];
 const TAB_LOOKUP=Object.fromEntries(TABS.map(([id,title,subs])=>[id,{title,subs}]));
@@ -181,7 +189,7 @@ const SECTOR_TERMS={
  supply:/\bretail\b|\bretailer[s]?\b|\bthird[- ]party\b|\bvendor breach\b|\bservice provider\b|\bGuitar Center\b|\bHostelworld\b|\bAldi\b|\bKmart\b/i
 };
 let view='overview',subview='dashboard',catalogQuery='',archiveQuery='',archiveKind='all';
-const routeDate=()=>cur?.date||briefs[0]?.date||'';
+const routeDate=()=>selectedDate||briefs[0]?.date||'';
 const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 function route(){
   const raw=location.hash.slice(1),p=raw.split('/');
@@ -192,7 +200,7 @@ function route(){
   if(!TAB_LOOKUP[v].subs.some(([k])=>k===s))s=TAB_LOOKUP[v].subs[0][0];
   return {d,v,s};
 }
-function navigate(v,s,d=routeDate()){
+function navigate(v,s,d=dateScoped?selectedDate:''){
   if(!TAB_LOOKUP[v])return;
   if(!TAB_LOOKUP[v].subs.some(([k])=>k===s))s=TAB_LOOKUP[v].subs[0][0];
   const h=[d,v,s].filter(Boolean).join('/');
@@ -226,7 +234,7 @@ function matchesCatalog(x,v,s){
   return false;
 }
 function countSub(v,s){
-  if(v==='advisories'||s==='history'||s.startsWith('daily'))return null;
+  if(v==='advisories'||s==='history'||s.startsWith('daily')||s==='detection'||(v==='overview'&&['executive','patch'].includes(s)))return null;
   if(v==='vulnerabilities')return vulns().filter(x=>vMatch(x,s)).length;
   if(['news','threats','ai','industry'].includes(v))return storyRecords().filter(x=>matchesCatalog(x,v,s)).length;
   return null;
@@ -240,32 +248,31 @@ function renderNav(){
 const visible=(s,on)=>{const x=$(s);if(x)x.hidden=!on};
 function renderWorkspace(){
   renderNav();
-  const watch=subview.startsWith('daily'), historic=!watch&&(view==='advisories'||subview==='history'), independent=watch||historic;
-  visible('#source-watch-panel',watch);visible('#history-panel',historic);
+  const studio=view==='tools'&&subview==='detection',watch=subview.startsWith('daily');
+  const archiveOnly=!cur&&dateScoped&&!['tools','archive'].includes(view);
+  const historicalOverview=view==='overview'&&['executive','patch','history'].includes(subview);
+  const historic=!watch&&!studio&&(view==='advisories'||subview==='history'||historicalOverview||archiveOnly);
+  const independent=watch||historic||studio;
+  visible('#detection-panel',studio);visible('#source-watch-panel',watch);visible('#history-panel',historic);
   const overviewNumbers=!independent&&view==='overview'&&subview==='dashboard'&&!!cur;
   visible('#history-launch',overviewNumbers);
   if(overviewNumbers)window.sourceWatch?.numbers();
-  visible('#dm',!independent);
-  for(const id of ['#py','#pm','#pd'])$(id).disabled=independent;
-  if(watch){
+  visible('#dm',!independent&&!!cur);
+  if(independent){
     $('#workspace').setAttribute('aria-labelledby','tab-'+view);
-    $('#workspace-title').textContent='Daily source watch';
-    $('#dd').textContent='Worldwide public cybersecurity sources';
-    $('#prev').disabled=true;$('#next').disabled=true;
     for(const id of ['.hero','#analytics','#insights','#vulns','#news','.feed','#catalog','#posts','#resource-panel','#brief-export','#archive','#archive-search'])visible(id,false);
-    window.sourceWatch?.show(view,subview);return;
-  }
-  if(historic){
-    $('#workspace').setAttribute('aria-labelledby','tab-'+view);$('#workspace-title').textContent=view==='advisories'?'Security advisories':TAB_LOOKUP[view].title;$('#dd').textContent='24 June – 24 December 2026 · historical snapshot';
-    $('#prev').disabled=true;$('#next').disabled=true;
-    for(const id of ['.hero','#analytics','#insights','#vulns','#news','.feed','#catalog','#posts','#resource-panel','#brief-export','#archive','#archive-search'])visible(id,false);
-    if(window.intelHistory)window.intelHistory.show(view,subview);return;
+    if(studio){$('#workspace-title').textContent='Detection engineering';$('#dd').textContent='Open-weight LLMs · SIEM-native workflows';window.detectionStudio?.show();return;}
+    if(watch){$('#workspace-title').textContent='Daily source watch';$('#dd').textContent=dateScoped?fmt(selectedDate):'Worldwide public cybersecurity sources';window.sourceWatch?.show(view,subview,dateScoped?selectedDate:'');return;}
+    $('#workspace-title').textContent=view==='advisories'?'Security advisories':view==='overview'?({dashboard:'Historical daily briefing',executive:'Executive analysis',patch:'Patch priorities',history:'Six-month pulse'}[subview]||'Intelligence'):TAB_LOOKUP[view].title;
+    $('#dd').textContent=dateScoped?fmt(selectedDate):'Rolling six-month intelligence';
+    if(window.intelHistory)window.intelHistory.show(view,subview,{date:selectedDate,scope:dateScoped?'day':'all',noEdition:archiveOnly});return;
   }
   const overview=view==='overview',full=overview&&subview==='dashboard',executive=overview&&subview==='executive',patch=overview&&subview==='patch';
   const isAnalytics=view==='analytics',isVuln=view==='vulnerabilities',isCatalog=['news','threats','ai','industry'].includes(view);
   const archive=view==='archive',tools=view==='tools';
   $('#workspace').setAttribute('aria-labelledby','tab-'+view);
   $('#workspace-title').textContent=overview?'Daily threat briefing':TAB_LOOKUP[view].title;
+  if(!cur&&selectedDate)$('#dd').textContent=fmt(selectedDate)+' · no curated edition';
   visible('.hero',overview);
   $('.hero').classList.toggle('patch-view',patch);
   visible('#lead',!patch);visible('#latest',full);visible('.vsc',true);visible('#stats',true);
@@ -282,7 +289,7 @@ function renderWorkspace(){
   visible('#brief-export',tools&&subview==='export');
   visible('#archive',archive&&subview==='editions');
   visible('#archive-search',archive&&subview==='search');
-  if(!cur)return;
+  if(!cur){if(archive&&subview==='search')renderArchiveSearch();if(archive&&subview==='editions')renderEditionLibrary();if(tools&&subview==='sources')renderSources();if(tools&&subview==='export'){$('#export-preview').textContent='No curated edition exists for this date. Open the historical export for available source records.';$('#export-summary').textContent='Historical date — select a curated edition to export.';}return;}
   if(isVuln){vf=subview;vrender()}
   if(patch){vf='all';vrender()}
   if(isCatalog)renderCatalog();
@@ -297,7 +304,8 @@ function switchView(v,s,opts={}){
   view=v;subview=TAB_LOOKUP[v].subs.some(([k])=>k===s)?s:TAB_LOOKUP[v].subs[0][0];
   if(changed){catalogQuery='';$('#catalog-q').value='';vq='';$('#vq').value='';archiveQuery='';$('#archive-q').value='';archiveKind='all';$('#archive-topic').value='all';}
   vf='all';cat='all';q='';$('#q').value='';
-  if(cur)render();else renderWorkspace();
+  render();
+  const workspace=$('#workspace');workspace.classList.remove('view-enter');requestAnimationFrame(()=>workspace.classList.add('view-enter'));
   if(opts.scroll!==false)scrollTo({top:0,behavior:'instant'});
 }
 function storyCard(x,{includeDate=false}={}){
@@ -388,7 +396,8 @@ renderNav();chips();radar([]);
     if(!r.ok)throw new Error(r.status);
     const data=await r.json();clearTimeout(timer);
     briefs=(Array.isArray(data)?data:[]).filter(b=>b&&b.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-    pick();const initial=route();view=initial.v;subview=initial.s;render();
+    try{archiveCalendar=await window.intelHistory?.calendar()||archiveCalendar}catch{}
+    buildCalendar();pick();const initial=route();view=initial.v;subview=initial.s;render();
   }catch(e){clearTimeout(timer);$('#issue').textContent='Could not load the edition, try reloading';$('#lead').innerHTML='<h2>Unable to load the briefing</h2><p class="sum">Check your connection and refresh the page.</p><button class="btn" id="reload">Reload</button>';$('#reload').onclick=()=>location.reload()}
 })();
 }
