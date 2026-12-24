@@ -1,4 +1,4 @@
-/* Local prompt-building only; no network transmission, rule deployment or unverified query generation. */
+/* Local prompt building and curated detection library; no network transmission or deployment. */
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id), E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -26,6 +26,7 @@ const targets=[
 ];
 let result="";
 function show(){
+ window.detectionQueryLibrary?.show();
  if($("studio-models").children.length)return;
  $("studio-models").innerHTML=models.map(([name,license,fit,description,command,url,run])=>'<article class="card studio-model"><div class="studio-model-top"><span class="studio-license">'+E(license)+'</span></div><h3>'+E(name)+'</h3><p class="studio-fit">'+E(fit)+'</p><p>'+E(description)+'</p><code>'+E(command)+'</code><div class="history-item-footer"><a href="'+E(url)+'" target="_blank" rel="noopener noreferrer">Model card ↗</a>'+(run?'<a href="'+E(run)+'" target="_blank" rel="noopener noreferrer">Local runtime ↗</a>':"")+'</div></article>').join("");
  $("studio-target").innerHTML=targets.map(([l],i)=>'<option value="'+i+'">'+E(l)+'</option>').join("");
@@ -34,6 +35,7 @@ function show(){
 function build(){
  const goal=$("studio-objective").value.trim();if(!goal){$("studio-feedback").textContent="Enter a detection objective first.";$("studio-objective").focus();return}
  const t=targets[Number($("studio-target").value)]||targets[0],logs=$("studio-log").value,fields=$("studio-fields").value.trim()||"No exact field mapping supplied. Ask for required schema; use explicit placeholders rather than inventing fields.";
+ const seed=window.detectionQueryLibrary?.contextFor(goal,$("studio-target").value,logs);
  result=[
  "Act as a defensive SOC detection engineer. Draft a detection use case for an authorized environment; do not provide exploit implementation or offensive automation.",
  "Detection objective: "+goal,
@@ -41,6 +43,7 @@ function build(){
  "Target platform: "+t[0],
  "Expected output: "+t[1],
  "Available sanitized fields: "+fields,
+ ...(seed?["","Curated starting query or rule specification (verify before using):",seed.code,"Mapping notes: "+seed.notes,"Detection logic: "+seed.logic]:[]),
  "",
  "Deliver:",
  "1. Detection name, summary, risk, severity recommendation and assumptions.",
