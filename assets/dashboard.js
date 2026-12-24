@@ -24,7 +24,7 @@ function pickers(){
   const published=new Set(briefs.map(b=>b.date));
   $('#py').innerHTML=ys.map(v=>o(v,v,v===y)).join('');
   $('#pm').innerHTML=ms.map(v=>o(v,dt(v+'-01').toLocaleDateString(undefined,{month:'long'}),v===ym)).join('');
-  $('#pd').innerHTML=ds.map(d=>{const c=archiveCalendar.counts[d]||0;return o(d,dt(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})+(published.has(d)?' · edition':c?' · '+c+' records':' · no records'),d===selectedDate)}).join('');
+  $('#pd').innerHTML=ds.map(d=>{const c=archiveCalendar.counts[d]||0;return o(d,dt(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})+(published.has(d)?'':c?' · '+c+' records':' · no records'),d===selectedDate)}).join('');
   const i=calendarDays.indexOf(selectedDate);$('#prev').disabled=i<0||i>=calendarDays.length-1;$('#next').disabled=i<=0;
   for(const id of ['#py','#pm','#pd'])$(id).disabled=false;
 }
@@ -57,9 +57,9 @@ function render(){
   chips();
   const i=briefs.indexOf(cur);
   pickers();
-  if(!cur){$('#issue').textContent=selectedDate?'Historical date':'No editions yet';$('#dd').textContent=selectedDate?fmt(selectedDate):'No editions';$('#share').disabled=!selectedDate;$('#lead').innerHTML='<h2>No curated edition for this date</h2><p class="sum">Source-attributed historical records are available in the archive where collected.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
+  if(!cur){$('#issue').textContent='Daily threat intelligence';$('#dd').textContent=selectedDate?fmt(selectedDate):'No editions';$('#share').disabled=!selectedDate;$('#lead').innerHTML='<h2>No curated edition for this date</h2><p class="sum">Source-attributed historical records are available in the archive where collected.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
   const x=dt(cur.date);
-  $('#issue').textContent=`Edition ${briefs.length-i}${i===0?' · latest':''}`;
+  $('#issue').textContent='Daily threat intelligence';
   $('#dd').textContent=isNaN(x)?String(cur.date):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const items=cur.items||[],crit=items.filter(y=>y.sev==='critical').length;
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
@@ -143,7 +143,7 @@ $('#share').disabled=true;
 $('#share').addEventListener('click',async()=>{
   if(!selectedDate)return;
   const target=new URL(location.href);target.hash=[dateScoped?selectedDate:'',view,subview].filter(Boolean).join('/');
-  try{await navigator.clipboard.writeText(target.href);$('#share').textContent='Link copied';setTimeout(()=>{$('#share').textContent='Share edition'},1800)}
+  try{await navigator.clipboard.writeText(target.href);$('#share').textContent='Link copied';setTimeout(()=>{$('#share').textContent='Share'},1800)}
   catch{prompt('Copy this edition link:',target.href)}
 });
 $('#trend').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)navigate(view,subview,b.dataset.d)});
