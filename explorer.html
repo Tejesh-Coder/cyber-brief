@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data explorer · Cyber AI Threat Daily News</title>
+<meta name="description" content="Daily cybersecurity threat intelligence with exploited vulnerabilities, zero-day tracking, breach reports, AI security and actionable guidance.">
+<meta property="og:title" content="Cyber AI Threat Daily News | Daily Threat Intelligence">
+<meta property="og:description" content="Daily cybersecurity intelligence for defenders, with CVE tracking, threat trends and actionable guidance.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cyberaithreatdailynews.news/icon-512.png">
+<meta name="theme-color" content="#090f1b">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/explorer.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A daily cybersecurity threat dashboard: the day's headline finding, key figures with change from the previous edition, a seven-day trend chart by topic, vulnerability status breakdown, a severity map, a zero-day ledger, LinkedIn post ideas, news cards and back issues by year, month and date. Also called a threat intel dashboard or SOC morning brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/intelligence-history.css?v=1">
+<link rel="stylesheet" href="assets/source-watch.css?v=2">
+<link rel="stylesheet" href="assets/dashboard-motion.css?v=1">
+<script>function redirectLegacyDetection(){if(/^#(?:\d{4}-\d{2}-\d{2}\/)?tools\/detection\/?$/.test(location.hash)){location.replace("detection-engineering.html");}}redirectLegacyDetection();addEventListener("hashchange",redirectLegacyDetection);</script>
+</head>
+<body class="portal">
+<a class="skip" href="#overview">Skip to the briefing</a>
+
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Cyber AI Threat Daily News homepage"><img src="icon-64.png" width="44" height="44" alt=""><div><b>Cyber AI Threat Daily News</b><span id="issue">Daily threat intelligence</span></div></a>
+  <div class="header-actions">
+    <div class="nav"><button id="prev" aria-label="Older edition">‹</button><select id="py" aria-label="Year"><option>Year</option></select><select id="pm" aria-label="Month"><option>Month</option></select><select id="pd" aria-label="Date"><option>Date</option></select><button id="next" aria-label="Newer edition">›</button></div>
+    <button class="control" id="theme" aria-label="Switch to light theme"><span class="theme-glyph" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
+    <button class="control" id="share" aria-label="Copy link to current edition">Share edition</button>
+    <a class="control detection-page-link" href="detection-engineering.html">Detection Studio ↗</a>
+  </div>
+</div></header>
+<div class="portal-shell">
+<aside class="portal-sidebar">
+  <nav class="section-nav workspace-nav" aria-label="Intelligence workspaces">
+    <div class="workspace-nav-inner"><div class="nav-caption">Intelligence</div><div class="primary-tabbar" id="primary-tabs" role="tablist" aria-label="Main intelligence sections"></div></div>
+    <div class="sidebar-links"><a href="about.html">About the publication</a><a href="contact.html">Contact</a></div>
+  </nav>
+</aside>
+<div class="portal-content">
+<div class="brief-head" id="overview"><div class="wrap"><div class="sub"><div><h1 id="workspace-title">Daily threat briefing</h1><span id="dd">Loading the latest edition…</span></div><span class="lvl" id="dm" title="Editorial severity for this edition, based on its number of critical stories">Edition threat level</span></div></div></div>
+<div class="subnav"><div class="wrap"><div id="sub-tabs" class="secondary-tabbar" role="tablist" aria-label="Section views"></div></div></div>
+<main id="workspace" aria-labelledby="tab-overview">
+<section id="history-launch" class="history-launch source-numbers" hidden><div class="wrap">
+ <div class="number-heading"><span id="archive-number-label">Archive records for this day</span> <span id="archive-number-period">24 Jun – 24 Dec 2026</span></div>
+ <div id="archive-number-grid" class="number-grid" aria-live="polite"></div>
+ <div class="number-heading"><span id="daily-number-label">Daily source watch for this day</span> <span id="number-scan-date">Loading latest scan…</span></div>
+ <div id="daily-number-grid" class="number-grid" aria-live="polite"></div>
+</div></section>
+<section id="source-watch-panel" class="workspace-panel" hidden><div class="wrap">
+ <div class="history-heading"><div><h2 id="watch-title">Daily source watch</h2><p id="watch-status" role="status">Loading…</p></div><button id="watch-export" class="btn primary" type="button" disabled>Export CSV</button></div>
+ <div class="history-metrics" id="watch-metrics"></div>
+ <div class="watch-controls">
+  <label class="search-control"><span>Search intelligence</span><input type="search" id="watch-q" placeholder="CVE, organization, headline…"></label>
+  <label class="search-control"><span>Published date</span><select id="watch-date"></select></label>
+  <label class="search-control"><span>Authority / region</span><select id="watch-region"></select></label>
+  <label class="search-control"><span>Source</span><select id="watch-source"></select></label>
+  <label class="search-control"><span>Type</span><select id="watch-kind"><option value="">All types</option><option value="advisory">Official advisory</option><option value="kev">CISA KEV</option><option value="vendor">Vendor research / advisory</option><option value="news">Reported news</option></select></label>
+  <button id="watch-reset" class="btn" type="button">Reset filters</button>
+ </div>
+ <p id="watch-count" class="result-count" aria-live="polite"></p>
+ <div id="watch-grid" class="history-grid"></div>
+ <details class="card watch-directory"><summary>Source coverage and monitoring directory <span id="watch-directory-count"></span></summary><p id="watch-directory-note" class="note"></p><div id="watch-source-grid" class="watch-source-grid"></div></details>
+ <p class="note">Counts represent distinct published records or KEV CVEs, not unique incidents. A source with no verified update is not necessarily quiet. The watch is curated from public sources and covers only accessible material; it does not claim every national CERT or all advisories worldwide. Older records may also appear in the six-month snapshot; do not add the two totals.</p>
+</div></section>
+<section id="history-panel" class="workspace-panel" hidden><div class="wrap">
+ <div class="history-heading"><div><h2 id="history-title">Six-month intelligence</h2><p id="history-period"></p></div><button type="button" class="btn primary" id="history-export" disabled>Export filtered CSV</button></div>
+ <div id="history-status" role="status"></div><div id="history-metrics" class="history-metrics"></div>
+ <div class="history-source-links"><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02" target="_blank" rel="noopener">CERT-In advisories ↗</a><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02" target="_blank" rel="noopener">CERT-In vulnerability notes ↗</a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV catalog ↗</a><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA advisories ↗</a><a href="https://cert.europa.eu/publications/security-advisories/2026" target="_blank" rel="noopener">CERT-EU advisories ↗</a></div>
+ <div id="history-overview-extra" hidden></div>
+ <div class="history-filters">
+  <label class="search-control"><span>Calendar scope</span><select id="history-scope"><option value="all">Six-month window</option><option value="month">Selected month</option><option value="day">Selected day</option></select></label>
+  <label class="search-control history-search"><span>Search CVE, advisory ID, product or story</span><input id="history-q" type="search" placeholder="Search intelligence…"></label>
+  <label class="search-control"><span>Month</span><select id="history-month"><option value="">All months</option></select></label>
+  <label class="search-control"><span>Source type</span><select id="history-kind"><option value="">All source types</option><option value="kev">CISA KEV</option><option value="advisory">Official advisory</option><option value="vulnerability-note">CERT-In vulnerability note</option><option value="news">News / threat research</option><option value="vendor">Vendor advisory / research</option></select></label>
+  <label class="search-control"><span>Geography / publisher</span><select id="history-region"><option value="">Any</option><option value="india">India / CERT-In</option><option value="global">Outside India</option><option value="eu">European Union / CERT-EU</option><option value="us">United States / CISA</option></select></label>
+  <label class="search-control"><span>Theme</span><select id="history-topic"><option value="">All themes</option></select></label>
+  <label class="search-control"><span>Sector</span><select id="history-sector"><option value="">All sectors / unassigned</option></select></label>
+  <label class="search-control"><span>Severity</span><select id="history-severity"><option value="">Any severity</option><option value="critical">Critical (source-rated)</option><option value="high">High (source-rated)</option><option value="medium">Medium (source-rated)</option><option value="unrated">Not rated / not stated</option></select></label>
+  <button class="btn" type="button" id="history-reset">Reset filters</button>
+ </div>
+ <div id="history-chart" class="card history-chart" hidden></div>
+ <div class="history-results-head"><p id="history-count" class="result-count" aria-live="polite"></p><label class="history-sort-label">Sort <select id="history-sort"><option value="priority">Exploit / severity first</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="due">CISA due date</option></select></label></div>
+ <div id="history-grid" class="history-grid"></div>
+ <div id="history-pagination" class="history-pagination" hidden><button class="btn" id="history-prev" type="button">Previous</button><span id="history-page"></span><button class="btn" id="history-next" type="button">Next</button></div>
+ <p class="note history-method">Counts distinguish CVE records, advisory documents and reported news; related documents can reference the same CVE or campaign. CISA KEV means confirmed exploitation, not a CVSS severity rating. CISA deadlines apply to the relevant US federal entities; use your own risk-based SLA. CERT-In notes are advisories, not confirmation of exploitation or an India-specific incident. The archive combines a dated verified backfill with subsequent daily source-watch publications. Coverage is partial; days without a verified record do not establish that no threats existed.</p>
+</div></section><section class="hero"><div class="wrap">
+  <article class="card" id="lead"><span class="kicker">Headline finding</span><h2>Loading the latest edition</h2><p class="sum">The dashboard fills in as soon as the data loads.</p></article>
+  <div class="kpis" id="stats"></div>
+  <div class="brief-rail"><section class="card latest-panel" id="latest" aria-label="Top stories"></section><div class="card vsc"><h2>Vulnerability status<small>Flaws in the ledger this edition</small></h2><div class="hb" id="vstat"></div><div class="patch-list" id="top"></div></div></div>
+</div></section>
+
+
+<section class="charts" id="analytics"><div class="wrap">
+  <div class="card trend"><h2>Seven-edition threat trend<small>Story volume by topic · select a bar to view that edition</small></h2><div id="trend"></div></div>
+  <div class="card target"><h2>Threat severity radar<small>Nearer the centre indicates higher severity</small></h2><svg id="radar" viewBox="0 0 400 400" role="img" aria-label="Severity map of this edition's stories by topic"></svg><div class="lg"><span style="--c:var(--hot)">Critical</span><span style="--c:var(--warm)">High</span><span style="--c:var(--acc)">Other</span></div><div class="cap" id="tip">Tap a dot to read the story.</div></div>
+</div></section>
+
+
+<section class="sec2" id="vulns"><div class="wrap"><div class="card">
+  <div class="head"><div><h2>Vulnerability &amp; zero-day ledger</h2><p>Prioritised by exploitation status. Select a CVE for its source.</p></div><button class="btn primary" id="export" disabled>Export CSV</button></div>
+  <div class="ledger-controls"><div class="pills" id="vf" role="toolbar" aria-label="Filter the ledger"></div><div class="ledger-actions"><input type="search" id="vq" aria-label="Search vulnerabilities" placeholder="Search CVE, product or fix"></div></div>
+  <p class="result-count" style="margin-bottom:8px" id="vcount" aria-live="polite"></p><div class="table-wrap">
+  <table class="stack"><thead><tr><th>Status</th><th>CVE</th><th>Product and flaw</th><th>CVSS</th><th>Fix</th><th>Seen</th></tr></thead><tbody id="vtable"></tbody></table></div>
+  <p class="note">Ledger counts refer to entries in this edition, not a global vulnerability total. Status from vendor advisories, CISA's KEV catalog and research reports. "Suspected" means exploitation is reported but not confirmed.</p>
+</div></div></section>
+
+
+
+
+
+<section class="tools" id="news"><div class="wrap"><div class="head"><div><h2>News intelligence</h2><p>Curated stories and recommended actions for the selected edition.</p></div><div id="ncount" class="result-count" aria-live="polite"></div></div><div class="feed-controls">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter stories by topic"></div>
+  <input id="q" type="search" placeholder="Search this edition" aria-label="Search this edition">
+</div></div></section>
+<section class="feed"><div class="wrap" id="feed"></div></section>
+<section class="sec2" id="posts"><div class="wrap">
+  <div class="head"><div><h2>LinkedIn post ideas</h2><p>Angles from this edition. Copy one, then add your own take.</p></div></div>
+  <div class="posts" id="post"></div>
+</div></section>
+
+
+<section class="arch" id="archive"><div class="wrap"><div class="head"><div><h2>Back issues</h2><p>Every edition by year, month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
+<section id="catalog" class="workspace-panel" hidden><div class="wrap">
+  <div class="head"><div><h2 id="catalog-title">Stories</h2><p id="catalog-desc"></p></div><label class="search-control"><span>Search stories</span><input type="search" id="catalog-q" placeholder="Search title, topic or source"></label></div>
+  <p class="result-count workspace-count" id="catalog-count" aria-live="polite"></p><div id="catalog-grid" class="catalog-grid"></div>
+</div></section>
+<section id="insights" class="workspace-panel" hidden><div class="wrap insight-grid"><div id="topic-insight" class="card"></div><div id="status-insight" class="card"></div></div></section>
+<section id="resource-panel" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Source directory</h2><p>Original references organised by publication in the selected edition.</p></div><div class="result-count" id="resource-count"></div></div><div class="catalog-grid" id="resource-grid"></div></div></section>
+<section id="brief-export" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Export the daily briefing</h2><p id="export-summary"></p></div><div class="export-actions"><button id="copy-brief" class="btn">Copy briefing</button><button id="download-brief" class="btn primary">Download Markdown</button><button id="export-ledger-link" class="btn">Vulnerability CSV</button></div></div><div class="card preview-card"><h3>Briefing preview</h3><pre id="export-preview"></pre></div></div></section>
+<section id="archive-search" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Search all editions</h2><p>Find stories across your published briefing history.</p></div><div class="archive-controls"><label class="search-control"><span>Search archive</span><input id="archive-q" type="search" placeholder="Keyword, product, source or date"></label><label class="search-control"><span>Topic</span><select id="archive-topic"><option value="all">All topics</option><option value="lead">Lead stories</option><option value="exploited">Exploited and patch now</option><option value="breach">Breaches</option><option value="ai">AI and agents</option><option value="research">Research and threat intel</option><option value="policy">Policy and regulation</option></select></label></div></div><div class="result-count workspace-count" id="archive-count" aria-live="polite"></div><div class="catalog-grid" id="archive-results"></div></div></section>
+</main>
+<footer><div class="wrap"><b>Cyber AI Threat Daily News</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a> <a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></p></div></footer>
+</div>
+</div>
+
+<script src="assets/intelligence-history.js?v=3" defer></script>
+<script src="assets/source-watch.js?v=2" defer></script>
+<script src="assets/dashboard.js?v=8" defer></script>
+</body>
+</html>
