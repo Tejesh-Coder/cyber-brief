@@ -89,3 +89,25 @@
 /* sticky header on desktop only; sidebar sits under it */
 @media(min-width:1101px){.portal .portal-sidebar .workspace-nav{top:var(--hh,77px)!important}}
 @media(max-width:1100px){.portal .top{position:relative}}
+
+/* ---------- floating number tiles (glass, soft shadow, gentle bob) ---------- */
+.portal .number-grid>a,.portal .kpis .fig,.portal .history-metrics>div,.portal #watch-metrics>div{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--card) 78%,transparent),color-mix(in srgb,var(--card) 58%,transparent))!important;
+ backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);
+ border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line))!important;
+ box-shadow:0 18px 38px -20px color-mix(in srgb,#1d4ed8 45%,rgba(0,0,0,.45)),0 2px 6px -2px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ animation:tile-float 6s ease-in-out infinite;will-change:transform}
+:root[data-theme=light] .portal .number-grid>a,:root[data-theme=light] .portal .kpis .fig,:root[data-theme=light] .portal .history-metrics>div,:root[data-theme=light] .portal #watch-metrics>div,
+html:not([data-theme]) .portal .number-grid>a{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(240,248,255,.7))!important}
+.portal .number-grid>a:nth-child(2),.portal .kpis .fig:nth-child(2),.portal .history-metrics>div:nth-child(2),.portal #watch-metrics>div:nth-child(2){animation-delay:-1.5s}
+.portal .number-grid>a:nth-child(3),.portal .kpis .fig:nth-child(3),.portal .history-metrics>div:nth-child(3),.portal #watch-metrics>div:nth-child(3){animation-delay:-3s}
+.portal .number-grid>a:nth-child(4),.portal .kpis .fig:nth-child(4),.portal .history-metrics>div:nth-child(4),.portal #watch-metrics>div:nth-child(4){animation-delay:-4.5s}
+@keyframes tile-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* tiny accent glow in the corner of each tile */
+.portal .number-grid>a::after,.portal .kpis .fig::after{content:"";position:absolute;left:18px;right:18px;top:0;width:auto;height:2px;border:0;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#38e1c6,#4f8cff);opacity:.75;pointer-events:none;display:block;transform:none}
+.portal .kpis{gap:14px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;padding:4px 0}.portal .kpis .fig{border-radius:16px!important}
+/* hover: lift more, pause the bob */
+@media(hover:hover){.portal .number-grid>a:hover,.portal .kpis .fig:hover{animation-play-state:paused;transform:translateY(-9px) scale(1.015)!important}}
+/* reveal and float can't share transform: let reveal finish first */
+.portal .number-grid>a.reveal:not(.in),.portal .kpis .fig.reveal:not(.in){animation:none}
+@media(prefers-reduced-motion:reduce){.portal .number-grid>a,.portal .kpis .fig,.portal .history-metrics>div,.portal #watch-metrics>div{animation:none!important}}
