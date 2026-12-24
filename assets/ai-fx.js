@@ -3,13 +3,6 @@
 (()=>{"use strict";
 const doc=document,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- AI badge in the header ---------- */
-const brand=doc.querySelector(".portal .brand div");
-if(brand&&!doc.querySelector(".ai-chip")){
- const chip=doc.createElement("span");chip.className="ai-chip";chip.innerHTML='<i aria-hidden="true"></i>AI-curated · human-reviewed';
- brand.appendChild(chip);
-}
-
 if(reduce)return;
 
 /* ---------- neural network canvas ---------- */
