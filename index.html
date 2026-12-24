@@ -4,202 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily cyber brief</title>
-<meta name="claude:search" content="A daily cybersecurity briefing designed like a bold Swiss-style news poster: huge type, black rules and signal red. Each issue has a lead story, a target diagram of the day's threats by topic and severity, a vulnerabilities and zero-days tracker, LinkedIn post ideas with copy buttons, news by topic and a date dropdown and an archive of past issues. Also called a threat intel digest or morning security brief.">
+<meta name="claude:search" content="A daily cybersecurity briefing laid out like a broadsheet newspaper front page: blackletter masthead, serif headlines, ruled columns and a dateline with a date picker. Each issue has a lead story, a threat target chart, a zero-day ledger, LinkedIn column ideas, news sections and back issues by month. Also called a threat intel digest or morning security paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Playfair+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Libre+Franklin:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--soft:light-dark(#efefef,#1c1c1c);--red:light-dark(#e3001b,#ff3b4e);--blue:light-dark(#0047ff,#6b93ff);--on:#ffffff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#121212,#ececec);--mute:light-dark(#5a5a5a,#a6a6a6);--hair:light-dark(#c9c9c9,#3a3a3a);--soft:light-dark(#f1f1f1,#1d1d1d);--red:light-dark(#b0001e,#ff6070);--blue:light-dark(#1a3d7c,#8eaaf0);--on:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;font-stretch:78%;line-height:1.02;margin:0;letter-spacing:-.01em}
-a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+a{color:inherit;text-underline-offset:3px}
+.sans{font-family:"Libre Franklin",Arial,sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,circle:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.rule{border-top:6px solid var(--ink)}
+button,select,input{font-family:"Libre Franklin",Arial,sans-serif}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,circle:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dbl{border-top:3px double var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.band{background:var(--red);color:var(--on)}
-.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
-.band b{font-weight:800;font-stretch:78%;font-size:22px}
-.band span{font-size:14px;opacity:.92}
-.nav{display:flex;gap:8px}
-.nav button{min-height:44px;min-width:44px;border:2px solid var(--on);background:transparent;color:var(--on);padding:0 14px;font-weight:700}
-.nav button:disabled{opacity:.4;cursor:default}
-.sel{position:relative;display:flex}
-.sel::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--on);font-weight:700}
-#pick{appearance:none;-webkit-appearance:none;min-height:44px;font:inherit;font-size:16px;font-weight:700;color:var(--on);background:transparent;border:2px solid var(--on);border-radius:0;padding:0 34px 0 12px;max-width:min(62vw,300px);cursor:pointer}
-#pick option{color:#111;background:#fff}
+.mast{padding-top:14px}
+.ears{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:"Libre Franklin",sans-serif;font-size:12px;color:var(--mute)}
+.mast h1{font-family:"UnifrakturCook","Old English Text MT",Georgia,serif;font-weight:700;font-size:clamp(40px,9vw,92px);text-align:center;line-height:1.05;margin:6px 0 4px}
+.byl{text-align:center;font-family:"Libre Franklin",sans-serif;font-size:13px;color:var(--mute);margin-bottom:10px}
+.dateline{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;font-family:"Libre Franklin",sans-serif;font-size:13px;font-weight:700}
+.dateline .lv{color:var(--red)}
+.nav{display:flex;gap:6px;align-items:center}
+.nav button{min-height:44px;min-width:44px;border:1px solid var(--ink);background:var(--bg);font-weight:700}
+.nav button:disabled{opacity:.35;cursor:default}
+#pick{min-height:44px;font-size:16px;font-weight:700;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;padding:0 10px;max-width:min(60vw,260px)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-<div class="band"><div class="wrap">
-  <div><b>Daily cyber brief</b> <span id="issue">· loading</span></div>
-  <div class="nav"><button id="prev" aria-label="Older issue">←</button><label class="sel"><span class="vh">Choose a date</span><select id="pick" aria-label="Choose an issue by date"><option>Loading dates…</option></select></label><button id="next" aria-label="Newer issue">→</button></div>
-</div></div>
+<header class="mast"><div class="wrap">
+  <div class="ears"><span>Security intelligence, every morning</span><span id="issue">Loading</span></div>
+  <h1>The Daily Cyber Brief</h1>
+  <div class="byl">Curated by Venkata Tejesh Reddy Boreddy</div>
+  <div class="dateline">
+    <span id="dd">Loading today's edition…</span>
+    <span class="lv" id="dm"></span>
+    <div class="nav"><button id="prev" aria-label="Older edition">‹</button><label><span class="vh">Choose an edition</span><select id="pick" aria-label="Choose an edition by date"><option>Loading dates…</option></select></label><button id="next" aria-label="Newer edition">›</button></div>
+  </div>
+</div></header>
 
 <style>
-.hero{padding:26px 0 34px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:26px}}
-.date{display:flex;align-items:flex-end;gap:14px;border-bottom:6px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
-.date .d{font-weight:900;font-stretch:62%;font-size:clamp(96px,15vw,168px);line-height:.8;color:var(--red)}
-.date .m{font-weight:700;font-stretch:78%;font-size:clamp(20px,2.4vw,28px);line-height:1.1;padding-bottom:6px}
-.date .m small{display:block;font-weight:500;font-stretch:100%;font-size:15px;color:var(--mute)}
-.kicker{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:14px}
-.hero h1{font-size:clamp(40px,6.2vw,74px);font-weight:900;font-stretch:70%;margin-bottom:18px}
-.hero .sum{font-size:19px;line-height:1.5;max-width:60ch;margin:0 0 22px}
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;border-top:2px solid var(--ink);padding-top:14px}
-@media(max-width:560px){.why{grid-template-columns:minmax(0,1fr)}}
-.why b{display:block;font-weight:800;font-stretch:78%;font-size:20px;margin-bottom:4px}
+.front{padding:22px 0 10px}
+.front .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0}
+.front article{padding-right:24px;border-right:1px solid var(--hair)}
+.front aside{padding-left:24px}
+@media(max-width:860px){.front .wrap{grid-template-columns:minmax(0,1fr)}.front article{padding-right:0;border-right:0;border-bottom:1px solid var(--hair);padding-bottom:20px}.front aside{padding-left:0;padding-top:20px}}
+.kicker{font-family:"Libre Franklin",sans-serif;font-size:13px;font-weight:700;color:var(--red);display:block;margin-bottom:8px}
+#lead h1{font-size:clamp(36px,5.4vw,64px);font-weight:900;margin-bottom:14px}
+#lead .sum{font-size:21px;line-height:1.45;font-style:italic;color:var(--mute);margin:0 0 16px}
+.why{columns:2 230px;column-gap:24px;column-rule:1px solid var(--hair);font-size:17px}
+.why div{break-inside:avoid;margin-bottom:12px}
+.why b{display:block;font-family:"Libre Franklin",sans-serif;font-size:13px;margin-bottom:4px}
 .why b.r{color:var(--red)}
-.src{font-size:14px;color:var(--mute);margin-top:16px}
+.src{font-family:"Libre Franklin",sans-serif;font-size:13px;color:var(--mute);margin-top:6px}
+.also{margin-top:22px;border-top:3px solid var(--ink);padding-top:8px}
+.also h2{font-size:22px;margin-bottom:4px}
+.also ul{list-style:none;margin:0;padding:0;columns:2 240px;column-gap:24px;column-rule:1px solid var(--hair)}
+.also li{break-inside:avoid;border-bottom:1px solid var(--hair)}
+.also button{display:block;width:100%;text-align:start;background:none;border:0;padding:10px 0;min-height:44px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:18px;line-height:1.2;color:var(--ink)}
+.also button small{display:block;font-family:"Libre Franklin",sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:3px}
+.target{border-top:3px solid var(--ink);padding-top:8px}
+.target h2,.top h2{font-size:22px;margin-bottom:6px}
 .target svg{display:block;width:100%;height:auto;aspect-ratio:1}
-.target .cap{border-top:2px solid var(--ink);padding-top:8px;font-size:14px;color:var(--mute);min-height:48px}
+.target .cap{font-family:"Libre Franklin",sans-serif;font-size:12px;color:var(--mute);border-top:1px solid var(--hair);padding-top:6px;min-height:40px}
 .target .cap b{color:var(--ink)}
-.t-ring{fill:none;stroke:var(--ink);stroke-width:1.5}
-.t-ring.in{stroke-width:1}
-.t-spoke{stroke:var(--ink);stroke-width:1;opacity:.35}
-.t-lab{fill:var(--ink);font:700 15px Archivo,sans-serif;font-stretch:78%}
+.t-ring{fill:none;stroke:var(--ink);stroke-width:1.2}.t-ring.in{stroke-dasharray:3 4}
+.t-spoke{stroke:var(--ink);stroke-width:.8;opacity:.4}
+.t-lab{fill:var(--ink);font:600 14px "Source Serif 4",Georgia,serif;font-style:italic}
 .t-dot{stroke:var(--bg);stroke-width:3;cursor:pointer}
 .t-dot.critical{fill:var(--red)}.t-dot.high{fill:var(--blue)}.t-dot.info{fill:var(--ink)}
 .t-bull{fill:var(--red)}
-.top{margin-top:22px;border-top:6px solid var(--ink)}
-.top h2{font-size:28px;font-weight:900;font-stretch:70%;margin:10px 0 4px}
-.top a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:2px solid var(--soft);text-decoration:none;min-height:44px}
-.top a b{font-weight:700}
-.top a small{grid-column:1;color:var(--mute);font-size:13px}
+.top{margin-top:18px;border-top:3px solid var(--ink);padding-top:8px}
+.top a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--hair);text-decoration:none;min-height:44px}
+.top a b{font-weight:600}
+.top a small{grid-column:1;color:var(--mute);font-family:"Libre Franklin",sans-serif;font-size:12px}
 .top a .pill{grid-row:1/3;grid-column:2;align-self:center}
 </style>
-<section class="hero" aria-live="polite"><div class="wrap">
-  <article>
-    <div class="date"><div class="d" id="dd">—</div><div class="m" id="dm">Today's issue<small>Loading the brief…</small></div></div>
-    <div id="lead"><span class="kicker">Lead story</span><h1>Today's brief is on its way</h1><p class="sum">The page fills in as soon as the brief loads.</p></div>
-  </article>
-  <div class="target">
-    <svg id="radar" viewBox="0 0 400 400" role="img" aria-label="Target diagram of today's threats by topic and severity"></svg>
-    <div class="cap" id="tip"><b>Threat target.</b> Each dot is a story: red is critical, blue is high. Closer to the bullseye means more severe. Tap a dot to read it.</div>
+<section class="front" aria-live="polite"><div class="wrap">
+  <article id="lead"><span class="kicker">Lead story</span><h1>Today's edition is on its way</h1><p class="sum">The paper fills in as soon as the brief loads.</p></article>
+  <aside>
+    <div class="target"><h2>The threat target</h2>
+      <svg id="radar" viewBox="0 0 400 400" role="img" aria-label="Target chart of today's threats by topic and severity"></svg>
+      <div class="cap" id="tip"><b>How to read it:</b> each dot is a story, red critical, blue high. Nearer the bullseye is more severe. Tap a dot to read it.</div>
+    </div>
     <div class="top" id="top"></div>
-  </div>
+  </aside>
 </div></section>
 
 <style>
-.figs{border-top:6px solid var(--ink);border-bottom:2px solid var(--ink)}
+.figs{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);margin-top:14px}
 .figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:640px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(n+3){border-top:2px solid var(--ink)}.fig:nth-child(odd){border-left:0}}
-.fig{padding:16px 16px 18px;border-left:2px solid var(--ink)}
+@media(max-width:640px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(n+3){border-top:1px solid var(--hair)}.fig:nth-child(odd){border-left:0;padding-left:0}}
+.fig{padding:10px 14px;border-left:1px solid var(--hair);display:flex;align-items:baseline;gap:8px}
 .fig:first-child{border-left:0;padding-left:0}
-.fig b{display:block;font-weight:900;font-stretch:62%;font-size:clamp(56px,7vw,84px);line-height:.9}
+.fig b{font-family:"Playfair Display",serif;font-weight:900;font-size:36px;line-height:1}
 .fig.r b{color:var(--red)}
-.fig span{font-weight:600;font-size:15px}
+.fig span{font-family:"Libre Franklin",sans-serif;font-size:13px;font-weight:500}
 </style>
-<section class="figs"><div class="wrap" id="stats"></div></section>
+<section class="figs" aria-label="Inside this edition"><div class="wrap" id="stats"></div></section>
 
 <style>
-.vt{padding:40px 0 20px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}
-.head h2{font-size:clamp(36px,5vw,60px);font-weight:900;font-stretch:70%}
-.head p{margin:6px 0 0;color:var(--mute);max-width:58ch}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0 6px;margin-bottom:12px}
+.sechead h2{font-size:clamp(26px,3.4vw,36px);font-weight:900}
+.sechead p{margin:2px 0 0;font-size:15px;font-style:italic;color:var(--mute)}
+.vt{padding:30px 0 10px}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
-.pills button{min-height:44px;border:2px solid var(--ink);background:var(--bg);padding:0 14px;font-weight:700;font-size:14px}
+.pills button{min-height:44px;border:1px solid var(--ink);background:var(--bg);padding:0 12px;font-weight:700;font-size:13px}
 .pills button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-thead th{text-align:start;font-weight:800;font-stretch:78%;font-size:15px;padding:10px 14px 10px 0;border-bottom:6px solid var(--ink)}
-td{padding:12px 14px 12px 0;border-bottom:2px solid var(--soft);vertical-align:top}
-td.cve{font-weight:700;white-space:nowrap}
-td.prod b{display:block;font-weight:700}
-td.prod span{color:var(--mute);font-size:14px}
-td.cvss{font-weight:900;font-stretch:70%;font-size:22px;line-height:1}
+thead th{text-align:start;font-family:"Libre Franklin",sans-serif;font-size:12px;font-weight:700;padding:6px 12px 6px 0;border-bottom:2px solid var(--ink)}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td.cve{font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:13px;white-space:nowrap}
+td.prod b{display:block;font-weight:600}
+td.prod span{color:var(--mute);font-size:14px;font-style:italic}
+td.cvss{font-family:"Playfair Display",serif;font-weight:900;font-size:20px;line-height:1}
 td.cvss.c{color:var(--red)}
-td.when{white-space:nowrap;color:var(--mute)}
-.pill{display:inline-block;font-size:12px;font-weight:800;padding:4px 8px;white-space:nowrap;border:2px solid var(--ink)}
+td.when{white-space:nowrap;color:var(--mute);font-family:"Libre Franklin",sans-serif;font-size:13px}
+.pill{display:inline-block;font-family:"Libre Franklin",sans-serif;font-size:11px;font-weight:700;padding:3px 7px;white-space:nowrap;border:1px solid var(--ink)}
 .pill.zero-day{background:var(--red);border-color:var(--red);color:var(--on)}
 .pill.exploited{border-color:var(--red);color:var(--red)}
 .pill.suspected{border-style:dashed}
 .pill.poc{border-color:var(--blue);color:var(--blue)}
-.pill.not-exploited{border-color:var(--soft);color:var(--mute)}
-.kev{display:block;font-size:12px;font-weight:600;margin-top:5px}
-.note{font-size:13px;color:var(--mute);margin:12px 0 0}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:2px solid var(--ink)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px;font-weight:600}.stack td:empty{display:none}}
+.pill.not-exploited{border-color:var(--hair);color:var(--mute)}
+.kev{display:block;font-family:"Libre Franklin",sans-serif;font-size:11px;font-weight:700;margin-top:4px}
+.note{font-size:13px;font-style:italic;color:var(--mute);margin:10px 0 0}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ink)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-family:"Libre Franklin",sans-serif;font-size:12px;font-style:normal;font-weight:700}.stack td:empty{display:none}}
 </style>
 <section class="vt" id="vulns"><div class="wrap">
-  <div class="head"><div><h2>Vulnerabilities and zero-days</h2><p>Exploited in the wild or critical enough to patch now. Most urgent first; tap a CVE for its source.</p></div><div class="pills" id="vf" role="toolbar" aria-label="Filter vulnerabilities"></div></div>
+  <div class="sechead"><div><h2>The zero-day ledger</h2><p>Flaws exploited in the wild or critical enough to patch now, most urgent first.</p></div><div class="pills" id="vf" role="toolbar" aria-label="Filter the ledger"></div></div>
   <table class="stack"><thead><tr><th>Status</th><th>CVE</th><th>Product and flaw</th><th>CVSS</th><th>Fix</th><th>Seen</th></tr></thead><tbody id="vtable"></tbody></table>
-  <p class="note">Status from vendor advisories, CISA's KEV catalog and research reports. Dashed means exploitation is reported but not confirmed.</p>
+  <p class="note">Status from vendor advisories, CISA's KEV catalog and research reports. A dashed label means exploitation is reported but not confirmed.</p>
 </div></section>
 
 <style>
-.li{padding:30px 0 20px}
-.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 28px}
-.pc{display:flex;flex-direction:column;border-top:6px solid var(--ink);padding-top:12px}
-.pc .fmt{font-weight:800;font-size:13px;color:var(--blue)}
-.pc .hook{font-size:26px;font-weight:800;font-stretch:74%;margin:8px 0 10px}
-.pc p{margin:0 0 10px;font-size:15px}
-.pc .from{color:var(--mute);font-size:13px}
-.pc .tags{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:14px}
-.copy{margin-top:auto;align-self:start;min-height:44px;border:0;background:var(--red);color:var(--on);padding:0 18px;font-weight:800}
+.li{padding:26px 0 6px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0}
+.posts{gap:0 28px}
+.pc{display:flex;flex-direction:column;padding:10px 0 18px;border-bottom:1px solid var(--hair)}
+.pc .fmt{font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:12px;color:var(--blue)}
+.pc .hook{font-size:23px;margin:6px 0 8px}
+.pc p{margin:0 0 8px;font-size:16px}
+.pc .from{color:var(--mute);font-size:13px;font-style:italic}
+.pc .tags{font-family:"Libre Franklin",sans-serif;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:12px}
+.copy{margin-top:auto;align-self:start;min-height:44px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:0 16px;font-weight:700;font-size:14px}
 </style>
-<section class="li rule" id="posts"><div class="wrap">
-  <div class="head" style="margin-top:26px"><div><h2>LinkedIn post ideas</h2><p>Angles from today's stories. Copy one, then add your own take.</p></div></div>
+<section class="li" id="posts"><div class="wrap">
+  <div class="sechead"><div><h2>Ideas for your LinkedIn column</h2><p>Angles drawn from this edition. Copy one, then add your own take.</p></div></div>
   <div class="posts" id="post"></div>
 </div></section>
 
 <style>
-.tools{position:sticky;top:0;z-index:3;background:var(--bg);border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:30px}
-.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.tools{position:sticky;top:0;z-index:3;background:var(--bg);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);margin-top:26px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:8px;padding-bottom:8px}
 .chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px}
-.chips button{flex:none;min-height:44px;border:2px solid var(--ink);background:var(--bg);padding:0 14px;font-weight:700;font-size:14px}
+.chips button{flex:none;min-height:44px;border:1px solid var(--ink);background:var(--bg);padding:0 12px;font-weight:700;font-size:13px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#q{flex:0 1 260px;min-height:44px;font:inherit;font-size:16px;border:2px solid var(--ink);padding:0 12px;background:var(--bg);color:var(--ink);border-radius:0}
+#q{flex:0 1 260px;min-height:44px;font-size:16px;border:1px solid var(--ink);padding:0 10px;background:var(--bg);color:var(--ink);border-radius:0}
 </style>
 <div class="tools"><div class="wrap">
-  <div class="chips" id="chips" role="toolbar" aria-label="Filter news by topic"></div>
-  <input id="q" type="search" placeholder="Search this issue" aria-label="Search this issue">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter sections"></div>
+  <input id="q" type="search" placeholder="Search this edition" aria-label="Search this edition">
 </div></div>
 
 <style>
-.feed{padding:30px 0 10px}
-.sec{margin-bottom:40px}
-.sec h2{display:flex;align-items:baseline;gap:12px;font-size:clamp(30px,4vw,44px);font-weight:900;font-stretch:70%;border-bottom:6px solid var(--ink);padding-bottom:8px}
-.sec h2 i{width:18px;height:18px;flex:none;background:var(--c)}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 30px}
-.it{padding:16px 0 18px;border-bottom:2px solid var(--soft);scroll-margin-top:84px}
+.feed{padding:26px 0 10px}
+.sec{margin-bottom:34px}
+.sec h2{display:flex;align-items:baseline;gap:10px;font-size:clamp(26px,3.4vw,34px);font-weight:900;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0 6px;margin-bottom:4px}
+.sec h2 i{width:12px;height:12px;flex:none;background:var(--c);border:1px solid var(--ink)}
+.items{columns:3 280px;column-gap:28px;column-rule:1px solid var(--hair)}
+.it{break-inside:avoid;padding:12px 0 14px;border-bottom:1px solid var(--hair);scroll-margin-top:84px}
 .it.flash{background:var(--soft)}
-.it h3{font-size:24px;font-weight:800;font-stretch:76%;margin:8px 0 8px}
-.it p{margin:0 0 10px;font-size:15px}
-.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 7px;border:2px solid var(--ink)}
+.it h3{font-size:22px;margin:6px 0 6px}
+.it p{margin:0 0 8px;font-size:16px}
+.tag{display:inline-block;font-family:"Libre Franklin",sans-serif;font-size:11px;font-weight:700;padding:2px 6px;border:1px solid var(--ink)}
 .tag.critical{background:var(--red);border-color:var(--red);color:var(--on)}
-.tag.high{background:var(--blue);border-color:var(--blue);color:var(--on)}
-.act b{color:var(--red)}
-.empty{color:var(--mute);padding:20px 0}
+.tag.high{border-color:var(--blue);color:var(--blue)}
+.act b{font-family:"Libre Franklin",sans-serif;font-size:13px;color:var(--red)}
+.empty{color:var(--mute);font-style:italic;padding:20px 0}
 </style>
 <main class="feed"><div class="wrap" id="feed"></div></main>
 
 <style>
-.arch{padding:10px 0 46px}
-.mon{margin-bottom:26px}
-.mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
-.mh h3{font-size:30px;font-weight:900;font-stretch:70%}
-.mh p{margin:0;color:var(--mute);font-size:14px;font-weight:600}
-.arch ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px}
-.arch a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-decoration:none;padding:14px 0;border-bottom:2px solid var(--soft);min-height:44px}
-.arch a b{font-weight:900;font-stretch:62%;font-size:44px;line-height:.85}
+.arch{padding:8px 0 40px}
+.mon{margin-bottom:24px}
+.mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.mh h3{font-size:26px}
+.mh p{margin:0;color:var(--mute);font-family:"Libre Franklin",sans-serif;font-size:13px;font-weight:500}
+.arch ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 26px}
+.arch a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--hair);min-height:44px}
+.arch a b{font-family:"Playfair Display",serif;font-weight:900;font-size:36px;line-height:.9}
 .arch a[aria-current=true] b{color:var(--red)}
-.arch small{display:block;color:var(--mute);font-size:13px}
-footer{background:var(--ink);color:var(--bg);padding:26px 0 34px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer b{font-weight:900;font-stretch:70%;font-size:28px}
-footer p{margin:4px 0 0;max-width:62ch;font-size:14px;opacity:.85}
+.arch small{display:block;color:var(--mute);font-family:"Libre Franklin",sans-serif;font-size:12px}
+footer{border-top:3px double var(--ink);padding:18px 0 34px;text-align:center}
+footer b{font-family:"UnifrakturCook",Georgia,serif;font-size:30px;font-weight:700}
+footer p{margin:6px auto 0;max-width:64ch;font-size:14px;font-style:italic;color:var(--mute)}
 </style>
-<section class="arch rule"><div class="wrap"><div class="head" style="margin-top:26px"><div><h2>Archive</h2><p>Every issue by month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
-<footer><div class="wrap">
-  <div><b>Daily cyber brief</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched and written with Claude each morning from public sources, without human review. Check the linked source before acting on or sharing any item.</p></div>
-</div></footer>
+<section class="arch"><div class="wrap"><div class="sechead"><div><h2>Back issues</h2><p>Every edition by month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
+<footer><div class="wrap"><b>The Daily Cyber Brief</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched and written with Claude each morning from public sources, without human review. Check the linked source before acting on or sharing any item.</p></div></footer>
 
 <script>
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
@@ -207,7 +215,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>/^https:\/\//.test(String(u||''))?String(u):'';
-const CATS=[['exploited','Exploited and patch now','Exploited','var(--red)'],['breach','Breaches','Breaches','var(--ink)'],['ai','AI and agents','AI','var(--blue)'],['research','Research and threat intel','Research','var(--mute)'],['policy','Policy, regulation and quantum','Policy','var(--soft)']];
+const CATS=[['exploited','Exploits and patches','Exploited','var(--red)'],['breach','Breaches','Breaches','var(--ink)'],['ai','AI and agents','AI','var(--blue)'],['research','Research and threat intel','Research','var(--mute)'],['policy','Policy, regulation and quantum','Policy','var(--bg)']];
 const VST={'zero-day':['Zero-day',0],exploited:['Exploited',1],suspected:['Suspected',2],poc:['Public exploit',3],'not-exploited':['Not known exploited',4]};
 const VF=[['all','All'],['zero-day','Zero-days'],['exploited','Exploited'],['critical','CVSS 9+'],['not-exploited','Not yet exploited']];
 let briefs=[],cur=null,cat='all',q='',vf='all';
@@ -221,7 +229,7 @@ const vulns=()=>{const v=cur?.vulns;if(Array.isArray(v)&&v.length)return v;retur
 
 function chips(){$('#chips').innerHTML=[['all','All topics'],...CATS].map(([k,l])=>`<button data-c="${k}" aria-pressed="${cat===k}">${esc(l)}</button>`).join('')}
 function radar(items){
-  const C=200,R=128,n=CATS.length;
+  const C=200,R=126,n=CATS.length;
   let g='';
   [1,.66,.33].forEach((f,i)=>g+=`<circle class="t-ring${i?' in':''}" cx="${C}" cy="${C}" r="${R*f}"/>`);
   CATS.forEach(([k,,s],i)=>{
@@ -245,24 +253,24 @@ function render(){
   const i=briefs.indexOf(cur);
   $('#prev').disabled=!cur||i>=briefs.length-1;$('#next').disabled=!cur||i<=0;
   $('#pick').innerHTML=briefs.length?months().map(([m,bs])=>`<optgroup label="${esc(m)}">${bs.map(b=>`<option value="${esc(b.date)}"${b===cur?' selected':''}>${esc(dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}${b===briefs[0]?' · latest':''}</option>`).join('')}</optgroup>`).join(''):'<option>No issues yet</option>';
-  if(!cur){$('#issue').textContent='· no issues yet';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);return}
+  if(!cur){$('#issue').textContent='No editions yet';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);return}
   const x=dt(cur.date);
-  $('#issue').textContent=`· Issue ${briefs.length-i}`;
-  $('#dd').textContent=isNaN(x)?'—':x.getDate();
+  $('#issue').textContent=`Vol. I · No. ${briefs.length-i}${i===0?' · latest edition':''}`;
+  $('#dd').textContent=isNaN(x)?String(cur.date):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const items=cur.items||[],crit=items.filter(y=>y.sev==='critical').length;
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
-  $('#dm').innerHTML=`${esc(isNaN(x)?'':x.toLocaleDateString(undefined,{month:'long',year:'numeric'}))}<small>${esc(isNaN(x)?'':x.toLocaleDateString(undefined,{weekday:'long'}))} · threat level ${esc(lvl.toLowerCase())}</small>`;
+  $('#dm').textContent='Threat level: '+lvl;
   const L=cur.lead||{};
-  $('#lead').innerHTML=`<span class="kicker">${esc(L.kicker||'Lead story')}</span><h1>${esc(L.title)}</h1><p class="sum">${esc(L.summary)}</p><div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div>`;
+  $('#lead').innerHTML=`<span class="kicker">${esc(L.kicker||'Lead story')}</span><h1>${esc(L.title)}</h1><p class="sum">${esc(L.summary)}</p><div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div>`+(()=>{const sv={critical:0,high:1};const xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,6);return xs.length?`<div class="also"><h2>Also in this edition</h2><ul>${xs.map(([y,j])=>`<li><button data-j="${j}"><small>${esc(y.tag||'')}</small>${esc(y.title)}</button></li>`).join('')}</ul></div>`:''})();
   radar(items);
   const cnt=k=>items.filter(y=>y.cat===k).length,V=vulns();
-  $('#stats').innerHTML=[['r',V.filter(y=>y.status==='zero-day').length,'zero-days tracked'],['',V.filter(y=>y.status==='exploited').length,'exploited flaws'],['',cnt('breach'),'breaches'],['',cnt('ai'),'AI and agent stories']].map(([c,n,l])=>`<div class="fig ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
+  $('#stats').innerHTML=[['r',V.filter(y=>y.status==='zero-day').length,'zero-days in the ledger'],['',V.filter(y=>y.status==='exploited').length,'exploited flaws'],['',cnt('breach'),'breach reports'],['',cnt('ai'),'AI and agent stories']].map(([c,n,l])=>`<div class="fig ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
   vrender();
   const rk=x=>(VST[x.status]||['',9])[1];
   const top=V.slice().sort((a,b)=>(rk(a)-rk(b))||String(b.seen||'').localeCompare(String(a.seen||''))).slice(0,4);
   $('#top').innerHTML=top.length?'<h2>Patch first</h2>'+top.map(x=>`<a href="#vulns"><b>${esc(x.product)}</b><span class="pill ${esc(x.status||'')}">${esc((VST[x.status]||[x.status])[0])}</span><small>${esc(x.cve)} · ${esc(x.fix)}</small></a>`).join(''):'';
   const PS=posts();
-  $('#post').innerHTML=PS.map((p,k)=>`<article class="pc">${p.format?`<span class="fmt">${esc(p.format)}</span>`:''}<h3 class="hook">${esc(p.hook)}</h3><p>${esc(p.angle)}</p>${p.story?`<p class="from">Based on: ${esc(p.story)}</p>`:''}${p.tags?`<div class="tags">${esc(p.tags)}</div>`:''}<button class="copy" data-k="${k}">Copy idea</button></article>`).join('')||'<p class="empty">No post ideas in this issue.</p>';
+  $('#post').innerHTML=PS.map((p,k)=>`<article class="pc">${p.format?`<span class="fmt">${esc(p.format)}</span>`:''}<h3 class="hook">${esc(p.hook)}</h3><p>${esc(p.angle)}</p>${p.story?`<p class="from">Based on: ${esc(p.story)}</p>`:''}${p.tags?`<div class="tags">${esc(p.tags)}</div>`:''}<button class="copy" data-k="${k}">Copy idea</button></article>`).join('')||'<p class="empty">No column ideas in this edition.</p>';
   const t=q.toLowerCase();
   const show=items.map((y,j)=>[y,j]).filter(([y])=>(cat==='all'||y.cat===cat)&&(!t||[y.title,y.summary,y.action,y.source].join(' ').toLowerCase().includes(t)));
   $('#feed').innerHTML=CATS.filter(([k])=>cat==='all'||cat===k).map(([k,l,,col])=>{const xs=show.filter(([y])=>y.cat===k);if(!xs.length)return '';return `<section class="sec" style="--c:${col}"><h2><i></i>${esc(l)}</h2><div class="items">${xs.map(([y,j])=>`<article class="it" id="it-${j}">${y.tag?`<span class="tag ${esc(y.sev||'')}">${esc(y.tag)}</span>`:''}<h3>${esc(y.title)}</h3><p>${esc(y.summary)}</p>${y.action?`<p class="act"><b>Do:</b> ${esc(y.action)}</p>`:''}<div class="src">${link(y.url,y.source)}</div></article>`).join('')}</div></section>`}).join('')||'<p class="empty">Nothing matches that filter.</p>';
@@ -289,20 +297,21 @@ $('#next').addEventListener('click',()=>go(-1));
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
 $('#vf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vf=b.dataset.v;vrender()}});
 $('#q').addEventListener('input',e=>{q=e.target.value;render()});
+$('#lead').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jump(+b.dataset.j)});
 $('#radar').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)jump(+c.dataset.i)});
 $('#radar').addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jump(+c.dataset.i)}});
 $('#post').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const P=posts()[+b.dataset.k];if(!P)return;try{await navigator.clipboard.writeText([P.hook,P.angle,P.tags].filter(Boolean).join('\n\n'));b.textContent='Copied'}catch{b.textContent='Copy blocked: select the text instead'}});
 addEventListener('hashchange',()=>{pick();render();scrollTo({top:0})});
 chips();radar([]);
 (async()=>{
-  const timer=setTimeout(()=>{$('#issue').textContent='· still loading, try reloading'},10000);
+  const timer=setTimeout(()=>{$('#issue').textContent='Still loading, try reloading'},10000);
   try{
     const r=await fetch('briefs.json?v='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);
     const data=await r.json();clearTimeout(timer);
     briefs=(Array.isArray(data)?data:[]).filter(b=>b&&b.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     pick();render();
-  }catch(e){clearTimeout(timer);$('#issue').textContent='· could not load the brief, try reloading'}
+  }catch(e){clearTimeout(timer);$('#issue').textContent='Could not load the edition, try reloading'}
 })();
 }
 </script>
