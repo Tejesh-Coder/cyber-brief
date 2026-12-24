@@ -15,7 +15,7 @@ addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFr
 
 if(reduce)return;
 /* staggered reveal for cards as they appear */
-const SEL=".card,.fig,.number-grid>a,.catalog-card,.history-item,.arch a,.atk-s";
+const SEL=".card,.fig,.number-grid>a,.catalog-card,.history-item,.arch a,.atk-s,.query-case";
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}},{rootMargin:"0px 0px -6% 0px",threshold:.05});
 function tag(root){
  const els=[...root.querySelectorAll?root.querySelectorAll(SEL):[]];

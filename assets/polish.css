@@ -193,3 +193,20 @@ html:not([data-theme]) .portal .number-grid>a{background:linear-gradient(145deg,
 .feature-visual figcaption{display:none}
 @media(max-width:700px){.hud{font-size:9.5px}.hud-radar{width:78px;right:14px}.hud-term{max-width:70%;left:12px;bottom:12px}.hud-meter{display:none}.hud-top{left:12px;right:12px;top:12px}}
 @media(prefers-reduced-motion:reduce){.hud-scan,.hud-sweep,.hud-radar i,.hud-live b,.hud-line::after{animation:none!important}.hud-radar i{opacity:1}}
+
+/* ---------- shared template for the other pages ---------- */
+.subpage{background:radial-gradient(1100px 600px at 80% -10%,rgba(79,140,255,.18),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(56,225,198,.16),transparent 55%),var(--bg)}
+.subpage .pg{position:relative;z-index:1;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px -36px rgba(20,50,110,.45),0 0 0 1px color-mix(in srgb,var(--acc) 14%,transparent);animation:page-in .6s cubic-bezier(.2,.8,.2,1) both}
+.subpage .pg .mh a img{animation:float-y 5s ease-in-out infinite}
+.subpage .pg h1{background:linear-gradient(100deg,var(--ink) 40%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes page-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* detection studio */
+.detection-page .studio-main{position:relative;z-index:1}
+.detection-page .studio-page-heading h1{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 50%,color-mix(in srgb,var(--acc) 85%,var(--ink)) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.detection-page .framework-tabs button{border-radius:999px!important;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.detection-page .framework-tabs button:hover{transform:translateY(-1px)}
+.detection-page .framework-tabs button[aria-pressed=true]{box-shadow:0 8px 20px -10px color-mix(in srgb,var(--acc) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
+@media(prefers-reduced-motion:reduce){.subpage .pg,.subpage .pg .mh a img{animation:none}}
+.detection-page .query-case{border-radius:16px!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
+@media(hover:hover){.detection-page .query-case:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}}
+@media(min-width:1101px){html:has(body.detection-page){scroll-padding-top:var(--hh,80px)}}
