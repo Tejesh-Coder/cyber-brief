@@ -183,6 +183,7 @@
   $("history-next").addEventListener("click",()=>{state.page++;render();$("history-count").scrollIntoView({block:"start"})});
   $("history-export").addEventListener("click",exportCSV);
   window.intelHistory={
+    day:date=>load().then(d=>{const r=d.records.filter(x=>x.date===date);return {date,total:r.length,kev:r.filter(isCisa).length,cert:r.filter(isCert).length,news:r.filter(x=>x.kind==="news"||x.kind==="vendor").length}}),
     summary:()=>load().then(d=>{const r=periodRows(d);return {from:d.rangeFrom,to:d.to,total:r.length,kev:r.filter(isCisa).length,cert:r.filter(isCert).length,news:r.filter(x=>x.kind==="news"||x.kind==="vendor").length}}),
     calendar:()=>load().then(d=>{const counts={};for(const r of d.records)counts[r.date]=(counts[r.date]||0)+1;return {from:d.from,to:d.to,counts}}),
     show(view,sub,options={}){

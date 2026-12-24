@@ -256,7 +256,7 @@ function renderWorkspace(){
   visible('#source-watch-panel',watch);visible('#history-panel',historic);
   const overviewNumbers=!independent&&view==='overview'&&subview==='dashboard'&&!!cur;
   visible('#history-launch',overviewNumbers);
-  if(overviewNumbers)window.sourceWatch?.numbers();
+  if(overviewNumbers)window.sourceWatch?.numbers(selectedDate);
   visible('#dm',!independent&&!!cur);
   if(independent){
     $('#workspace').setAttribute('aria-labelledby','tab-'+view);

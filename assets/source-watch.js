@@ -18,16 +18,26 @@ function load(){
  return pending;
 }
 function tiles(id,arr){$(id).innerHTML=arr.map(([label,n,href])=>'<a href="'+E(href)+'"><span>'+E(label)+'</span><strong>'+E(n)+'</strong></a>').join("")}
-const archiveTiles=(x={})=>[["Archive records",x.total??"—","#advisories/all"],["CISA KEV CVEs",x.kev??"—","#advisories/cisa"],["CERT-In documents",x.cert??"—","#advisories/india"],["Archived news",x.news??"—","#news/history"]];
+const archiveTiles=(x={},day="")=>{const h=k=>"#"+(day?day+"/":"")+k;return [["Archive records",x.total??"—",h("advisories/all")],["CISA KEV CVEs",x.kev??"—",h("advisories/cisa")],["CERT-In documents",x.cert??"—",h("advisories/india")],["Archived news",x.news??"—",h("news/history")]]};
 const activeSources=d=>d.sources.filter(s=>s.kind!=="directory");
 const checkedCount=d=>activeSources(d).filter(s=>(d.latestScan.checked||[]).includes(s.id)).length;
-function dailyTiles(d){
- const x=d?.records.filter(r=>r.date>=d.latestScan.from&&r.date<=d.latestScan.to)||[], known=!!d;
+function dailyTiles(d,day=""){
+ const scanned=!!d&&(!day||(day>=d.latestScan.from&&day<=d.latestScan.to));
+ const x=d?.records.filter(r=>day?r.date===day:(r.date>=d.latestScan.from&&r.date<=d.latestScan.to))||[], known=!!d;
  const n=k=>known?x.filter(r=>r.kind===k).length:"—";
- return [["Official advisories",n("advisory"),"#advisories/daily"],["CISA KEV additions",n("kev"),"#advisories/daily-cisa"],["News / research",known?x.filter(r=>r.kind==="news"||r.kind==="vendor").length:"—","#news/daily"],["Sources checked",known?checkedCount(d)+"/"+activeSources(d).length:"—","#tools/daily"]];
+ const h=k=>"#"+(day?day+"/":"")+k;
+ return [["Official advisories",n("advisory"),h("advisories/daily")],["CISA KEV additions",n("kev"),h("advisories/daily-cisa")],["News / research",known?x.filter(r=>r.kind==="news"||r.kind==="vendor").length:"—",h("news/daily")],["Sources checked",known?(scanned?checkedCount(d)+"/"+activeSources(d).length:"Not scanned"):"—","#tools/daily"]];
 }
-function numbers(){
- tiles("archive-number-grid",archiveTiles());tiles("daily-number-grid",dailyTiles());
+function numbers(day=""){
+ const nice=x=>new Date(x+"T00:00:00Z").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+ if($("archive-number-label"))$("archive-number-label").textContent=day?"Archive records for this day":"Six-month archive";
+ if($("daily-number-label"))$("daily-number-label").textContent=day?"Daily source watch for this day":"Daily source watch";
+ tiles("archive-number-grid",archiveTiles({},day));tiles("daily-number-grid",dailyTiles(null,day));
+ if(day){
+  window.intelHistory?.day(day).then(x=>{tiles("archive-number-grid",archiveTiles(x,day));$("archive-number-period").textContent=nice(day);}).catch(()=>{});
+  load().then(d=>{tiles("daily-number-grid",dailyTiles(d,day));const inScan=day>=d.latestScan.from&&day<=d.latestScan.to;$("number-scan-date").textContent=nice(day)+(inScan?" · "+(d.latestScan.status==="partial"?"partial review":"latest review"):" · outside the latest source scan");}).catch(()=>{$("number-scan-date").textContent="Source watch unavailable"});
+  return;
+ }
  window.intelHistory?.summary().then(x=>{tiles("archive-number-grid",archiveTiles(x));$("archive-number-period").textContent=x.from+" to "+x.to;}).catch(()=>{});
  load().then(d=>{tiles("daily-number-grid",dailyTiles(d));$("number-scan-date").textContent=d.latestScan.from+" to "+d.latestScan.to+" · "+(d.latestScan.status==="partial"?"partial review":"latest review");}).catch(()=>{$("number-scan-date").textContent="Source watch unavailable"});
 }
