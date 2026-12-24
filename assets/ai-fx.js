@@ -31,7 +31,7 @@ function tick(t){
  if(!running)return;
  const dt=Math.min(50,t-last||16);last=t;
  ctx.clearRect(0,0,W,H);
- const dk=dark(),lineRGB=dk?"110,200,255":"40,120,190",nodeRGB=dk?"140,240,225":"20,140,150";
+ const dk=dark(),lineRGB=dk?"110,200,255":"25,110,210",nodeRGB=dk?"140,240,225":"0,150,160";
  for(const a of nodes){
   a.x+=a.vx*dt*.06;a.y+=a.vy*dt*.06;a.p+=dt*.002;
   if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20;
@@ -39,12 +39,12 @@ function tick(t){
  }
  for(let i=0;i<nodes.length;i++){const a=nodes[i];
   for(let j=i+1;j<nodes.length;j++){const b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
-   if(d<LINK){ctx.strokeStyle=`rgba(${lineRGB},${(1-d/LINK)*(dk?.32:.2)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-    if(pulses.length<6&&Math.random()<.0006)pulses.push({a,b,k:0});}}
+   if(d<LINK){ctx.strokeStyle=`rgba(${lineRGB},${(1-d/LINK)*(dk?.32:.34)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    if(pulses.length<8&&Math.random()<.0009)pulses.push({a,b,k:0});}}
  }
- for(const a of nodes){const g=.45+.35*Math.sin(a.p);ctx.fillStyle=`rgba(${nodeRGB},${g*(dk?.8:.55)})`;ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,7);ctx.fill()}
+ for(const a of nodes){const g=.45+.35*Math.sin(a.p);ctx.fillStyle=`rgba(${nodeRGB},${g*(dk?.8:.85)})`;ctx.beginPath();ctx.arc(a.x,a.y,a.r+(dk?0:.4),0,7);ctx.fill()}
  pulses=pulses.filter(p=>{p.k+=dt*.0012;if(p.k>=1)return false;const x=p.a.x+(p.b.x-p.a.x)*p.k,y=p.a.y+(p.b.y-p.a.y)*p.k;
-  const gr=ctx.createRadialGradient(x,y,0,x,y,7);gr.addColorStop(0,dk?"rgba(56,225,198,.95)":"rgba(15,150,160,.85)");gr.addColorStop(1,"rgba(56,225,198,0)");ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();return true});
+  const gr=ctx.createRadialGradient(x,y,0,x,y,7);gr.addColorStop(0,dk?"rgba(56,225,198,.95)":"rgba(0,170,190,1)");gr.addColorStop(1,"rgba(56,225,198,0)");ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();return true});
  requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
