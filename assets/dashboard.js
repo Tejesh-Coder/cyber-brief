@@ -167,7 +167,7 @@ const TABS=[
   ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance'],['daily','Daily source watch'],['history','Six-month AI']]],
   ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services'],['daily','Daily source watch'],['history','Six-month sectors']]],
   ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status'],['history','Six-month trends']]],
-  ['tools','Analyst tools',[['detection','Detection engineering'],['posts','LinkedIn ideas'],['sources','Source directory'],['daily','Global source coverage'],['export','Briefing export'],['history','Historical export']]],
+  ['tools','Analyst tools',[['posts','LinkedIn ideas'],['sources','Source directory'],['daily','Global source coverage'],['export','Briefing export'],['history','Historical export']]],
   ['archive','Archives',[['editions','Edition library'],['search','Search all editions'],['history','Six-month archive']]]
 ];
 const TAB_LOOKUP=Object.fromEntries(TABS.map(([id,title,subs])=>[id,{title,subs}]));
@@ -234,7 +234,7 @@ function matchesCatalog(x,v,s){
   return false;
 }
 function countSub(v,s){
-  if(v==='advisories'||s==='history'||s.startsWith('daily')||s==='detection'||(v==='overview'&&['executive','patch'].includes(s)))return null;
+  if(v==='advisories'||s==='history'||s.startsWith('daily')||(v==='overview'&&['executive','patch'].includes(s)))return null;
   if(v==='vulnerabilities')return vulns().filter(x=>vMatch(x,s)).length;
   if(['news','threats','ai','industry'].includes(v))return storyRecords().filter(x=>matchesCatalog(x,v,s)).length;
   return null;
@@ -248,12 +248,12 @@ function renderNav(){
 const visible=(s,on)=>{const x=$(s);if(x)x.hidden=!on};
 function renderWorkspace(){
   renderNav();
-  const studio=view==='tools'&&subview==='detection',watch=subview.startsWith('daily');
+  const watch=subview.startsWith('daily');
   const archiveOnly=!cur&&dateScoped&&!['tools','archive'].includes(view);
   const historicalOverview=view==='overview'&&['executive','patch','history'].includes(subview);
-  const historic=!watch&&!studio&&(view==='advisories'||subview==='history'||historicalOverview||archiveOnly);
-  const independent=watch||historic||studio;
-  visible('#detection-panel',studio);visible('#source-watch-panel',watch);visible('#history-panel',historic);
+  const historic=!watch&&(view==='advisories'||subview==='history'||historicalOverview||archiveOnly);
+  const independent=watch||historic;
+  visible('#source-watch-panel',watch);visible('#history-panel',historic);
   const overviewNumbers=!independent&&view==='overview'&&subview==='dashboard'&&!!cur;
   visible('#history-launch',overviewNumbers);
   if(overviewNumbers)window.sourceWatch?.numbers();
@@ -261,7 +261,6 @@ function renderWorkspace(){
   if(independent){
     $('#workspace').setAttribute('aria-labelledby','tab-'+view);
     for(const id of ['.hero','#analytics','#insights','#vulns','#news','.feed','#catalog','#posts','#resource-panel','#brief-export','#archive','#archive-search'])visible(id,false);
-    if(studio){$('#workspace-title').textContent='Detection engineering';$('#dd').textContent='Open-weight LLMs · SIEM-native workflows';window.detectionStudio?.show();return;}
     if(watch){$('#workspace-title').textContent='Daily source watch';$('#dd').textContent=dateScoped?fmt(selectedDate):'Worldwide public cybersecurity sources';window.sourceWatch?.show(view,subview,dateScoped?selectedDate:'');return;}
     $('#workspace-title').textContent=view==='advisories'?'Security advisories':view==='overview'?({dashboard:'Historical daily briefing',executive:'Executive analysis',patch:'Patch priorities',history:'Six-month pulse'}[subview]||'Intelligence'):TAB_LOOKUP[view].title;
     $('#dd').textContent=dateScoped?fmt(selectedDate):'Rolling six-month intelligence';

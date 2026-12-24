@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=1">
 <link rel="stylesheet" href="assets/source-watch.css?v=2">
-<link rel="stylesheet" href="assets/detection-studio.css?v=2">
+<link rel="stylesheet" href="assets/dashboard-motion.css?v=1">
+<script>function redirectLegacyDetection(){if(/^#(?:\d{4}-\d{2}-\d{2}\/)?tools\/detection\/?$/.test(location.hash)){location.replace("detection-engineering.html");}}redirectLegacyDetection();addEventListener("hashchange",redirectLegacyDetection);</script>
 </head>
 <body class="portal">
 <a class="skip" href="#overview">Skip to the briefing</a>
@@ -32,6 +33,7 @@
     <div class="nav"><button id="prev" aria-label="Older edition">‹</button><select id="py" aria-label="Year"><option>Year</option></select><select id="pm" aria-label="Month"><option>Month</option></select><select id="pd" aria-label="Date"><option>Date</option></select><button id="next" aria-label="Newer edition">›</button></div>
     <button class="control" id="theme" aria-label="Switch to light theme"><span class="theme-glyph" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
     <button class="control" id="share" aria-label="Copy link to current edition">Share edition</button>
+    <a class="control detection-page-link" href="detection-engineering.html">Detection Studio ↗</a>
   </div>
 </div></header>
 <div class="portal-shell">
@@ -66,43 +68,6 @@
  <div id="watch-grid" class="history-grid"></div>
  <details class="card watch-directory"><summary>Source coverage and monitoring directory <span id="watch-directory-count"></span></summary><p id="watch-directory-note" class="note"></p><div id="watch-source-grid" class="watch-source-grid"></div></details>
  <p class="note">Counts represent distinct published records or KEV CVEs, not unique incidents. A source with no verified update is not necessarily quiet. The watch is curated from public sources and covers only accessible material; it does not claim every national CERT or all advisories worldwide. Older records may also appear in the six-month snapshot; do not add the two totals.</p>
-</div></section>
-<section id="detection-panel" class="workspace-panel" hidden><div class="wrap">
- <div class="studio-head"><div><h2>Detection engineering studio</h2><p>Browse curated SIEM queries and rule logic, or draft custom detections with an open-weight coding model.</p></div><a class="btn" href="https://github.com/SigmaHQ/sigma" target="_blank" rel="noopener">Sigma rule library ↗</a></div>
-
- <div class="card query-library" id="detection-query-library">
-  <div class="query-header"><div><h3>Detection query library</h3><p id="query-total" class="note"></p></div><span class="query-status">Templates · validate before deployment</span></div>
-  <div class="query-controls">
-   <label class="search-control"><span>SIEM / platform</span><select id="query-platform"></select></label>
-   <label class="search-control"><span>Category</span><select id="query-category"></select></label>
-   <label class="search-control"><span>Find use cases</span><input type="search" id="query-search" placeholder="Event ID, MITRE technique, firewall…"></label>
-  </div>
-  <p class="result-count" id="query-count" aria-live="polite"></p>
-  <div class="query-layout">
-   <nav id="query-list" aria-label="Matching detection use cases"></nav>
-   <div id="query-empty" class="query-empty" hidden>No matching templates. Try a different filter or platform.</div>
-   <article id="query-detail" class="query-detail" hidden>
-    <div class="query-title-row"><div><p class="query-meta" id="query-meta"></p><h4 id="query-title"></h4></div><a id="query-attack" class="query-mitre" target="_blank" rel="noopener noreferrer"></a></div>
-    <p id="query-description"></p>
-    <div class="query-code-wrap"><div class="query-code-head"><span>Query / rule logic</span><div class="studio-actions"><button id="query-copy" class="btn" type="button">Copy</button><button id="query-download" class="btn" type="button">Download</button></div></div><pre id="query-code" tabindex="0"></pre></div>
-    <div class="query-context">
-     <div><h5>Detection logic</h5><p id="query-logic"></p></div>
-     <div><h5>Required fields / telemetry</h5><p id="query-fields"></p></div>
-     <div><h5>Mapping &amp; deployment notes</h5><p id="query-mapping"></p></div>
-     <div><h5>False positives &amp; tuning</h5><p id="query-tuning"></p></div>
-     <div class="query-test"><h5>Validation scenario</h5><p id="query-test"></p></div>
-    </div>
-    <div class="query-footer"><button id="query-to-prompt" type="button" class="btn primary">Customize with local LLM</button><div class="history-source-links"><a id="query-doc" target="_blank" rel="noopener noreferrer">Platform documentation ↗</a><a id="query-source" target="_blank" rel="noopener noreferrer">Telemetry / technique reference ↗</a></div></div>
-    <p id="query-coverage" class="note"></p><p role="status" id="query-feedback" class="note"></p>
-   </article>
-  </div>
-  <p class="note">Curated defensive starting points, not run against production SIEMs. A base hunt may need a separate threshold or correlation rule. Replace placeholder indexes, fields, event types and time windows with your approved configuration. All examples are read-only searches or rule-design templates.</p>
- </div>
- <div id="studio-models" class="studio-models"></div>
- <div class="card studio-flow"><h3>Detection lifecycle</h3><div class="studio-steps"><span>Threat / ATT&amp;CK</span><span>Sigma logic</span><span>SIEM mapping</span><span>Replay tests</span><span>Approved rule</span></div><p class="note">LLMs draft rules; they do not guarantee valid field names, parsing, correlation, or full ATT&amp;CK coverage. Never send internal bank logs or secrets to a public model.</p></div>
- <div class="studio-work"><div class="card studio-input"><h3>Build your detection prompt</h3><label class="search-control"><span>Detection objective</span><textarea id="studio-objective" rows="3" placeholder="Example: Detect suspicious failed authentication followed by a successful login"></textarea></label><label class="search-control"><span>Log source</span><select id="studio-log"><option>Windows Security / Sysmon</option><option>Linux audit / syslog</option><option>Active Directory / Entra ID</option><option>Network firewall / NDR</option><option>Cloud audit (OCI / AWS / Azure / GCP)</option><option>Web proxy / WAF</option><option>Endpoint EDR</option><option>Email and collaboration</option><option>Custom application</option></select></label><label class="search-control"><span>Target SIEM</span><select id="studio-target"></select></label><label class="search-control"><span>Available field names (sanitized)</span><textarea id="studio-fields" rows="3" placeholder="Example: user, source.ip, event.outcome, timestamp"></textarea></label><button id="studio-build" class="btn primary" type="button">Build prompt</button><p id="studio-feedback" role="status" class="note"></p></div>
- <div class="card studio-output"><h3>Local LLM prompt</h3><p class="note">Copy this into Ollama or your approved model runtime. This tool builds prompts; it does not call an LLM or generate a live rule.</p><pre id="studio-result" tabindex="0">Enter a detection objective and select a platform.</pre><div class="studio-actions"><button id="studio-copy" class="btn" disabled>Copy prompt</button><button id="studio-download" class="btn" disabled>Download prompt</button></div></div></div>
- <div class="card studio-platforms"><h3>Platform support</h3><p class="note">Available conversion backends depend on installed versions and field-mapping pipelines. Custom adapters require vendor validation.</p><div class="studio-table-wrap"><table><thead><tr><th>SIEM / platform</th><th>Detection output</th><th>Conversion approach</th></tr></thead><tbody id="studio-platforms"></tbody></table></div><div class="history-source-links"><a href="https://sigmahq.io/docs/digging-deeper/backends" target="_blank" rel="noopener">pySigma backends ↗</a><a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK ↗</a><a href="https://ollama.com/library/qwen2.5-coder" target="_blank" rel="noopener">Ollama model ↗</a></div></div>
 </div></section>
 <section id="history-panel" class="workspace-panel" hidden><div class="wrap">
  <div class="history-heading"><div><h2 id="history-title">Six-month intelligence</h2><p id="history-period"></p></div><button type="button" class="btn primary" id="history-export" disabled>Export filtered CSV</button></div>
@@ -177,8 +142,6 @@
 
 <script src="assets/intelligence-history.js?v=3" defer></script>
 <script src="assets/source-watch.js?v=2" defer></script>
-<script src="assets/detection-queries.js?v=1" defer></script>
-<script src="assets/detection-studio.js?v=2" defer></script>
-<script src="assets/dashboard.js?v=7" defer></script>
+<script src="assets/dashboard.js?v=8" defer></script>
 </body>
 </html>
