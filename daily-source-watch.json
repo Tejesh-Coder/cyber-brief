@@ -658,7 +658,7 @@
     "from": "2026-12-24",
     "to": "2026-12-25",
     "status": "partial",
-    "note": "Early 25 December Riyadh review with overlap on 24 December. Added verified 24 December documents and reporting; no original publication dated 25 December was validated in this review. CISA KEV official mirror last released 23 December; no new CVE with dateAdded 24–25 December in that snapshot. FIRST and ITU directories consulted separately. Sources without dated publication evidence are unmarked; inaccessible sources are not evidence of no incidents. Review incomplete.",
+    "note": "Full-registry retry: 91/91 publication sources attempted; 60/91 verified through dated official/original publications or listings; 19 inaccessible despite retry; 12 reachable or searched but without verified dated publication evidence (enisa, indonesia, vietnam, qatar, oman, israel, turkey, brazil, argentina, microsoft, nvd, securityweek). Earlier and retry checks combined. FIRST and ITU directories consulted separately. Added verified 24 December documents and reports; no 25 December publication verified in this early review. CISA KEV mirror last released 23 December; no new CVE dated 24–25 December in that snapshot. Partial coverage does not imply no incidents.",
     "checked": [
       "certin",
       "certin-advisories",
@@ -688,11 +688,41 @@
       "cloudflare",
       "apple",
       "jfrog",
-      "gitlab"
+      "gitlab",
+      "netherlands",
+      "uk",
+      "norway",
+      "australia",
+      "korea",
+      "taiwan",
+      "thailand",
+      "pakistan",
+      "bangladesh",
+      "srilanka",
+      "saudi",
+      "colombia",
+      "morocco",
+      "rbi",
+      "sebi",
+      "ms-threat",
+      "cisco",
+      "paloalto",
+      "google",
+      "github-advisory",
+      "cybernews",
+      "securityaffairs",
+      "cyberscoop",
+      "theregister",
+      "economictimes",
+      "deccanchronicle",
+      "financialexpress",
+      "switzerland",
+      "sama",
+      "aws",
+      "oracle"
     ],
     "unavailable": [
       "cisa",
-      "saudi",
       "nciipc",
       "i4c",
       "infosecurity",
@@ -705,16 +735,53 @@
       "belgium",
       "malaysia",
       "philippines",
-      "pakistan",
       "chile",
       "southafrica",
       "kenya",
       "egypt",
       "nigeria",
-      "deccanchronicle"
+      "f5"
     ]
   },
   "records": [
+    {
+      "id": "nl-ncsc-ibm-verify-access-20261224",
+      "date": "2026-12-24",
+      "source": "netherlands",
+      "kind": "advisory",
+      "title": "IBM Security Verify Access and Verify Identity Access vulnerabilities",
+      "url": "https://www.ncsc.nl/alerts/kwetsbaarheden-in-ibm-security-verify-access-en-verify-identity-access-update-nu",
+      "topics": [
+        "vulnerabilities",
+        "identity"
+      ],
+      "region": "Netherlands / Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "NCSC Netherlands warns of multiple vulnerabilities in IBM identity access products, including critical flaws that could permit unauthorized access; it reports no evidence of active exploitation at publication. Apply the vendor's corrected releases and review exposure.",
+      "cves": [
+        "CVE-2026-17205"
+      ]
+    },
+    {
+      "id": "kr-kisa-73345",
+      "date": "2026-12-24",
+      "source": "korea",
+      "kind": "advisory",
+      "title": "KISA year-end holiday cybersecurity precautions",
+      "url": "https://www.krcert.or.kr/kr/bbs/view.do?bbsId=B0000133&categoryCode=&menuNo=205020&nttId=73345&pageIndex=1&searchCnd=&searchWrd=",
+      "topics": [
+        "malware",
+        "fraud",
+        "identity",
+        "policy"
+      ],
+      "region": "South Korea",
+      "sector": "",
+      "severity": "",
+      "summary": "KrCERT/CC recommends strengthening defenses during the year-end and Lunar New Year holiday period, with particular attention to account and credential theft, ransomware, smishing, backup separation and unnecessary third-party VPN access.",
+      "cves": []
+    },
     {
       "id": "CERTFR-2026-ALE-025",
       "date": "2026-12-24",
