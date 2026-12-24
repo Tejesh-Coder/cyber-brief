@@ -17,7 +17,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=1">
-<link rel="stylesheet" href="assets/detection-studio.css?v=6">
+<link rel="stylesheet" href="assets/detection-studio.css?v=7">
 </head>
 <body class="portal detection-page">
 <a class="skip" href="#detection-query-library">Skip to query library</a>
@@ -29,11 +29,23 @@
  <div class="wrap">
   <header class="studio-page-heading"><div><h1>SIEM detection query library</h1><p id="query-total" aria-live="polite">Loading queries…</p></div></header>
   <section id="detection-query-library" aria-label="Detection queries">
+   <nav class="framework-nav" aria-label="Detection framework domains">
+    <div class="framework-tabs" role="group" aria-label="Detection domains" id="framework-tabs">
+     <button type="button" id="domain-all" data-domain="all" aria-pressed="true">All detections <span id="domain-count-all"></span></button>
+     <button type="button" id="domain-enterprise" data-domain="enterprise" aria-pressed="false">Enterprise / IT <span id="domain-count-enterprise"></span></button>
+     <button type="button" id="domain-cloud" data-domain="cloud" aria-pressed="false">Cloud &amp; Containers <span id="domain-count-cloud"></span></button>
+     <button type="button" id="domain-ot" data-domain="ot" aria-pressed="false">OT / ICS <span id="domain-count-ot"></span></button>
+     <button type="button" id="domain-telecom" data-domain="telecom" aria-pressed="false">5G / FiGHT <span id="domain-count-telecom"></span></button>
+     <button type="button" id="domain-ai" data-domain="ai" aria-pressed="false">AI / ATLAS <span id="domain-count-ai"></span></button>
+     <button type="button" id="domain-mobile" data-domain="mobile" aria-pressed="false">Mobile <span id="domain-count-mobile"></span></button>
+    </div>
+    <div id="framework-context" class="framework-context" hidden><span id="framework-description"></span><a id="framework-matrix" target="_blank" rel="noopener noreferrer">Official framework ↗</a></div>
+   </nav>
    <div class="card query-controls-card">
     <form id="query-search-form" role="search" aria-label="Search detection queries">
      <label class="query-search-label" for="query-search">Search detection queries</label>
      <div class="query-search-row">
-      <div class="query-search-field"><span class="query-search-icon" aria-hidden="true"></span><input type="search" id="query-search" placeholder="Search by threat, event ID, CVE, MITRE technique or SIEM…" maxlength="200" autocomplete="off"></div>
+      <div class="query-search-field"><span class="query-search-icon" aria-hidden="true"></span><input type="search" id="query-search" placeholder="Search by threat, event ID, CVE, technique ID or SIEM…" maxlength="200" autocomplete="off"></div>
       <button class="btn primary query-search-submit" type="submit">Search</button>
      </div>
     </form>
@@ -69,7 +81,8 @@
  </div>
 </main>
 <footer><div class="wrap"><b>Detection Engineering Studio</b><p class="flinks"><a href="./">Cyber news</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
-<script src="assets/detection-queries.js?v=4" defer></script>
+<script src="assets/framework-detections.js?v=1" defer></script>
+<script src="assets/detection-queries.js?v=5" defer></script>
 <script src="assets/detection-page.js?v=2" defer></script>
 </body>
 </html>
