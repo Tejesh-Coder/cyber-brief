@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily cyber brief</title>
-<meta name="claude:search" content="A daily cybersecurity briefing designed like a bold Swiss-style news poster: huge type, black rules and signal red. Each issue has a lead story, a target diagram of the day's threats by topic and severity, a vulnerabilities and zero-days tracker, LinkedIn post ideas with copy buttons, news by topic and an archive of past issues. Also called a threat intel digest or morning security brief.">
+<meta name="claude:search" content="A daily cybersecurity briefing designed like a bold Swiss-style news poster: huge type, black rules and signal red. Each issue has a lead story, a target diagram of the day's threats by topic and severity, a vulnerabilities and zero-days tracker, LinkedIn post ideas with copy buttons, news by topic and a date dropdown and an archive of past issues. Also called a threat intel digest or morning security brief.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -32,10 +32,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,circle:focus-visible{ou
 .nav{display:flex;gap:8px}
 .nav button{min-height:44px;min-width:44px;border:2px solid var(--on);background:transparent;color:var(--on);padding:0 14px;font-weight:700}
 .nav button:disabled{opacity:.4;cursor:default}
+.sel{position:relative;display:flex}
+.sel::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--on);font-weight:700}
+#pick{appearance:none;-webkit-appearance:none;min-height:44px;font:inherit;font-size:16px;font-weight:700;color:var(--on);background:transparent;border:2px solid var(--on);border-radius:0;padding:0 34px 0 12px;max-width:min(62vw,300px);cursor:pointer}
+#pick option{color:#111;background:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <div class="band"><div class="wrap">
   <div><b>Daily cyber brief</b> <span id="issue">· loading</span></div>
-  <div class="nav"><button id="prev" aria-label="Older issue">← Older</button><button id="next" aria-label="Newer issue">Newer →</button></div>
+  <div class="nav"><button id="prev" aria-label="Older issue">←</button><label class="sel"><span class="vh">Choose a date</span><select id="pick" aria-label="Choose an issue by date"><option>Loading dates…</option></select></label><button id="next" aria-label="Newer issue">→</button></div>
 </div></div>
 
 <style>
@@ -234,9 +239,10 @@ function render(){
   chips();
   const i=briefs.indexOf(cur);
   $('#prev').disabled=!cur||i>=briefs.length-1;$('#next').disabled=!cur||i<=0;
+  $('#pick').innerHTML=briefs.length?briefs.map((b,k)=>`<option value="${esc(b.date)}"${b===cur?' selected':''}>${esc(dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}${k===0?' · latest':''}</option>`).join(''):'<option>No issues yet</option>';
   if(!cur){$('#issue').textContent='· no issues yet';['#feed','#vtable','#arch','#stats','#post'].forEach(s=>$(s).innerHTML='');radar([]);return}
   const x=dt(cur.date);
-  $('#issue').textContent=`· Issue ${briefs.length-i} · ${fmt(cur.date)}${i===0?' · latest':''}`;
+  $('#issue').textContent=`· Issue ${briefs.length-i}`;
   $('#dd').textContent=isNaN(x)?'—':x.getDate();
   const items=cur.items||[],crit=items.filter(y=>y.sev==='critical').length;
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
@@ -272,6 +278,7 @@ function jump(j){
   $('#tip').innerHTML='<b>'+esc(x.title)+'</b>';
 }
 function go(d){const i=briefs.indexOf(cur)+d;if(briefs[i])location.hash=briefs[i].date}
+$('#pick').addEventListener('change',e=>{if(e.target.value)location.hash=e.target.value});
 $('#prev').addEventListener('click',()=>go(1));
 $('#next').addEventListener('click',()=>go(-1));
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
