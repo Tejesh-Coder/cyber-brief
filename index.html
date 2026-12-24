@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily cyber brief</title>
-<meta name="claude:search" content="A daily cybersecurity briefing laid out like a broadsheet newspaper front page: blackletter masthead, serif headlines, ruled columns and a dateline with a date picker. Each issue has a lead story, a threat target chart, a zero-day ledger, LinkedIn column ideas, news sections and back issues by month. Also called a threat intel digest or morning security paper.">
+<meta name="claude:search" content="A daily cybersecurity briefing laid out like a broadsheet newspaper front page: blackletter masthead, serif headlines, ruled columns and a dateline with year, month and date pickers. Each issue has a lead story, a threat target chart, a zero-day ledger, LinkedIn column ideas, news sections and back issues by month. Also called a threat intel digest or morning security paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Playfair+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Libre+Franklin:wght@500;700&display=swap" rel="stylesheet">
@@ -36,7 +36,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,ci
 .nav{display:flex;gap:6px;align-items:center}
 .nav button{min-height:44px;min-width:44px;border:1px solid var(--ink);background:var(--bg);font-weight:700}
 .nav button:disabled{opacity:.35;cursor:default}
-#pick{min-height:44px;font-size:16px;font-weight:700;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;padding:0 10px;max-width:min(60vw,260px)}
+.nav select{min-height:44px;font-size:16px;font-weight:700;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;padding:0 8px}
+#pd{min-width:6.5em}
+@media(max-width:600px){.nav{width:100%}.nav select{flex:1 1 0;padding:0 4px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <header class="mast"><div class="wrap">
@@ -46,7 +48,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,ci
   <div class="dateline">
     <span id="dd">Loading today's edition…</span>
     <span class="lv" id="dm"></span>
-    <div class="nav"><button id="prev" aria-label="Older edition">‹</button><label><span class="vh">Choose an edition</span><select id="pick" aria-label="Choose an edition by date"><option>Loading dates…</option></select></label><button id="next" aria-label="Newer edition">›</button></div>
+    <div class="nav"><button id="prev" aria-label="Older edition">‹</button><select id="py" aria-label="Year"><option>Year</option></select><select id="pm" aria-label="Month"><option>Month</option></select><select id="pd" aria-label="Date"><option>Date</option></select><button id="next" aria-label="Newer edition">›</button></div>
   </div>
 </div></header>
 
@@ -227,6 +229,17 @@ const dt=d=>{const [y,m,dd]=String(d).split('-').map(Number);return new Date(y,(
 const fmt=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const short=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
 const link=(u,s)=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(s||'Source')} ↗</a>`:esc(s||'');
+function pickers(){
+  const o=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
+  if(!briefs.length){$('#py').innerHTML=o('','Year');$('#pm').innerHTML=o('','Month');$('#pd').innerHTML=o('','Date');return}
+  const y=cur.date.slice(0,4),ym=cur.date.slice(0,7);
+  const ys=[...new Set(briefs.map(b=>b.date.slice(0,4)))];
+  const ms=[...new Set(briefs.filter(b=>b.date.slice(0,4)===y).map(b=>b.date.slice(0,7)))];
+  const ds=briefs.filter(b=>b.date.slice(0,7)===ym);
+  $('#py').innerHTML=ys.map(v=>o(v,v,v===y)).join('');
+  $('#pm').innerHTML=ms.map(v=>o(v,dt(v+'-01').toLocaleDateString(undefined,{month:'short'}),v===ym)).join('');
+  $('#pd').innerHTML=ds.map(b=>o(b.date,dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})+(b===briefs[0]?' · latest':''),b===cur)).join('');
+}
 const months=()=>{const g=new Map();briefs.forEach(b=>{const d=dt(b.date),k=isNaN(d)?'Undated':d.toLocaleDateString(undefined,{month:'long',year:'numeric'});if(!g.has(k))g.set(k,[]);g.get(k).push(b)});return [...g]};
 const posts=()=>{const p=cur?.posts;if(Array.isArray(p)&&p.length)return p;return cur?.post?.hook?[cur.post]:[]};
 const vulns=()=>{const v=cur?.vulns;if(Array.isArray(v)&&v.length)return v;return (cur?.patch||[]).map(p=>({cve:p.cve,product:p.product,flaw:'',cvss:'',status:/not known/i.test(p.status||'')?'not-exploited':/exploit/i.test(p.status||'')?'exploited':'poc',kev:'',fix:p.fix,seen:cur.date}))};
@@ -256,7 +269,7 @@ function render(){
   chips();
   const i=briefs.indexOf(cur);
   $('#prev').disabled=!cur||i>=briefs.length-1;$('#next').disabled=!cur||i<=0;
-  $('#pick').innerHTML=briefs.length?months().map(([m,bs])=>`<optgroup label="${esc(m)}">${bs.map(b=>`<option value="${esc(b.date)}"${b===cur?' selected':''}>${esc(dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}${b===briefs[0]?' · latest':''}</option>`).join('')}</optgroup>`).join(''):'<option>No issues yet</option>';
+  pickers();
   if(!cur){$('#issue').textContent='No editions yet';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);return}
   const x=dt(cur.date);
   $('#issue').textContent=`Vol. I · No. ${briefs.length-i}${i===0?' · latest edition':''}`;
@@ -295,7 +308,10 @@ function jump(j){
   $('#tip').innerHTML='<b>'+esc(x.title)+'</b>';
 }
 function go(d){const i=briefs.indexOf(cur)+d;if(briefs[i])location.hash=briefs[i].date}
-$('#pick').addEventListener('change',e=>{if(e.target.value)location.hash=e.target.value});
+function go2(list){if(list[0])location.hash=list[0].date}
+$('#py').addEventListener('change',e=>go2(briefs.filter(b=>b.date.slice(0,4)===e.target.value)));
+$('#pm').addEventListener('change',e=>go2(briefs.filter(b=>b.date.slice(0,7)===e.target.value)));
+$('#pd').addEventListener('change',e=>{if(e.target.value)location.hash=e.target.value});
 $('#prev').addEventListener('click',()=>go(1));
 $('#next').addEventListener('click',()=>go(-1));
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
