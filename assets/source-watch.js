@@ -41,7 +41,7 @@ function dailyTiles(d,day=""){
  const x=d?.records.filter(r=>day?r.date===day:(r.date>=d.latestScan.from&&r.date<=d.latestScan.to))||[], known=!!d;
  const n=k=>known?x.filter(r=>r.kind===k).length:"—";
  const h=k=>"#"+(day?day+"/":"")+k;
- return [["Official advisories",n("advisory"),h("advisories/daily")],["CISA KEV additions",n("kev"),h("advisories/daily-cisa")],["News / research",known?x.filter(r=>r.kind==="news"||r.kind==="vendor").length:"—",h("news/daily")],["Sources checked",known?(scanned?checkedCount(d)+"/"+activeSources(d).length:"Not scanned"):"—","#tools/daily"]];
+ return [["Official advisories",n("advisory"),h("advisories/daily")],["CISA KEV additions",n("kev"),h("advisories/daily-cisa")],["News / research",known?x.filter(r=>r.kind==="news"||r.kind==="vendor").length:"—",h("news/daily")],["Sources checked",known?(scanned?checkedCount(d)+"/"+activeSources(d).length:"Not scanned"):"—","#analytics/coverage"]];
 }
 function numbers(day=""){
  const nice=x=>new Date(x+"T00:00:00Z").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
