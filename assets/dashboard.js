@@ -151,15 +151,16 @@ addEventListener('hashchange',()=>{
 });
 /* Intelligence workspaces. All content comes from the selected edition and its existing archive. */
 const TABS=[
-  ['overview','Overview',[['dashboard','Daily brief'],['executive','Executive analysis'],['patch','Patch priorities']]],
-  ['news','Cyber news',[['all','All news'],['exploited','Vulnerabilities'],['breach','Breaches'],['research','Threat research'],['policy','Policy & regulation'],['ai','AI & agents']]],
-  ['threats','Threat themes',[['all','All themes'],['ransomware','Ransomware'],['phishing','Phishing & social engineering'],['malware','Malware & botnets'],['identity','Identity & credentials'],['supply','Supply chain'],['exploitation','Active exploitation']]],
-  ['vulnerabilities','Vulnerabilities',[['all','All vulnerabilities'],['zero-day','Zero-days'],['exploited','Known exploited'],['suspected','Suspected exploitation'],['poc','Public exploit'],['critical','CVSS 9+'],['not-exploited','Not known exploited']]],
-  ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance']]],
-  ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services']]],
-  ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status']]],
-  ['tools','Analyst tools',[['posts','LinkedIn ideas'],['sources','Source directory'],['export','Briefing export']]],
-  ['archive','Archives',[['editions','Edition library'],['search','Search all editions']]]
+  ['overview','Overview',[['dashboard','Daily brief'],['executive','Executive analysis'],['patch','Patch priorities'],['history','Six-month pulse']]],
+  ['news','Cyber news',[['all','All news'],['exploited','Vulnerabilities'],['breach','Breaches'],['research','Threat research'],['policy','Policy & regulation'],['ai','AI & agents'],['history','Six-month news']]],
+  ['threats','Threat themes',[['all','All themes'],['ransomware','Ransomware'],['phishing','Phishing & social engineering'],['malware','Malware & botnets'],['identity','Identity & credentials'],['supply','Supply chain'],['exploitation','Active exploitation'],['history','Six-month threats']]],
+  ['vulnerabilities','Vulnerabilities',[['all','All vulnerabilities'],['zero-day','Zero-days'],['exploited','Known exploited'],['suspected','Suspected exploitation'],['poc','Public exploit'],['critical','CVSS 9+'],['not-exploited','Not known exploited'],['history','Six-month CVEs']]],
+  ['advisories','Advisories',[['all','All advisories'],['india','India / CERT-In'],['cisa','CISA KEV'],['bfsi','India BFSI'],['network','Network & cloud'],['ai','AI security'],['ransomware','Ransomware']]],
+  ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance'],['history','Six-month AI']]],
+  ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services'],['history','Six-month sectors']]],
+  ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status'],['history','Six-month trends']]],
+  ['tools','Analyst tools',[['posts','LinkedIn ideas'],['sources','Source directory'],['export','Briefing export'],['history','Historical export']]],
+  ['archive','Archives',[['editions','Edition library'],['search','Search all editions'],['history','Six-month archive']]]
 ];
 const TAB_LOOKUP=Object.fromEntries(TABS.map(([id,title,subs])=>[id,{title,subs}]));
 const THEME_TERMS={
@@ -225,6 +226,7 @@ function matchesCatalog(x,v,s){
   return false;
 }
 function countSub(v,s){
+  if(v==='advisories'||s==='history')return null;
   if(v==='vulnerabilities')return vulns().filter(x=>vMatch(x,s)).length;
   if(['news','threats','ai','industry'].includes(v))return storyRecords().filter(x=>matchesCatalog(x,v,s)).length;
   return null;
@@ -238,6 +240,16 @@ function renderNav(){
 const visible=(s,on)=>{const x=$(s);if(x)x.hidden=!on};
 function renderWorkspace(){
   renderNav();
+  const historic=view==='advisories'||subview==='history';
+  visible('#history-panel',historic);visible('#history-launch',!historic&&view==='overview'&&subview==='dashboard'&&!!cur);
+  visible('#dm',!historic);
+  for(const id of ['#py','#pm','#pd'])$(id).disabled=historic;
+  if(historic){
+    $('#workspace').setAttribute('aria-labelledby','tab-'+view);$('#workspace-title').textContent=view==='advisories'?'Security advisories':TAB_LOOKUP[view].title;$('#dd').textContent='24 June – 24 December 2026 · historical snapshot';
+    $('#prev').disabled=true;$('#next').disabled=true;
+    for(const id of ['.hero','#analytics','#insights','#vulns','#news','.feed','#catalog','#posts','#resource-panel','#brief-export','#archive','#archive-search'])visible(id,false);
+    if(window.intelHistory)window.intelHistory.show(view,subview);return;
+  }
   const overview=view==='overview',full=overview&&subview==='dashboard',executive=overview&&subview==='executive',patch=overview&&subview==='patch';
   const isAnalytics=view==='analytics',isVuln=view==='vulnerabilities',isCatalog=['news','threats','ai','industry'].includes(view);
   const archive=view==='archive',tools=view==='tools';
