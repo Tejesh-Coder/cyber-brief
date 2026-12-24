@@ -18,7 +18,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/polish.css?v=17">
-<link rel="stylesheet" href="assets/ioc-lookup.css?v=3">
+<link rel="stylesheet" href="assets/ioc-lookup.css?v=4">
 </head>
 <body class="portal ioc-page">
 <a class="skip" href="#ioc-input">Skip to the lookup box</a>
@@ -61,7 +61,7 @@
    <input type="search" id="ioc-q" placeholder="Filter results…" aria-label="Filter results">
    <div class="ioc-export"><button class="btn" id="ioc-copy" type="button">Copy</button><button class="btn primary" id="ioc-xlsx" type="button">Download Excel</button><button class="btn" id="ioc-csv" type="button">CSV</button></div>
   </div>
-  <div class="ioc-table-wrap"><table class="ioc-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Location / owner</th><th>Intel</th><th>Pivot</th></tr></thead><tbody id="ioc-rows"></tbody></table></div>
+  <div class="ioc-table-wrap"><table class="ioc-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Reputation tags</th><th>Location / owner</th><th>Intel</th><th>Pivot</th></tr></thead><tbody id="ioc-rows"></tbody></table></div>
  </section>
 
  <section class="card ioc-sources">
@@ -80,7 +80,7 @@
 </main>
 
 <footer><div class="wrap"><b>IOC Reputation Lookup</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
-<script src="assets/ioc-lookup.js?v=5" defer></script>
+<script src="assets/ioc-lookup.js?v=6" defer></script>
 <script src="assets/polish.js?v=3" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
 </body>
