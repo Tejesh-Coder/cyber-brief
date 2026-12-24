@@ -193,6 +193,50 @@ make("phish-delivered","Phishing verdict on delivered email","Email / SaaS","hig
 );
 
 cases.push(...extras);
+if(Array.isArray(window.frameworkDetections))cases.push(...window.frameworkDetections);
+const DOMAINS={
+ all:{label:"All detections",desc:"",url:""},
+ enterprise:{label:"Enterprise / IT",desc:"MITRE ATT&CK Enterprise · identity, endpoints, network, email and applications.",url:"https://attack.mitre.org/matrices/enterprise/"},
+ cloud:{label:"Cloud & Containers",desc:"MITRE ATT&CK Enterprise · cloud infrastructure, IAM, Kubernetes and containers.",url:"https://attack.mitre.org/matrices/enterprise/cloud/"},
+ ot:{label:"OT / ICS",desc:"MITRE ATT&CK for ICS · passive network monitoring, PLCs, HMI and industrial operations.",url:"https://attack.mitre.org/matrices/ics/"},
+ telecom:{label:"5G / FiGHT",desc:"MITRE FiGHT · 5G core, SBA, NFV, signaling, slices and telecom user plane.",url:"https://fight.mitre.org/"},
+ ai:{label:"AI / ATLAS",desc:"MITRE ATLAS · AI/ML systems, LLMs, agents, training data and inference. Related upstream AI rules may have a different or unspecified framework mapping.",url:"https://atlas.mitre.org/"},
+ mobile:{label:"Mobile",desc:"MITRE ATT&CK Mobile · Android and iOS managed-device and mobile threat defense telemetry.",url:"https://attack.mitre.org/matrices/mobile/"}
+};
+let activeDomain="all";
+try{const v=new URLSearchParams(location.search).get("framework");if(Object.prototype.hasOwnProperty.call(DOMAINS,v))activeDomain=v}catch{}
+const domainOf=c=>{
+ if(c.domain&&c.domain!=="all"&&Object.prototype.hasOwnProperty.call(DOMAINS,c.domain))return c.domain;
+ if(c.category==="AI / GenAI")return "ai";
+ if(c.category==="Cloud / Infrastructure"||c.category==="Kubernetes / Containers")return "cloud";
+ if(c.category==="OT / ICS")return "ot";
+ if(c.category==="5G / Telecom")return "telecom";
+ if(c.category==="Mobile Security")return "mobile";
+ // Only route confidently identified upstream source signals to dedicated domains.
+ const title=(c.title||"").toLowerCase(),log=(c.log||"").toLowerCase(),scope=title+" "+log;
+ if(/\b(plc|scada|industrial control systems?|operational technology)\b/.test(scope))return "ot";
+ if(/\b(5g core|5g network|network slice|telecom signaling|nfv-mano|gtp-u)\b/.test(scope))return "telecom";
+ if(/\b(android|mobile threat defense|mobile device management|ios device)\b/.test(scope))return "mobile";
+ return "enterprise";
+};
+function selectDomain(key,updateURL=true){
+ if(!Object.prototype.hasOwnProperty.call(DOMAINS,key))return;
+ activeDomain=key;
+ if(updateURL){try{const u=new URL(location.href);if(key==="all")u.searchParams.delete("framework");else u.searchParams.set("framework",key);history.replaceState(null,"",u)}catch{}}
+ refreshDomainTabs();render();
+}
+function refreshDomainTabs(){
+ const counts={};for(const c of cases){const k=domainOf(c);counts[k]=(counts[k]||0)+1}
+ for(const key of Object.keys(DOMAINS)){
+  $("domain-"+key).setAttribute("aria-pressed",String(activeDomain===key));
+  $("domain-count-"+key).textContent=(key==="all"?cases.length:counts[key]||0).toLocaleString();
+ }
+ const config=DOMAINS[activeDomain];
+ $("framework-context").hidden=activeDomain==="all";
+ $("framework-description").textContent=config.desc;
+ $("framework-matrix").href=config.url||"#";
+}
+
 let initialized=false, filtered=[], page=1, searchTimer, imported=0, upstreamState="loading";
 const FILTER_IDS=["query-platform","query-category","query-severity","query-source"];
 const PAGE_SIZE=25, curatedCount=cases.length, sourceNotices=new Map();
@@ -200,7 +244,11 @@ const available=c=>Object.keys(c.variants).map(Number);
 const total=()=>cases.reduce((n,c)=>n+available(c).length,0);
 const safeLink=x=>/^https:\/\/[a-z0-9.-]+(?:[/:?#]|$)/i.test(x||"")?E(x):"#";
 const techniqueURL=t=>"https://attack.mitre.org/techniques/"+t.replace(".","/")+"/";
-const techniques=c=>(c.mitre||"").split(/[,\s]+/).filter(x=>/^T\d{4}(?:\.\d{3})?$/.test(x));
+const techniques=c=>(c.mitre||"").split(/[,\s]+/).filter(x=>/^T\d{4}(?:\.\d{3})?$/.test(x)&&!(domainOf(c)==="ai"&&/^T0/.test(x)));
+const frameworkRefs=c=>{
+ if(c.frameworkId&&c.frameworkUrl&&c.framework)return [{id:c.frameworkId,label:c.framework,href:c.frameworkUrl,title:c.frameworkTitle||""}];
+ return techniques(c).map(t=>({id:t,label:"MITRE ATT&CK",href:techniqueURL(t),title:""}));
+};
 const lookup=(id,p)=>{const c=cases.find(x=>x.id===id);const v=c?.variants[p];return v?{c,p:Number(p),v}:null};
 const download=(name,content)=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const platformName=p=>platforms[Number(p)];
@@ -211,15 +259,16 @@ function variantHTML(c,p){
  '<div class="variant-meta"><div><h4>Required fields</h4><p>'+E(v.fields)+'</p></div><div><h4>Mapping / validation</h4><p>'+E(v.notes)+'</p></div></div><a class="query-source-link" href="'+safeLink(v.ref||docs[p][1])+'" target="_blank" rel="noopener noreferrer">Platform documentation ↗</a></div></details>';
 }
 function caseHTML(c,ps,open){
- return '<details class="query-case" data-case="'+E(c.id)+'"'+(open?' open':'')+'><summary><span class="case-title"><span class="case-category">'+E(c.category)+(c.collection?' · '+E(c.collection):' · Curated')+'</span><strong>'+E(c.title)+'</strong></span><span class="case-right"><span class="query-sev '+E(c.severity)+'">'+E(c.severity)+'</span><span class="case-mitre">'+E(techniques(c).slice(0,2).join(' · ')||'Unmapped')+'</span><span class="case-count">'+ps.length+' '+(ps.length===1?'example':'examples')+'</span></span></summary><article class="case-content">'+
- '<p class="case-description">'+E(c.description)+'</p>'+(c.collection?'<div class="query-provenance"><strong>'+E(c.collection)+'</strong> · Author: '+E(c.author)+' · Status: '+E(c.status)+' · <a href="'+safeLink(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+E(c.license)+'</a></div>':'')+'<div class="case-metadata"><div><h3>Detection logic</h3><p>'+E(c.logic)+'</p></div><div><h3>Tuning</h3><p>'+E(c.tune)+'</p></div><div><h3>Validation scenario</h3><p>'+E(c.test)+'</p></div></div><div class="case-links">'+techniques(c).map(t=>'<a href="'+safeLink(techniqueURL(t))+'" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK '+E(t)+' ↗</a>').join('')+'<a href="'+safeLink(c.source)+'" target="_blank" rel="noopener noreferrer">Original source ↗</a></div>'+
+ const refs=frameworkRefs(c);
+ return '<details class="query-case" data-case="'+E(c.id)+'"'+(open?' open':'')+'><summary><span class="case-title"><span class="case-category">'+E(c.category)+(c.collection?' · '+E(c.collection):' · Curated')+'</span><strong>'+E(c.title)+'</strong></span><span class="case-right"><span class="query-sev '+E(c.severity)+'">'+E(c.severity)+'</span><span class="case-mitre">'+E(refs.slice(0,2).map(r=>r.id).join(' · ')||'Unmapped')+'</span><span class="case-count">'+ps.length+' '+(ps.length===1?'example':'examples')+'</span></span></summary><article class="case-content">'+
+ '<p class="case-description">'+E(c.description)+'</p>'+(c.authoredStatus?'<div class="query-provenance">'+(c.frameworkId?'<strong>'+E(c.framework)+'</strong> · '+E(c.frameworkId)+' — '+E(c.frameworkTitle)+' · ':'')+E(c.authoredStatus)+'</div>':'')+(c.collection?'<div class="query-provenance"><strong>'+E(c.collection)+'</strong> · Author: '+E(c.author)+' · Status: '+E(c.status)+' · <a href="'+safeLink(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+E(c.license)+'</a></div>':'')+'<div class="case-metadata"><div><h3>Detection logic</h3><p>'+E(c.logic)+'</p></div><div><h3>Tuning</h3><p>'+E(c.tune)+'</p></div><div><h3>Validation scenario</h3><p>'+E(c.test)+'</p></div></div><div class="case-links">'+refs.map(r=>'<a href="'+safeLink(r.href)+'" target="_blank" rel="noopener noreferrer">'+E(r.label)+' '+E(r.id)+' ↗</a>').join('')+(refs.some(r=>r.href===c.source)?'':'<a href="'+safeLink(c.source)+'" target="_blank" rel="noopener noreferrer">Original source ↗</a>')+'</div>'+
  '<div class="variant-list">'+ps.map(p=>variantHTML(c,p)).join("")+'</div></article></details>';
 }
 function getFiltered(){
  const p=$("query-platform").value,cat=$("query-category").value,sev=$("query-severity").value,src=$("query-source").value,terms=$("query-search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
  return cases.flatMap(c=>{
-   if((cat&&cat!==c.category)||(sev&&sev!==c.severity)||(src&&src!==(c.collection||"Curated")))return [];
-   const ps=available(c).filter(i=>(p===""||p===String(i))&&terms.every(term=>[c.title,c.description,c.category,c.mitre,c.logic,c.log,c.tune,c.collection,c.author,c.status,platformName(i),c.variants[i].code,c.variants[i].fields].join(" ").toLowerCase().includes(term)));
+   if((activeDomain!=="all"&&domainOf(c)!==activeDomain)||(cat&&cat!==c.category)||(sev&&sev!==c.severity)||(src&&src!==(c.collection||"Curated")))return [];
+   const ps=available(c).filter(i=>(p===""||p===String(i))&&terms.every(term=>[c.title,c.description,c.category,c.mitre,c.framework,c.frameworkId,c.frameworkTitle,DOMAINS[domainOf(c)].label,c.logic,c.log,c.tune,c.collection,c.author,c.status,platformName(i),c.variants[i].code,c.variants[i].fields].join(" ").toLowerCase().includes(term)));
    return ps.length?[{c,ps}]:[];
  });
 }
@@ -231,7 +280,7 @@ function updateEmpty(resultCount){
  empty.hidden=resultCount>0;request.hidden=true;note.hidden=true;retry.hidden=true;clear.hidden=true;
  if(resultCount)return;
  const query=$("query-search").value.trim();
- clear.hidden=!active;
+ clear.hidden=!active&&activeDomain==="all";clear.textContent=activeDomain!=="all"?"Search all domains":"Search without filters";
  if(upstreamState==="loading"){
   $("query-empty-title").textContent="Searching the full catalog…";
   $("query-empty-description").textContent="More detection rules are loading. Please wait for the complete search.";
@@ -243,11 +292,11 @@ function updateEmpty(resultCount){
   retry.hidden=false;return;
  }
  $("query-empty-title").textContent=query?"No detections found for “"+query+"”":"No detections match your filters";
- $("query-empty-description").textContent=query?(active?"Try searching without filters, or request a detection for this search.":"Can't find the detection you need? Request a new SIEM rule."):"Remove the filters or enter a keyword to search for a detection.";
+ $("query-empty-description").textContent=query?((active||activeDomain!=="all")?"Try searching all domains without filters, or request a detection for this search.":"Can't find the detection you need? Request a new SIEM rule."):"Remove the filters or enter a keyword to search for a detection.";
  if(!query)return;
  const platform=$("query-platform").value!==""?platformName($("query-platform").value):"Any / not specified";
  const title="[Detection Request] "+query.replace(/\s+/g," ").slice(0,120);
- const body=["### Requested detection",query,"","### SIEM platform",platform,"","### Category",$("query-category").value||"Any / not specified","","### Additional context (optional)","Describe the behavior or log source using public/non-confidential information only.","","---","Submitted from the Cyber AI Threat Daily News detection library."].join("\n");
+ const body=["### Requested detection",query,"","### SIEM platform",platform,"","### Domain / framework",DOMAINS[activeDomain].label,"","### Category",$("query-category").value||"Any / not specified","","### Additional context (optional)","Describe the behavior or log source using public/non-confidential information only.","","---","Submitted from the Cyber AI Threat Daily News detection library."].join("\n");
  request.href="https://github.com/Tejesh-Coder/cyber-brief/issues/new?"+new URLSearchParams({title,body}).toString();
  request.hidden=false;note.hidden=false;
 }
@@ -274,7 +323,7 @@ function render(reset=true){
 }
 function exportFiltered(){
  if(!filtered.length)return;
- const body=filtered.flatMap(({c,ps})=>ps.map(p=>{const v=c.variants[p];return ["=".repeat(72),c.title+" | "+platformName(p),c.category+" | "+c.severity+" | MITRE "+(c.mitre||"Unmapped"),v.mode,c.collection?("Source: "+c.collection+" | Author: "+c.author+" | License: "+c.license+" "+c.licenseUrl):"Curated template","Detection logic: "+c.logic,"Required fields: "+v.fields,"Mapping: "+v.notes,"Tuning: "+c.tune,"Validation: "+c.test,"Reference: "+(v.ref||docs[p][1]),"",v.code,""].join("\n")})).join("\n");
+ const body=filtered.flatMap(({c,ps})=>ps.map(p=>{const v=c.variants[p];return ["=".repeat(72),c.title+" | "+platformName(p),c.category+" | "+c.severity+" | "+frameworkRefs(c).map(r=>r.label+" "+r.id).join(", "),v.mode,c.collection?("Source: "+c.collection+" | Author: "+c.author+" | License: "+c.license+" "+c.licenseUrl):(c.authoredStatus||"Curated template"),"Detection logic: "+c.logic,"Required fields: "+v.fields,"Mapping: "+v.notes,"Tuning: "+c.tune,"Validation: "+c.test,"Reference: "+(v.ref||docs[p][1]),"",v.code,""].join("\n")})).join("\n");
  const used=new Set(filtered.map(x=>x.c.collection).filter(Boolean));
  const notices=[...used].map(x=>sourceNotices.get(x)||"").join("\n\n");
  download("detection-queries.txt","DEFENSIVE DETECTION QUERY LIBRARY\nValidate against your actual SIEM and telemetry before use.\n\n"+body+"\n\nSOURCE LICENSES AND NOTICES\n"+notices+"\n");$("query-feedback").textContent="Downloaded "+filtered.reduce((a,x)=>a+x.ps.length,0)+" matching examples.";
@@ -284,7 +333,7 @@ function refreshOptions(){
  $("query-category").innerHTML='<option value="">All categories</option>'+[...new Set(cases.map(c=>c.category))].sort().map(x=>'<option value="'+E(x)+'">'+E(x)+'</option>').join("");
  $("query-source").innerHTML='<option value="">All sources</option>'+[...new Set(cases.map(c=>c.collection||"Curated"))].map(x=>'<option value="'+E(x)+'">'+E(x)+'</option>').join("");
  $("query-category").value=oldCategory;$("query-source").value=oldSource;
- $("query-total").textContent=cases.length.toLocaleString()+" detection entries · "+total().toLocaleString()+" query/rule examples · "+platforms.length+" platform options";
+ $("query-total").textContent=cases.length.toLocaleString()+" detection entries · "+total().toLocaleString()+" query/rule examples · "+platforms.length+" platform options";refreshDomainTabs();
 }
 const normalizedTitle=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"");
 async function loadUpstream(){
@@ -322,7 +371,8 @@ function show(){
  $("query-platform").innerHTML='<option value="">All platforms</option>'+platforms.map((p,i)=>'<option value="'+i+'">'+E(p)+'</option>').join("");
  for(const id of FILTER_IDS)$(id).addEventListener("change",()=>render());
  $("query-search-form").addEventListener("submit",e=>{e.preventDefault();clearTimeout(searchTimer);render()});
- $("query-clear-filters").addEventListener("click",()=>{for(const id of FILTER_IDS)$(id).value="";render()});
+ $("query-clear-filters").addEventListener("click",()=>{for(const id of FILTER_IDS)$(id).value="";selectDomain("all")});
+ for(const key of Object.keys(DOMAINS))$("domain-"+key).addEventListener("click",()=>selectDomain(key));
  $("query-retry").addEventListener("click",()=>location.reload());
  $("query-search").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),100)});
  $("query-prev").addEventListener("click",()=>{page--;render(false)});
