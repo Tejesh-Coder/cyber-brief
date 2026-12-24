@@ -658,7 +658,7 @@
     "from": "2026-12-24",
     "to": "2026-12-25",
     "status": "partial",
-    "note": "Full-registry retry: 91/91 publication sources attempted; 60/91 verified through dated official/original publications or listings; 19 inaccessible despite retry; 12 reachable or searched but without verified dated publication evidence (enisa, indonesia, vietnam, qatar, oman, israel, turkey, brazil, argentina, microsoft, nvd, securityweek). Earlier and retry checks combined. FIRST and ITU directories consulted separately. Added verified 24 December documents and reports; no 25 December publication verified in this early review. CISA KEV mirror last released 23 December; no new CVE dated 24–25 December in that snapshot. Partial coverage does not imply no incidents.",
+    "note": "Full-registry retry: 91/91 publication sources attempted; 60/91 verified through dated official/original publications or listings; 19 inaccessible despite retry; 12 reachable or searched but without verified dated publication evidence (enisa, indonesia, vietnam, qatar, oman, israel, turkey, brazil, argentina, microsoft, nvd, securityweek). Earlier and retry checks combined. FIRST and ITU directories consulted separately. Added verified 24 December documents and reports; no 25 December publication verified in this early review. CISA KEV mirror last released 23 December; no new CVE dated 24–25 December in that snapshot. Partial coverage does not imply no incidents. Rechecked priority news and CISA KEV; duplicates skipped",
     "checked": [
       "certin",
       "certin-advisories",
@@ -719,7 +719,8 @@
       "switzerland",
       "sama",
       "aws",
-      "oracle"
+      "oracle",
+      "securityweek"
     ],
     "unavailable": [
       "cisa",
@@ -1254,6 +1255,24 @@
       "sector": "",
       "severity": "",
       "summary": "Canada's Cyber Centre cites vendor-confirmed exploitation of a Trellix HX flaw and recommends applying the relevant updates.",
+      "cves": []
+    },
+    {
+      "id": "cyberscoop-2026-12-24-ai-agents-us-government",
+      "date": "2026-12-24",
+      "source": "cyberscoop",
+      "kind": "news",
+      "title": "Exposed attacker servers show AI agents doing most of the work against US government targets",
+      "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers",
+      "topics": [
+        "ai",
+        "exploitation",
+        "research"
+      ],
+      "region": "United States",
+      "sector": "government",
+      "severity": "high",
+      "summary": "Recovered attacker workspaces document five campaigns in which humans chose targets and AI agents carried out much of the intrusion work, reaching 51 US government organizations and defense suppliers.",
       "cves": []
     }
   ]
