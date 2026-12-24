@@ -103,3 +103,17 @@
 @media(max-width:950px){.query-controls-card{position:static}.query-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.query-controls label:first-child{grid-column:auto}.query-controls-card{padding:13px!important}.query-search-field{padding:0 12px;gap:10px}.query-search-field input{font-size:14px;padding:15px 0}.query-search-submit{min-width:74px;padding:9px!important;font-size:13px!important}.query-empty{padding:26px 14px!important}}
 @media(max-width:420px){.query-controls{grid-template-columns:1fr}.query-search-field input::placeholder{font-size:12px}.query-empty h2{font-size:18px}}
+/* Framework domain navigation, independent of the simple search. */
+.framework-nav{margin:0 0 14px}
+.framework-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 2px;align-items:center}
+.framework-tabs button{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:650;color:var(--mute);padding:10px 13px;border:1px solid var(--line);border-radius:7px;background:var(--card);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.framework-tabs button:hover{color:var(--acc);border-color:var(--acc)}
+.framework-tabs button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 2px 6px #00747b18}
+.framework-tabs button span{color:inherit;opacity:.8;font-size:11px;font-variant-numeric:tabular-nums}
+.framework-context{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;line-height:1.55;padding:11px 2px 2px;color:var(--mute)}
+.framework-context[hidden]{display:none!important}
+.framework-context a{font-weight:650;color:var(--acc);text-decoration:none;white-space:nowrap}
+.framework-context a:hover{text-decoration:underline}
+[data-theme="dark"] .framework-tabs button[aria-pressed="true"]{color:#071e22}
+@media(max-width:650px){.framework-tabs{flex-wrap:nowrap;overflow-x:auto;padding:3px 0 8px;scrollbar-width:thin;scroll-snap-type:x proximity}.framework-tabs button{scroll-snap-align:start;padding:9px 11px;font-size:12px}.framework-nav{margin-bottom:10px}.framework-context{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.framework-tabs button{transition:none}}
