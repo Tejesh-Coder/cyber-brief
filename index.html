@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/dashboard.css?v=3">
+<link rel="stylesheet" href="assets/dashboard.css?v=4">
 </head>
-<body>
+<body class="portal">
 <a class="skip" href="#overview">Skip to the briefing</a>
 
 
@@ -31,15 +31,20 @@
     <button class="control" id="share" aria-label="Copy link to current edition">Share edition</button>
   </div>
 </div></header>
-<nav class="section-nav workspace-nav" aria-label="Intelligence workspaces">
-  <div class="wrap workspace-nav-inner"><div class="primary-tabbar" id="primary-tabs" role="tablist" aria-label="Main intelligence sections"></div><a class="external" href="about.html">About</a></div>
-  <div class="subnav"><div class="wrap"><div id="sub-tabs" class="secondary-tabbar" role="tablist" aria-label="Section views"></div></div></div>
-</nav>
+<div class="portal-shell">
+<aside class="portal-sidebar">
+  <nav class="section-nav workspace-nav" aria-label="Intelligence workspaces">
+    <div class="workspace-nav-inner"><div class="nav-caption">Intelligence</div><div class="primary-tabbar" id="primary-tabs" role="tablist" aria-label="Main intelligence sections"></div></div>
+    <div class="sidebar-links"><a href="about.html">About the publication</a><a href="contact.html">Contact</a></div>
+  </nav>
+</aside>
+<div class="portal-content">
 <div class="brief-head" id="overview"><div class="wrap"><div class="sub"><div><h1 id="workspace-title">Daily threat briefing</h1><span id="dd">Loading the latest edition…</span></div><span class="lvl" id="dm" title="Editorial severity for this edition, based on its number of critical stories">Edition threat level</span></div></div></div>
+<div class="subnav"><div class="wrap"><div id="sub-tabs" class="secondary-tabbar" role="tablist" aria-label="Section views"></div></div></div>
 <main id="workspace" aria-labelledby="tab-overview"><section class="hero"><div class="wrap">
   <article class="card" id="lead"><span class="kicker">Headline finding</span><h2>Loading the latest edition</h2><p class="sum">The dashboard fills in as soon as the data loads.</p></article>
   <div class="kpis" id="stats"></div>
-  <div class="card vsc"><h2>Vulnerability status<small>Flaws in the ledger this edition</small></h2><div class="hb" id="vstat"></div><div class="patch-list" id="top"></div></div>
+  <div class="brief-rail"><section class="card latest-panel" id="latest" aria-label="Top stories"></section><div class="card vsc"><h2>Vulnerability status<small>Flaws in the ledger this edition</small></h2><div class="hb" id="vstat"></div><div class="patch-list" id="top"></div></div></div>
 </div></section>
 
 
@@ -83,7 +88,9 @@
 <section id="archive-search" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Search all editions</h2><p>Find stories across your published briefing history.</p></div><div class="archive-controls"><label class="search-control"><span>Search archive</span><input id="archive-q" type="search" placeholder="Keyword, product, source or date"></label><label class="search-control"><span>Topic</span><select id="archive-topic"><option value="all">All topics</option><option value="lead">Lead stories</option><option value="exploited">Exploited and patch now</option><option value="breach">Breaches</option><option value="ai">AI and agents</option><option value="research">Research and threat intel</option><option value="policy">Policy and regulation</option></select></label></div></div><div class="result-count workspace-count" id="archive-count" aria-live="polite"></div><div class="catalog-grid" id="archive-results"></div></div></section>
 </main>
 <footer><div class="wrap"><b>Cyber AI Threat Daily News</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a> <a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></p></div></footer>
+</div>
+</div>
 
-<script src="assets/dashboard.js?v=3" defer></script>
+<script src="assets/dashboard.js?v=4" defer></script>
 </body>
 </html>
