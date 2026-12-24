@@ -3,7 +3,7 @@
 
 /* ---------- ambient background ---------- */
 .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ambient i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;will-change:transform}
+.ambient i{position:absolute;border-radius:50%;opacity:.38;will-change:transform}
 .ambient i:nth-child(1){width:520px;height:520px;left:-140px;top:8%;background:radial-gradient(circle,#38e1c6 0%,transparent 68%);animation:orb-a 26s ease-in-out infinite alternate}
 .ambient i:nth-child(2){width:600px;height:600px;right:-180px;top:35%;background:radial-gradient(circle,#4f8cff 0%,transparent 68%);animation:orb-b 32s ease-in-out infinite alternate}
 .ambient i:nth-child(3){width:420px;height:420px;left:38%;bottom:-160px;background:radial-gradient(circle,#9b7bff 0%,transparent 70%);opacity:.24;animation:orb-c 38s ease-in-out infinite alternate}
@@ -93,7 +93,7 @@
 /* ---------- floating number tiles (glass, soft shadow, gentle bob) ---------- */
 .portal .number-grid>a,.portal .kpis .fig,.portal .history-metrics>div,.portal #watch-metrics>div{
  background:linear-gradient(145deg,color-mix(in srgb,var(--card) 78%,transparent),color-mix(in srgb,var(--card) 58%,transparent))!important;
- backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);
+
  border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line))!important;
  box-shadow:0 18px 38px -20px color-mix(in srgb,#1d4ed8 45%,rgba(0,0,0,.45)),0 2px 6px -2px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.35)!important;
  animation:tile-float 6s ease-in-out infinite;will-change:transform}
@@ -125,3 +125,27 @@ html:not([data-theme]) .portal .number-grid>a{background:linear-gradient(145deg,
 /* metric strips become separate floating tiles */
 .portal .history-metrics{gap:14px;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;padding:4px 0}
 .portal .history-metrics>div{position:relative;border-radius:16px!important}
+
+/* ---------- AI layer ---------- */
+.neural{position:fixed;inset:0;z-index:0;pointer-events:none}
+.ai-chip{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px 3px 7px;border-radius:999px;color:#bff7ee;border:1px solid rgba(56,225,198,.35);
+ background:linear-gradient(100deg,rgba(56,225,198,.14),rgba(79,140,255,.14),rgba(155,123,255,.16),rgba(56,225,198,.14));background-size:300% 100%;animation:chip-shimmer 6s linear infinite}
+.ai-chip i{width:7px;height:7px;border-radius:50%;background:#38e1c6;box-shadow:0 0 0 0 rgba(56,225,198,.7);animation:pulse 1.8s ease-out infinite}
+@keyframes chip-shimmer{to{background-position:300% 0}}
+.portal .brand div span#issue{display:none}
+@media(max-width:700px){.ai-chip{font-size:9.5px}}
+/* typing caret */
+#workspace-title.typing::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:.08em;vertical-align:-.08em;background:linear-gradient(#38e1c6,#4f8cff);animation:caret .8s steps(1) infinite;-webkit-text-fill-color:initial}
+@keyframes caret{50%{opacity:0}}
+/* scan beam that sweeps once across a card */
+.ai-scan{position:relative;isolation:isolate}
+.ai-scan::marker{content:none}
+.portal .ai-scan>*:first-child{position:relative}
+.portal .card.ai-scan,.portal .catalog-card.ai-scan,.portal .history-item.ai-scan{overflow:hidden}
+.portal .card.ai-scan::after,.portal .catalog-card.ai-scan::after,.portal .history-item.ai-scan::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(105deg,transparent 35%,rgba(56,225,198,.16) 45%,rgba(79,140,255,.22) 50%,rgba(56,225,198,.16) 55%,transparent 65%);background-size:250% 100%;background-position:120% 0;animation:ai-sweep 1.4s cubic-bezier(.3,.6,.2,1) .15s 1 both}
+@keyframes ai-sweep{to{background-position:-120% 0}}
+/* keep number tiles' own accent line (they also use ::after) */
+.portal .number-grid>a.ai-scan::after,.portal .kpis .fig.ai-scan::after{animation:none;background:linear-gradient(90deg,#38e1c6,#4f8cff)}
+@media(prefers-reduced-motion:reduce){.neural{display:none}.ai-chip,.ai-chip i{animation:none}}
+@media print{.neural,.ai-chip{display:none!important}}
