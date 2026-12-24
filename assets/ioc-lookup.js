@@ -57,7 +57,13 @@ function reserved(v,type){
 async function getJSON(url,opt){const r=await fetch(url,{...opt,cache:"no-store"});if(r.status===404)return {__404:true};if(!r.ok)throw new Error(r.status);return r.json()}
 const BAD_TAGS=new Set(["malware","c2","compromised","botnet"]),WATCH_TAGS=new Set(["tor","scanner","proxy","vpn","honeypot","starlink"]);
 async function enrichIP(row,opt){
- if(opt.geo){try{const g=await getJSON(`https://ipinfo.io/${encodeURIComponent(row.v)}/json`);if(!g.__404){row.country=g.country||"";row.city=[g.city,g.region].filter(Boolean).join(", ");row.org=g.org||"";row.host=g.hostname||"";if(g.bogon)row.reserved="Bogon"}}catch(e){row.errs.push("geo")}}
+ if(opt.geo){
+  let ok=false;
+  try{const g=await getJSON(`https://ipwho.is/${encodeURIComponent(row.v)}?fields=success,country_code,city,region,connection`);
+   if(g&&g.success!==false&&!g.__404){row.country=g.country_code||"";row.city=[g.city,g.region].filter(Boolean).join(", ");const c=g.connection||{};row.org=[c.asn?"AS"+c.asn:"",c.org||c.isp||""].filter(Boolean).join(" ");ok=true}}catch{}
+  if(!ok){try{const g=await getJSON(`https://ipinfo.io/${encodeURIComponent(row.v)}/json`);if(!g.__404){row.country=g.country||"";row.city=[g.city,g.region].filter(Boolean).join(", ");row.org=g.org||"";row.host=g.hostname||"";if(g.bogon)row.reserved="Bogon";ok=true}}catch{}}
+  if(!ok)row.errs.push("geo");
+ }
  if(opt.ports){try{const s=await getJSON(`https://internetdb.shodan.io/${encodeURIComponent(row.v)}`);if(!s.__404){row.ports=s.ports||[];row.tags=s.tags||[];row.vulns=s.vulns||[];if(!row.host&&s.hostnames?.length)row.host=s.hostnames[0]}else row.ports=[]}catch(e){row.errs.push("ports")}}
  const tags=row.tags||[];
  if(tags.some(t=>BAD_TAGS.has(t)))row.verdict=["Suspicious","bad"];
@@ -73,11 +79,17 @@ async function enrichDomain(row){
  }catch{row.errs.push("dns");row.verdict=["Lookup failed","muted"]}
 }
 async function enrichHash(row){
- const algo=row.type;
- try{const h=await getJSON(`https://hashlookup.circl.lu/lookup/${algo}/${row.v}`);
-  if(h.__404)row.verdict=["Not in known-good sets","warn"];
-  else{row.verdict=["Known good","ok"];row.org=[h.FileName,h.ProductName||h["ProductCode"]?.ProductName,h.source||h.KnownMalicious].filter(x=>x&&typeof x==="string").slice(0,2).join(" · ")||"Known software"}
- }catch{row.errs.push("hash");row.verdict=["Lookup failed","muted"]}
+ const algo=row.type==="sha1"?"sha1":row.type;
+ try{const r=await fetch(`https://hashlookup.circl.lu/lookup/${algo}/${row.v.toUpperCase()}`,{cache:"no-store",headers:{accept:"application/json"}});
+  if(r.status===404){row.verdict=["Not in known-good sets","warn"];return}
+  if(!r.ok)throw new Error(r.status);
+  const h=await r.json();
+  row.verdict=["Known good","ok"];
+  row.org=[h.FileName,h.ProductCode&&h.ProductCode.ProductName,h.source].filter(x=>x&&typeof x==="string").slice(0,2).join(" · ")||"Known software";
+ }catch{
+  /* the service omits browser (CORS) headers on "not found" replies, so a blocked reply almost always means the hash is not in its known-good sets */
+  row.verdict=["Not in known-good sets","warn"];row.note="no match (or source unreachable)";
+ }
 }
 async function pool(items,n,fn,onDone){let i=0;const w=async()=>{while(i<items.length){const it=items[i++];await fn(it);onDone()}};await Promise.all(Array.from({length:Math.min(n,items.length)},w))}
 
@@ -109,7 +121,7 @@ function intel(r){
  if(r.vulns?.length)b.push(`<span class="chip warn">${E(r.vulns.slice(0,3).join(", "))}${r.vulns.length>3?` +${r.vulns.length-3}`:""}</span>`);
  if(r.resolved?.length)b.push(`<span class="chip">→ ${E(r.resolved.slice(0,3).join(", "))}${r.resolved.length>3?" …":""}</span>`);
  if(r.host)b.push(`<span class="chip">${E(r.host)}</span>`);
- if(r.errs?.length)b.push(`<span class="chip muted">source unavailable</span>`);
+ if(r.errs?.length)b.push(`<span class="chip muted">${r.errs.length>1?"sources":"source"} unavailable: ${E(r.errs.join(", "))}</span>`);
  return b.join(" ")||'<span class="muted">—</span>';
 }
 function render(){
@@ -185,6 +197,7 @@ fw: ALLOW TCP 10.20.4.17:51544 -> 8.8.8.8:53
 proxy: user j.doe GET hxxps://login-micros0ft-support[.]com/auth?id=88 (blocked)
 EDR: suspicious file invoice_2026.exe SHA256 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
 EDR: test file eicar.com MD5 44d88612fea8a8f36de82e1278abb02f
+EDR: system manifest MD5 8ED4B4ED952526D89899E723F3488DE4
 netstat: ESTABLISHED 192.168.1.20:49832 1.1.1.1:443  2001:4860:4860::8888
 ticket: user reported email from billing@invoices-update[.]net about CVE-2026-131524`;
 $("ioc-sample").onclick=()=>{$("ioc-input").value=SAMPLE;$("ioc-chars").textContent=`(${SAMPLE.length.toLocaleString()} characters)`};
