@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "latestScan": {
+    "date": "2026-12-25",
+    "from": "2026-12-05",
+    "to": "2026-12-25",
+    "status": "partial",
+    "note": "Initial OSINT review: selected original published advisories and research, public source directory and limited historical indicators. API-based and restricted feeds are not connected; index checks are not content ingestions. No source is claimed to be live-streaming."
+  },
+  "sources": [
+    {
+      "id": "threatfox",
+      "name": "ThreatFox (abuse.ch)",
+      "category": "IOC feed",
+      "url": "https://threatfox.abuse.ch/api/",
+      "mode": "API, credential required",
+      "status": "auth-required",
+      "lastChecked": "2026-12-25",
+      "note": "Community API documentation reviewed; authenticated retrieval and redistribution not enabled. Review fair-use and commercial terms.",
+      "terms": "https://threatfox.abuse.ch/api/"
+    },
+    {
+      "id": "urlhaus",
+      "name": "URLhaus (abuse.ch)",
+      "category": "Malware URLs",
+      "url": "https://urlhaus.abuse.ch/api/",
+      "mode": "API, credential required",
+      "status": "auth-required",
+      "lastChecked": "2026-12-25",
+      "note": "Link to the provider's defensive malware URL intelligence. No live API key or raw-feed mirror is configured.",
+      "terms": "https://urlhaus.abuse.ch/api/"
+    },
+    {
+      "id": "malwarebazaar",
+      "name": "MalwareBazaar (abuse.ch)",
+      "category": "File reputation",
+      "url": "https://bazaar.abuse.ch/api/",
+      "mode": "API, credential required",
+      "status": "auth-required",
+      "lastChecked": "2026-12-25",
+      "note": "Hash metadata only when authorised; never download or submit malware samples from this service.",
+      "terms": "https://bazaar.abuse.ch/api/"
+    },
+    {
+      "id": "openphish",
+      "name": "OpenPhish",
+      "category": "Phishing feed",
+      "url": "https://openphish.com/phishing_feeds.html",
+      "mode": "Provider link",
+      "status": "link-only",
+      "lastChecked": "2026-12-25",
+      "note": "Community feed terms restrict use. No public republication or automated ingestion without permission.",
+      "terms": "https://openphish.com/terms.html"
+    },
+    {
+      "id": "spamhaus",
+      "name": "Spamhaus DROP",
+      "category": "Network reputation",
+      "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
+      "mode": "Provider link",
+      "status": "link-only",
+      "lastChecked": "2026-12-25",
+      "note": "Official documentation reviewed; raw JSON was not accessible in this review. Use provider lists directly under its terms; no mirrored blocklist.",
+      "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
+    },
+    {
+      "id": "certpl",
+      "name": "CERT Polska Warning List",
+      "category": "Phishing domains",
+      "url": "https://cert.pl/en/warning-list/",
+      "mode": "Provider link",
+      "status": "link-only",
+      "lastChecked": "2026-12-25",
+      "note": "Original public warning-list documentation reviewed. Use official files directly; this website does not mirror time-sensitive blocklists.",
+      "terms": ""
+    },
+    {
+      "id": "circl",
+      "name": "CIRCL MISP OSINT",
+      "category": "Threat intelligence",
+      "url": "https://www.circl.lu/doc/misp/feed-osint/",
+      "mode": "Public index; link only",
+      "status": "index-reviewed",
+      "lastChecked": "2026-12-25",
+      "note": "Public directory index was reachable; individual events and their redistribution conditions were not imported.",
+      "terms": ""
+    },
+    {
+      "id": "otx",
+      "name": "Open Threat Exchange (LevelBlue)",
+      "category": "Threat intelligence",
+      "url": "https://otx.alienvault.com/api",
+      "mode": "API, credential required",
+      "status": "auth-required",
+      "lastChecked": "2026-12-25",
+      "note": "DirectConnect/TAXII documentation reviewed; no account credentials or bulk feed configured.",
+      "terms": ""
+    },
+    {
+      "id": "greynoise",
+      "name": "GreyNoise",
+      "category": "IP enrichment",
+      "url": "https://docs.greynoise.io/docs/using-the-greynoise-community-api",
+      "mode": "Provider link / limited API",
+      "status": "link-only",
+      "lastChecked": "2026-12-25",
+      "note": "Community lookup documentation reviewed. No API key, bulk lookups or public redistribution configured.",
+      "terms": ""
+    },
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "category": "Reputation enrichment",
+      "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "mode": "Provider link / restricted API",
+      "status": "link-only",
+      "lastChecked": "2026-12-25",
+      "note": "Public API has noncommercial and rate restrictions; no backend key or republished responses.",
+      "terms": ""
+    },
+    {
+      "id": "cyberalberta",
+      "name": "CyberAlberta",
+      "category": "Official threat advisory",
+      "url": "https://cyberalberta.ca/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-25",
+      "note": "TLP:CLEAR advisory CAA-2026-0027 reviewed. Limited factual indicators are attributed to the original report.",
+      "terms": ""
+    },
+    {
+      "id": "fbi",
+      "name": "FBI Internet Crime Complaint Center",
+      "category": "Official threat advisory",
+      "url": "https://www.ic3.gov/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-25",
+      "note": "Public PSA I-120526-PSA reviewed. Historical indicators are for correlation, not a current blocking verdict.",
+      "terms": ""
+    },
+    {
+      "id": "gen",
+      "name": "Gen Threat Labs",
+      "category": "Threat actor research",
+      "url": "https://www.gendigital.com/blog/insights/research",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-25",
+      "note": "Original dated research reviewed. Only selected factual hash identifiers are included, not a full feed or copied report.",
+      "terms": ""
+    },
+    {
+      "id": "jfrog",
+      "name": "JFrog Security Research",
+      "category": "AI and supply chain research",
+      "url": "https://research.jfrog.com/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-25",
+      "note": "Original 23 December model ingestion research reviewed. No personal accounts or shared service domains treated as malicious.",
+      "terms": ""
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Cloudforce One",
+      "category": "Cloud threat research",
+      "url": "https://blog.cloudflare.com/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-25",
+      "note": "Original dated report on AI-driven attacks reviewed; reference and paraphrase only.",
+      "terms": ""
+    }
+  ],
+  "reports": [
+    {
+      "id": "gen-lazarus-20261223",
+      "source": "gen",
+      "date": "2026-12-23",
+      "title": "Lazarus intrusion research: BLINDINGCAN and credential collection",
+      "url": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain",
+      "topics": [
+        "malware",
+        "actors",
+        "identity"
+      ],
+      "region": "Japan / Philippines",
+      "sector": "",
+      "summary": "Gen Threat Labs linked a Windows intrusion to Lazarus and documented a newly implemented backdoor alongside loaders and credential collection tools. Review endpoint telemetry for unusual service-hosted code and unsigned DLLs near trusted executables.",
+      "actor": "Lazarus (Gen Threat Labs attribution)",
+      "cves": []
+    },
+    {
+      "id": "jfrog-model-ingestion-20261223",
+      "source": "jfrog",
+      "date": "2026-12-23",
+      "title": "AI model ingestion infrastructure under coordinated probing",
+      "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+      "topics": [
+        "ai",
+        "cloud",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "JFrog found coordinated model-repository artifacts designed to collect credentials and test internal service access. The researchers did not establish a successful compromise or who controlled the accounts.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "cloudflare-ai-attacks-20261222",
+      "source": "cloudflare",
+      "date": "2026-12-22",
+      "title": "AI-assisted intrusions highlight non-production attack surfaces",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "topics": [
+        "ai",
+        "cloud",
+        "identity"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Cloudflare incident-response findings highlight publicly reachable test and staging services, exposed APIs and misuse of stolen tokens. Apply production-grade access controls and monitor unusual automated request patterns.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "caa-2026-0027",
+      "source": "cyberalberta",
+      "date": "2026-12-15",
+      "title": "Observed NemesIIS exploitation and follow-on activity",
+      "url": "https://cyberalberta.ca/system/files/CAA-2026-0027%20Observed%20NemesIIS%20Exploitation%20Activity.pdf",
+      "topics": [
+        "malware",
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "Canada / Global",
+      "sector": "",
+      "summary": "CyberAlberta documented attempted exploitation of Microsoft IIS and ASP.NET systems and related malware activity. Prioritize patching internet-exposed servers, review endpoint evidence and validate indicators against current logs.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ]
+    },
+    {
+      "id": "fbi-i-120526-psa",
+      "source": "fbi",
+      "date": "2026-12-05",
+      "title": "FBI PSA on AI-enabled attacks against public and private sectors",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "topics": [
+        "ai",
+        "cloud",
+        "identity"
+      ],
+      "region": "United States / Global",
+      "sector": "",
+      "summary": "FBI describes automated attack activity using AI frameworks, including rapid requests and credential misuse. The agency warns that previously observed infrastructure can be reassigned and should be corroborated before action.",
+      "actor": "",
+      "cves": []
+    }
+  ],
+  "indicators": [
+    {
+      "id": "gen-1",
+      "reportId": "gen-lazarus-20261223",
+      "type": "sha256",
+      "value": "b0589ba662ed62472e8f27a72ee2b7ef0ec093a484b389687f14bf314a6227b4",
+      "date": "2026-12-23",
+      "source": "gen",
+      "context": "Proxy DLL loader hash in Gen's published IOC table",
+      "status": "historical observation",
+      "url": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+    },
+    {
+      "id": "gen-2",
+      "reportId": "gen-lazarus-20261223",
+      "type": "sha256",
+      "value": "34817cd16f40fa603353445b1fcf0ad38349d6eba67305e6b657da60becb2393",
+      "date": "2026-12-23",
+      "source": "gen",
+      "context": "Proxy DLL loader hash in Gen's published IOC table",
+      "status": "historical observation",
+      "url": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+    },
+    {
+      "id": "caa-1",
+      "reportId": "caa-2026-0027",
+      "type": "sha256",
+      "value": "f004643fe2538eae4051661e0a567498d46c81c934bf0e0a8ea2ed454e39cc41",
+      "date": "2026-12-15",
+      "source": "cyberalberta",
+      "context": "RAT hash in CyberAlberta TLP:CLEAR Table 1",
+      "status": "historical observation",
+      "url": "https://cyberalberta.ca/system/files/CAA-2026-0027%20Observed%20NemesIIS%20Exploitation%20Activity.pdf"
+    },
+    {
+      "id": "caa-2",
+      "reportId": "caa-2026-0027",
+      "type": "ipv4",
+      "value": "149.104.111.71",
+      "date": "2026-12-15",
+      "source": "cyberalberta",
+      "context": "Reported stager delivery infrastructure; historical, verify reassignment",
+      "status": "historical observation",
+      "url": "https://cyberalberta.ca/system/files/CAA-2026-0027%20Observed%20NemesIIS%20Exploitation%20Activity.pdf"
+    },
+    {
+      "id": "caa-3",
+      "reportId": "caa-2026-0027",
+      "type": "domain",
+      "value": "888317.xyz",
+      "date": "2026-12-15",
+      "source": "cyberalberta",
+      "context": "Reported RAT command-and-control domain; historical, verify reassignment",
+      "status": "historical observation",
+      "url": "https://cyberalberta.ca/system/files/CAA-2026-0027%20Observed%20NemesIIS%20Exploitation%20Activity.pdf"
+    },
+    {
+      "id": "fbi-1",
+      "reportId": "fbi-i-120526-psa",
+      "type": "ipv4",
+      "value": "103.158.45.246",
+      "date": "2026-12-05",
+      "source": "fbi",
+      "context": "Address in FBI PSA historical observation list; not a standalone verdict",
+      "status": "historical observation",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "id": "fbi-2",
+      "reportId": "fbi-i-120526-psa",
+      "type": "ipv4",
+      "value": "185.152.181.15",
+      "date": "2026-12-05",
+      "source": "fbi",
+      "context": "Address in FBI PSA historical observation list; not a standalone verdict",
+      "status": "historical observation",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "id": "fbi-3",
+      "reportId": "fbi-i-120526-psa",
+      "type": "ipv4",
+      "value": "193.86.97.83",
+      "date": "2026-12-05",
+      "source": "fbi",
+      "context": "Address in FBI PSA historical observation list; not a standalone verdict",
+      "status": "historical observation",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    }
+  ]
+}
