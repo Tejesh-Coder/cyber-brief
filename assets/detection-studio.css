@@ -62,3 +62,12 @@
 @media(max-width:950px){.query-controls-card{position:static}.query-controls{grid-template-columns:1fr 1fr}.case-metadata{grid-template-columns:1fr 1fr}.case-metadata>div:last-child{grid-column:1/-1}}
 @media(max-width:650px){.detection-page .wrap,.detection-page .top>.wrap{width:calc(100% - 28px)}.detection-page .top>.wrap{gap:10px;flex-wrap:wrap}.detection-page .header-actions{width:auto;flex:1 1 auto;justify-content:flex-start}.studio-page-heading{padding:20px 0 12px}.studio-page-heading .btn{font-size:12px;min-height:35px}.query-controls{grid-template-columns:1fr 1fr;gap:8px}.query-controls label:first-child{grid-column:1/-1}.query-toolbar{align-items:flex-start}.case-title strong{font-size:14px}.case-right{gap:4px;flex-direction:column;align-items:flex-end}.case-metadata,.variant-meta{grid-template-columns:1fr}.case-metadata>div:last-child{grid-column:auto}.query-case>summary{padding:12px 9px;gap:8px}.case-content{padding:11px}.query-variant>summary{padding:9px;gap:6px}.variant-title{gap:3px;flex-direction:column;align-items:flex-start}.variant-mode{max-width:100px}.variant-content{padding:8px}.query-code-wrap pre{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.query-case>summary,.query-variant>summary{transition:none}}
+.query-controls{grid-template-columns:minmax(210px,2fr) repeat(4,minmax(135px,1fr))}
+.query-pagination{display:flex;align-items:center;justify-content:center;gap:16px;padding:22px 0;color:var(--mute);font-size:13px}
+.query-pagination[hidden]{display:none}
+.query-provenance{font-size:13px;color:var(--mute);padding:10px 14px;margin-bottom:10px;border-left:3px solid var(--line);overflow-wrap:anywhere}
+.query-source-warning{color:#b76b00!important}
+.query-sev.critical{background:#671827;color:#fff}
+.query-sev.low,.query-sev.informational,.query-sev.unspecified{background:#65778b24;color:var(--text)}
+@media(max-width:1100px){.query-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.query-controls>.search-control:first-child{grid-column:1/-1}}
+@media(max-width:520px){.query-controls{grid-template-columns:1fr}.query-pagination{gap:8px}}

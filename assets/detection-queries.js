@@ -193,42 +193,50 @@ make("phish-delivered","Phishing verdict on delivered email","Email / SaaS","hig
 );
 
 cases.push(...extras);
-let initialized=false, filtered=[];
+let initialized=false, filtered=[], page=1, searchTimer, imported=0;
+const PAGE_SIZE=25, curatedCount=cases.length, sourceNotices=new Map();
 const available=c=>Object.keys(c.variants).map(Number);
 const total=()=>cases.reduce((n,c)=>n+available(c).length,0);
 const safeLink=x=>/^https:\/\/[a-z0-9.-]+(?:[/:?#]|$)/i.test(x||"")?E(x):"#";
-const techniqueURL=c=>"https://attack.mitre.org/techniques/"+c.mitre.replace(".","/")+"/";
+const techniqueURL=t=>"https://attack.mitre.org/techniques/"+t.replace(".","/")+"/";
+const techniques=c=>(c.mitre||"").split(/[,\s]+/).filter(x=>/^T\d{4}(?:\.\d{3})?$/.test(x));
 const lookup=(id,p)=>{const c=cases.find(x=>x.id===id);const v=c?.variants[p];return v?{c,p:Number(p),v}:null};
 const download=(name,content)=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const platformName=p=>platforms[Number(p)];
 function variantHTML(c,p){
  const v=c.variants[p],mode=v.mode||"Query template",spec=/specification/.test(mode.toLowerCase());
- return '<details class="query-variant" data-variant="'+E(c.id)+'-'+p+'"><summary><span class="variant-title"><strong>'+E(platformName(p))+'</strong><span>'+E(docs[p][0])+'</span></span><span class="variant-mode">'+E(spec?"Rule specification":mode)+'</span></summary>'+
+ return '<details class="query-variant" data-variant="'+E(c.id)+'-'+p+'"><summary><span class="variant-title"><strong>'+E(platformName(p))+'</strong><span>'+E(c.collection?v.mode:docs[p][0])+'</span></span><span class="variant-mode">'+E(spec?"Rule specification":c.collection?"Original query":mode)+'</span></summary>'+
  '<div class="variant-content"><div class="query-code-wrap"><div class="query-code-head"><span>'+E(mode)+'</span><div class="query-actions"><button class="btn" type="button" data-copy="'+E(c.id)+'" data-p="'+p+'">Copy</button><button class="btn" type="button" data-download="'+E(c.id)+'" data-p="'+p+'">Download</button></div></div><pre tabindex="0"><code>'+E(v.code)+'</code></pre></div>'+
  '<div class="variant-meta"><div><h4>Required fields</h4><p>'+E(v.fields)+'</p></div><div><h4>Mapping / validation</h4><p>'+E(v.notes)+'</p></div></div><a class="query-source-link" href="'+safeLink(v.ref||docs[p][1])+'" target="_blank" rel="noopener noreferrer">Platform documentation ↗</a></div></details>';
 }
 function caseHTML(c,ps,open){
- return '<details class="query-case" data-case="'+E(c.id)+'"'+(open?' open':'')+'><summary><span class="case-title"><span class="case-category">'+E(c.category)+'</span><strong>'+E(c.title)+'</strong></span><span class="case-right"><span class="query-sev '+E(c.severity)+'">'+E(c.severity)+'</span><span class="case-mitre">'+E(c.mitre)+'</span><span class="case-count">'+ps.length+' '+(ps.length===1?'example':'examples')+'</span></span></summary><article class="case-content">'+
- '<p class="case-description">'+E(c.description)+'</p><div class="case-metadata"><div><h3>Detection logic</h3><p>'+E(c.logic)+'</p></div><div><h3>Tuning</h3><p>'+E(c.tune)+'</p></div><div><h3>Validation scenario</h3><p>'+E(c.test)+'</p></div></div><div class="case-links"><a href="'+safeLink(techniqueURL(c))+'" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK '+E(c.mitre)+' ↗</a><a href="'+safeLink(c.source)+'" target="_blank" rel="noopener noreferrer">Source reference ↗</a></div>'+
+ return '<details class="query-case" data-case="'+E(c.id)+'"'+(open?' open':'')+'><summary><span class="case-title"><span class="case-category">'+E(c.category)+(c.collection?' · '+E(c.collection):' · Curated')+'</span><strong>'+E(c.title)+'</strong></span><span class="case-right"><span class="query-sev '+E(c.severity)+'">'+E(c.severity)+'</span><span class="case-mitre">'+E(techniques(c).slice(0,2).join(' · ')||'Unmapped')+'</span><span class="case-count">'+ps.length+' '+(ps.length===1?'example':'examples')+'</span></span></summary><article class="case-content">'+
+ '<p class="case-description">'+E(c.description)+'</p>'+(c.collection?'<div class="query-provenance"><strong>'+E(c.collection)+'</strong> · Author: '+E(c.author)+' · Status: '+E(c.status)+' · <a href="'+safeLink(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+E(c.license)+'</a></div>':'')+'<div class="case-metadata"><div><h3>Detection logic</h3><p>'+E(c.logic)+'</p></div><div><h3>Tuning</h3><p>'+E(c.tune)+'</p></div><div><h3>Validation scenario</h3><p>'+E(c.test)+'</p></div></div><div class="case-links">'+techniques(c).map(t=>'<a href="'+safeLink(techniqueURL(t))+'" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK '+E(t)+' ↗</a>').join('')+'<a href="'+safeLink(c.source)+'" target="_blank" rel="noopener noreferrer">Original source ↗</a></div>'+
  '<div class="variant-list">'+ps.map(p=>variantHTML(c,p)).join("")+'</div></article></details>';
 }
 function getFiltered(){
- const p=$("query-platform").value,cat=$("query-category").value,sev=$("query-severity").value,terms=$("query-search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const p=$("query-platform").value,cat=$("query-category").value,sev=$("query-severity").value,src=$("query-source").value,terms=$("query-search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
  return cases.flatMap(c=>{
-   if((cat&&cat!==c.category)||(sev&&sev!==c.severity))return [];
-   const ps=available(c).filter(i=>(p===""||p===String(i))&&terms.every(term=>[c.title,c.description,c.category,c.mitre,c.logic,c.log,c.tune,platformName(i),c.variants[i].code,c.variants[i].fields].join(" ").toLowerCase().includes(term)));
+   if((cat&&cat!==c.category)||(sev&&sev!==c.severity)||(src&&src!==(c.collection||"Curated")))return [];
+   const ps=available(c).filter(i=>(p===""||p===String(i))&&terms.every(term=>[c.title,c.description,c.category,c.mitre,c.logic,c.log,c.tune,c.collection,c.author,c.status,platformName(i),c.variants[i].code,c.variants[i].fields].join(" ").toLowerCase().includes(term)));
    return ps.length?[{c,ps}]:[];
  });
 }
 function updateToggle(){
  const d=[...$("query-list").querySelectorAll("details")];
- $("query-expand").textContent=d.length&&d.every(x=>x.open)?"Collapse all queries":"Expand all queries";
+ $("query-expand").textContent=d.length&&d.every(x=>x.open)?"Collapse page queries":"Expand page queries";
 }
-function render(){
+function render(reset=true){
+ if(reset)page=1;
  filtered=getFiltered();
  const n=filtered.reduce((a,x)=>a+x.ps.length,0);
  $("query-count").textContent=filtered.length+" of "+cases.length+" detections · "+n+" of "+total()+" examples";
- $("query-list").innerHTML=filtered.map(({c,ps},i)=>caseHTML(c,ps,i===0||$("query-platform").value!==""||!!$("query-search").value.trim())).join("");
+ const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));page=Math.min(page,pages);
+ const start=(page-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,filtered.length);
+ $("query-page-status").textContent=filtered.length?("Showing "+(start+1)+"–"+end+" · Page "+page+" of "+pages):"No results";
+ $("query-prev").disabled=page<=1;$("query-next").disabled=page>=pages;
+ $("query-page-controls").hidden=!filtered.length;
+ $("query-list").innerHTML=filtered.slice(start,end).map(({c,ps},i)=>caseHTML(c,ps,i===0||$("query-platform").value!==""||!!$("query-search").value.trim())).join("");
  $("query-empty").hidden=n>0;$("query-export").disabled=!n;$("query-expand").disabled=!n;
  // A single platform filter shows its query inline for every matching detection.
  if($("query-platform").value!=="")for(const d of $("query-list").querySelectorAll(".query-variant"))d.open=true;
@@ -237,27 +245,69 @@ function render(){
 }
 function exportFiltered(){
  if(!filtered.length)return;
- const body=filtered.flatMap(({c,ps})=>ps.map(p=>{const v=c.variants[p];return ["=".repeat(72),c.title+" | "+platformName(p),c.category+" | "+c.severity+" | MITRE "+c.mitre,v.mode,"Detection logic: "+c.logic,"Required fields: "+v.fields,"Mapping: "+v.notes,"Tuning: "+c.tune,"Validation: "+c.test,"Reference: "+(v.ref||docs[p][1]),"",v.code,""].join("\n")})).join("\n");
- download("detection-queries.txt","DEFENSIVE DETECTION QUERY LIBRARY\nValidate against your actual SIEM and telemetry before use.\n\n"+body+"\n");$("query-feedback").textContent="Downloaded "+filtered.reduce((a,x)=>a+x.ps.length,0)+" matching examples.";
+ const body=filtered.flatMap(({c,ps})=>ps.map(p=>{const v=c.variants[p];return ["=".repeat(72),c.title+" | "+platformName(p),c.category+" | "+c.severity+" | MITRE "+(c.mitre||"Unmapped"),v.mode,c.collection?("Source: "+c.collection+" | Author: "+c.author+" | License: "+c.license+" "+c.licenseUrl):"Curated template","Detection logic: "+c.logic,"Required fields: "+v.fields,"Mapping: "+v.notes,"Tuning: "+c.tune,"Validation: "+c.test,"Reference: "+(v.ref||docs[p][1]),"",v.code,""].join("\n")})).join("\n");
+ const used=new Set(filtered.map(x=>x.c.collection).filter(Boolean));
+ const notices=[...used].map(x=>sourceNotices.get(x)||"").join("\n\n");
+ download("detection-queries.txt","DEFENSIVE DETECTION QUERY LIBRARY\nValidate against your actual SIEM and telemetry before use.\n\n"+body+"\n\nSOURCE LICENSES AND NOTICES\n"+notices+"\n");$("query-feedback").textContent="Downloaded "+filtered.reduce((a,x)=>a+x.ps.length,0)+" matching examples.";
+}
+function refreshOptions(){
+ const oldCategory=$("query-category").value,oldSource=$("query-source").value;
+ $("query-category").innerHTML='<option value="">All categories</option>'+[...new Set(cases.map(c=>c.category))].sort().map(x=>'<option value="'+E(x)+'">'+E(x)+'</option>').join("");
+ $("query-source").innerHTML='<option value="">All sources</option>'+[...new Set(cases.map(c=>c.collection||"Curated"))].map(x=>'<option value="'+E(x)+'">'+E(x)+'</option>').join("");
+ $("query-category").value=oldCategory;$("query-source").value=oldSource;
+ $("query-total").textContent=cases.length.toLocaleString()+" detection entries · "+total().toLocaleString()+" query/rule examples · "+platforms.length+" platform options";
+}
+const normalizedTitle=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"");
+async function loadUpstream(){
+ const status=$("query-source-status");
+ try{
+  const root="assets/detection-library/", manifest=await fetch(root+"manifest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("manifest unavailable");return r.json()});
+  if(manifest.schema!==1||!Array.isArray(manifest.files)||manifest.files.length>100)throw Error("Invalid manifest");
+  for(const src of manifest.sources||[])sourceNotices.set(src.name,[src.name,src.repo,"Revision: "+src.revision,src.license+" · "+src.licenseUrl,src.notice||""].join("\n"));
+  const results=await Promise.allSettled(manifest.files.map(async f=>{
+   if(!/^[a-z]+-\d+\.txt$/.test(f.path))throw Error("Invalid path");
+   const res=await fetch(root+f.path,{cache:"no-cache"});if(!res.ok)throw Error(f.path);
+   const bytes=Uint8Array.from(atob((await res.text()).trim()),v=>v.charCodeAt(0));
+   const data=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+   if(!Array.isArray(data)||data.length!==f.count)throw Error("Invalid source count");
+   return data;
+  }));
+  const ids=new Set(cases.map(c=>c.id)),titles=new Set(cases.map(c=>normalizedTitle(c.title)));let failed=0;
+  for(const result of results){
+   if(result.status!=="fulfilled"){failed++;continue}
+   for(const c of result.value){
+    const t=normalizedTitle(c.title);
+    if(typeof c.id!=="string"||!t||!c.collection||!c.variants||ids.has(c.id)||titles.has(t))continue;
+    const ps=Object.keys(c.variants);if(!ps.length||ps.some(p=>!docs[p]||typeof c.variants[p].code!=="string"||!c.variants[p].code.trim()))continue;
+    ids.add(c.id);titles.add(t);cases.push(c);imported++;
+   }
+  }
+  refreshOptions();render(false);
+  status.textContent=imported.toLocaleString()+" attributed upstream rules + "+curatedCount+" curated use cases · Snapshot "+(manifest.generated||"date unavailable")+(failed?" · "+failed+" source files unavailable":"");
+  if(failed)status.classList.add("query-source-warning");
+ }catch(e){status.textContent="Upstream catalog could not load. Curated detections remain available; refresh to retry.";status.classList.add("query-source-warning")}
 }
 function show(){
  if(initialized)return;initialized=true;
- $("query-total").textContent=cases.length+" detection use cases · "+total()+" platform examples and rule specifications · "+platforms.length+" platform options";
+ refreshOptions();
  $("query-platform").innerHTML='<option value="">All platforms</option>'+platforms.map((p,i)=>'<option value="'+i+'">'+E(p)+'</option>').join("");
- $("query-category").innerHTML='<option value="">All categories</option>'+[...new Set(cases.map(c=>c.category))].sort().map(x=>'<option value="'+E(x)+'">'+E(x)+'</option>').join("");
- for(const id of ["query-platform","query-category","query-severity"])$(id).addEventListener("change",render);
- $("query-search").addEventListener("input",render);
- $("query-reset").addEventListener("click",()=>{for(const id of ["query-platform","query-category","query-severity","query-search"])$(id).value="";render()});
+ for(const id of ["query-platform","query-category","query-severity","query-source"])$(id).addEventListener("change",()=>render());
+ $("query-search").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),100)});
+ $("query-prev").addEventListener("click",()=>{page--;render(false)});
+ $("query-next").addEventListener("click",()=>{page++;render(false)});
+ $("query-reset").addEventListener("click",()=>{for(const id of ["query-platform","query-category","query-severity","query-source","query-search"])$(id).value="";render()});
  $("query-expand").addEventListener("click",()=>{const d=[...$("query-list").querySelectorAll("details")],open=!d.every(x=>x.open);for(const item of d)item.open=open;updateToggle()});
  $("query-list").addEventListener("toggle",updateToggle,true);
  $("query-export").addEventListener("click",exportFiltered);
  $("query-list").addEventListener("click",async e=>{
    const b=e.target.closest("button[data-copy],button[data-download]");if(!b)return;
    const x=lookup(b.dataset.copy||b.dataset.download,b.dataset.p);if(!x)return;
-   if(b.dataset.download){download(x.c.id+"-"+x.p+"."+docs[x.p][2],x.v.code+"\n");$("query-feedback").textContent="Query downloaded.";return}
+   if(b.dataset.download){
+    const credit=x.c.collection?["Title: "+x.c.title,"Author: "+x.c.author,"Source: "+x.c.source,"License: "+x.c.license+" "+x.c.licenseUrl,"",x.v.code,"",sourceNotices.get(x.c.collection)||""].join("\n"):x.v.code+"\n";
+    download(x.c.id+"-"+x.p+"."+(x.c.collection?"txt":docs[x.p][2]),credit);$("query-feedback").textContent="Query downloaded.";return}
    try{await navigator.clipboard.writeText(x.v.code);b.textContent="Copied";$("query-feedback").textContent="Query copied.";setTimeout(()=>{b.textContent="Copy"},1700)}catch{$("query-feedback").textContent="Copy blocked. Select the query text or download it."}
  });
- render();
+ render();loadUpstream();
 }
 window.detectionQueryLibrary={show,cases,platforms};
 })();
