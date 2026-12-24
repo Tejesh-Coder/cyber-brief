@@ -65,7 +65,7 @@ function render(){
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
   $('#dm').textContent='Edition threat level: '+lvl;$('#dm').className='lvl '+(lvl!=='Guarded'?'sev':'guarded');$('#share').disabled=false;
   const L=cur.lead||{};
-  $('#lead').innerHTML=`<figure class="feature-visual"><img src="assets/editorial-datacenter.webp" alt="Illustrative enterprise data centre" width="1180" height="666"><figcaption>Editorial illustration</figcaption></figure><div class="feature-copy"><span class="kicker">${esc(L.kicker||'Lead story')}</span><h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div></div>`;
+  $('#lead').innerHTML=`<figure class="feature-visual"><img src="assets/editorial-datacenter.webp" alt="Illustrative enterprise data centre" width="1180" height="666"><figcaption>Editorial illustration</figcaption></figure><div class="feature-copy"><span class="kicker">${esc(L.kicker||'Lead story')}</span><h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div>${window.attackChain?window.attackChain({...L,tag:L.kicker,cat:'lead'},{open:true}):''}<div class="src">${link(L.url,L.source)}</div></div>`;
   const sv={critical:0,high:1},xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,5);
   $('#latest').innerHTML=`<div class="rail-heading"><h2>Top stories</h2><span>${items.length} reports</span></div><div class="latest-list">${xs.map(([y,j])=>`<button data-j="${j}" data-sev="${esc(y.sev||'')}"><small>${esc(y.tag||'News')}</small><strong>${esc(y.title)}</strong><span class="story-arrow" aria-hidden="true">↗</span></button>`).join('')||'<p class="empty">No additional stories.</p>'}</div><a class="view-all" href="#${esc(cur.date)}/news/all">View all stories <span aria-hidden="true">→</span></a>`;
   radar(items);
@@ -321,7 +321,7 @@ function storyCard(x,{includeDate=false}={}){
   return `<article class="it catalog-card"${!includeDate&&!x.isLead&&Number.isInteger(x.index)?` id="story-${x.index}"`:''} style="--c:${x.isLead?'var(--acc)':CATS.find(([key])=>key===x.cat)?.[3]||'var(--line)'}">
     <div class="story-meta"><span class="tag ${esc(x.sev||'')}">${esc(x.tag||category)}</span>${x.isLead?'<span class="lead-label">Lead story</span>':''}${includeDate?`<span class="story-date">${esc(short(x.date))}</span>`:''}</div>
     <h3>${esc(x.title)}</h3><p>${esc(x.summary||'')}</p>
-    ${x.why?`<p class="catalog-why"><strong>Why it matters:</strong> ${esc(x.why)}</p>`:''}${x.action?`<p class="act"><b>Recommended action:</b> ${esc(x.action)}</p>`:''}
+    ${x.why?`<p class="catalog-why"><strong>Why it matters:</strong> ${esc(x.why)}</p>`:''}${x.action?`<p class="act"><b>Recommended action:</b> ${esc(x.action)}</p>`:''}${window.attackChain?window.attackChain(x):''}
     <div class="catalog-footer"><div class="src">${link(x.url,x.source)}</div>${includeDate?`<a href="#${esc(x.date)}/overview/dashboard" class="edition-link">Read edition</a>`:''}</div></article>`;
 }
 function renderCatalog(){

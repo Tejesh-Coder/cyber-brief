@@ -159,6 +159,8 @@ footer nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/lifecycle.css?v=2">
+<script src="assets/lifecycle.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#summary">Skip to today's summary</a>
@@ -259,7 +261,7 @@ function render(){
   const L=b.lead||{};
   $("#lead").innerHTML=`<div class="dayline"><h1>${E(long(day))}</h1>${lv?`<span class="level ${lv[1]}">Threat level: ${lv[0]}</span>`:""}</div>
   <span class="kicker">Today's headline · ${E(L.kicker||"")}</span><h3>${E(L.title)}</h3><p class="sum">${E(L.summary)}</p>
-  <div class="two"><div class="box"><b>Why it matters</b><p>${E(L.why)}</p></div><div class="box do"><b>What to do</b><p>${E(L.action)}</p></div></div>
+  <div class="two"><div class="box"><b>Why it matters</b><p>${E(L.why)}</p></div><div class="box do"><b>What to do</b><p>${E(L.action)}</p></div></div>${window.attackChain?window.attackChain({...L,tag:L.kicker,cat:"lead"},{open:true}):""}
   ${safe(L.url)?`<a class="src" href="${E(safe(L.url))}" target="_blank" rel="noopener">Source: ${E(L.source||"read more")} ↗</a>`:""}
   ${b.note?`<p class="hint" style="margin-top:12px"><b>Editor's note:</b> ${E(b.note)}</p>`:""}`;
  }else{
@@ -345,7 +347,7 @@ function srender(b){
  const S=$("#stories");
  S.innerHTML=`<div class="shead"><div><h2>Today's stories</h2><p class="hint">Short summaries with the action to take. Tap “Read more” for the full summary.</p></div>
  <div class="pills" role="toolbar" aria-label="Filter stories">${[["all","All "+items.length],...cats.map(c=>[c,CAT[c]+" "+items.filter(i=>i.cat===c).length])].map(([k,l])=>`<button class="pill" data-c="${k}" aria-pressed="${storyCat===k}">${E(l)}</button>`).join("")}</div></div>
- <div class="stories">${list.map((it,k)=>`<article class="story"${k>=LIMIT?' hidden data-extra':""}><span class="tg c-${E(it.cat)}">${E(it.tag||CAT[it.cat]||"")}${it.sev?" · "+E(it.sev):""}</span><h4>${E(it.title)}</h4><p class="clamp">${E(it.summary)}</p>${it.action?`<div class="act"><b>Do:</b> ${E(it.action)}</div>`:""}<div class="ft"><button type="button" class="rm">Read more</button>${safe(it.url)?`<a href="${E(safe(it.url))}" target="_blank" rel="noopener">${E(it.source||"Source")} ↗</a>`:""}</div></article>`).join("")}</div>
+ <div class="stories">${list.map((it,k)=>`<article class="story"${k>=LIMIT?' hidden data-extra':""}><span class="tg c-${E(it.cat)}">${E(it.tag||CAT[it.cat]||"")}${it.sev?" · "+E(it.sev):""}</span><h4>${E(it.title)}</h4><p class="clamp">${E(it.summary)}</p>${it.action?`<div class="act"><b>Do:</b> ${E(it.action)}</div>`:""}${window.attackChain?window.attackChain(it):""}<div class="ft"><button type="button" class="rm">Read more</button>${safe(it.url)?`<a href="${E(safe(it.url))}" target="_blank" rel="noopener">${E(it.source||"Source")} ↗</a>`:""}</div></article>`).join("")}</div>
  ${list.length>LIMIT?`<button class="more" id="smore">Show all ${list.length} stories</button>`:""}`;
  S.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{storyCat=p.dataset.c;srender(b)});
  S.querySelectorAll(".rm").forEach(btn=>btn.onclick=()=>{const p=btn.closest(".story").querySelector("p");const open=p.classList.toggle("clamp");btn.textContent=open?"Read more":"Show less"});

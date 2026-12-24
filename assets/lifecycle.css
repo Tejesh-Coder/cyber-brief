@@ -1,0 +1,27 @@
+/* Attack lifecycle stepper */
+.atk{margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--soft,var(--bg));overflow:hidden}
+.atk>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;font-weight:700;font-size:14px}
+.atk>summary::-webkit-details-marker{display:none}
+.atk>summary::after{content:"Show ▾";margin-left:auto;font-weight:600;color:var(--acc);font-size:13px}
+.atk[open]>summary::after{content:"Hide ▴"}
+.atk-ico{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#38e1c6,#4f8cff);color:#04131a;font-size:13px}
+.atk-type{font-weight:600;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.atk-steps{list-style:none;margin:0;padding:6px 14px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.atk-s{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 11px;display:flex;flex-direction:column;gap:3px;min-height:100%}
+.atk-s:not(:last-child)::after{content:"";position:absolute;top:22px;right:-11px;width:12px;height:2px;background:var(--line)}
+.atk-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:800;color:#fff;background:#6b7a99}
+.atk-s.s1 .atk-n{background:#4f8cff}.atk-s.s2 .atk-n{background:#7c6cf0}.atk-s.s3 .atk-n{background:#c05bd6}.atk-s.s4 .atk-n{background:#e0567a}.atk-s.s5 .atk-n{background:#e0402f}
+.atk-s.s5{border-color:color-mix(in srgb,#e0402f 45%,var(--line))}
+.atk-s b{font-size:13.5px;line-height:1.25;color:var(--ink)}
+.atk-t{font-size:12.5px;line-height:1.4;color:var(--mute)}
+.atk-def{border-color:color-mix(in srgb,#1f9d63 55%,var(--line));background:color-mix(in srgb,#1f9d63 8%,var(--card))}
+.atk-def .atk-n{background:#1f9d63}
+.atk-def .atk-t{color:var(--ink)}
+.atk-note{margin:6px 14px 12px;font-size:11.5px;color:var(--mute)}
+@media(max-width:700px){
+ .atk-steps{grid-template-columns:1fr;gap:8px}
+ .atk-s{display:grid;grid-template-columns:28px 1fr;column-gap:10px;row-gap:2px;align-items:start}
+ .atk-s .atk-n{grid-row:1/3}
+ .atk-s:not(:last-child)::after{top:auto;bottom:-9px;left:21px;right:auto;width:2px;height:8px}
+}
+@media print{.atk{break-inside:avoid}.atk>summary::after{display:none}}
