@@ -167,7 +167,7 @@ const TABS=[
   ['advisories','Advisories',[['all','All advisories'],['europe','CERT-EU'],['daily','Worldwide daily watch'],['daily-india','Daily India'],['daily-cisa','Daily CISA KEV'],['india','India / CERT-In'],['cisa','CISA KEV'],['bfsi','India BFSI'],['network','Network & cloud'],['ai','AI security'],['ransomware','Ransomware']]],
   ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance'],['daily','Daily source watch'],['history','Six-month AI']]],
   ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services'],['daily','Daily source watch'],['history','Six-month sectors']]],
-  ['tools','Resources',[['posts','LinkedIn ideas'],['sources','Source directory']]],
+  ['tools','Resources',[['sources','Source directory']]],
   ['archive','Archives',[['editions','Daily library'],['search','Search the archive'],['history','Six-month archive']]]
 ];
 const TAB_LOOKUP=Object.fromEntries(TABS.map(([id,title,subs])=>[id,{title,subs}]));
@@ -193,7 +193,7 @@ const routeDate=()=>selectedDate||briefs[0]?.date||'';
 const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 function route(){
   const raw=location.hash.slice(1),p=raw.split('/');
-  const old={overview:['overview','dashboard'],analytics:['analytics','all'],vulns:['vulnerabilities','all'],news:['news','all'],posts:['tools','posts'],archive:['archive','editions']};
+  const old={overview:['overview','dashboard'],analytics:['analytics','all'],vulns:['vulnerabilities','all'],news:['news','all'],posts:['tools','sources'],archive:['archive','editions']};
   let d=validDate(p[0])?p.shift():'',v=p[0],s=p[1];
   if(old[raw]&&!d){[v,s]=old[raw]}
   if(v==='tools'&&({daily:'coverage',export:'export',history:'histexport'})[s]){s=({daily:'coverage',export:'export',history:'histexport'})[s];v='analytics'}
