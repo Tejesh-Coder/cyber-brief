@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id), E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=x=>{try{const u=new URL(x);return u.protocol==="https:"?u.href:""}catch{return ""}};
 const kindName={advisory:"Official advisory",kev:"CISA KEV",vendor:"Vendor research / advisory",news:"Reported news"};
-let data,pending,context="",filtered=[],defaultKind="",defaultRegion="";
+let data,pending,context="",filtered=[],selectedDay="";
 const validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||"");
 function load(){
  if(data)return Promise.resolve(data);
@@ -28,7 +28,7 @@ function dailyTiles(d){
 }
 function numbers(){
  tiles("archive-number-grid",archiveTiles());tiles("daily-number-grid",dailyTiles());
- window.intelHistory?.summary().then(x=>tiles("archive-number-grid",archiveTiles(x))).catch(()=>{});
+ window.intelHistory?.summary().then(x=>{tiles("archive-number-grid",archiveTiles(x));$("archive-number-period").textContent=x.from+" to "+x.to;}).catch(()=>{});
  load().then(d=>{tiles("daily-number-grid",dailyTiles(d));$("number-scan-date").textContent=d.latestScan.from+" to "+d.latestScan.to+" · "+(d.latestScan.status==="partial"?"partial review":"latest review");}).catch(()=>{$("number-scan-date").textContent="Source watch unavailable"});
 }
 const sel=(id,values,first)=>{$(id).innerHTML='<option value="">'+E(first)+'</option>'+values.map(([v,l])=>'<option value="'+E(v)+'">'+E(l)+'</option>').join("")};
@@ -45,7 +45,7 @@ function base(r){
  return true;
 }
 function updateOptions(){
- sel("watch-date",[...new Set(data.records.map(r=>r.date))].sort().reverse().map(d=>[d,d]),"All publication dates");
+ sel("watch-date",[...new Set([...data.records.map(r=>r.date),...(selectedDay?[selectedDay]:[])])].sort().reverse().map(d=>[d,d]),"All publication dates");
  sel("watch-region",[...new Set(data.records.map(r=>r.region).filter(Boolean))].sort().map(x=>[x,x]),"All regions");
  sel("watch-source",data.sources.filter(s=>s.kind!=="directory").sort((a,b)=>a.name.localeCompare(b.name)).map(s=>[s.id,s.name]),"All sources");
 }
@@ -85,11 +85,11 @@ function exportCSV(){
 }
 for(const id of ["watch-date","watch-region","watch-source","watch-kind"])$(id).addEventListener("change",render);
 $("watch-q").addEventListener("input",render);$("watch-reset").addEventListener("click",reset);$("watch-export").addEventListener("click",exportCSV);
-window.sourceWatch={numbers,show(v,s){
- const next=v+"/"+s, changed=context!==next;context=next;
+window.sourceWatch={numbers,show(v,s,date=""){
+ const next=v+"/"+s, changed=context!==next||selectedDay!==date;context=next;selectedDay=date;
  $("watch-title").textContent=s==="daily-india"?"India daily source watch":s==="daily-cisa"?"CISA daily KEV watch":v==="tools"?"Worldwide source coverage":v==="news"?"Daily news source watch":v==="ai"?"Daily AI security watch":v==="industry"?"Daily industry intelligence":v==="vulnerabilities"?"Daily vulnerability watch":v==="threats"?"Daily threat watch":"Worldwide daily advisories";
  $("watch-status").textContent="Loading source coverage…";
  const key=context;
- load().then(d=>{if(key!==context||$("source-watch-panel").hidden)return;$("watch-status").textContent="Latest review: "+d.latestScan.date+" · "+checkedCount(d)+"/"+activeSources(d).length+" configured publication sources checked · "+(d.latestScan.note||"");if(changed){updateOptions();reset()}directory();render()}).catch(()=>{$("watch-status").textContent="Source watch unavailable. Reload to retry."});
+ load().then(d=>{if(key!==context||$("source-watch-panel").hidden)return;$("watch-status").textContent="Latest review: "+d.latestScan.date+" · "+checkedCount(d)+"/"+activeSources(d).length+" configured publication sources checked · "+(d.latestScan.note||"");if(changed){updateOptions();reset();$("watch-date").value=selectedDay}directory();render()}).catch(()=>{$("watch-status").textContent="Source watch unavailable. Reload to retry."});
 }};
 })();
