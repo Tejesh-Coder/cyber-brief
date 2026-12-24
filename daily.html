@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber AI Threat Daily News · today's cyber threats in 3 minutes</title>
+<meta name="description" content="One page a day: the headline threat, what to patch now, the key stories, official advisories and CISA KEV additions, with clear actions for defenders.">
+<meta property="og:title" content="Cyber AI Threat Daily News">
+<meta property="og:description" content="Today's cyber threats in 3 minutes: what happened, what to patch, what to do.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cyberaithreatdailynews.news/icon-512.png">
+<meta name="theme-color" content="#0d1424">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/daily.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A one-page daily cybersecurity briefing. Pick a date to see that day's headline threat with why it matters and what to do, key numbers, a patch-now list, the day's stories by topic, official advisories and CISA KEV additions grouped by source, LinkedIn post ideas and recent editions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f5f9,#0b1020);--card:light-dark(#ffffff,#131a2c);--soft:light-dark(#f6f8fb,#0f1526);
+ --ink:light-dark(#121826,#eef2ff);--mute:light-dark(#5a6378,#9aa4bf);--line:light-dark(#e3e7ef,#232c44);
+ --acc:light-dark(#0f766e,#38e1c6);--acc2:light-dark(#1d4ed8,#6ea8ff);--accbg:light-dark(#e6f6f4,#0f2a2c);
+ --hot:light-dark(#c0263a,#ff6b7a);--hotbg:light-dark(#fdecee,#3a1620);--warm:light-dark(#a35a00,#f5b04c);--warmbg:light-dark(#fff4e2,#33260f);
+ --ok:light-dark(#1f7a3d,#5fd38a);--head:#0d1424}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc2);text-underline-offset:3px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{width:min(1080px,100% - 32px);margin:0 auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:8px 12px;border-radius:8px}
+/* header */
+header{background:var(--head);color:#eef2ff;position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;margin-right:auto}
+.brand img{border-radius:9px}
+.brand b{font-size:17px;font-weight:800;letter-spacing:-.01em;display:block;line-height:1.2}
+.brand span{font-size:12px;color:#9fb0cc}
+.datebox{display:flex;align-items:center;gap:6px}
+.datebox button,.datebox select,.icon{height:40px;border-radius:10px;border:1px solid #2b3956;background:#16213a;color:#eef2ff;cursor:pointer}
+.datebox button{width:40px;font-size:18px}
+.datebox button:disabled{opacity:.35;cursor:default}
+.datebox select{padding:0 10px;max-width:260px;font-weight:600}
+.icon{padding:0 12px;font-weight:600;font-size:18px;min-width:40px}
+/* section chips */
+.jump{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:15}
+.jump .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+.jump a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.jump a:hover{border-color:var(--acc)}
+.jump a span{color:var(--mute);font-weight:500;margin-left:4px}
+main{padding:22px 0 40px}
+section{margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{font-size:20px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.shead .hint{margin:0}
+/* summary */
+.dayline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dayline h1{font-size:15px;font-weight:600;color:var(--mute);margin:0}
+.level{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--hotbg);color:var(--hot)}
+.level.elevated{background:var(--warmbg);color:var(--warm)}.level.guarded{background:var(--accbg);color:var(--acc)}
+.kicker{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:6px}
+.lead h3{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.lead p.sum{font-size:17px;margin:0 0 16px;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border-radius:12px;padding:14px 16px;background:var(--soft);border:1px solid var(--line)}
+.box b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.box.do b{color:var(--hot)}
+.box p{margin:0;font-size:15px}
+.src{font-size:14px;margin-top:12px;display:inline-block}
+.empty{color:var(--mute);margin:0}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.num:hover{border-color:var(--acc)}
+.num span{font-size:13px;color:var(--mute);font-weight:600}
+.num strong{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}
+.num.hot strong{color:var(--hot)}
+.num small{font-size:12px;color:var(--mute)}
+/* patch list */
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.row .t{font-weight:700;font-size:15px}
+.row .m{font-size:13px;color:var(--mute);word-break:break-word}
+.row .f{font-size:13px;color:var(--mute);text-align:right;max-width:190px}
+.badge{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:7px;white-space:nowrap;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.badge.zero{background:var(--hot);color:#fff;border-color:transparent}
+.badge.exp{background:var(--hotbg);color:var(--hot);border-color:transparent}
+.badge.sus{background:var(--warmbg);color:var(--warm);border-color:transparent}
+.badge.new{background:var(--accbg);color:var(--acc);border-color:transparent}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.more{margin-top:10px;border:1px dashed var(--line);background:transparent;border-radius:10px;padding:10px;width:100%;font-weight:700;color:var(--acc2);cursor:pointer}
+details.fold{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+details.fold>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"Show ▾";color:var(--acc2);font-size:14px}
+details.fold[open]>summary::after{content:"Hide ▴"}
+details.fold .in{padding:0 14px 14px}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.story[hidden],.row[hidden]{display:none}
+.story{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.story .tg{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
+.story .tg.c-exploited{color:var(--hot)}.story .tg.c-breach{color:var(--warm)}.story .tg.c-ai{color:var(--acc2)}
+.story h4{margin:0;font-size:17px;line-height:1.3}
+.story p{margin:0;font-size:15px;color:var(--ink)}
+.story .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.story .act{font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.story .act b{color:var(--hot)}
+.story .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:13px}
+.story .ft button{background:none;border:0;color:var(--acc2);font-weight:700;cursor:pointer;padding:0}
+/* advisories */
+.group{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+.group>summary{cursor:pointer;padding:13px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;list-style:none}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary .c{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.group ul{list-style:none;margin:0;padding:0 16px 12px}
+.group li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.group li a{font-weight:600;color:var(--ink);text-decoration:none}
+.group li a:hover{text-decoration:underline}
+.group li .m{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+/* posts */
+.post{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
+.post b{display:block;font-size:16px;margin-bottom:4px}
+.post p{margin:0 0 8px;font-size:15px}
+.post .tags{font-size:13px;color:var(--acc)}
+.copy{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+/* archive */
+.eds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ed{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.ed:hover{border-color:var(--acc)}
+.ed[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--accbg)}
+.ed span{font-size:13px;color:var(--mute);font-weight:600}
+.ed b{display:block;font-size:15px;line-height:1.3;margin-top:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#062a27)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+footer b{color:var(--ink)}
+footer nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.loading{color:var(--mute)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 24px)}
+ .bar{gap:8px}.brand span{display:none}.brand b{font-size:15px}
+ .datebox{order:3;width:100%}.datebox select{flex:1;max-width:none}
+ .jump{top:112px}html{scroll-padding-top:180px}
+ .card{padding:16px}.two,.stories{grid-template-columns:1fr}
+ .nums{grid-template-columns:1fr 1fr}.num strong{font-size:26px}
+ .row{grid-template-columns:1fr;gap:6px}.row .f{text-align:left;max-width:none}
+ .lead p.sum{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#summary">Skip to today's summary</a>
+<header><div class="wrap bar">
+ <a class="brand" href="daily.html"><img src="icon-64.png" width="38" height="38" alt=""><div><b>Cyber AI Threat Daily News</b><span>Today's cyber threats in 3 minutes</span></div></a>
+ <div class="datebox">
+  <button id="older" aria-label="Previous day">‹</button>
+  <select id="day" aria-label="Choose a date"><option>Loading…</option></select>
+  <button id="newer" aria-label="Next day">›</button>
+ </div>
+ <button class="icon" id="theme" aria-label="Switch colour theme">◐</button>
+</div></header>
+<nav class="jump" aria-label="Sections on this page"><div class="wrap" id="jump"></div></nav>
+
+<main class="wrap" id="main">
+ <section id="summary"><div class="card lead" id="lead"><p class="loading">Loading today's briefing…</p></div></section>
+ <section id="numbers" aria-label="Key numbers for this day"><div class="nums" id="nums"></div></section>
+ <section id="patch" hidden></section>
+ <section id="stories" hidden></section>
+ <section id="advisories"></section>
+ <section id="ideas" hidden></section>
+ <section id="archive"></section>
+</main>
+
+<footer><div class="wrap">
+ <b>Cyber AI Threat Daily News</b> · Curated by Venkata Tejesh Reddy Boreddy. Researched with AI from public sources and reviewed before publication. Check the linked source before acting on any item.
+ <nav><a href="./">Full dashboard</a><a href="detection-engineering.html">Detection Studio</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s);
+const E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch{return ""}};
+const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"");
+const dt=d=>new Date(d+"T00:00:00Z");
+const fmt=(d,o)=>dt(d).toLocaleDateString(undefined,{timeZone:"UTC",...o});
+const long=d=>fmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const CAT={exploited:"Exploited & patch now",breach:"Breaches",ai:"AI & agents",research:"Research & threat intel",policy:"Policy & regulation"};
+const ST={"zero-day":["Zero-day","zero"],exploited:["Exploited","exp"],suspected:["Suspected","sus"],poc:["Public exploit",""],"not-exploited":["Not exploited",""]};
+const RANK={"zero-day":0,exploited:1,suspected:2,poc:3,"not-exploited":4};
+let briefs=[],history=null,watch=null,days=[],day="",storyCat="all",vulnF="all";
+
+/* theme */
+try{const t=localStorage.getItem("catdn-theme");if(t)document.documentElement.dataset.theme=t}catch{}
+$("#theme").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("catdn-theme",n)}catch{}};
+
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+const get=u=>fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+
+/* data for one day */
+function officialFor(d){
+ const out=[],seen=new Set();
+ const add=(r,src)=>{const u=safe(r.url);const k=(u||r.title)+"|"+(r.kind==="kev"?(r.cves||[]).join():"");if(!r.title||seen.has(k))return;seen.add(k);out.push({...r,src,url:u})};
+ (history?.records||[]).filter(r=>r.date===d).forEach(r=>add(r,r.source));
+ (watch?.records||[]).filter(r=>r.date===d).forEach(r=>add(r,(watch.sourceMap.get(r.source)||{}).name||r.source));
+ return out;
+}
+function groupOf(r){
+ if(r.kind==="kev"||/CISA KEV/i.test(r.src))return "CISA known exploited (KEV)";
+ if(/CERT-In/i.test(r.src))return "CERT-In (India)";
+ if(/CERT-EU/i.test(r.src))return "CERT-EU (Europe)";
+ if(r.kind==="news"||r.kind==="vendor")return "News & research";
+ return "Other official advisories";
+}
+function level(b){
+ if(!b)return null;
+ const v=b.vulns||[],today=v.filter(x=>x.seen===b.date);
+ if(today.some(x=>x.status==="zero-day")||(b.items||[]).some(i=>i.sev==="critical"))return ["High","high"];
+ if(today.some(x=>x.status==="exploited")||(b.items||[]).some(i=>i.cat==="exploited"))return ["Elevated","elevated"];
+ return ["Guarded","guarded"];
+}
+
+/* date list */
+function buildDays(){
+ const counts={};(history?.records||[]).forEach(r=>{counts[r.date]=(counts[r.date]||0)+1});(watch?.records||[]).forEach(r=>{counts[r.date]=(counts[r.date]||0)+1});
+ const eds=new Set(briefs.map(b=>b.date));
+ days=[...new Set([...eds,...Object.keys(counts)])].filter(iso).sort().reverse();
+ let html="",month="";
+ for(const d of days){
+  const m=d.slice(0,7);
+  if(m!==month){if(month)html+="</optgroup>";html+=`<optgroup label="${E(fmt(d,{month:"long",year:"numeric"}))}">`;month=m}
+  html+=`<option value="${d}">${E(fmt(d,{weekday:"short",day:"numeric",month:"short"}))}${eds.has(d)?" · full edition":" · "+counts[d]+" alerts"}</option>`;
+ }
+ $("#day").innerHTML=html+"</optgroup>";
+}
+
+/* render */
+function render(){
+ const b=briefs.find(x=>x.date===day)||null, off=officialFor(day);
+ $("#day").value=day;
+ const i=days.indexOf(day);$("#older").disabled=i<0||i>=days.length-1;$("#newer").disabled=i<=0;
+ const lv=level(b);
+
+ /* summary */
+ if(b){
+  const L=b.lead||{};
+  $("#lead").innerHTML=`<div class="dayline"><h1>${E(long(day))}</h1>${lv?`<span class="level ${lv[1]}">Threat level: ${lv[0]}</span>`:""}</div>
+  <span class="kicker">Today's headline · ${E(L.kicker||"")}</span><h3>${E(L.title)}</h3><p class="sum">${E(L.summary)}</p>
+  <div class="two"><div class="box"><b>Why it matters</b><p>${E(L.why)}</p></div><div class="box do"><b>What to do</b><p>${E(L.action)}</p></div></div>
+  ${safe(L.url)?`<a class="src" href="${E(safe(L.url))}" target="_blank" rel="noopener">Source: ${E(L.source||"read more")} ↗</a>`:""}
+  ${b.note?`<p class="hint" style="margin-top:12px"><b>Editor's note:</b> ${E(b.note)}</p>`:""}`;
+ }else{
+  $("#lead").innerHTML=`<div class="dayline"><h1>${E(long(day))}</h1></div><h3 style="font-size:24px;margin:0 0 8px">No full edition on this date</h3>
+  <p class="empty">Daily editions with headline analysis started on ${E(fmt(briefs[briefs.length-1]?.date||day,{day:"numeric",month:"long",year:"numeric"}))}. Below are the official alerts and CISA known-exploited entries published on this day.</p>`;
+ }
+
+ /* numbers */
+ const v=b?.vulns||[], newV=v.filter(x=>x.seen===day), hotV=v.filter(x=>x.status==="zero-day"||x.status==="exploited");
+ const kev=off.filter(r=>r.kind==="kev").length, offN=off.filter(r=>r.kind!=="news"&&r.kind!=="vendor").length;
+ const tiles=b?[
+  ["Stories today",(b.items||[]).length+1,"#stories","incl. headline",""],
+  ["New vulnerabilities",newV.length,"#patch","first reported today",newV.some(x=>x.status==="zero-day")?"hot":""],
+  ["Exploited, new today",newV.filter(x=>x.status==="zero-day"||x.status==="exploited").length,"#patch",hotV.length+" tracked over 14 days",newV.some(x=>x.status==="zero-day"||x.status==="exploited")?"hot":""],
+  ["Official alerts",offN,"#advisories",kev+" CISA KEV",""]
+ ]:[
+  ["Official alerts",offN,"#advisories","published this day",""],
+  ["CISA KEV additions",kev,"#advisories","known exploited",kev?"hot":""],
+  ["CERT-In notes",off.filter(r=>/CERT-In/i.test(r.src)).length,"#advisories","India",""],
+  ["News & research",off.filter(r=>r.kind==="news"||r.kind==="vendor").length,"#advisories","reported",""]
+ ];
+ $("#nums").innerHTML=tiles.map(([l,n,h,s,c])=>`<a class="num ${c}" href="${h}"><span>${E(l)}</span><strong>${E(n)}</strong><small>${E(s)}</small></a>`).join("");
+
+ /* patch */
+ const P=$("#patch");
+ if(b){
+  P.hidden=false;
+  const pr=(b.patch||[]);
+  P.innerHTML=`<div class="shead"><div><h2>Patch now</h2><p class="hint">The editor's priority list for this day. Fix these first.</p></div></div>
+  <div class="rows">${pr.map(p=>{const st=String(p.status||""),z=/zero/i.test(st),e=!z&&/exploited/i.test(st)&&!/not (known )?exploited/i.test(st);return `<div class="row"><span class="badge ${z?"zero":e?"exp":""}">${E(z?"Zero-day":e?"Exploited":"Priority")}</span><div><div class="t">${E(p.product)}</div><div class="m">${E(p.cve)} · ${E(p.status)}</div></div><div class="f">${E(p.fix)}</div></div>`}).join("")||'<p class="empty">No priority patches listed.</p>'}</div>
+  <details class="fold" id="vfold"><summary>Vulnerabilities tracked over the last 14 days <span class="hint" style="margin:0;font-weight:500">${v.length} · ${newV.length} new today</span></summary><div class="in">
+   <div class="pills" id="vpills" role="toolbar" aria-label="Filter vulnerabilities" style="margin-bottom:10px"></div><div class="rows" id="vrows"></div></div></details>`;
+  vrender(v);
+ }else{P.hidden=true;P.innerHTML=""}
+
+ /* stories */
+ const S=$("#stories");
+ if(b&&(b.items||[]).length){S.hidden=false;storyCat="all";srender(b)}else{S.hidden=true;S.innerHTML=""}
+
+ /* advisories */
+ const A=$("#advisories");
+ if(!history&&!watch){A.innerHTML=`<div class="shead"><div><h2>Official alerts</h2><p class="hint">Loading advisories…</p></div></div>`}
+ else{
+  const groups={};off.forEach(r=>{(groups[groupOf(r)]=groups[groupOf(r)]||[]).push(r)});
+  const order=["CISA known exploited (KEV)","CERT-In (India)","CERT-EU (Europe)","Other official advisories","News & research"];
+  A.innerHTML=`<div class="shead"><div><h2>Official alerts & advisories</h2><p class="hint">Everything published by CISA, CERT-In, CERT-EU and others on ${E(fmt(day,{day:"numeric",month:"long"}))}. Tap a group to open it.</p></div></div>
+  ${off.length?order.filter(g=>groups[g]).map((g,gi)=>`<details class="group"${gi===0&&groups[g].length<=8?" open":""}><summary>${E(g)} <span class="c">${groups[g].length}</span></summary><ul>${groups[g].map(r=>{
+   const meta=[r.severity&&r.severity!=="Not rated"?r.severity:"",(r.cves||[]).slice(0,3).join(", ")+((r.cves||[]).length>3?" +"+((r.cves.length-3)):""),r.src].filter(Boolean).join(" · ");
+   return `<li>${r.url?`<a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.title)} ↗</a>`:`<b>${E(r.title)}</b>`}<span class="m">${E(meta)}</span></li>`}).join("")}</ul></details>`).join(""):'<div class="card"><p class="empty">No official alerts recorded for this date.</p></div>'}`;
+ }
+
+ /* ideas */
+ const I=$("#ideas"),posts=b?.posts||[];
+ if(posts.length){I.hidden=false;I.innerHTML=`<details class="fold"><summary>LinkedIn post ideas from this edition <span class="hint" style="margin:0;font-weight:500">${posts.length} ideas</span></summary><div class="in">${posts.map((p,k)=>`<div class="post"><span class="hint" style="margin:0">${E(p.format||"Post")} · ${E(p.story||"")}</span><b>${E(p.hook)}</b><p>${E(p.angle)}</p><div class="tags">${E(p.tags||"")}</div><button class="copy" data-k="${k}" style="margin-top:8px">Copy</button></div>`).join("")}</div></details>`;
+  I.querySelectorAll(".copy").forEach(btn=>btn.onclick=()=>{const p=posts[+btn.dataset.k];navigator.clipboard?.writeText(p.hook+"\n\n"+p.angle+"\n\n"+(p.tags||"")).then(()=>toast("Copied"),()=>toast("Copy not allowed here"))});
+ }else{I.hidden=true;I.innerHTML=""}
+
+ /* archive */
+ $("#archive").innerHTML=`<div class="shead"><div><h2>Recent editions</h2><p class="hint">Tap a day to open it. Use the date picker at the top for older days.</p></div></div>
+ <div class="eds">${briefs.slice(0,8).map(x=>`<a class="ed" href="#${x.date}"${x.date===day?' aria-current="true"':""}><span>${E(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><b>${E(x.lead?.title||"")}</b></a>`).join("")}</div>
+ <div class="links"><a class="btn pri" href="./">Open the full dashboard →</a><a class="btn" href="detection-engineering.html">Detection Studio →</a></div>`;
+
+ /* jump chips */
+ const chips=[["summary","Summary"],b&&["patch","Patch now",(b.patch||[]).length],b&&["stories","Stories",(b.items||[]).length],["advisories","Official alerts",off.length],posts.length&&["ideas","Post ideas"],["archive","Recent"]].filter(Boolean);
+ $("#jump").innerHTML=chips.map(([id,l,n])=>`<a href="#${id}" data-j="${id}">${E(l)}${n!==undefined?`<span>${n}</span>`:""}</a>`).join("");
+ $("#jump").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.j)?.scrollIntoView()});
+ document.title=(b?b.lead.title+" · ":"")+fmt(day,{day:"numeric",month:"short",year:"numeric"})+" · Cyber AI Threat Daily News";
+}
+
+function vrender(v){
+ const f=[["all","All"],["new","New today"],["zero-day","Zero-day"],["exploited","Exploited"],["suspected","Suspected"]];
+ const n=k=>k==="all"?v.length:k==="new"?v.filter(x=>x.seen===day).length:v.filter(x=>x.status===k).length;
+ $("#vpills").innerHTML=f.filter(([k])=>k==="all"||n(k)).map(([k,l])=>`<button class="pill" aria-pressed="${vulnF===k}" data-f="${k}">${E(l)} ${n(k)}</button>`).join("");
+ $("#vpills").querySelectorAll(".pill").forEach(p=>p.onclick=()=>{vulnF=p.dataset.f;vrender(v)});
+ const rows=v.filter(x=>vulnF==="all"||(vulnF==="new"?x.seen===day:x.status===vulnF)).sort((a,b)=>(RANK[a.status]??9)-(RANK[b.status]??9)||(+b.cvss||0)-(+a.cvss||0));
+ $("#vrows").innerHTML=rows.map(x=>{const s=ST[x.status]||[x.status,""];return `<div class="row"><span class="badge ${s[1]}">${E(s[0])}</span><div><div class="t">${E(x.product)} ${x.seen===day?'<span class="badge new">New</span>':""}</div><div class="m">${E(x.cve)}${x.cvss?" · CVSS "+E(x.cvss):""}${x.kev?" · KEV":""} · ${E(x.flaw)}</div></div><div class="f">${safe(x.url)?`<a href="${E(safe(x.url))}" target="_blank" rel="noopener">${E(x.fix||"Details")} ↗</a>`:E(x.fix)}</div></div>`}).join("")||'<p class="empty">Nothing in this filter.</p>';
+}
+
+function srender(b){
+ const items=b.items||[],LIMIT=6;
+ const cats=Object.keys(CAT).filter(c=>items.some(i=>i.cat===c));
+ const list=items.filter(i=>storyCat==="all"||i.cat===storyCat);
+ const S=$("#stories");
+ S.innerHTML=`<div class="shead"><div><h2>Today's stories</h2><p class="hint">Short summaries with the action to take. Tap “Read more” for the full summary.</p></div>
+ <div class="pills" role="toolbar" aria-label="Filter stories">${[["all","All "+items.length],...cats.map(c=>[c,CAT[c]+" "+items.filter(i=>i.cat===c).length])].map(([k,l])=>`<button class="pill" data-c="${k}" aria-pressed="${storyCat===k}">${E(l)}</button>`).join("")}</div></div>
+ <div class="stories">${list.map((it,k)=>`<article class="story"${k>=LIMIT?' hidden data-extra':""}><span class="tg c-${E(it.cat)}">${E(it.tag||CAT[it.cat]||"")}${it.sev?" · "+E(it.sev):""}</span><h4>${E(it.title)}</h4><p class="clamp">${E(it.summary)}</p>${it.action?`<div class="act"><b>Do:</b> ${E(it.action)}</div>`:""}<div class="ft"><button type="button" class="rm">Read more</button>${safe(it.url)?`<a href="${E(safe(it.url))}" target="_blank" rel="noopener">${E(it.source||"Source")} ↗</a>`:""}</div></article>`).join("")}</div>
+ ${list.length>LIMIT?`<button class="more" id="smore">Show all ${list.length} stories</button>`:""}`;
+ S.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{storyCat=p.dataset.c;srender(b)});
+ S.querySelectorAll(".rm").forEach(btn=>btn.onclick=()=>{const p=btn.closest(".story").querySelector("p");const open=p.classList.toggle("clamp");btn.textContent=open?"Read more":"Show less"});
+ $("#smore")?.addEventListener("click",e=>{S.querySelectorAll("[data-extra]").forEach(x=>x.hidden=false);e.target.remove()});
+}
+
+function pick(){const h=location.hash.slice(1);day=iso(h)&&days.includes(h)?h:(briefs[0]?.date||days[0]||"");vulnF="all"}
+$("#day").onchange=e=>{location.hash=e.target.value};
+$("#older").onclick=()=>{const i=days.indexOf(day);if(i<days.length-1)location.hash=days[i+1]};
+$("#newer").onclick=()=>{const i=days.indexOf(day);if(i>0)location.hash=days[i-1]};
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(!iso(h))return;pick();render();scrollTo({top:0})});
+
+get("briefs.json").then(d=>{
+ briefs=(Array.isArray(d)?d:[]).filter(b=>iso(b.date)&&b.lead).sort((a,b)=>b.date.localeCompare(a.date));
+ buildDays();pick();render();
+ return Promise.allSettled([get("intelligence-history.json").then(h=>{history=h}),get("daily-source-watch.json").then(w=>{w.sourceMap=new Map((w.sources||[]).map(s=>[s.id,s]));watch=w})]);
+}).then(()=>{buildDays();pick();render()}).catch(()=>{$("#lead").innerHTML='<p class="empty">Could not load the briefing. Please refresh the page.</p>'});
+})();
+</script>
+</body>
+</html>

@@ -3,367 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber AI Threat Daily News · today's cyber threats in 3 minutes</title>
-<meta name="description" content="One page a day: the headline threat, what to patch now, the key stories, official advisories and CISA KEV additions, with clear actions for defenders.">
-<meta property="og:title" content="Cyber AI Threat Daily News">
-<meta property="og:description" content="Today's cyber threats in 3 minutes: what happened, what to patch, what to do.">
+<title>Cyber AI Threat Daily News | Daily Threat Intelligence</title>
+<meta name="description" content="Daily cybersecurity threat intelligence with exploited vulnerabilities, zero-day tracking, breach reports, AI security and actionable guidance.">
+<meta property="og:title" content="Cyber AI Threat Daily News | Daily Threat Intelligence">
+<meta property="og:description" content="Daily cybersecurity intelligence for defenders, with CVE tracking, threat trends and actionable guidance.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://cyberaithreatdailynews.news/icon-512.png">
-<meta name="theme-color" content="#0d1424">
+<meta name="theme-color" content="#090f1b">
 <link rel="canonical" href="https://cyberaithreatdailynews.news/">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="A one-page daily cybersecurity briefing. Pick a date to see that day's headline threat with why it matters and what to do, key numbers, a patch-now list, the day's stories by topic, official advisories and CISA KEV additions grouped by source, LinkedIn post ideas and recent editions.">
+<meta name="claude:search" content="A daily cybersecurity threat dashboard: the day's headline finding, key figures with change from the previous edition, a seven-day trend chart by topic, vulnerability status breakdown, a severity map, a zero-day ledger, LinkedIn post ideas, news cards and back issues by year, month and date. Also called a threat intel dashboard or SOC morning brief.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
- --bg:light-dark(#f3f5f9,#0b1020);--card:light-dark(#ffffff,#131a2c);--soft:light-dark(#f6f8fb,#0f1526);
- --ink:light-dark(#121826,#eef2ff);--mute:light-dark(#5a6378,#9aa4bf);--line:light-dark(#e3e7ef,#232c44);
- --acc:light-dark(#0f766e,#38e1c6);--acc2:light-dark(#1d4ed8,#6ea8ff);--accbg:light-dark(#e6f6f4,#0f2a2c);
- --hot:light-dark(#c0263a,#ff6b7a);--hotbg:light-dark(#fdecee,#3a1620);--warm:light-dark(#a35a00,#f5b04c);--warmbg:light-dark(#fff4e2,#33260f);
- --ok:light-dark(#1f7a3d,#5fd38a);--head:#0d1424}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--acc2);text-underline-offset:3px}
-button,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-.wrap{width:min(1080px,100% - 32px);margin:0 auto}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:8px 12px;border-radius:8px}
-/* header */
-header{background:var(--head);color:#eef2ff;position:sticky;top:0;z-index:20}
-.bar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding:8px 0}
-.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;margin-right:auto}
-.brand img{border-radius:9px}
-.brand b{font-size:17px;font-weight:800;letter-spacing:-.01em;display:block;line-height:1.2}
-.brand span{font-size:12px;color:#9fb0cc}
-.datebox{display:flex;align-items:center;gap:6px}
-.datebox button,.datebox select,.icon{height:40px;border-radius:10px;border:1px solid #2b3956;background:#16213a;color:#eef2ff;cursor:pointer}
-.datebox button{width:40px;font-size:18px}
-.datebox button:disabled{opacity:.35;cursor:default}
-.datebox select{padding:0 10px;max-width:260px;font-weight:600}
-.icon{padding:0 12px;font-weight:600;font-size:18px;min-width:40px}
-/* section chips */
-.jump{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:15}
-.jump .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
-.jump a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.jump a:hover{border-color:var(--acc)}
-.jump a span{color:var(--mute);font-weight:500;margin-left:4px}
-main{padding:22px 0 40px}
-section{margin:0 0 26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-h2{font-size:20px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
-.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
-.shead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.shead .hint{margin:0}
-/* summary */
-.dayline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.dayline h1{font-size:15px;font-weight:600;color:var(--mute);margin:0}
-.level{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--hotbg);color:var(--hot)}
-.level.elevated{background:var(--warmbg);color:var(--warm)}.level.guarded{background:var(--accbg);color:var(--acc)}
-.kicker{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:6px}
-.lead h3{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
-.lead p.sum{font-size:17px;margin:0 0 16px;color:var(--ink)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{border-radius:12px;padding:14px 16px;background:var(--soft);border:1px solid var(--line)}
-.box b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-.box.do b{color:var(--hot)}
-.box p{margin:0;font-size:15px}
-.src{font-size:14px;margin-top:12px;display:inline-block}
-.empty{color:var(--mute);margin:0}
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.num:hover{border-color:var(--acc)}
-.num span{font-size:13px;color:var(--mute);font-weight:600}
-.num strong{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}
-.num.hot strong{color:var(--hot)}
-.num small{font-size:12px;color:var(--mute)}
-/* patch list */
-.rows{display:flex;flex-direction:column;gap:8px}
-.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.row .t{font-weight:700;font-size:15px}
-.row .m{font-size:13px;color:var(--mute);word-break:break-word}
-.row .f{font-size:13px;color:var(--mute);text-align:right;max-width:190px}
-.badge{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:7px;white-space:nowrap;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
-.badge.zero{background:var(--hot);color:#fff;border-color:transparent}
-.badge.exp{background:var(--hotbg);color:var(--hot);border-color:transparent}
-.badge.sus{background:var(--warmbg);color:var(--warm);border-color:transparent}
-.badge.new{background:var(--accbg);color:var(--acc);border-color:transparent}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
-.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.more{margin-top:10px;border:1px dashed var(--line);background:transparent;border-radius:10px;padding:10px;width:100%;font-weight:700;color:var(--acc2);cursor:pointer}
-details.fold{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-details.fold>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:"Show ▾";color:var(--acc2);font-size:14px}
-details.fold[open]>summary::after{content:"Hide ▴"}
-details.fold .in{padding:0 14px 14px}
-/* stories */
-.stories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.story[hidden],.row[hidden]{display:none}
-.story{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.story .tg{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
-.story .tg.c-exploited{color:var(--hot)}.story .tg.c-breach{color:var(--warm)}.story .tg.c-ai{color:var(--acc2)}
-.story h4{margin:0;font-size:17px;line-height:1.3}
-.story p{margin:0;font-size:15px;color:var(--ink)}
-.story .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.story .act{font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
-.story .act b{color:var(--hot)}
-.story .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:13px}
-.story .ft button{background:none;border:0;color:var(--acc2);font-weight:700;cursor:pointer;padding:0}
-/* advisories */
-.group{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
-.group>summary{cursor:pointer;padding:13px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;list-style:none}
-.group>summary::-webkit-details-marker{display:none}
-.group>summary .c{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
-.group ul{list-style:none;margin:0;padding:0 16px 12px}
-.group li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.group li a{font-weight:600;color:var(--ink);text-decoration:none}
-.group li a:hover{text-decoration:underline}
-.group li .m{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-/* posts */
-.post{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
-.post b{display:block;font-size:16px;margin-bottom:4px}
-.post p{margin:0 0 8px;font-size:15px}
-.post .tags{font-size:13px;color:var(--acc)}
-.copy{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
-/* archive */
-.eds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.ed{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.ed:hover{border-color:var(--acc)}
-.ed[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--accbg)}
-.ed span{font-size:13px;color:var(--mute);font-weight:600}
-.ed b{display:block;font-size:15px;line-height:1.3;margin-top:4px}
-.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#062a27)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
-footer b{color:var(--ink)}
-footer nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
-.loading{color:var(--mute)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-@media(max-width:760px){
- .wrap{width:calc(100% - 24px)}
- .bar{gap:8px}.brand span{display:none}.brand b{font-size:15px}
- .datebox{order:3;width:100%}.datebox select{flex:1;max-width:none}
- .jump{top:112px}html{scroll-padding-top:180px}
- .card{padding:16px}.two,.stories{grid-template-columns:1fr}
- .nums{grid-template-columns:1fr 1fr}.num strong{font-size:26px}
- .row{grid-template-columns:1fr;gap:6px}.row .f{text-align:left;max-width:none}
- .lead p.sum{font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
-</style>
+
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/intelligence-history.css?v=1">
+<link rel="stylesheet" href="assets/source-watch.css?v=2">
+<link rel="stylesheet" href="assets/dashboard-motion.css?v=1">
+<script>function redirectLegacyDetection(){if(/^#(?:\d{4}-\d{2}-\d{2}\/)?tools\/detection\/?$/.test(location.hash)){location.replace("detection-engineering.html");}}redirectLegacyDetection();addEventListener("hashchange",redirectLegacyDetection);</script>
 </head>
-<body>
-<a class="skip" href="#summary">Skip to today's summary</a>
-<header><div class="wrap bar">
- <a class="brand" href="./"><img src="icon-64.png" width="38" height="38" alt=""><div><b>Cyber AI Threat Daily News</b><span>Today's cyber threats in 3 minutes</span></div></a>
- <div class="datebox">
-  <button id="older" aria-label="Previous day">‹</button>
-  <select id="day" aria-label="Choose a date"><option>Loading…</option></select>
-  <button id="newer" aria-label="Next day">›</button>
- </div>
- <button class="icon" id="theme" aria-label="Switch colour theme">◐</button>
+<body class="portal">
+<a class="skip" href="#overview">Skip to the briefing</a>
+
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Cyber AI Threat Daily News homepage"><img src="icon-64.png" width="44" height="44" alt=""><div><b>Cyber AI Threat Daily News</b><span id="issue">Daily threat intelligence</span></div></a>
+  <div class="header-actions">
+    <div class="nav"><button id="prev" aria-label="Older edition">‹</button><select id="py" aria-label="Year"><option>Year</option></select><select id="pm" aria-label="Month"><option>Month</option></select><select id="pd" aria-label="Date"><option>Date</option></select><button id="next" aria-label="Newer edition">›</button></div>
+    <button class="control" id="theme" aria-label="Switch to light theme"><span class="theme-glyph" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
+    <button class="control" id="share" aria-label="Copy link to current edition">Share edition</button>
+    <a class="control detection-page-link" href="detection-engineering.html">Detection Studio ↗</a>
+  </div>
 </div></header>
-<nav class="jump" aria-label="Sections on this page"><div class="wrap" id="jump"></div></nav>
+<div class="portal-shell">
+<aside class="portal-sidebar">
+  <nav class="section-nav workspace-nav" aria-label="Intelligence workspaces">
+    <div class="workspace-nav-inner"><div class="nav-caption">Intelligence</div><div class="primary-tabbar" id="primary-tabs" role="tablist" aria-label="Main intelligence sections"></div></div>
+    <div class="sidebar-links"><a href="daily.html">Simple daily view</a><a href="about.html">About the publication</a><a href="contact.html">Contact</a></div>
+  </nav>
+</aside>
+<div class="portal-content">
+<div class="brief-head" id="overview"><div class="wrap"><div class="sub"><div><h1 id="workspace-title">Daily threat briefing</h1><span id="dd">Loading the latest edition…</span></div><span class="lvl" id="dm" title="Editorial severity for this edition, based on its number of critical stories">Edition threat level</span></div></div></div>
+<div class="subnav"><div class="wrap"><div id="sub-tabs" class="secondary-tabbar" role="tablist" aria-label="Section views"></div></div></div>
+<main id="workspace" aria-labelledby="tab-overview">
+<section id="history-launch" class="history-launch source-numbers" hidden><div class="wrap">
+ <div class="number-heading"><span id="archive-number-label">Archive records for this day</span> <span id="archive-number-period">24 Jun – 24 Dec 2026</span></div>
+ <div id="archive-number-grid" class="number-grid" aria-live="polite"></div>
+ <div class="number-heading"><span id="daily-number-label">Daily source watch for this day</span> <span id="number-scan-date">Loading latest scan…</span></div>
+ <div id="daily-number-grid" class="number-grid" aria-live="polite"></div>
+</div></section>
+<section id="source-watch-panel" class="workspace-panel" hidden><div class="wrap">
+ <div class="history-heading"><div><h2 id="watch-title">Daily source watch</h2><p id="watch-status" role="status">Loading…</p></div><button id="watch-export" class="btn primary" type="button" disabled>Export CSV</button></div>
+ <div class="history-metrics" id="watch-metrics"></div>
+ <div class="watch-controls">
+  <label class="search-control"><span>Search intelligence</span><input type="search" id="watch-q" placeholder="CVE, organization, headline…"></label>
+  <label class="search-control"><span>Published date</span><select id="watch-date"></select></label>
+  <label class="search-control"><span>Authority / region</span><select id="watch-region"></select></label>
+  <label class="search-control"><span>Source</span><select id="watch-source"></select></label>
+  <label class="search-control"><span>Type</span><select id="watch-kind"><option value="">All types</option><option value="advisory">Official advisory</option><option value="kev">CISA KEV</option><option value="vendor">Vendor research / advisory</option><option value="news">Reported news</option></select></label>
+  <button id="watch-reset" class="btn" type="button">Reset filters</button>
+ </div>
+ <p id="watch-count" class="result-count" aria-live="polite"></p>
+ <div id="watch-grid" class="history-grid"></div>
+ <details class="card watch-directory"><summary>Source coverage and monitoring directory <span id="watch-directory-count"></span></summary><p id="watch-directory-note" class="note"></p><div id="watch-source-grid" class="watch-source-grid"></div></details>
+ <p class="note">Counts represent distinct published records or KEV CVEs, not unique incidents. A source with no verified update is not necessarily quiet. The watch is curated from public sources and covers only accessible material; it does not claim every national CERT or all advisories worldwide. Older records may also appear in the six-month snapshot; do not add the two totals.</p>
+</div></section>
+<section id="history-panel" class="workspace-panel" hidden><div class="wrap">
+ <div class="history-heading"><div><h2 id="history-title">Six-month intelligence</h2><p id="history-period"></p></div><button type="button" class="btn primary" id="history-export" disabled>Export filtered CSV</button></div>
+ <div id="history-status" role="status"></div><div id="history-metrics" class="history-metrics"></div>
+ <div class="history-source-links"><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02" target="_blank" rel="noopener">CERT-In advisories ↗</a><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02" target="_blank" rel="noopener">CERT-In vulnerability notes ↗</a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV catalog ↗</a><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA advisories ↗</a><a href="https://cert.europa.eu/publications/security-advisories/2026" target="_blank" rel="noopener">CERT-EU advisories ↗</a></div>
+ <div id="history-overview-extra" hidden></div>
+ <div class="history-filters">
+  <label class="search-control"><span>Calendar scope</span><select id="history-scope"><option value="all">Six-month window</option><option value="month">Selected month</option><option value="day">Selected day</option></select></label>
+  <label class="search-control history-search"><span>Search CVE, advisory ID, product or story</span><input id="history-q" type="search" placeholder="Search intelligence…"></label>
+  <label class="search-control"><span>Month</span><select id="history-month"><option value="">All months</option></select></label>
+  <label class="search-control"><span>Source type</span><select id="history-kind"><option value="">All source types</option><option value="kev">CISA KEV</option><option value="advisory">Official advisory</option><option value="vulnerability-note">CERT-In vulnerability note</option><option value="news">News / threat research</option><option value="vendor">Vendor advisory / research</option></select></label>
+  <label class="search-control"><span>Geography / publisher</span><select id="history-region"><option value="">Any</option><option value="india">India / CERT-In</option><option value="global">Outside India</option><option value="eu">European Union / CERT-EU</option><option value="us">United States / CISA</option></select></label>
+  <label class="search-control"><span>Theme</span><select id="history-topic"><option value="">All themes</option></select></label>
+  <label class="search-control"><span>Sector</span><select id="history-sector"><option value="">All sectors / unassigned</option></select></label>
+  <label class="search-control"><span>Severity</span><select id="history-severity"><option value="">Any severity</option><option value="critical">Critical (source-rated)</option><option value="high">High (source-rated)</option><option value="medium">Medium (source-rated)</option><option value="unrated">Not rated / not stated</option></select></label>
+  <button class="btn" type="button" id="history-reset">Reset filters</button>
+ </div>
+ <div id="history-chart" class="card history-chart" hidden></div>
+ <div class="history-results-head"><p id="history-count" class="result-count" aria-live="polite"></p><label class="history-sort-label">Sort <select id="history-sort"><option value="priority">Exploit / severity first</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="due">CISA due date</option></select></label></div>
+ <div id="history-grid" class="history-grid"></div>
+ <div id="history-pagination" class="history-pagination" hidden><button class="btn" id="history-prev" type="button">Previous</button><span id="history-page"></span><button class="btn" id="history-next" type="button">Next</button></div>
+ <p class="note history-method">Counts distinguish CVE records, advisory documents and reported news; related documents can reference the same CVE or campaign. CISA KEV means confirmed exploitation, not a CVSS severity rating. CISA deadlines apply to the relevant US federal entities; use your own risk-based SLA. CERT-In notes are advisories, not confirmation of exploitation or an India-specific incident. The archive combines a dated verified backfill with subsequent daily source-watch publications. Coverage is partial; days without a verified record do not establish that no threats existed.</p>
+</div></section><section class="hero"><div class="wrap">
+  <article class="card" id="lead"><span class="kicker">Headline finding</span><h2>Loading the latest edition</h2><p class="sum">The dashboard fills in as soon as the data loads.</p></article>
+  <div class="kpis" id="stats"></div>
+  <div class="brief-rail"><section class="card latest-panel" id="latest" aria-label="Top stories"></section><div class="card vsc"><h2>Vulnerability status<small>Flaws in the ledger this edition</small></h2><div class="hb" id="vstat"></div><div class="patch-list" id="top"></div></div></div>
+</div></section>
 
-<main class="wrap" id="main">
- <section id="summary"><div class="card lead" id="lead"><p class="loading">Loading today's briefing…</p></div></section>
- <section id="numbers" aria-label="Key numbers for this day"><div class="nums" id="nums"></div></section>
- <section id="patch" hidden></section>
- <section id="stories" hidden></section>
- <section id="advisories"></section>
- <section id="ideas" hidden></section>
- <section id="archive"></section>
+
+<section class="charts" id="analytics"><div class="wrap">
+  <div class="card trend"><h2>Seven-edition threat trend<small>Story volume by topic · select a bar to view that edition</small></h2><div id="trend"></div></div>
+  <div class="card target"><h2>Threat severity radar<small>Nearer the centre indicates higher severity</small></h2><svg id="radar" viewBox="0 0 400 400" role="img" aria-label="Severity map of this edition's stories by topic"></svg><div class="lg"><span style="--c:var(--hot)">Critical</span><span style="--c:var(--warm)">High</span><span style="--c:var(--acc)">Other</span></div><div class="cap" id="tip">Tap a dot to read the story.</div></div>
+</div></section>
+
+
+<section class="sec2" id="vulns"><div class="wrap"><div class="card">
+  <div class="head"><div><h2>Vulnerability &amp; zero-day ledger</h2><p>Prioritised by exploitation status. Select a CVE for its source.</p></div><button class="btn primary" id="export" disabled>Export CSV</button></div>
+  <div class="ledger-controls"><div class="pills" id="vf" role="toolbar" aria-label="Filter the ledger"></div><div class="ledger-actions"><input type="search" id="vq" aria-label="Search vulnerabilities" placeholder="Search CVE, product or fix"></div></div>
+  <p class="result-count" style="margin-bottom:8px" id="vcount" aria-live="polite"></p><div class="table-wrap">
+  <table class="stack"><thead><tr><th>Status</th><th>CVE</th><th>Product and flaw</th><th>CVSS</th><th>Fix</th><th>Seen</th></tr></thead><tbody id="vtable"></tbody></table></div>
+  <p class="note">Ledger counts refer to entries in this edition, not a global vulnerability total. Status from vendor advisories, CISA's KEV catalog and research reports. "Suspected" means exploitation is reported but not confirmed.</p>
+</div></div></section>
+
+
+
+
+
+<section class="tools" id="news"><div class="wrap"><div class="head"><div><h2>News intelligence</h2><p>Curated stories and recommended actions for the selected edition.</p></div><div id="ncount" class="result-count" aria-live="polite"></div></div><div class="feed-controls">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter stories by topic"></div>
+  <input id="q" type="search" placeholder="Search this edition" aria-label="Search this edition">
+</div></div></section>
+<section class="feed"><div class="wrap" id="feed"></div></section>
+<section class="sec2" id="posts"><div class="wrap">
+  <div class="head"><div><h2>LinkedIn post ideas</h2><p>Angles from this edition. Copy one, then add your own take.</p></div></div>
+  <div class="posts" id="post"></div>
+</div></section>
+
+
+<section class="arch" id="archive"><div class="wrap"><div class="head"><div><h2>Back issues</h2><p>Every edition by year, month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
+<section id="catalog" class="workspace-panel" hidden><div class="wrap">
+  <div class="head"><div><h2 id="catalog-title">Stories</h2><p id="catalog-desc"></p></div><label class="search-control"><span>Search stories</span><input type="search" id="catalog-q" placeholder="Search title, topic or source"></label></div>
+  <p class="result-count workspace-count" id="catalog-count" aria-live="polite"></p><div id="catalog-grid" class="catalog-grid"></div>
+</div></section>
+<section id="insights" class="workspace-panel" hidden><div class="wrap insight-grid"><div id="topic-insight" class="card"></div><div id="status-insight" class="card"></div></div></section>
+<section id="resource-panel" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Source directory</h2><p>Original references organised by publication in the selected edition.</p></div><div class="result-count" id="resource-count"></div></div><div class="catalog-grid" id="resource-grid"></div></div></section>
+<section id="brief-export" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Export the daily briefing</h2><p id="export-summary"></p></div><div class="export-actions"><button id="copy-brief" class="btn">Copy briefing</button><button id="download-brief" class="btn primary">Download Markdown</button><button id="export-ledger-link" class="btn">Vulnerability CSV</button></div></div><div class="card preview-card"><h3>Briefing preview</h3><pre id="export-preview"></pre></div></div></section>
+<section id="archive-search" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Search all editions</h2><p>Find stories across your published briefing history.</p></div><div class="archive-controls"><label class="search-control"><span>Search archive</span><input id="archive-q" type="search" placeholder="Keyword, product, source or date"></label><label class="search-control"><span>Topic</span><select id="archive-topic"><option value="all">All topics</option><option value="lead">Lead stories</option><option value="exploited">Exploited and patch now</option><option value="breach">Breaches</option><option value="ai">AI and agents</option><option value="research">Research and threat intel</option><option value="policy">Policy and regulation</option></select></label></div></div><div class="result-count workspace-count" id="archive-count" aria-live="polite"></div><div class="catalog-grid" id="archive-results"></div></div></section>
 </main>
+<footer><div class="wrap"><b>Cyber AI Threat Daily News</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a> <a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></p></div></footer>
+</div>
+</div>
 
-<footer><div class="wrap">
- <b>Cyber AI Threat Daily News</b> · Curated by Venkata Tejesh Reddy Boreddy. Researched with AI from public sources and reviewed before publication. Check the linked source before acting on any item.
- <nav><a href="explorer.html">Data explorer (advanced)</a><a href="detection-engineering.html">Detection Studio</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></nav>
-</div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(()=>{"use strict";
-const $=s=>document.querySelector(s);
-const E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safe=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch{return ""}};
-const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"");
-const dt=d=>new Date(d+"T00:00:00Z");
-const fmt=(d,o)=>dt(d).toLocaleDateString(undefined,{timeZone:"UTC",...o});
-const long=d=>fmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-const CAT={exploited:"Exploited & patch now",breach:"Breaches",ai:"AI & agents",research:"Research & threat intel",policy:"Policy & regulation"};
-const ST={"zero-day":["Zero-day","zero"],exploited:["Exploited","exp"],suspected:["Suspected","sus"],poc:["Public exploit",""],"not-exploited":["Not exploited",""]};
-const RANK={"zero-day":0,exploited:1,suspected:2,poc:3,"not-exploited":4};
-let briefs=[],history=null,watch=null,days=[],day="",storyCat="all",vulnF="all";
-
-/* theme */
-try{const t=localStorage.getItem("catdn-theme");if(t)document.documentElement.dataset.theme=t}catch{}
-$("#theme").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("catdn-theme",n)}catch{}};
-
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
-const get=u=>fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-
-/* data for one day */
-function officialFor(d){
- const out=[],seen=new Set();
- const add=(r,src)=>{const u=safe(r.url);const k=(u||r.title)+"|"+(r.kind==="kev"?(r.cves||[]).join():"");if(!r.title||seen.has(k))return;seen.add(k);out.push({...r,src,url:u})};
- (history?.records||[]).filter(r=>r.date===d).forEach(r=>add(r,r.source));
- (watch?.records||[]).filter(r=>r.date===d).forEach(r=>add(r,(watch.sourceMap.get(r.source)||{}).name||r.source));
- return out;
-}
-function groupOf(r){
- if(r.kind==="kev"||/CISA KEV/i.test(r.src))return "CISA known exploited (KEV)";
- if(/CERT-In/i.test(r.src))return "CERT-In (India)";
- if(/CERT-EU/i.test(r.src))return "CERT-EU (Europe)";
- if(r.kind==="news"||r.kind==="vendor")return "News & research";
- return "Other official advisories";
-}
-function level(b){
- if(!b)return null;
- const v=b.vulns||[],today=v.filter(x=>x.seen===b.date);
- if(today.some(x=>x.status==="zero-day")||(b.items||[]).some(i=>i.sev==="critical"))return ["High","high"];
- if(today.some(x=>x.status==="exploited")||(b.items||[]).some(i=>i.cat==="exploited"))return ["Elevated","elevated"];
- return ["Guarded","guarded"];
-}
-
-/* date list */
-function buildDays(){
- const counts={};(history?.records||[]).forEach(r=>{counts[r.date]=(counts[r.date]||0)+1});(watch?.records||[]).forEach(r=>{counts[r.date]=(counts[r.date]||0)+1});
- const eds=new Set(briefs.map(b=>b.date));
- days=[...new Set([...eds,...Object.keys(counts)])].filter(iso).sort().reverse();
- let html="",month="";
- for(const d of days){
-  const m=d.slice(0,7);
-  if(m!==month){if(month)html+="</optgroup>";html+=`<optgroup label="${E(fmt(d,{month:"long",year:"numeric"}))}">`;month=m}
-  html+=`<option value="${d}">${E(fmt(d,{weekday:"short",day:"numeric",month:"short"}))}${eds.has(d)?" · full edition":" · "+counts[d]+" alerts"}</option>`;
- }
- $("#day").innerHTML=html+"</optgroup>";
-}
-
-/* render */
-function render(){
- const b=briefs.find(x=>x.date===day)||null, off=officialFor(day);
- $("#day").value=day;
- const i=days.indexOf(day);$("#older").disabled=i<0||i>=days.length-1;$("#newer").disabled=i<=0;
- const lv=level(b);
-
- /* summary */
- if(b){
-  const L=b.lead||{};
-  $("#lead").innerHTML=`<div class="dayline"><h1>${E(long(day))}</h1>${lv?`<span class="level ${lv[1]}">Threat level: ${lv[0]}</span>`:""}</div>
-  <span class="kicker">Today's headline · ${E(L.kicker||"")}</span><h3>${E(L.title)}</h3><p class="sum">${E(L.summary)}</p>
-  <div class="two"><div class="box"><b>Why it matters</b><p>${E(L.why)}</p></div><div class="box do"><b>What to do</b><p>${E(L.action)}</p></div></div>
-  ${safe(L.url)?`<a class="src" href="${E(safe(L.url))}" target="_blank" rel="noopener">Source: ${E(L.source||"read more")} ↗</a>`:""}
-  ${b.note?`<p class="hint" style="margin-top:12px"><b>Editor's note:</b> ${E(b.note)}</p>`:""}`;
- }else{
-  $("#lead").innerHTML=`<div class="dayline"><h1>${E(long(day))}</h1></div><h3 style="font-size:24px;margin:0 0 8px">No full edition on this date</h3>
-  <p class="empty">Daily editions with headline analysis started on ${E(fmt(briefs[briefs.length-1]?.date||day,{day:"numeric",month:"long",year:"numeric"}))}. Below are the official alerts and CISA known-exploited entries published on this day.</p>`;
- }
-
- /* numbers */
- const v=b?.vulns||[], newV=v.filter(x=>x.seen===day), hotV=v.filter(x=>x.status==="zero-day"||x.status==="exploited");
- const kev=off.filter(r=>r.kind==="kev").length, offN=off.filter(r=>r.kind!=="news"&&r.kind!=="vendor").length;
- const tiles=b?[
-  ["Stories today",(b.items||[]).length+1,"#stories","incl. headline",""],
-  ["New vulnerabilities",newV.length,"#patch","first reported today",newV.some(x=>x.status==="zero-day")?"hot":""],
-  ["Exploited, new today",newV.filter(x=>x.status==="zero-day"||x.status==="exploited").length,"#patch",hotV.length+" tracked over 14 days",newV.some(x=>x.status==="zero-day"||x.status==="exploited")?"hot":""],
-  ["Official alerts",offN,"#advisories",kev+" CISA KEV",""]
- ]:[
-  ["Official alerts",offN,"#advisories","published this day",""],
-  ["CISA KEV additions",kev,"#advisories","known exploited",kev?"hot":""],
-  ["CERT-In notes",off.filter(r=>/CERT-In/i.test(r.src)).length,"#advisories","India",""],
-  ["News & research",off.filter(r=>r.kind==="news"||r.kind==="vendor").length,"#advisories","reported",""]
- ];
- $("#nums").innerHTML=tiles.map(([l,n,h,s,c])=>`<a class="num ${c}" href="${h}"><span>${E(l)}</span><strong>${E(n)}</strong><small>${E(s)}</small></a>`).join("");
-
- /* patch */
- const P=$("#patch");
- if(b){
-  P.hidden=false;
-  const pr=(b.patch||[]);
-  P.innerHTML=`<div class="shead"><div><h2>Patch now</h2><p class="hint">The editor's priority list for this day. Fix these first.</p></div></div>
-  <div class="rows">${pr.map(p=>{const st=String(p.status||""),z=/zero/i.test(st),e=!z&&/exploited/i.test(st)&&!/not (known )?exploited/i.test(st);return `<div class="row"><span class="badge ${z?"zero":e?"exp":""}">${E(z?"Zero-day":e?"Exploited":"Priority")}</span><div><div class="t">${E(p.product)}</div><div class="m">${E(p.cve)} · ${E(p.status)}</div></div><div class="f">${E(p.fix)}</div></div>`}).join("")||'<p class="empty">No priority patches listed.</p>'}</div>
-  <details class="fold" id="vfold"><summary>Vulnerabilities tracked over the last 14 days <span class="hint" style="margin:0;font-weight:500">${v.length} · ${newV.length} new today</span></summary><div class="in">
-   <div class="pills" id="vpills" role="toolbar" aria-label="Filter vulnerabilities" style="margin-bottom:10px"></div><div class="rows" id="vrows"></div></div></details>`;
-  vrender(v);
- }else{P.hidden=true;P.innerHTML=""}
-
- /* stories */
- const S=$("#stories");
- if(b&&(b.items||[]).length){S.hidden=false;storyCat="all";srender(b)}else{S.hidden=true;S.innerHTML=""}
-
- /* advisories */
- const A=$("#advisories");
- if(!history&&!watch){A.innerHTML=`<div class="shead"><div><h2>Official alerts</h2><p class="hint">Loading advisories…</p></div></div>`}
- else{
-  const groups={};off.forEach(r=>{(groups[groupOf(r)]=groups[groupOf(r)]||[]).push(r)});
-  const order=["CISA known exploited (KEV)","CERT-In (India)","CERT-EU (Europe)","Other official advisories","News & research"];
-  A.innerHTML=`<div class="shead"><div><h2>Official alerts & advisories</h2><p class="hint">Everything published by CISA, CERT-In, CERT-EU and others on ${E(fmt(day,{day:"numeric",month:"long"}))}. Tap a group to open it.</p></div></div>
-  ${off.length?order.filter(g=>groups[g]).map((g,gi)=>`<details class="group"${gi===0&&groups[g].length<=8?" open":""}><summary>${E(g)} <span class="c">${groups[g].length}</span></summary><ul>${groups[g].map(r=>{
-   const meta=[r.severity&&r.severity!=="Not rated"?r.severity:"",(r.cves||[]).slice(0,3).join(", ")+((r.cves||[]).length>3?" +"+((r.cves.length-3)):""),r.src].filter(Boolean).join(" · ");
-   return `<li>${r.url?`<a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.title)} ↗</a>`:`<b>${E(r.title)}</b>`}<span class="m">${E(meta)}</span></li>`}).join("")}</ul></details>`).join(""):'<div class="card"><p class="empty">No official alerts recorded for this date.</p></div>'}`;
- }
-
- /* ideas */
- const I=$("#ideas"),posts=b?.posts||[];
- if(posts.length){I.hidden=false;I.innerHTML=`<details class="fold"><summary>LinkedIn post ideas from this edition <span class="hint" style="margin:0;font-weight:500">${posts.length} ideas</span></summary><div class="in">${posts.map((p,k)=>`<div class="post"><span class="hint" style="margin:0">${E(p.format||"Post")} · ${E(p.story||"")}</span><b>${E(p.hook)}</b><p>${E(p.angle)}</p><div class="tags">${E(p.tags||"")}</div><button class="copy" data-k="${k}" style="margin-top:8px">Copy</button></div>`).join("")}</div></details>`;
-  I.querySelectorAll(".copy").forEach(btn=>btn.onclick=()=>{const p=posts[+btn.dataset.k];navigator.clipboard?.writeText(p.hook+"\n\n"+p.angle+"\n\n"+(p.tags||"")).then(()=>toast("Copied"),()=>toast("Copy not allowed here"))});
- }else{I.hidden=true;I.innerHTML=""}
-
- /* archive */
- $("#archive").innerHTML=`<div class="shead"><div><h2>Recent editions</h2><p class="hint">Tap a day to open it. Use the date picker at the top for older days.</p></div></div>
- <div class="eds">${briefs.slice(0,8).map(x=>`<a class="ed" href="#${x.date}"${x.date===day?' aria-current="true"':""}><span>${E(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><b>${E(x.lead?.title||"")}</b></a>`).join("")}</div>
- <div class="links"><a class="btn pri" href="explorer.html">Open the data explorer →</a><a class="btn" href="detection-engineering.html">Detection Studio →</a></div>`;
-
- /* jump chips */
- const chips=[["summary","Summary"],b&&["patch","Patch now",(b.patch||[]).length],b&&["stories","Stories",(b.items||[]).length],["advisories","Official alerts",off.length],posts.length&&["ideas","Post ideas"],["archive","Recent"]].filter(Boolean);
- $("#jump").innerHTML=chips.map(([id,l,n])=>`<a href="#${id}" data-j="${id}">${E(l)}${n!==undefined?`<span>${n}</span>`:""}</a>`).join("");
- $("#jump").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.j)?.scrollIntoView()});
- document.title=(b?b.lead.title+" · ":"")+fmt(day,{day:"numeric",month:"short",year:"numeric"})+" · Cyber AI Threat Daily News";
-}
-
-function vrender(v){
- const f=[["all","All"],["new","New today"],["zero-day","Zero-day"],["exploited","Exploited"],["suspected","Suspected"]];
- const n=k=>k==="all"?v.length:k==="new"?v.filter(x=>x.seen===day).length:v.filter(x=>x.status===k).length;
- $("#vpills").innerHTML=f.filter(([k])=>k==="all"||n(k)).map(([k,l])=>`<button class="pill" aria-pressed="${vulnF===k}" data-f="${k}">${E(l)} ${n(k)}</button>`).join("");
- $("#vpills").querySelectorAll(".pill").forEach(p=>p.onclick=()=>{vulnF=p.dataset.f;vrender(v)});
- const rows=v.filter(x=>vulnF==="all"||(vulnF==="new"?x.seen===day:x.status===vulnF)).sort((a,b)=>(RANK[a.status]??9)-(RANK[b.status]??9)||(+b.cvss||0)-(+a.cvss||0));
- $("#vrows").innerHTML=rows.map(x=>{const s=ST[x.status]||[x.status,""];return `<div class="row"><span class="badge ${s[1]}">${E(s[0])}</span><div><div class="t">${E(x.product)} ${x.seen===day?'<span class="badge new">New</span>':""}</div><div class="m">${E(x.cve)}${x.cvss?" · CVSS "+E(x.cvss):""}${x.kev?" · KEV":""} · ${E(x.flaw)}</div></div><div class="f">${safe(x.url)?`<a href="${E(safe(x.url))}" target="_blank" rel="noopener">${E(x.fix||"Details")} ↗</a>`:E(x.fix)}</div></div>`}).join("")||'<p class="empty">Nothing in this filter.</p>';
-}
-
-function srender(b){
- const items=b.items||[],LIMIT=6;
- const cats=Object.keys(CAT).filter(c=>items.some(i=>i.cat===c));
- const list=items.filter(i=>storyCat==="all"||i.cat===storyCat);
- const S=$("#stories");
- S.innerHTML=`<div class="shead"><div><h2>Today's stories</h2><p class="hint">Short summaries with the action to take. Tap “Read more” for the full summary.</p></div>
- <div class="pills" role="toolbar" aria-label="Filter stories">${[["all","All "+items.length],...cats.map(c=>[c,CAT[c]+" "+items.filter(i=>i.cat===c).length])].map(([k,l])=>`<button class="pill" data-c="${k}" aria-pressed="${storyCat===k}">${E(l)}</button>`).join("")}</div></div>
- <div class="stories">${list.map((it,k)=>`<article class="story"${k>=LIMIT?' hidden data-extra':""}><span class="tg c-${E(it.cat)}">${E(it.tag||CAT[it.cat]||"")}${it.sev?" · "+E(it.sev):""}</span><h4>${E(it.title)}</h4><p class="clamp">${E(it.summary)}</p>${it.action?`<div class="act"><b>Do:</b> ${E(it.action)}</div>`:""}<div class="ft"><button type="button" class="rm">Read more</button>${safe(it.url)?`<a href="${E(safe(it.url))}" target="_blank" rel="noopener">${E(it.source||"Source")} ↗</a>`:""}</div></article>`).join("")}</div>
- ${list.length>LIMIT?`<button class="more" id="smore">Show all ${list.length} stories</button>`:""}`;
- S.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{storyCat=p.dataset.c;srender(b)});
- S.querySelectorAll(".rm").forEach(btn=>btn.onclick=()=>{const p=btn.closest(".story").querySelector("p");const open=p.classList.toggle("clamp");btn.textContent=open?"Read more":"Show less"});
- $("#smore")?.addEventListener("click",e=>{S.querySelectorAll("[data-extra]").forEach(x=>x.hidden=false);e.target.remove()});
-}
-
-function pick(){const h=location.hash.slice(1);day=iso(h)&&days.includes(h)?h:(briefs[0]?.date||days[0]||"");vulnF="all"}
-$("#day").onchange=e=>{location.hash=e.target.value};
-$("#older").onclick=()=>{const i=days.indexOf(day);if(i<days.length-1)location.hash=days[i+1]};
-$("#newer").onclick=()=>{const i=days.indexOf(day);if(i>0)location.hash=days[i-1]};
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(!iso(h))return;pick();render();scrollTo({top:0})});
-
-get("briefs.json").then(d=>{
- briefs=(Array.isArray(d)?d:[]).filter(b=>iso(b.date)&&b.lead).sort((a,b)=>b.date.localeCompare(a.date));
- buildDays();pick();render();
- return Promise.allSettled([get("intelligence-history.json").then(h=>{history=h}),get("daily-source-watch.json").then(w=>{w.sourceMap=new Map((w.sources||[]).map(s=>[s.id,s]));watch=w})]);
-}).then(()=>{buildDays();pick();render()}).catch(()=>{$("#lead").innerHTML='<p class="empty">Could not load the briefing. Please refresh the page.</p>'});
-})();
-</script>
+<script src="assets/intelligence-history.js?v=3" defer></script>
+<script src="assets/source-watch.js?v=2" defer></script>
+<script src="assets/dashboard.js?v=8" defer></script>
 </body>
 </html>
