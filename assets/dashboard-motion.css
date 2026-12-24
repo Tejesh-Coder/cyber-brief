@@ -1,0 +1,23 @@
+/* Motion is subtle, scoped, and disabled when reduced motion is requested. */
+@keyframes portal-enter{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes data-bar-in{from{transform:scaleX(.03);opacity:.5}to{transform:scaleX(1);opacity:1}}
+@keyframes title-in{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.portal #workspace.view-enter{animation:portal-enter .32s cubic-bezier(.2,.8,.2,1) both}
+.portal .history-track i,.portal .track i{transform-origin:left;animation:data-bar-in .65s cubic-bezier(.2,.8,.2,1) both}
+.portal .number-grid>a,.portal .history-item,.portal .catalog-card{transition:transform .17s ease,border-color .17s ease,box-shadow .17s ease}
+@media(hover:hover){.portal .number-grid>a:hover,.portal .history-item:hover,.portal .catalog-card:hover{transform:translateY(-2px);box-shadow:0 5px 17px color-mix(in srgb,var(--ink) 8%,transparent)}}
+.portal .primary-tabbar button,.portal .secondary-tabbar button,.portal .btn{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.portal .secondary-tabbar button[aria-selected=true]{animation:title-in .22s ease both}
+.history-exec{margin:0 0 15px;padding:16px}
+.history-exec>p{margin:0 0 12px;color:var(--mute);font-size:13px;line-height:1.55}
+.history-exec-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.history-exec-metrics>div{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:12px}
+.history-exec-metrics b{display:block;font-size:24px;color:var(--acc)}
+.history-exec-metrics span{display:block;font-size:11px;color:var(--mute)}
+.history-publisher-strip{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.history-publisher-strip>span{border:1px solid var(--line);padding:5px 8px;border-radius:4px;color:var(--mute);font-size:12px}
+.history-publisher-strip b{color:var(--ink)}
+@media(max-width:620px){.history-exec-metrics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.portal #workspace.view-enter,.portal .history-track i,.portal .track i,.portal .secondary-tabbar button[aria-selected=true]{animation:none!important}.portal .number-grid>a,.portal .history-item,.portal .catalog-card,.portal .primary-tabbar button,.portal .secondary-tabbar button,.portal .btn{transition:none!important;transform:none!important}}
+.portal .top .detection-page-link{text-decoration:none;white-space:nowrap}
+.portal .top .detection-page-link:hover{border-color:#75dbe2;color:#fff}
