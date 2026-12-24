@@ -134,6 +134,7 @@
   $("history-next").addEventListener("click",()=>{state.page++;render();$("history-count").scrollIntoView({block:"start"})});
   $("history-export").addEventListener("click",exportCSV);
   window.intelHistory={
+    summary:()=>load().then(d=>({total:d.records.length,kev:d.records.filter(isCisa).length,cert:d.records.filter(isCert).length,news:d.records.filter(r=>r.kind==="news").length})),
     show(view,sub){
       const newKey=view+"/"+sub;if(key!==newKey){key=newKey;context={view,sub};state=defaultState();sync()}
       $("history-title").textContent=titleFor(view,sub);
