@@ -60,7 +60,9 @@ function render(){
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
   $('#dm').textContent='Edition threat level: '+lvl;$('#dm').className='lvl '+(lvl!=='Guarded'?'sev':'guarded');$('#share').disabled=false;
   const L=cur.lead||{};
-  $('#lead').innerHTML=`<span class="kicker">${esc(L.kicker||'Lead story')}</span><h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div>`+(()=>{const sv={critical:0,high:1};const xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,6);return xs.length?`<div class="also"><h3>Also in this edition</h3><ul>${xs.map(([y,j])=>`<li><button data-j="${j}" data-sev="${esc(y.sev||'')}"><small>${esc(y.tag||'')}</small>${esc(y.title)}</button></li>`).join('')}</ul></div>`:''})();
+  $('#lead').innerHTML=`<figure class="feature-visual"><img src="assets/editorial-datacenter.webp" alt="Illustrative enterprise data centre" width="1180" height="666"><figcaption>Editorial illustration</figcaption></figure><div class="feature-copy"><span class="kicker">${esc(L.kicker||'Lead story')}</span><h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div></div>`;
+  const sv={critical:0,high:1},xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,5);
+  $('#latest').innerHTML=`<div class="rail-heading"><h2>Top stories</h2><span>${items.length} reports</span></div><div class="latest-list">${xs.map(([y,j])=>`<button data-j="${j}" data-sev="${esc(y.sev||'')}"><small>${esc(y.tag||'News')}</small><strong>${esc(y.title)}</strong><span class="story-arrow" aria-hidden="true">↗</span></button>`).join('')||'<p class="empty">No additional stories.</p>'}</div><a class="view-all" href="#${esc(cur.date)}/news/all">View all stories <span aria-hidden="true">→</span></a>`;
   radar(items);
   const cnt=k=>items.filter(y=>y.cat===k).length,V=vulns();
   const pv=briefs[i+1],PV=pv?(Array.isArray(pv.vulns)?pv.vulns:[]):null,pc=k=>pv?(pv.items||[]).filter(y=>y.cat===k).length:null;
@@ -100,9 +102,9 @@ function vrender(){
 }
 function jump(j){
   const x=(cur.items||[])[j];if(!x)return;
-  if(view!=='overview'||subview!=='dashboard'){history.replaceState(null,'','#'+routeDate()+'/overview/dashboard');switchView('overview','dashboard',{scroll:false})}
-  if((cat!=='all'&&cat!==x.cat)||q){cat='all';q='';$('#q').value='';render()}
-  const el=document.getElementById('it-'+j);if(!el)return;
+  history.replaceState(null,'','#'+routeDate()+'/news/all');switchView('news','all',{scroll:false});
+  catalogQuery='';$('#catalog-q').value='';renderCatalog();
+  const el=document.getElementById('story-'+j);if(!el)return;
   el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600);
   $('#tip').innerHTML='<b>'+esc(x.title)+'</b>';
@@ -126,8 +128,8 @@ $('#export').addEventListener('click',()=>{
   const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='cyber-threats-'+cur.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 });
 const themeBtn=$('#theme');
-function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.querySelector('.theme-label').textContent=t==='light'?'Dark':'Light';themeBtn.querySelector('.theme-glyph').textContent=t==='light'?'☾':'☀';themeBtn.setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' theme');try{localStorage.setItem('cyber-theme',t)}catch{}}
-let saved='dark';try{saved=localStorage.getItem('cyber-theme')||'dark'}catch{}
+function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.querySelector('.theme-label').textContent=t==='light'?'Dark':'Light';themeBtn.querySelector('.theme-glyph').textContent=t==='light'?'☾':'☀';themeBtn.setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' theme');try{localStorage.setItem('cyber-portal-theme',t)}catch{}}
+let saved='light';try{saved=localStorage.getItem('cyber-portal-theme')||'light'}catch{}
 setTheme(saved==='light'?'light':'dark');themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 $('#share').disabled=true;
 $('#share').addEventListener('click',async()=>{
@@ -137,7 +139,7 @@ $('#share').addEventListener('click',async()=>{
   catch{prompt('Copy this edition link:',target.href)}
 });
 $('#trend').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)navigate(view,subview,b.dataset.d)});
-$('#lead').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jump(+b.dataset.j)});
+$('#latest').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jump(+b.dataset.j)});
 $('#radar').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)jump(+c.dataset.i)});
 $('#radar').addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jump(+c.dataset.i)}});
 $('#post').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const P=posts()[+b.dataset.k];if(!P)return;try{await navigator.clipboard.writeText([P.hook,P.angle,P.tags].filter(Boolean).join('\n\n'));b.textContent='Copied'}catch{b.textContent='Copy blocked: select the text instead'}});
@@ -149,7 +151,7 @@ addEventListener('hashchange',()=>{
 });
 /* Intelligence workspaces. All content comes from the selected edition and its existing archive. */
 const TABS=[
-  ['overview','Overview',[['dashboard','Full briefing'],['executive','Executive view'],['patch','Patch priorities']]],
+  ['overview','Overview',[['dashboard','Daily brief'],['executive','Executive analysis'],['patch','Patch priorities']]],
   ['news','Cyber news',[['all','All news'],['exploited','Vulnerabilities'],['breach','Breaches'],['research','Threat research'],['policy','Policy & regulation'],['ai','AI & agents']]],
   ['threats','Threat themes',[['all','All themes'],['ransomware','Ransomware'],['phishing','Phishing & social engineering'],['malware','Malware & botnets'],['identity','Identity & credentials'],['supply','Supply chain'],['exploitation','Active exploitation']]],
   ['vulnerabilities','Vulnerabilities',[['all','All vulnerabilities'],['zero-day','Zero-days'],['exploited','Known exploited'],['suspected','Suspected exploitation'],['poc','Public exploit'],['critical','CVSS 9+'],['not-exploited','Not known exploited']]],
@@ -228,6 +230,7 @@ function countSub(v,s){
   return null;
 }
 function renderNav(){
+  $('#primary-tabs').setAttribute('aria-orientation',matchMedia('(min-width: 1101px)').matches?'vertical':'horizontal');
   $('#primary-tabs').innerHTML=TABS.map(([id,title])=>`<button id="tab-${id}" type="button" role="tab" aria-controls="workspace" aria-selected="${view===id}" tabindex="${view===id?0:-1}" data-view="${id}">${esc(title)}</button>`).join('');
   $('#sub-tabs').innerHTML=TAB_LOOKUP[view].subs.map(([id,title])=>{const n=cur?countSub(view,id):null;return `<button id="sub-${view}-${id}" type="button" role="tab" aria-controls="workspace" aria-selected="${subview===id}" tabindex="${subview===id?0:-1}" data-sub="${id}">${esc(title)}${n===null?'':`<span>${n}</span>`}</button>`}).join('');
   for(const id of ['#primary-tabs','#sub-tabs']){const rail=$(id),active=rail.querySelector('[aria-selected=true]');if(active){const a=active.getBoundingClientRect(),r=rail.getBoundingClientRect();if(a.left<r.left)rail.scrollLeft-=r.left-a.left+6;else if(a.right>r.right)rail.scrollLeft+=a.right-r.right+6}}
@@ -242,19 +245,19 @@ function renderWorkspace(){
   $('#workspace-title').textContent=overview?'Daily threat briefing':TAB_LOOKUP[view].title;
   visible('.hero',overview);
   $('.hero').classList.toggle('patch-view',patch);
-  visible('#lead',!patch);visible('.vsc',true);visible('#stats',true);
-  visible('#analytics',full||executive||isAnalytics&&['all','trend','radar'].includes(subview));
+  visible('#lead',!patch);visible('#latest',full);visible('.vsc',true);visible('#stats',true);
+  visible('#analytics',executive||isAnalytics&&['all','trend','radar'].includes(subview));
   visible('.trend',!isAnalytics||subview!=='radar');visible('.target',!isAnalytics||subview!=='trend');
   $('#analytics').classList.toggle('single-chart',isAnalytics&&['trend','radar'].includes(subview));
   visible('#insights',isAnalytics&&['all','topics','status'].includes(subview));
-  visible('#vulns',full||patch||isVuln);
+  visible('#vulns',patch||isVuln);
   $('#vulns').classList.toggle('focused-ledger',isVuln);
-  visible('#news',full);visible('.feed',full);
+  visible('#news',false);visible('.feed',false);
   visible('#catalog',isCatalog);
-  visible('#posts',full||tools&&subview==='posts');
+  visible('#posts',tools&&subview==='posts');
   visible('#resource-panel',tools&&subview==='sources');
   visible('#brief-export',tools&&subview==='export');
-  visible('#archive',full||archive&&subview==='editions');
+  visible('#archive',archive&&subview==='editions');
   visible('#archive-search',archive&&subview==='search');
   if(!cur)return;
   if(isVuln){vf=subview;vrender()}
@@ -276,7 +279,7 @@ function switchView(v,s,opts={}){
 }
 function storyCard(x,{includeDate=false}={}){
   const category=CATS.find(([key])=>key===x.cat)?.[1]||'Headline';
-  return `<article class="it catalog-card" style="--c:${x.isLead?'var(--acc)':CATS.find(([key])=>key===x.cat)?.[3]||'var(--line)'}">
+  return `<article class="it catalog-card"${!includeDate&&!x.isLead&&Number.isInteger(x.index)?` id="story-${x.index}"`:''} style="--c:${x.isLead?'var(--acc)':CATS.find(([key])=>key===x.cat)?.[3]||'var(--line)'}">
     <div class="story-meta"><span class="tag ${esc(x.sev||'')}">${esc(x.tag||category)}</span>${x.isLead?'<span class="lead-label">Lead story</span>':''}${includeDate?`<span class="story-date">${esc(short(x.date))}</span>`:''}</div>
     <h3>${esc(x.title)}</h3><p>${esc(x.summary||'')}</p>
     ${x.why?`<p class="catalog-why"><strong>Why it matters:</strong> ${esc(x.why)}</p>`:''}${x.action?`<p class="act"><b>Recommended action:</b> ${esc(x.action)}</p>`:''}
@@ -337,9 +340,9 @@ function handleTabs(e,kind){
   else navigate(view,button.dataset.sub);
 }
 function keyboardTabs(e,kind){
-  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
   const buttons=[...e.currentTarget.querySelectorAll('[role="tab"]')],i=buttons.indexOf(e.target);if(i<0)return;e.preventDefault();
-  const j=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;
+  const j=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+buttons.length)%buttons.length;
   const b=buttons[j];b.click();setTimeout(()=>document.getElementById(b.id)?.focus(),80);
 }
 $('#primary-tabs').addEventListener('click',e=>handleTabs(e,'primary'));
