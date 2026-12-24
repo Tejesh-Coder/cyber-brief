@@ -11,5 +11,8 @@ function setTheme(t){
 }
 setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 el.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-window.detectionStudio.show();
+window.detectionQueryLibrary.show();
+if(["#open-models","#prompt-builder","#platform-support"].includes(location.hash)){
+ history.replaceState(null,"","#detection-query-library");
+}
 })();
