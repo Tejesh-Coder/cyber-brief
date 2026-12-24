@@ -116,6 +116,7 @@ function visible(){
 }
 function intel(r){
  const b=[];
+ if(r.reserved&&r.reserved!=="Bogon")b.push(`<span class="chip">Internal address: check your CMDB, DHCP and EDR logs</span>`);
  if(r.ports?.length)b.push(`<span class="chip">Ports ${E(r.ports.slice(0,8).join(", "))}${r.ports.length>8?" …":""}</span>`);
  (r.tags||[]).forEach(t=>b.push(`<span class="chip ${BAD_TAGS.has(t)?"bad":WATCH_TAGS.has(t)?"warn":""}">${E(t)}</span>`));
  if(r.vulns?.length)b.push(`<span class="chip warn">${E(r.vulns.slice(0,3).join(", "))}${r.vulns.length>3?` +${r.vulns.length-3}`:""}</span>`);
@@ -126,7 +127,8 @@ function intel(r){
 }
 function render(){
  const list=visible();
- $("ioc-rows").innerHTML=list.map(r=>`<tr><td class="ioc-v"><code>${E(r.v)}</code></td><td>${TYPE[r.type]}</td><td><span class="verdict ${r.verdict?.[1]||"muted"}">${E(r.reserved&&r.reserved!=="Bogon"?r.reserved:r.verdict?.[0]||(r.pending?"Checking…":"Not checked"))}</span></td><td>${E([r.city,r.country].filter(Boolean).join(", "))}${r.org?`<span class="sub">${E(r.org)}</span>`:""}</td><td>${intel(r)}</td><td class="ioc-piv">${pivots(r)}</td></tr>`).join("")||`<tr><td colspan="6" class="muted">Nothing matches this filter.</td></tr>`;
+ $("ioc-rows").innerHTML=list.map(r=>`<tr><td class="ioc-v"><code>${E(r.v)}</code></td><td>${TYPE[r.type]}</td><td><span class="verdict ${r.verdict?.[1]||"muted"}">${E(r.reserved&&r.reserved!=="Bogon"?r.reserved:r.verdict?.[0]||(r.pending?"Checking…":"Not checked"))}</span></td><td>${E([r.city,r.country].filter(Boolean).join(", "))}${r.org?`<span class="sub">${E(r.org)}</span>`:""}</td><td>${intel(r)}</td><td class="ioc-piv">${pivots(r)}</td></tr>`).join("")||(()=>{const hid=rows.filter(r=>r.reserved&&r.reserved!=="Bogon").length;return hid&&$("opt-private").checked?`<tr><td colspan="6" class="muted">${hid} private or reserved address${hid>1?"es are":" is"} hidden. <button type="button" class="btn" id="ioc-showpriv">Show them</button></td></tr>`:`<tr><td colspan="6" class="muted">Nothing matches this filter.</td></tr>`})();
+ $("ioc-showpriv")?.addEventListener("click",()=>{$("opt-private").checked=false;render()});
  const c=k=>rows.filter(r=>k==="all"||group(r.type)===k).length;
  $("ioc-filter").innerHTML=[["all","All"],["ip","IPs"],["domain","Domains"],["url","URLs"],["hash","Hashes"],["email","Emails"],["cve","CVEs"]].filter(([k])=>k==="all"||c(k)).map(([k,l])=>`<button class="pill" type="button" data-f="${k}" aria-pressed="${filter===k}">${l} ${c(k)}</button>`).join("");
  $("ioc-filter").querySelectorAll(".pill").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
