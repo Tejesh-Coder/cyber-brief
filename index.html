@@ -97,6 +97,7 @@
 </div></section>
 
 
+<section id="insights" class="workspace-panel" hidden><div class="wrap insight-grid"><div id="topic-insight" class="card"></div><div id="status-insight" class="card"></div></div></section>
 <section class="charts" id="analytics"><div class="wrap">
   <div class="card trend"><h2>Seven-edition threat trend<small>Story volume by topic · select a bar to view that edition</small></h2><div id="trend"></div></div>
   <div class="card target"><h2>Threat severity radar<small>Nearer the centre indicates higher severity</small></h2><svg id="radar" viewBox="0 0 400 400" role="img" aria-label="Severity map of this edition's stories by topic"></svg><div class="lg"><span style="--c:var(--hot)">Critical</span><span style="--c:var(--warm)">High</span><span style="--c:var(--acc)">Other</span></div><div class="cap" id="tip">Tap a dot to read the story.</div></div>
@@ -131,7 +132,7 @@
   <div class="head"><div><h2 id="catalog-title">Stories</h2><p id="catalog-desc"></p></div><label class="search-control"><span>Search stories</span><input type="search" id="catalog-q" placeholder="Search title, topic or source"></label></div>
   <p class="result-count workspace-count" id="catalog-count" aria-live="polite"></p><div id="catalog-grid" class="catalog-grid"></div>
 </div></section>
-<section id="insights" class="workspace-panel" hidden><div class="wrap insight-grid"><div id="topic-insight" class="card"></div><div id="status-insight" class="card"></div></div></section>
+
 <section id="resource-panel" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Source directory</h2><p>Original references organised by publication in the selected edition.</p></div><div class="result-count" id="resource-count"></div></div><div class="catalog-grid" id="resource-grid"></div></div></section>
 <section id="brief-export" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Export the daily briefing</h2><p id="export-summary"></p></div><div class="export-actions"><button id="copy-brief" class="btn">Copy briefing</button><button id="download-brief" class="btn primary">Download Markdown</button><button id="export-ledger-link" class="btn">Vulnerability CSV</button></div></div><div class="card preview-card"><h3>Briefing preview</h3><pre id="export-preview"></pre></div></div></section>
 <section id="archive-search" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Search all editions</h2><p>Find stories across your published briefing history.</p></div><div class="archive-controls"><label class="search-control"><span>Search archive</span><input id="archive-q" type="search" placeholder="Keyword, product, source or date"></label><label class="search-control"><span>Topic</span><select id="archive-topic"><option value="all">All topics</option><option value="lead">Lead stories</option><option value="exploited">Exploited and patch now</option><option value="breach">Breaches</option><option value="ai">AI and agents</option><option value="research">Research and threat intel</option><option value="policy">Policy and regulation</option></select></label></div></div><div class="result-count workspace-count" id="archive-count" aria-live="polite"></div><div class="catalog-grid" id="archive-results"></div></div></section>
@@ -142,6 +143,6 @@
 
 <script src="assets/intelligence-history.js?v=20261224c" defer></script>
 <script src="assets/source-watch.js?v=20261224c" defer></script>
-<script src="assets/dashboard.js?v=20261224c" defer></script>
+<script src="assets/dashboard.js?v=20261224d" defer></script>
 </body>
 </html>
