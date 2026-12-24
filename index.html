@@ -182,6 +182,10 @@ td.when{white-space:nowrap;color:var(--mute)}
 
 <style>
 .arch{padding:10px 0 46px}
+.mon{margin-bottom:26px}
+.mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+.mh h3{font-size:30px;font-weight:900;font-stretch:70%}
+.mh p{margin:0;color:var(--mute);font-size:14px;font-weight:600}
 .arch ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px}
 .arch a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-decoration:none;padding:14px 0;border-bottom:2px solid var(--soft);min-height:44px}
 .arch a b{font-weight:900;font-stretch:62%;font-size:44px;line-height:.85}
@@ -192,7 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer b{font-weight:900;font-stretch:70%;font-size:28px}
 footer p{margin:4px 0 0;max-width:62ch;font-size:14px;opacity:.85}
 </style>
-<section class="arch rule"><div class="wrap"><div class="head" style="margin-top:26px"><h2>Archive</h2></div><ol id="arch"></ol></div></section>
+<section class="arch rule"><div class="wrap"><div class="head" style="margin-top:26px"><div><h2>Archive</h2><p>Every issue by month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
 <footer><div class="wrap">
   <div><b>Daily cyber brief</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched and written with Claude each morning from public sources, without human review. Check the linked source before acting on or sharing any item.</p></div>
 </div></footer>
@@ -211,6 +215,7 @@ const dt=d=>{const [y,m,dd]=String(d).split('-').map(Number);return new Date(y,(
 const fmt=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const short=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
 const link=(u,s)=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(s||'Source')} ↗</a>`:esc(s||'');
+const months=()=>{const g=new Map();briefs.forEach(b=>{const d=dt(b.date),k=isNaN(d)?'Undated':d.toLocaleDateString(undefined,{month:'long',year:'numeric'});if(!g.has(k))g.set(k,[]);g.get(k).push(b)});return [...g]};
 const posts=()=>{const p=cur?.posts;if(Array.isArray(p)&&p.length)return p;return cur?.post?.hook?[cur.post]:[]};
 const vulns=()=>{const v=cur?.vulns;if(Array.isArray(v)&&v.length)return v;return (cur?.patch||[]).map(p=>({cve:p.cve,product:p.product,flaw:'',cvss:'',status:/not known/i.test(p.status||'')?'not-exploited':/exploit/i.test(p.status||'')?'exploited':'poc',kev:'',fix:p.fix,seen:cur.date}))};
 
@@ -239,8 +244,8 @@ function render(){
   chips();
   const i=briefs.indexOf(cur);
   $('#prev').disabled=!cur||i>=briefs.length-1;$('#next').disabled=!cur||i<=0;
-  $('#pick').innerHTML=briefs.length?briefs.map((b,k)=>`<option value="${esc(b.date)}"${b===cur?' selected':''}>${esc(dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}${k===0?' · latest':''}</option>`).join(''):'<option>No issues yet</option>';
-  if(!cur){$('#issue').textContent='· no issues yet';['#feed','#vtable','#arch','#stats','#post'].forEach(s=>$(s).innerHTML='');radar([]);return}
+  $('#pick').innerHTML=briefs.length?months().map(([m,bs])=>`<optgroup label="${esc(m)}">${bs.map(b=>`<option value="${esc(b.date)}"${b===cur?' selected':''}>${esc(dt(b.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}${b===briefs[0]?' · latest':''}</option>`).join('')}</optgroup>`).join(''):'<option>No issues yet</option>';
+  if(!cur){$('#issue').textContent='· no issues yet';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);return}
   const x=dt(cur.date);
   $('#issue').textContent=`· Issue ${briefs.length-i}`;
   $('#dd').textContent=isNaN(x)?'—':x.getDate();
@@ -261,7 +266,7 @@ function render(){
   const t=q.toLowerCase();
   const show=items.map((y,j)=>[y,j]).filter(([y])=>(cat==='all'||y.cat===cat)&&(!t||[y.title,y.summary,y.action,y.source].join(' ').toLowerCase().includes(t)));
   $('#feed').innerHTML=CATS.filter(([k])=>cat==='all'||cat===k).map(([k,l,,col])=>{const xs=show.filter(([y])=>y.cat===k);if(!xs.length)return '';return `<section class="sec" style="--c:${col}"><h2><i></i>${esc(l)}</h2><div class="items">${xs.map(([y,j])=>`<article class="it" id="it-${j}">${y.tag?`<span class="tag ${esc(y.sev||'')}">${esc(y.tag)}</span>`:''}<h3>${esc(y.title)}</h3><p>${esc(y.summary)}</p>${y.action?`<p class="act"><b>Do:</b> ${esc(y.action)}</p>`:''}<div class="src">${link(y.url,y.source)}</div></article>`).join('')}</div></section>`}).join('')||'<p class="empty">Nothing matches that filter.</p>';
-  $('#arch').innerHTML=briefs.map(b=>{const d=dt(b.date);return `<li><a href="#${esc(b.date)}" aria-current="${b===cur}"><b>${esc(isNaN(d)?'':d.getDate())}</b><span><small>${esc(fmt(b.date))}</small>${esc(b.lead?.title||'')}</span></a></li>`}).join('');
+  $('#arch').innerHTML=months().map(([m,bs])=>{const zd=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='zero-day').map(v=>v.cve))).size,ex=new Set(bs.flatMap(b=>(b.vulns||[]).filter(v=>v.status==='exploited').map(v=>v.cve))).size,st=bs.reduce((n,b)=>n+(b.items||[]).length,0);return `<section class="mon"><div class="mh"><h3>${esc(m)}</h3><p>${bs.length} issue${bs.length>1?'s':''} · ${st} stories · ${zd} zero-day${zd===1?'':'s'} · ${ex} exploited flaws</p></div><ol>${bs.map(b=>{const d=dt(b.date);return `<li><a href="#${esc(b.date)}" aria-current="${b===cur}"><b>${esc(isNaN(d)?'':d.getDate())}</b><span><small>${esc(d.toLocaleDateString(undefined,{weekday:'long'}))} · ${(b.items||[]).length} stories</small>${esc(b.lead?.title||'')}</span></a></li>`}).join('')}</ol></section>`}).join('');
 }
 function vrender(){
   $('#vf').innerHTML=VF.map(([k,l])=>`<button data-v="${k}" aria-pressed="${vf===k}">${esc(l)}</button>`).join('');
