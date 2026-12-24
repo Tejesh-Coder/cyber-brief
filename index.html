@@ -19,6 +19,7 @@
 
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=1">
+<link rel="stylesheet" href="assets/source-watch.css?v=1">
 </head>
 <body class="portal">
 <a class="skip" href="#overview">Skip to the briefing</a>
@@ -43,7 +44,28 @@
 <div class="brief-head" id="overview"><div class="wrap"><div class="sub"><div><h1 id="workspace-title">Daily threat briefing</h1><span id="dd">Loading the latest edition…</span></div><span class="lvl" id="dm" title="Editorial severity for this edition, based on its number of critical stories">Edition threat level</span></div></div></div>
 <div class="subnav"><div class="wrap"><div id="sub-tabs" class="secondary-tabbar" role="tablist" aria-label="Section views"></div></div></div>
 <main id="workspace" aria-labelledby="tab-overview">
-<section id="history-launch" class="history-launch" hidden><div class="wrap"><a href="#advisories/all" id="history-launch-link"><span><strong>Six-month intelligence archive</strong><small>India / CERT-In · CISA KEV · historical news</small></span><span aria-hidden="true">Explore advisories →</span></a></div></section>
+<section id="history-launch" class="history-launch source-numbers" hidden><div class="wrap">
+ <div class="number-heading">Six-month archive <span>24 Jun – 24 Dec 2026</span></div>
+ <div id="archive-number-grid" class="number-grid" aria-live="polite"></div>
+ <div class="number-heading">Daily source watch <span id="number-scan-date">Loading latest scan…</span></div>
+ <div id="daily-number-grid" class="number-grid" aria-live="polite"></div>
+</div></section>
+<section id="source-watch-panel" class="workspace-panel" hidden><div class="wrap">
+ <div class="history-heading"><div><h2 id="watch-title">Daily source watch</h2><p id="watch-status" role="status">Loading…</p></div><button id="watch-export" class="btn primary" type="button" disabled>Export CSV</button></div>
+ <div class="history-metrics" id="watch-metrics"></div>
+ <div class="watch-controls">
+  <label class="search-control"><span>Search intelligence</span><input type="search" id="watch-q" placeholder="CVE, organization, headline…"></label>
+  <label class="search-control"><span>Published date</span><select id="watch-date"></select></label>
+  <label class="search-control"><span>Authority / region</span><select id="watch-region"></select></label>
+  <label class="search-control"><span>Source</span><select id="watch-source"></select></label>
+  <label class="search-control"><span>Type</span><select id="watch-kind"><option value="">All types</option><option value="advisory">Official advisory</option><option value="kev">CISA KEV</option><option value="vendor">Vendor research / advisory</option><option value="news">Reported news</option></select></label>
+  <button id="watch-reset" class="btn" type="button">Reset filters</button>
+ </div>
+ <p id="watch-count" class="result-count" aria-live="polite"></p>
+ <div id="watch-grid" class="history-grid"></div>
+ <details class="card watch-directory"><summary>Source coverage and monitoring directory <span id="watch-directory-count"></span></summary><p id="watch-directory-note" class="note"></p><div id="watch-source-grid" class="watch-source-grid"></div></details>
+ <p class="note">Counts represent distinct published records or KEV CVEs, not unique incidents. A source with no verified update is not necessarily quiet. The watch is curated from public sources and covers only accessible material; it does not claim every national CERT or all advisories worldwide. Older records may also appear in the six-month snapshot; do not add the two totals.</p>
+</div></section>
 <section id="history-panel" class="workspace-panel" hidden><div class="wrap">
  <div class="history-heading"><div><h2 id="history-title">Six-month intelligence</h2><p id="history-period"></p></div><button type="button" class="btn primary" id="history-export" disabled>Export filtered CSV</button></div>
  <div id="history-status" role="status"></div><div id="history-metrics" class="history-metrics"></div>
@@ -113,7 +135,8 @@
 </div>
 </div>
 
-<script src="assets/intelligence-history.js?v=1" defer></script>
-<script src="assets/dashboard.js?v=5" defer></script>
+<script src="assets/intelligence-history.js?v=2" defer></script>
+<script src="assets/source-watch.js?v=1" defer></script>
+<script src="assets/dashboard.js?v=6" defer></script>
 </body>
 </html>
