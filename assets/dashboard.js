@@ -273,8 +273,9 @@ function renderWorkspaceInner(){
     for(const id of ['.hero','#analytics','#insights','#vulns','#news','.feed','#catalog','#posts','#resource-panel','#brief-export','#archive','#archive-search'])visible(id,false);
     if(watch){$('#workspace-title').textContent='Daily source watch';$('#dd').textContent=dateScoped?fmt(selectedDate):'Worldwide public cybersecurity sources';window.sourceWatch?.show(view,subview,dateScoped?selectedDate:'');return;}
     $('#workspace-title').textContent=view==='advisories'?'Security advisories':view==='overview'?({dashboard:'Historical daily briefing',executive:'Executive analysis',patch:'Patch priorities',history:'Six-month pulse'}[subview]||'Intelligence'):TAB_LOOKUP[view].title;
-    $('#dd').textContent=dateScoped?fmt(selectedDate):'Rolling six-month intelligence';
-    if(window.intelHistory)window.intelHistory.show(view,subview,{date:selectedDate,scope:dateScoped?'day':'all',noEdition:archiveOnly});return;
+    const sixMonth=subview==='history',dayScope=dateScoped&&!sixMonth;
+    $('#dd').textContent=dayScope?fmt(selectedDate):'Rolling six-month intelligence · accumulated daily';
+    if(window.intelHistory)window.intelHistory.show(view,subview,{date:selectedDate,scope:dayScope?'day':'all',noEdition:dayScope&&archiveOnly});return;
   }
   const overview=view==='overview',full=overview&&subview==='dashboard',executive=overview&&subview==='executive',patch=overview&&subview==='patch';
   const isAnalytics=view==='analytics',isVuln=view==='vulnerabilities',isCatalog=['news','threats','ai','industry'].includes(view);
