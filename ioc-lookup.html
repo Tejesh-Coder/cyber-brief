@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk IOC Reputation Lookup | Cyber AI Threat Daily News</title>
+<meta name="description" content="Paste logs or ticket text to extract IPs, domains, URLs and file hashes in bulk, check geolocation, ASN, open ports, known vulnerabilities and known-good hashes, and export the results.">
+<meta property="og:title" content="Bulk IOC Reputation Lookup">
+<meta property="og:description" content="Extract and enrich IPs, domains, URLs and hashes in bulk. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#102437">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/ioc-lookup.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A bulk indicator-of-compromise lookup tool: paste logs, netstat output or ticket text, extract IPv4, IPv6, domains, URLs, emails, CVEs and MD5/SHA-1/SHA-256 hashes (defanged or not), flag private and reserved ranges, enrich IPs with geolocation, ASN, open ports, tags and known CVEs, resolve domains, check hashes against a known-good database, filter, and export to Excel, CSV or clipboard with one-click pivots to reputation sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/polish.css?v=17">
+<link rel="stylesheet" href="assets/ioc-lookup.css?v=1">
+</head>
+<body class="portal ioc-page">
+<a class="skip" href="#ioc-input">Skip to the lookup box</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="ioc-lookup.html" aria-label="IOC Lookup"><img src="icon-64.png" width="44" height="44" alt=""><div><b>IOC Reputation Lookup</b><span>Cyber AI Threat Daily News</span></div></a>
+ <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="detection-engineering.html">Detection Studio</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+
+<main class="wrap ioc-main">
+ <header class="ioc-head">
+  <h1>Bulk IP, domain &amp; hash lookup</h1>
+  <p>Paste anything (logs, netstat, firewall output, an alert or a ticket). Indicators are pulled out automatically, defanged ones too, then checked against free public intelligence sources.</p>
+ </header>
+
+ <section class="card ioc-box" aria-labelledby="ioc-in-h">
+  <h2 id="ioc-in-h" class="sr">Input</h2>
+  <label for="ioc-input" class="ioc-label">Paste text <span id="ioc-chars"></span></label>
+  <textarea id="ioc-input" spellcheck="false" placeholder="e.g. Failed login from 185.220.101.4 … beacon to hxxps://bad-domain[.]com/x … SHA256 44d88612fea8a8f36de82e1278abb02f …"></textarea>
+  <div class="ioc-opts">
+   <label><input type="checkbox" id="opt-private" checked> Hide private &amp; reserved IPs</label>
+   <label><input type="checkbox" id="opt-geo" checked> Geo &amp; ASN</label>
+   <label><input type="checkbox" id="opt-ports" checked> Open ports, tags &amp; CVEs</label>
+   <label><input type="checkbox" id="opt-dns" checked> Resolve domains</label>
+   <label><input type="checkbox" id="opt-hash" checked> Known-good hash check</label>
+   <label class="ioc-ex">Exclude countries <input id="opt-cc" placeholder="e.g. SA, AE" maxlength="60"></label>
+  </div>
+  <div class="ioc-actions">
+   <button class="btn primary" id="ioc-run" type="button">Extract &amp; check</button>
+   <button class="btn" id="ioc-sample" type="button">Try a sample</button>
+   <button class="btn" id="ioc-clear" type="button">Clear</button>
+   <span id="ioc-status" role="status" aria-live="polite"></span>
+  </div>
+  <div class="ioc-progress" hidden><i id="ioc-bar"></i></div>
+  <p class="ioc-privacy">Extraction runs in your browser. Only the indicators you choose to check are sent, from your browser, to the public sources listed below. Don't paste confidential data you're not allowed to share with third parties.</p>
+ </section>
+
+ <section id="ioc-results" hidden>
+  <div class="ioc-summary" id="ioc-summary"></div>
+  <div class="ioc-toolbar">
+   <div class="pills" id="ioc-filter" role="toolbar" aria-label="Filter by type"></div>
+   <input type="search" id="ioc-q" placeholder="Filter results…" aria-label="Filter results">
+   <div class="ioc-export"><button class="btn" id="ioc-copy" type="button">Copy</button><button class="btn primary" id="ioc-xlsx" type="button">Download Excel</button><button class="btn" id="ioc-csv" type="button">CSV</button></div>
+  </div>
+  <div class="ioc-table-wrap"><table class="ioc-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Location / owner</th><th>Intel</th><th>Pivot</th></tr></thead><tbody id="ioc-rows"></tbody></table></div>
+ </section>
+
+ <section class="card ioc-sources">
+  <h2>Sources used</h2>
+  <ul>
+   <li><b>Geolocation &amp; ASN:</b> ipinfo.io public lookup (rate-limited).</li>
+   <li><b>Open ports, tags (cloud, VPN, Tor, scanner…) and known CVEs:</b> Shodan InternetDB, free for non-commercial use.</li>
+   <li><b>Domain resolution:</b> Google Public DNS over HTTPS.</li>
+   <li><b>Known-good hashes:</b> CIRCL hashlookup (NSRL and other known-software sets). A miss does <em>not</em> mean a file is malicious.</li>
+   <li><b>Private, reserved and documentation ranges</b> are detected locally.</li>
+   <li><b>Pivot links</b> open VirusTotal, AbuseIPDB, GreyNoise, Talos, AlienVault OTX, urlscan, URLhaus and MalwareBazaar in a new tab for a full reputation verdict.</li>
+  </ul>
+  <p class="ioc-privacy">"Verdict" here is a quick triage hint from these free sources, not a final reputation score. Always confirm with your own threat-intelligence tools.</p>
+ </section>
+</main>
+
+<footer><div class="wrap"><b>IOC Reputation Lookup</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
+<script src="assets/ioc-lookup.js?v=1" defer></script>
+<script src="assets/polish.js?v=3" defer></script>
+<script src="assets/ai-fx.js?v=6" defer></script>
+</body>
+</html>
