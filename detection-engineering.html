@@ -17,7 +17,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=1">
-<link rel="stylesheet" href="assets/detection-studio.css?v=5">
+<link rel="stylesheet" href="assets/detection-studio.css?v=6">
 </head>
 <body class="portal detection-page">
 <a class="skip" href="#detection-query-library">Skip to query library</a>
@@ -27,29 +27,49 @@
 </div></header>
 <main class="studio-main" id="studio-main">
  <div class="wrap">
-  <header class="studio-page-heading"><div><h1>SIEM detection query library</h1><p id="query-total" aria-live="polite">Loading queries…</p></div><a class="btn" href="https://github.com/SigmaHQ/sigma" target="_blank" rel="noopener noreferrer">Sigma rules ↗</a></header>
+  <header class="studio-page-heading"><div><h1>SIEM detection query library</h1><p id="query-total" aria-live="polite">Loading queries…</p></div></header>
   <section id="detection-query-library" aria-label="Detection queries">
    <div class="card query-controls-card">
-    <div class="query-controls">
-     <label class="search-control"><span>Search queries</span><input type="search" id="query-search" placeholder="Keyword, event ID, MITRE technique…"></label>
+    <form id="query-search-form" role="search" aria-label="Search detection queries">
+     <label class="query-search-label" for="query-search">Search detection queries</label>
+     <div class="query-search-row">
+      <div class="query-search-field"><span class="query-search-icon" aria-hidden="true"></span><input type="search" id="query-search" placeholder="Search by threat, event ID, CVE, MITRE technique or SIEM…" maxlength="200" autocomplete="off"></div>
+      <button class="btn primary query-search-submit" type="submit">Search</button>
+     </div>
+    </form>
+    <details id="query-advanced" class="query-advanced">
+     <summary><span>Advanced filters</span><span id="query-active-filters" class="query-active-filters" hidden></span></summary>
+     <div class="query-controls">
      <label class="search-control"><span>SIEM / platform</span><select id="query-platform"></select></label>
      <label class="search-control"><span>Category</span><select id="query-category"></select></label>
      <label class="search-control"><span>Severity</span><select id="query-severity"><option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="informational">Informational</option><option value="unspecified">Not specified</option></select></label>
      <label class="search-control"><span>Rule source</span><select id="query-source"></select></label>
-    </div>
-    <div class="query-toolbar"><p id="query-count" aria-live="polite"></p><div class="query-actions"><button id="query-reset" class="btn" type="button">Reset filters</button><button id="query-expand" class="btn" type="button">Expand page queries</button><button id="query-export" class="btn primary" type="button">Download results</button></div></div>
+     </div>
+     <div class="query-filter-actions"><button id="query-reset" class="btn" type="button">Reset all filters</button><button id="query-expand" class="btn" type="button">Expand page queries</button></div>
+    </details>
+    <div class="query-toolbar"><p id="query-count" aria-live="polite"></p><button id="query-export" class="btn" type="button">Download results</button></div>
    </div>
    <p class="query-note">Templates and rule specifications for authorized defensive use. Verify field mappings, log sources, thresholds and native syntax before deployment.</p>
    <p id="query-source-status" class="query-note" aria-live="polite">Loading attributed upstream rules…</p>
    <p id="query-feedback" role="status" class="note"></p>
    <div id="query-list" class="query-catalog"></div>
    <div id="query-page-controls" class="query-pagination" aria-label="Results pagination"><button id="query-prev" class="btn" type="button">Previous</button><span id="query-page-status" aria-live="polite"></span><button id="query-next" class="btn" type="button">Next</button></div>
-   <div id="query-empty" class="card query-empty" hidden>No matching queries. Try another keyword or reset the filters.</div>
+   <section id="query-empty" class="card query-empty" aria-live="polite" hidden>
+    <div class="query-empty-icon" aria-hidden="true"><span class="query-search-icon"></span></div>
+    <h2 id="query-empty-title">No matching detections</h2>
+    <p id="query-empty-description"></p>
+    <div class="query-empty-actions">
+     <button id="query-clear-filters" class="btn" type="button" hidden>Search without filters</button>
+     <a id="query-request" class="btn primary" href="https://github.com/Tejesh-Coder/cyber-brief/issues/new" target="_blank" rel="noopener noreferrer" hidden>Request this detection</a>
+     <button id="query-retry" class="btn" type="button" hidden>Reload catalog</button>
+    </div>
+    <p id="query-request-note" class="query-request-note" hidden>Opens a prefilled public GitHub issue. Sign in and submit to raise your request. Do not include confidential logs, credentials, internal IPs or personal information. <a href="https://github.com/Tejesh-Coder/cyber-brief/issues?q=is%3Aissue+%22Detection+Request%22+in%3Atitle" target="_blank" rel="noopener noreferrer">View requests</a>.</p>
+   </section>
   </section>
  </div>
 </main>
 <footer><div class="wrap"><b>Detection Engineering Studio</b><p class="flinks"><a href="./">Cyber news</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
-<script src="assets/detection-queries.js?v=3" defer></script>
+<script src="assets/detection-queries.js?v=4" defer></script>
 <script src="assets/detection-page.js?v=2" defer></script>
 </body>
 </html>
