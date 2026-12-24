@@ -159,6 +159,7 @@ addEventListener('hashchange',()=>{
 });
 /* Intelligence workspaces. All content comes from the selected edition and its existing archive. */
 const TABS=[
+  ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status'],['history','Six-month trends']]],
   ['overview','Overview',[['dashboard','Daily brief'],['executive','Executive analysis'],['patch','Patch priorities'],['history','Six-month pulse']]],
   ['news','Cyber news',[['all','All news'],['exploited','Vulnerabilities'],['breach','Breaches'],['research','Threat research'],['policy','Policy & regulation'],['ai','AI & agents'],['daily','Daily source watch'],['history','Six-month news']]],
   ['threats','Threat themes',[['all','All themes'],['ransomware','Ransomware'],['phishing','Phishing & social engineering'],['malware','Malware & botnets'],['identity','Identity & credentials'],['supply','Supply chain'],['exploitation','Active exploitation'],['daily','Daily source watch'],['history','Six-month threats']]],
@@ -166,7 +167,6 @@ const TABS=[
   ['advisories','Advisories',[['all','All advisories'],['europe','CERT-EU'],['daily','Worldwide daily watch'],['daily-india','Daily India'],['daily-cisa','Daily CISA KEV'],['india','India / CERT-In'],['cisa','CISA KEV'],['bfsi','India BFSI'],['network','Network & cloud'],['ai','AI security'],['ransomware','Ransomware']]],
   ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance'],['daily','Daily source watch'],['history','Six-month AI']]],
   ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services'],['daily','Daily source watch'],['history','Six-month sectors']]],
-  ['analytics','Analytics',[['all','Overview'],['trend','Seven-edition trend'],['radar','Severity radar'],['topics','Topic breakdown'],['status','Vulnerability status'],['history','Six-month trends']]],
   ['tools','Analyst tools',[['posts','LinkedIn ideas'],['sources','Source directory'],['daily','Global source coverage'],['export','Briefing export'],['history','Historical export']]],
   ['archive','Archives',[['editions','Edition library'],['search','Search all editions'],['history','Six-month archive']]]
 ];
