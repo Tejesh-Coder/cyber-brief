@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=1">
 <link rel="stylesheet" href="assets/source-watch.css?v=2">
-<link rel="stylesheet" href="assets/detection-studio.css?v=1">
+<link rel="stylesheet" href="assets/detection-studio.css?v=2">
 </head>
 <body class="portal">
 <a class="skip" href="#overview">Skip to the briefing</a>
@@ -68,7 +68,36 @@
  <p class="note">Counts represent distinct published records or KEV CVEs, not unique incidents. A source with no verified update is not necessarily quiet. The watch is curated from public sources and covers only accessible material; it does not claim every national CERT or all advisories worldwide. Older records may also appear in the six-month snapshot; do not add the two totals.</p>
 </div></section>
 <section id="detection-panel" class="workspace-panel" hidden><div class="wrap">
- <div class="studio-head"><div><h2>Detection engineering studio</h2><p>Draft vendor-neutral detections with an open-weight coding model, then convert and validate against your SIEM's telemetry.</p></div><a class="btn" href="https://github.com/SigmaHQ/sigma" target="_blank" rel="noopener">Sigma rule library ↗</a></div>
+ <div class="studio-head"><div><h2>Detection engineering studio</h2><p>Browse curated SIEM queries and rule logic, or draft custom detections with an open-weight coding model.</p></div><a class="btn" href="https://github.com/SigmaHQ/sigma" target="_blank" rel="noopener">Sigma rule library ↗</a></div>
+
+ <div class="card query-library" id="detection-query-library">
+  <div class="query-header"><div><h3>Detection query library</h3><p id="query-total" class="note"></p></div><span class="query-status">Templates · validate before deployment</span></div>
+  <div class="query-controls">
+   <label class="search-control"><span>SIEM / platform</span><select id="query-platform"></select></label>
+   <label class="search-control"><span>Category</span><select id="query-category"></select></label>
+   <label class="search-control"><span>Find use cases</span><input type="search" id="query-search" placeholder="Event ID, MITRE technique, firewall…"></label>
+  </div>
+  <p class="result-count" id="query-count" aria-live="polite"></p>
+  <div class="query-layout">
+   <nav id="query-list" aria-label="Matching detection use cases"></nav>
+   <div id="query-empty" class="query-empty" hidden>No matching templates. Try a different filter or platform.</div>
+   <article id="query-detail" class="query-detail" hidden>
+    <div class="query-title-row"><div><p class="query-meta" id="query-meta"></p><h4 id="query-title"></h4></div><a id="query-attack" class="query-mitre" target="_blank" rel="noopener noreferrer"></a></div>
+    <p id="query-description"></p>
+    <div class="query-code-wrap"><div class="query-code-head"><span>Query / rule logic</span><div class="studio-actions"><button id="query-copy" class="btn" type="button">Copy</button><button id="query-download" class="btn" type="button">Download</button></div></div><pre id="query-code" tabindex="0"></pre></div>
+    <div class="query-context">
+     <div><h5>Detection logic</h5><p id="query-logic"></p></div>
+     <div><h5>Required fields / telemetry</h5><p id="query-fields"></p></div>
+     <div><h5>Mapping &amp; deployment notes</h5><p id="query-mapping"></p></div>
+     <div><h5>False positives &amp; tuning</h5><p id="query-tuning"></p></div>
+     <div class="query-test"><h5>Validation scenario</h5><p id="query-test"></p></div>
+    </div>
+    <div class="query-footer"><button id="query-to-prompt" type="button" class="btn primary">Customize with local LLM</button><div class="history-source-links"><a id="query-doc" target="_blank" rel="noopener noreferrer">Platform documentation ↗</a><a id="query-source" target="_blank" rel="noopener noreferrer">Telemetry / technique reference ↗</a></div></div>
+    <p id="query-coverage" class="note"></p><p role="status" id="query-feedback" class="note"></p>
+   </article>
+  </div>
+  <p class="note">Curated defensive starting points, not run against production SIEMs. A base hunt may need a separate threshold or correlation rule. Replace placeholder indexes, fields, event types and time windows with your approved configuration. All examples are read-only searches or rule-design templates.</p>
+ </div>
  <div id="studio-models" class="studio-models"></div>
  <div class="card studio-flow"><h3>Detection lifecycle</h3><div class="studio-steps"><span>Threat / ATT&amp;CK</span><span>Sigma logic</span><span>SIEM mapping</span><span>Replay tests</span><span>Approved rule</span></div><p class="note">LLMs draft rules; they do not guarantee valid field names, parsing, correlation, or full ATT&amp;CK coverage. Never send internal bank logs or secrets to a public model.</p></div>
  <div class="studio-work"><div class="card studio-input"><h3>Build your detection prompt</h3><label class="search-control"><span>Detection objective</span><textarea id="studio-objective" rows="3" placeholder="Example: Detect suspicious failed authentication followed by a successful login"></textarea></label><label class="search-control"><span>Log source</span><select id="studio-log"><option>Windows Security / Sysmon</option><option>Linux audit / syslog</option><option>Active Directory / Entra ID</option><option>Network firewall / NDR</option><option>Cloud audit (OCI / AWS / Azure / GCP)</option><option>Web proxy / WAF</option><option>Endpoint EDR</option><option>Email and collaboration</option><option>Custom application</option></select></label><label class="search-control"><span>Target SIEM</span><select id="studio-target"></select></label><label class="search-control"><span>Available field names (sanitized)</span><textarea id="studio-fields" rows="3" placeholder="Example: user, source.ip, event.outcome, timestamp"></textarea></label><button id="studio-build" class="btn primary" type="button">Build prompt</button><p id="studio-feedback" role="status" class="note"></p></div>
@@ -148,7 +177,8 @@
 
 <script src="assets/intelligence-history.js?v=3" defer></script>
 <script src="assets/source-watch.js?v=2" defer></script>
-<script src="assets/detection-studio.js?v=1" defer></script>
+<script src="assets/detection-queries.js?v=1" defer></script>
+<script src="assets/detection-studio.js?v=2" defer></script>
 <script src="assets/dashboard.js?v=7" defer></script>
 </body>
 </html>
