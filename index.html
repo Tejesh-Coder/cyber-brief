@@ -205,9 +205,13 @@ td.when{white-space:nowrap;color:var(--mute);font-family:"Libre Franklin",sans-s
 footer{border-top:3px double var(--ink);padding:18px 0 34px;text-align:center}
 footer b{font-family:"UnifrakturCook",Georgia,serif;font-size:30px;font-weight:700}
 footer p{margin:6px auto 0;max-width:64ch;font-size:14px;font-style:italic;color:var(--mute)}
+footer .flinks{font-style:normal;font-family:"Libre Franklin",sans-serif;font-weight:700}
+.ed{margin:0 0 18px;border:1px solid var(--ink);border-left:6px solid var(--red);padding:12px 16px;background:var(--soft)}
+.ed b{display:block;font-family:"Libre Franklin",sans-serif;font-size:12px;color:var(--red);margin-bottom:4px}
+.ed p{margin:0;font-size:18px;font-style:italic}
 </style>
 <section class="arch"><div class="wrap"><div class="sechead"><div><h2>Back issues</h2><p>Every edition by month and date, with a monthly tally.</p></div></div><div id="arch"></div></div></section>
-<footer><div class="wrap"><b>The Daily Cyber Brief</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched and written with Claude each morning from public sources, without human review. Check the linked source before acting on or sharing any item.</p></div></footer>
+<footer><div class="wrap"><b>The Daily Cyber Brief</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources. Reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></p></div></footer>
 
 <script>
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
@@ -261,7 +265,7 @@ function render(){
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
   $('#dm').textContent='Threat level: '+lvl;
   const L=cur.lead||{};
-  $('#lead').innerHTML=`<span class="kicker">${esc(L.kicker||'Lead story')}</span><h1>${esc(L.title)}</h1><p class="sum">${esc(L.summary)}</p><div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div>`+(()=>{const sv={critical:0,high:1};const xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,6);return xs.length?`<div class="also"><h2>Also in this edition</h2><ul>${xs.map(([y,j])=>`<li><button data-j="${j}"><small>${esc(y.tag||'')}</small>${esc(y.title)}</button></li>`).join('')}</ul></div>`:''})();
+  $('#lead').innerHTML=`<span class="kicker">${esc(L.kicker||'Lead story')}</span><h1>${esc(L.title)}</h1><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div><div class="src">${link(L.url,L.source)}</div>`+(()=>{const sv={critical:0,high:1};const xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,6);return xs.length?`<div class="also"><h2>Also in this edition</h2><ul>${xs.map(([y,j])=>`<li><button data-j="${j}"><small>${esc(y.tag||'')}</small>${esc(y.title)}</button></li>`).join('')}</ul></div>`:''})();
   radar(items);
   const cnt=k=>items.filter(y=>y.cat===k).length,V=vulns();
   $('#stats').innerHTML=[['r',V.filter(y=>y.status==='zero-day').length,'zero-days in the ledger'],['',V.filter(y=>y.status==='exploited').length,'exploited flaws'],['',cnt('breach'),'breach reports'],['',cnt('ai'),'AI and agent stories']].map(([c,n,l])=>`<div class="fig ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
