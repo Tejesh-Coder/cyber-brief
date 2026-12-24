@@ -49,6 +49,38 @@ function tick(t){
 }
 requestAnimationFrame(tick);
 
+
+/* ---------- AI threat HUD over the lead image ---------- */
+const HX=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function buildHud(fig){
+ const lead=fig.closest("#lead");if(!lead)return;
+ const kicker=(lead.querySelector(".kicker")?.textContent||"Threat").trim();
+ const title=(lead.querySelector("h2")?.textContent||"").trim();
+ const level=((doc.getElementById("dm")?.textContent||"").replace(/.*:\s*/,"")||"—").trim();
+ const figs=[...doc.querySelectorAll("#stats .fig")].map(f=>[(f.querySelector("span")?.textContent||"").trim(),(f.querySelector("b")?.dataset.cu||f.querySelector("b")?.textContent||"").trim()]);
+ const get=re=>(figs.find(([l])=>re.test(l))||[])[1]||"0";
+ const zero=get(/zero/i),expl=get(/exploit/i),brc=get(/breach/i),ai=get(/ai/i);
+ const sig=Math.abs([...title].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7));
+ const lines=[`scanning public sources for ${(doc.getElementById("dd")?.textContent||"today").trim()}`,`${zero} zero-days · ${expl} exploited flaws tracked`,`${brc} breach reports · ${ai} AI-related stories`,`lead signal: ${kicker.toLowerCase()}`,`threat level → ${level.toUpperCase()}`];
+ const blips=Array.from({length:6},(_,i)=>{const a=((sig>>(i*3))%360)*Math.PI/180,r=18+((sig>>(i*2))%30);return `<i style="left:${50+Math.cos(a)*r}%;top:${50+Math.sin(a)*r}%;animation-delay:${i*.45}s"></i>`}).join("");
+ const hud=doc.createElement("div");hud.className="hud";hud.setAttribute("aria-hidden","true");
+ hud.innerHTML=`<span class="hud-c tl"></span><span class="hud-c tr"></span><span class="hud-c bl"></span><span class="hud-c br"></span>
+ <div class="hud-scan"></div><div class="hud-grid"></div>
+ <div class="hud-top"><span class="hud-live"><b></b>AI THREAT ANALYSIS · LIVE</span><span class="hud-tag">${HX(kicker)}</span></div>
+ <div class="hud-radar"><div class="hud-sweep"></div>${blips}<em></em></div>
+ <div class="hud-term"></div>
+ <div class="hud-meter"><span>THREAT</span><div><i class="lv-${HX(level.toLowerCase())}"></i></div><b>${HX(level)}</b></div>`;
+ fig.appendChild(hud);
+ const term=hud.querySelector(".hud-term");let li=0;
+ const next=()=>{if(!hud.isConnected)return;if(li>=lines.length){setTimeout(()=>{term.innerHTML="";li=0;next()},5200);return}
+  const row=doc.createElement("div");row.className="hud-line";term.appendChild(row);while(term.children.length>4)term.firstChild.remove();
+  const s="› "+lines[li++];let k=0;const typ=()=>{if(!hud.isConnected)return;k+=2;row.textContent=s.slice(0,k);if(k<s.length)setTimeout(typ,22);else setTimeout(next,650)};typ()};
+ setTimeout(next,500);
+}
+const hudCheck=()=>{const f=doc.querySelector("#lead .feature-visual");if(f&&!f.querySelector(".hud")&&doc.querySelector("#stats .fig"))buildHud(f)};
+new MutationObserver(()=>{clearTimeout(hudCheck.t);hudCheck.t=setTimeout(hudCheck,150)}).observe(doc.body,{childList:true,subtree:true});
+setTimeout(hudCheck,600);
+
 /* ---------- typed page title with caret ---------- */
 const title=doc.getElementById("workspace-title");
 if(title){
