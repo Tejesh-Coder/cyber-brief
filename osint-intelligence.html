@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Defensive open-source cyber threat intelligence, curated historical indicators, original source reports and OSINT feed coverage.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta name="theme-color" content="#101f32">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/osint-intelligence.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/osint-intelligence.css?v=1">
+<title>OSINT Intelligence | Cyber AI Threat Daily News</title>
+<script src="assets/osint-intelligence.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to intelligence</a>
+<header class="top"><div class="wrap header-inner">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">CT</span><span>Cyber AI Threat Daily News<small>Threat intelligence</small></span></a>
+  <nav aria-label="Other workspaces"><a href="./">Daily news</a><a href="detection-engineering.html">Detection Studio</a><a href="ioc-lookup.html">IOC Lookup</a><button id="theme" type="button" aria-label="Switch colour theme">Dark</button></nav>
+</div></header>
+<main id="main" class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow">Threat intelligence workspace</p><h1>OSINT Intelligence</h1><p>Search published indicators, investigate threat reports and track source availability. Built for defensive SOC triage.</p></div>
+    <div class="review"><div class="review-label">Last OSINT review</div><strong id="scan-date">Loading…</strong><span id="scan-status" role="status">Reading snapshot</span></div>
+  </section>
+  <section class="stats" aria-label="Intelligence summary">
+    <div class="stat"><span>Curated indicators</span><strong id="metric-iocs">—</strong><small>Historical observations</small></div>
+    <div class="stat"><span>Curated reports</span><strong id="metric-reports">—</strong><small>Original publications</small></div>
+    <div class="stat"><span>OSINT sources</span><strong id="metric-sources">—</strong><small>Directory and report publishers</small></div>
+    <div class="stat"><span>Daily source watch</span><strong id="metric-watch">—</strong><small>Read-only news context</small></div>
+  </section>
+  <p class="notice" id="scan-note" role="status">Loading source status…</p>
+  <div class="workspace">
+    <nav class="tabs" id="tabs" aria-label="OSINT sections">
+      <button type="button" data-tab="overview" aria-pressed="true">Overview</button><button type="button" data-tab="iocs" aria-pressed="false">IOC Intelligence</button><button type="button" data-tab="banking" aria-pressed="false">Banking threats</button><button type="button" data-tab="phishing" aria-pressed="false">Phishing &amp; fraud</button><button type="button" data-tab="malware" aria-pressed="false">Malware &amp; ransomware</button><button type="button" data-tab="cloud" aria-pressed="false">Cloud &amp; AI</button><button type="button" data-tab="actors" aria-pressed="false">Threat actors</button><button type="button" data-tab="regional" aria-pressed="false">India &amp; GCC</button><button type="button" data-tab="sources" aria-pressed="false">Feed health</button>
+    </nav>
+    <section class="panel" aria-labelledby="section-title">
+      <div class="panel-head"><div><h2 id="section-title">Latest intelligence</h2><p id="section-description">Curated OSINT and linked daily source-watch context.</p></div><a class="button primary" href="ioc-lookup.html">Open bulk IOC lookup</a></div>
+      <div class="filters"><label class="search-label" for="search">Search intelligence</label><div class="filter-row"><input id="search" type="search" placeholder="Search reports, CVEs, indicators or sources…" autocomplete="off"><select id="type-filter" aria-label="Indicator type" hidden><option value="">All indicator types</option><option value="ipv4">IPv4</option><option value="ipv6">IPv6</option><option value="cidr">Network range</option><option value="domain">Domain</option><option value="url">URL</option><option value="sha256">SHA-256</option><option value="sha1">SHA-1</option><option value="md5">MD5</option></select><button id="reset" type="button">Reset</button><button id="export" type="button" hidden>Export CSV</button></div></div>
+      <div class="result-line"><span id="result-count" aria-live="polite"></span><span id="result-context"></span></div>
+      <div id="results" aria-live="polite"></div>
+      <div class="pagination" id="pagination" hidden><button type="button" id="prev">Previous</button><span id="page-label"></span><button type="button" id="next">Next</button></div>
+    </section>
+  </div>
+  <section class="safety" aria-labelledby="safety-title"><h2 id="safety-title">Use indicators responsibly</h2><p>Source publication date is not an indicator’s latest observation date. IP addresses and domains can change owners. Confirm using current telemetry, approved threat intelligence and business context before taking action. Indicators are defanged; this page never contacts them or submits your searches to external services. The separate bulk IOC lookup explains its own third-party queries.</p></section>
+</main>
+<footer class="wrap"><span>Cyber AI Threat Daily News</span><nav aria-label="Footer"><a href="./">News</a><a href="detection-engineering.html">Detection Studio</a><a href="ioc-lookup.html">IOC lookup</a><a href="privacy.html">Privacy</a></nav></footer>
+</body>
+</html>
