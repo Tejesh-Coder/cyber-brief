@@ -213,3 +213,20 @@ html:not([data-theme]) .portal .number-grid>a{background:linear-gradient(145deg,
 /* Mobile: keep framework tab pills full width and scrollable, never squashed */
 .detection-page .framework-tabs button{flex:0 0 auto;min-width:max-content}
 @media(max-width:650px){.detection-page .framework-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-right:16px;mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+/* Mobile header: tidy date row + scrollable action chips */
+@media(max-width:700px){
+ .portal header.top .wrap{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ .portal header.top .header-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%}
+ .portal header.top .header-actions .nav{display:grid;grid-template-columns:40px 1fr 1.6fr 1.3fr 40px;gap:6px;width:100%;align-items:center}
+ .portal header.top .header-actions .nav button{width:40px;height:40px;padding:0;display:grid;place-items:center}
+ .portal header.top .header-actions .nav select{width:100%;min-width:0;height:40px}
+ .portal header.top .header-actions{flex-wrap:nowrap}
+ .portal header.top .header-actions>.control{flex:0 0 auto}
+ .portal header.top .mobile-chips{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+ .portal header.top .mobile-chips>.control{flex:0 0 auto;white-space:nowrap;padding:8px 12px;font-size:14px}
+ #watch-status.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+ #watch-status.clamp::after{content:""}
+ .status-more{display:inline-block;margin-top:4px;font-weight:700;color:var(--acc,#0f766e);background:none;border:0;padding:0;font:inherit;font-size:14px;cursor:pointer}
+}
+@media(min-width:701px){.status-more{display:none}}
+@media(min-width:701px){.portal header.top .mobile-chips{display:contents}}

@@ -41,3 +41,17 @@ const mo=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes
 mo.observe(doc.body,{childList:true,subtree:true});
 tag(doc.body);numbers(doc.body);
 })();
+/* Mobile: group header action buttons into one scrollable row; clamp long coverage note */
+(function(){
+ function chips(){const a=document.querySelector('.portal header.top .header-actions');if(!a||a.querySelector('.mobile-chips'))return;
+  const row=document.createElement('div');row.className='mobile-chips';
+  [...a.children].filter(e=>e.classList.contains('control')).forEach(e=>row.appendChild(e));a.appendChild(row)}
+ function clamp(){const s=document.getElementById('watch-status');if(!s||s.dataset.clampInit)return;s.dataset.clampInit=1;
+  const btn=document.createElement('button');btn.type='button';btn.className='status-more';btn.textContent='Show full note';
+  s.after(btn);let open=false;const set=()=>{s.classList.toggle('clamp',!open);btn.textContent=open?'Show less':'Show full note'};
+  btn.addEventListener('click',()=>{open=!open;set()});set();
+  new MutationObserver(()=>{btn.hidden=s.scrollHeight<=s.clientHeight+4&&!open}).observe(s,{childList:true,characterData:true,subtree:true})}
+ const run=()=>{chips();clamp()};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ setTimeout(clamp,1500);
+})();
