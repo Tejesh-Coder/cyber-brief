@@ -159,7 +159,7 @@ addEventListener('hashchange',()=>{
 });
 /* Intelligence workspaces. All content comes from the selected edition and its existing archive. */
 const TABS=[
-  ['analytics','Analytics',[['all','Overview'],['status','Vulnerability status'],['history','Six-month trends'],['coverage','Global source coverage'],['export','Briefing export'],['histexport','Historical export']]],
+  ['analytics','Analytics',[['all','Overview'],['history','Six-month trends'],['coverage','Global source coverage'],['export','Briefing export'],['histexport','Historical export']]],
   ['overview','Overview',[['dashboard','Daily brief'],['executive','Executive analysis'],['patch','Patch priorities'],['history','Six-month pulse']]],
   ['news','Cyber news',[['all','All news'],['exploited','Vulnerabilities'],['breach','Breaches'],['research','Threat research'],['policy','Policy & regulation'],['ai','AI & agents'],['daily','Daily source watch'],['history','Six-month news']]],
   ['threats','Threat themes',[['all','All themes'],['ransomware','Ransomware'],['phishing','Phishing & social engineering'],['malware','Malware & botnets'],['identity','Identity & credentials'],['supply','Supply chain'],['exploitation','Active exploitation'],['daily','Daily source watch'],['history','Six-month threats']]],
