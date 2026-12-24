@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/dashboard.css?v=4">
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/intelligence-history.css?v=1">
 </head>
 <body class="portal">
 <a class="skip" href="#overview">Skip to the briefing</a>
@@ -41,7 +42,28 @@
 <div class="portal-content">
 <div class="brief-head" id="overview"><div class="wrap"><div class="sub"><div><h1 id="workspace-title">Daily threat briefing</h1><span id="dd">Loading the latest edition…</span></div><span class="lvl" id="dm" title="Editorial severity for this edition, based on its number of critical stories">Edition threat level</span></div></div></div>
 <div class="subnav"><div class="wrap"><div id="sub-tabs" class="secondary-tabbar" role="tablist" aria-label="Section views"></div></div></div>
-<main id="workspace" aria-labelledby="tab-overview"><section class="hero"><div class="wrap">
+<main id="workspace" aria-labelledby="tab-overview">
+<section id="history-launch" class="history-launch" hidden><div class="wrap"><a href="#advisories/all" id="history-launch-link"><span><strong>Six-month intelligence archive</strong><small>India / CERT-In · CISA KEV · historical news</small></span><span aria-hidden="true">Explore advisories →</span></a></div></section>
+<section id="history-panel" class="workspace-panel" hidden><div class="wrap">
+ <div class="history-heading"><div><h2 id="history-title">Six-month intelligence</h2><p id="history-period"></p></div><button type="button" class="btn primary" id="history-export" disabled>Export filtered CSV</button></div>
+ <div id="history-status" role="status"></div><div id="history-metrics" class="history-metrics"></div>
+ <div class="history-source-links"><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02" target="_blank" rel="noopener">CERT-In advisories ↗</a><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02" target="_blank" rel="noopener">CERT-In vulnerability notes ↗</a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV catalog ↗</a><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA advisories ↗</a></div>
+ <div class="history-filters">
+  <label class="search-control history-search"><span>Search CVE, advisory ID, product or story</span><input id="history-q" type="search" placeholder="Search intelligence…"></label>
+  <label class="search-control"><span>Month</span><select id="history-month"><option value="">All months</option></select></label>
+  <label class="search-control"><span>Source type</span><select id="history-kind"><option value="">All source types</option><option value="kev">CISA KEV</option><option value="advisory">Official advisory</option><option value="vulnerability-note">CERT-In vulnerability note</option><option value="news">Reported news</option></select></label>
+  <label class="search-control"><span>Geography / publisher</span><select id="history-region"><option value="">Any</option><option value="india">India / CERT-In</option><option value="global">Global / CISA</option></select></label>
+  <label class="search-control"><span>Theme</span><select id="history-topic"><option value="">All themes</option></select></label>
+  <label class="search-control"><span>Sector</span><select id="history-sector"><option value="">All sectors / unassigned</option></select></label>
+  <label class="search-control"><span>Severity</span><select id="history-severity"><option value="">Any severity</option><option value="critical">Critical (source-rated)</option><option value="high">High (source-rated)</option><option value="medium">Medium (source-rated)</option><option value="unrated">Not rated / not stated</option></select></label>
+  <button class="btn" type="button" id="history-reset">Reset filters</button>
+ </div>
+ <div id="history-chart" class="card history-chart" hidden></div>
+ <div class="history-results-head"><p id="history-count" class="result-count" aria-live="polite"></p><label class="history-sort-label">Sort <select id="history-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="due">CISA due date</option></select></label></div>
+ <div id="history-grid" class="history-grid"></div>
+ <div id="history-pagination" class="history-pagination" hidden><button class="btn" id="history-prev" type="button">Previous</button><span id="history-page"></span><button class="btn" id="history-next" type="button">Next</button></div>
+ <p class="note history-method">Counts distinguish CVE records, advisory documents and reported news; related documents can reference the same CVE or campaign. CISA KEV means confirmed exploitation, not a CVSS severity rating. CISA deadlines apply to the relevant US federal entities; use your own risk-based SLA. CERT-In notes are advisories, not confirmation of exploitation or an India-specific incident. Historical coverage is a dated snapshot, not a live feed or exhaustive incident census.</p>
+</div></section><section class="hero"><div class="wrap">
   <article class="card" id="lead"><span class="kicker">Headline finding</span><h2>Loading the latest edition</h2><p class="sum">The dashboard fills in as soon as the data loads.</p></article>
   <div class="kpis" id="stats"></div>
   <div class="brief-rail"><section class="card latest-panel" id="latest" aria-label="Top stories"></section><div class="card vsc"><h2>Vulnerability status<small>Flaws in the ledger this edition</small></h2><div class="hb" id="vstat"></div><div class="patch-list" id="top"></div></div></div>
@@ -91,6 +113,7 @@
 </div>
 </div>
 
-<script src="assets/dashboard.js?v=4" defer></script>
+<script src="assets/intelligence-history.js?v=1" defer></script>
+<script src="assets/dashboard.js?v=5" defer></script>
 </body>
 </html>
