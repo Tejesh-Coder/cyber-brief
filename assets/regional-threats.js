@@ -168,7 +168,7 @@ function renderFeed(){
  $("rt-feed").querySelectorAll(".rt-flags button").forEach(b=>b.onclick=()=>{state.country=b.dataset.c;state.region=C2R[b.dataset.c];state.shown=40;render();window.scrollTo({top:$("rt-cty-h").offsetTop-90,behavior:"smooth"});});
  $("rt-more").hidden=list.length<=state.shown;
 }
-function render(){renderRegions();renderCountries();renderFeed();
+function render(){shadeMap();renderRegions();renderCountries();renderFeed();
  try{const p=new URLSearchParams();if(state.region)p.set("region",state.region);if(state.country)p.set("country",state.country);history.replaceState(null,"",p.toString()?"#"+p.toString():location.pathname);}catch{}}
 
 function csv(){
@@ -177,16 +177,61 @@ function csv(){
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="regional-threats.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
+
+/* ---------- live threat map ---------- */
+const SVGNS="http://www.w3.org/2000/svg";let WORLD=null,pulseTimer=null,pulseIdx=0,newest=[];
+const ALIAS={"European Union":"Germany"};
+function svgEl(t,a){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function drawMap(){
+ const svg=$("rt-map");if(!WORLD||!svg)return;svg.setAttribute("viewBox","0 0 "+WORLD.w+" "+WORLD.h);svg.innerHTML="";
+ const defs=svgEl("defs",{});defs.innerHTML='<linearGradient id="rtscan" x1="0" x2="1"><stop offset="0" stop-color="#38e1c6" stop-opacity="0"/><stop offset=".5" stop-color="#38e1c6" stop-opacity=".35"/><stop offset="1" stop-color="#38e1c6" stop-opacity="0"/></linearGradient>';svg.appendChild(defs);
+ svg.appendChild(svgEl("path",{d:WORLD.sphere,class:"sphere"}));
+ const g=svgEl("g",{id:"rt-countries-g"});
+ for(const c of WORLD.countries){const p=svgEl("path",{d:c.d,class:"c","data-n":c.n});p.appendChild(svgEl("title",{})).textContent=c.n;g.appendChild(p)}
+ svg.appendChild(g);svg.appendChild(svgEl("rect",{x:0,y:0,width:140,height:WORLD.h,class:"scan"}));
+ svg.appendChild(svgEl("g",{id:"rt-pings"}));svg.appendChild(svgEl("g",{id:"rt-pulses"}));
+ g.addEventListener("click",e=>{const n=e.target.getAttribute&&e.target.getAttribute("data-n");if(n&&C2R[n]){state.region=C2R[n];state.country=n;state.shown=40;render();$("rt-cty-h").scrollIntoView({behavior:"smooth"});}});
+ g.addEventListener("mousemove",e=>{const n=e.target.getAttribute&&e.target.getAttribute("data-n");if(!n)return hidePop();const k=(mapCounts[n]||[]);showPop(e,n,k.length?k.length+" record"+(k.length>1?"s":"")+" · newest: "+k[0].title:"No records in this period")});
+ g.addEventListener("mouseleave",hidePop);
+}
+let mapCounts={};
+function shadeMap(){
+ if(!WORLD)return;const base=filtered("region");mapCounts={};
+ for(const r of base)for(const c of r.countries){const k=ALIAS[c]&&!WORLD.centroids[c]?ALIAS[c]:c;(mapCounts[k]=mapCounts[k]||[]).push(r)}
+ for(const k in mapCounts)mapCounts[k].sort((a,b)=>b.date.localeCompare(a.date));
+ const max=Math.max(1,...Object.values(mapCounts).map(l=>l.length));
+ document.querySelectorAll("#rt-countries-g .c").forEach(p=>{const n=p.getAttribute("data-n"),v=(mapCounts[n]||[]).length;p.setAttribute("class","c"+(v?" l"+(v/max>.5?3:v/max>.15?2:1):"")+(state.country===n?" sel":""))});
+ const pings=$("rt-pings");if(pings){pings.innerHTML="";for(const n in mapCounts){const c=WORLD.centroids[n];if(c)pings.appendChild(svgEl("circle",{cx:c[0],cy:c[1],r:1.8,class:"ping"}))}}
+ newest=base.filter(r=>r.type==="incident"||(r.type==="vuln"&&/exploit|kev|zero/i.test(r.title+" "+r.tag))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ if(!newest.length)newest=base.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+ $("rt-ticker").innerHTML=newest.map((r,i)=>'<li data-i="'+i+'"><small><em>'+(r.type==="incident"?"Attack":"Exploited")+'</em><span>'+E(r.date)+'</span><span>'+E(r.countries.join(", ")||"Global")+'</span></small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")||'<li>No attacks in this period.</li>';
+ pulseIdx=0;clearInterval(pulseTimer);pulse();pulseTimer=setInterval(pulse,2600);
+}
+function pulse(){
+ if(!newest.length||!WORLD||document.hidden)return;const r=newest[pulseIdx%newest.length];pulseIdx++;
+ document.querySelectorAll("#rt-ticker li").forEach(li=>li.classList.toggle("now",+li.dataset.i===(pulseIdx-1)%newest.length));
+ const g=$("rt-pulses");if(!g)return;
+ const spots=(r.countries.length?r.countries:["__global"]).map(c=>WORLD.centroids[c]||WORLD.centroids[ALIAS[c]]||(c==="__global"?[WORLD.w/2,WORLD.h*0.12]:null)).filter(Boolean);
+ for(const c of spots){const ring=svgEl("circle",{cx:c[0],cy:c[1],r:2,class:"pulse"}),ring2=svgEl("circle",{cx:c[0],cy:c[1],r:2,class:"pulse",style:"animation-delay:.5s"}),core=svgEl("circle",{cx:c[0],cy:c[1],r:3.2,class:"core"});g.append(ring,ring2,core);setTimeout(()=>{ring.remove();ring2.remove();core.remove()},3200)}
+ const c=spots[0];if(c){const svg=$("rt-map"),b=svg.getBoundingClientRect(),wb=svg.parentElement.getBoundingClientRect();const x=b.left-wb.left+c[0]/WORLD.w*b.width,y=b.top-wb.top+c[1]/WORLD.h*b.height;const pop=$("rt-pop");pop.innerHTML="<b>"+E(r.countries.join(", ")||"Global")+" · "+E(r.date)+"</b>"+E(r.title);pop.style.left=Math.max(130,Math.min(wb.width-130,x))+"px";pop.style.top=Math.max(70,y)+"px";pop.hidden=false;pop.dataset.auto="1"}
+}
+function showPop(e,n,t){const pop=$("rt-pop"),wb=$("rt-map").parentElement.getBoundingClientRect();pop.innerHTML="<b>"+E(n)+"</b>"+E(t);pop.style.left=Math.max(130,Math.min(wb.width-130,e.clientX-wb.left))+"px";pop.style.top=Math.max(70,e.clientY-wb.top)+"px";pop.hidden=false;pop.dataset.auto=""}
+function hidePop(){const p=$("rt-pop");if(p&&!p.dataset.auto)p.hidden=true}
+
 async function getJSON(p){try{const r=await fetch(p,{cache:"no-store"});return r.ok?r.json():null}catch{return null}}
-(async function(){
- const [b,w,h]=await Promise.all([getJSON("briefs.json"),getJSON("daily-source-watch.json"),getJSON("intelligence-history.json")]);
+async function loadAll(first){
+ const [b,w,h,m]=await Promise.all([getJSON("briefs.json"),getJSON("daily-source-watch.json"),getJSON("intelligence-history.json"),first?getJSON("assets/world-map.json"):Promise.resolve(null)]);
+ if(m){WORLD=m;drawMap();}
  const map=new Map();if(b)fromBriefs(b,map);if(w)fromWatch(w,map);if(h)fromHistory(h,map);
- all=[...map.values()];
- const latest=all.reduce((m,r)=>r.date>m?r.date:m,"");
+ if(map.size)all=[...map.values()];
+ const latest=all.reduce((x,r)=>r.date>x?r.date:x,"");
  $("rt-status").textContent=all.length?all.length+" records · latest "+latest+" · "+new Set(all.flatMap(r=>r.countries)).size+" countries named":"Could not load intelligence data.";
- try{const p=new URLSearchParams(location.hash.slice(1));const rg=p.get("region"),c=p.get("country");if(rg&&REGION_INDEX[rg])state.region=rg;if(c&&C2R[c]){state.country=c;state.region=C2R[c];}}catch{}
+ const t=new Date();$("rt-live-upd").textContent="Live · updated "+t.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" · latest report "+latest;
+ if(first){try{const p=new URLSearchParams(location.hash.slice(1));const rg=p.get("region"),c=p.get("country");if(rg&&REGION_INDEX[rg])state.region=rg;if(c&&C2R[c]){state.country=c;state.region=C2R[c];}}catch{}}
  render();
-})();
+}
+loadAll(true);
+setInterval(()=>{if(!document.hidden)loadAll(false)},300000);
 ["rt-period","rt-type"].forEach(id=>$(id).addEventListener("change",()=>{state.shown=40;render()}));
 let qt;$("rt-q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{state.shown=40;render()},200)});
 $("rt-reset").onclick=()=>{$("rt-period").value="30";$("rt-type").value="";$("rt-q").value="";state={region:"",country:"",shown:40};render();};

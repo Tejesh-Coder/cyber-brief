@@ -20,7 +20,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/polish.css?v=20">
-<link rel="stylesheet" href="assets/regional-threats.css?v=1">
+<link rel="stylesheet" href="assets/regional-threats.css?v=3">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -34,7 +34,7 @@
 
 <main class="wrap rt-main" id="rt-main">
  <header class="rt-head">
-  <h1>Threats and attacks by region</h1>
+  <h1>Live threat map &amp; attacks by region</h1>
   <p>Every story, advisory and incident on this site, grouped by world region and country. Pick a region, then a country, to see what is hitting it.</p>
  </header>
 
@@ -44,6 +44,15 @@
   <label class="rt-q">Search<input id="rt-q" type="search" placeholder="Bank, ransomware, CVE, country…"></label>
   <div class="rt-btns"><button type="button" id="rt-reset" class="ghost">Reset</button><button type="button" id="rt-csv">Export CSV</button></div>
   <p id="rt-status" class="rt-status" role="status">Loading intelligence…</p>
+ </section>
+
+ <section class="card rt-live" aria-labelledby="rt-live-h">
+  <div class="rt-live-head"><h2 id="rt-live-h"><span class="rt-dot" aria-hidden="true"></span>Live threat map</h2><span id="rt-live-upd" class="rt-live-upd">Loading…</span></div>
+  <div class="rt-live-body">
+   <div class="rt-map-wrap"><svg id="rt-map" class="rt-map" role="img" aria-label="World map of the newest reported attacks by country"></svg><div id="rt-pop" class="rt-pop" hidden></div><div class="rt-legend"><span><i class="l0"></i>No records</span><span><i class="l1"></i>Few</span><span><i class="l2"></i>Some</span><span><i class="l3"></i>Many</span><span><i class="lp"></i>Newest attack</span></div></div>
+   <aside class="rt-ticker" aria-label="Newest attacks"><h3>Newest attacks</h3><ol id="rt-ticker"></ol></aside>
+  </div>
+  <p class="rt-live-note">Shows the newest attacks and incidents reported by the sources this site monitors, refreshed automatically every 5 minutes. It is not raw network telemetry. For real-time sensor maps, see <a href="https://cybermap.kaspersky.com/" target="_blank" rel="noopener noreferrer">Kaspersky Cybermap ↗</a>, <a href="https://threatmap.checkpoint.com/" target="_blank" rel="noopener noreferrer">Check Point ThreatCloud ↗</a> and <a href="https://threatmap.fortiguard.com/" target="_blank" rel="noopener noreferrer">Fortinet ↗</a>.</p>
  </section>
 
  <section aria-labelledby="rt-reg-h"><h2 id="rt-reg-h" class="rt-h2">Regions</h2><div id="rt-regions" class="rt-regions"></div></section>
@@ -63,7 +72,7 @@
 </main>
 
 <footer><div class="wrap"><b>Regional Threat Map</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="ioc-lookup.html">IOC Lookup</a> <a href="osint-intelligence.html">OSINT</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
-<script src="assets/regional-threats.js?v=1" defer></script>
+<script src="assets/regional-threats.js?v=2" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
 </body>
