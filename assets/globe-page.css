@@ -158,3 +158,20 @@ html,body.globe-page{height:100%;margin:0;background:#050f1b;color:#e8f6ff;overf
 .gp-mode button{white-space:nowrap}
 .gp.aimode .gp-left,.gp.aimode .gp-right{box-shadow:0 0 0 1px var(--acc),0 0 26px -8px var(--acc)}
 .gp.aimode .gp-live::after{content:"AI & LLM focus";margin-left:8px;padding:2px 7px;border-radius:6px;background:var(--acc);color:var(--ontxt,#06212a);font-weight:800}
+/* bigger right panel + severity */
+.gp-right{width:380px}
+.gp-ticker li{font-size:14px;padding:10px 12px}
+.gp-ticker small{font-size:12px}
+.gp-tabs button{font-size:14px;height:36px}
+.gp-aiclasses span{font-size:12px;padding:4px 9px}
+.gp-left{width:290px}
+.gp-legend .s-c,.gp-legend .s-h,.gp-legend .s-m,.gp-legend .s-l{width:20px;height:0;border-radius:0;background:none!important;border-top:3px solid}
+.gp-legend .s-c{border-top-style:solid;border-color:#ff3b3b}
+.gp-legend .s-h{border-top-style:dashed;border-color:#ff8c28}
+.gp-legend .s-m{border-top:3px dotted #facc15}
+.gp-legend .s-l{border-top:2px dotted #7dd3fc}
+.gp .gp-legend .lb{background:repeating-linear-gradient(90deg,var(--attr,#ffb020) 0 6px,transparent 6px 8px,var(--attr,#ffb020) 8px 9px,transparent 9px 11px)!important;height:3px;width:20px}
+.gp-ticker .sv{font-weight:800;text-transform:uppercase;font-size:10px;letter-spacing:.04em;padding:0 5px;border-radius:4px}
+.sv-critical{color:#fff;background:#d92626}.sv-high{color:#1a0a00;background:#ff8c28}.sv-medium{color:#1a1500;background:#facc15}.sv-low{color:#04121f;background:#7dd3fc}
+@media(max-width:1180px){.gp-right{width:320px}.gp-left{width:250px}}
+@media(max-width:760px){.gp-right,.gp-left{width:auto}}

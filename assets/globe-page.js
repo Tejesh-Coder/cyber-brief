@@ -12,10 +12,12 @@ const TYPE=TD.TYPE_NAME,COL={incident:"#ff5a5f",vuln:"#f5a524",research:"#4f8cff
 
 
 const AI_RX=/\bAI\b|\bLLMs?\b|large language|agentic|AI[- ]agents?|AI[- ]assisted|AI[- ]powered|AI[- ]driven|autonomous agent|agent (?:skill|framework)|prompt injection|jailbreak|hugging ?face|model (?:supply|repositor|weights|poison)|deepfake|voice clon|artex|chatgpt|openai|gpt-\d|copilot|chatbot|mcp server|machine learning/i;
+const sevOf=r=>{const s=String(r.sev||"").toLowerCase(),t=(r.title+" "+r.summary+" "+r.tag).toLowerCase();if(/critical|known exploited/.test(s)||/zero-day|0-day|critical|backdoor|wiper/.test(t))return "critical";if(/high/.test(s)||r.type==="incident"||/exploit|ransomware|breach|kev/.test(t))return "high";if(/medium|moderate/.test(s)||r.type==="vuln")return "medium";return "low"};
 const isAI=r=>(r.topics||[]).map(String).some(t=>/^ai$|^ai attacks$/i.test(t))||/^ai/i.test(r.tag||"")||AI_RX.test(r.title+" "+r.summary);
-const AI_CLASS=[["Agentic / AI-run intrusion",/agentic|ai[- ]agents?|autonomous|artex|agent framework|operator, (?:one|290)|solo attacker/i,"#f5c451"],["Prompt injection & jailbreak",/prompt injection|jailbreak|indirect injection/i,"#ff6b6b"],["Model & AI supply chain",/hugging ?face|model|pypi|pymilvus|npm|skills?|plugin|mcp|supply chain/i,"#60a5fa"],["AI-assisted fraud & deepfakes",/deepfake|voice clon|fraud|phish|scam|impersonat/i,"#f472b6"],["AI-assisted malware",/malware|ransomware|backdoor|android/i,"#a78bfa"],["AI platform vulnerabilities",/vulnerab|flaw|cve-|zero-day|patch|exploit/i,"#fb923c"],["AI security policy & defence",/./,"#34d399"]];
+const AI_CLASS=[["Agentic / AI-run intrusion",/agentic|ai[- ]agents?|autonomous|artex|agent framework|operator, (?:one|290)|solo attacker/i,"#f5c451"],["Prompt injection & jailbreak",/prompt injection|jailbreak|indirect injection/i,"#ff6b6b"],["Model & AI supply chain",/hugging ?face|model|pypi|pymilvus|npm|skills?|plugin|mcp|supply chain/i,"#60a5fa"],["AI-assisted fraud, theft & deepfakes",/deepfake|voice clon|fraud|phish|scam|impersonat|leak|breach|stole|theft|exfiltrat/i,"#f472b6"],["AI-assisted malware",/malware|ransomware|backdoor|android/i,"#a78bfa"],["AI platform vulnerabilities",/vulnerab|flaw|cve-|zero-day|patch|exploit/i,"#fb923c"],["AI security policy & defence",/./,"#34d399"]];
 const aiClass=r=>{const t=r.title+" "+r.summary;for(const [n,rx] of AI_CLASS)if(rx.test(t))return n;return AI_CLASS[AI_CLASS.length-1][0]};
 function inRange(){
+ if(!all.length)return {list:[],latest:"—"};
  const latest=all.reduce((m,r)=>r.date>m?r.date:m,"0000-00-00");
  const cut=new Date(Date.parse(latest+"T00:00:00Z")-(days-1)*864e5).toISOString().slice(0,10);
  return {list:all.filter(r=>r.date>=cut&&(mode!=="ai"||isAI(r))),latest};
@@ -39,14 +41,14 @@ function render(){
  else $("gp-mix").innerHTML=Object.entries(mix).map(([k,v])=>'<div><i style="background:'+COL[k]+'"></i>'+TYPE[k]+'<b>'+v+'</b></div>').join("");
  $("gp-aiclasses").hidden=mode!=="ai";
  newest=(mode==="ai"?list:list.filter(TD.isAttack)).sort((a,b)=>b.date.localeCompare(a.date)||(a.type==="incident"?-1:1)).slice(0,18);
- $("gp-ticker").innerHTML=newest.map((r,i)=>'<li data-i="'+i+'"><small><em>'+(mode==="ai"?"🤖 "+({"Agentic / AI-run intrusion":"Agentic intrusion","Prompt injection & jailbreak":"Prompt injection","Model & AI supply chain":"AI supply chain","AI-assisted fraud & deepfakes":"AI fraud / deepfake","AI-assisted malware":"AI malware","AI platform vulnerabilities":"AI platform flaw","AI security policy & defence":"AI policy / defence"}[aiClass(r)]):(r.type==="incident"?"Attack":"Exploited"))+'</em><span>'+E(r.date)+'</span><span>'+E(r.countries.join(", ")||"Global")+'</span></small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")||'<li>'+(mode==="ai"?"No AI or LLM attacks in this period.":"No attacks in this period.")+'</li>';
+ $("gp-ticker").innerHTML=newest.map((r,i)=>'<li data-i="'+i+'"><small><em>'+(mode==="ai"?"🤖 "+({"Agentic / AI-run intrusion":"Agentic intrusion","Prompt injection & jailbreak":"Prompt injection","Model & AI supply chain":"AI supply chain","AI-assisted fraud, theft & deepfakes":"AI fraud / theft","AI-assisted malware":"AI malware","AI platform vulnerabilities":"AI platform flaw","AI security policy & defence":"AI policy / defence"}[aiClass(r)]):(r.type==="incident"?"Attack":"Exploited"))+'</em><span class="sv sv-'+sevOf(r)+'">'+sevOf(r)+'</span><span>'+E(r.date)+'</span><span>'+E(r.countries.join(", ")||"Global")+'</span></small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")||'<li>'+(mode==="ai"?"No AI or LLM attacks in this period.":"No attacks in this period.")+'</li>';
  idx=0;clearInterval(timer);step();timer=setInterval(step,3200);
 }
 function step(){
  if(!newest.length||document.hidden)return;const r=newest[idx%newest.length];
  document.querySelectorAll("#gp-ticker li").forEach(li=>li.classList.toggle("now",+li.dataset.i===idx%newest.length));idx++;
  const tgt=r.countries.map(ll).find(Boolean)||null;const act=TD.actorOf(r);
- GL.event(tgt||[20,30],(r.countries.join(", ")||"Global")+" · "+r.title,showLines?prevLL:null,showLines&&act?ll(act):null);if(tgt)prevLL=tgt;
+ GL.event(tgt||[20,30],(r.countries.join(", ")||"Global")+" · "+r.title,showLines?prevLL:null,showLines&&act?ll(act):null,sevOf(r));if(tgt)prevLL=tgt;
 }
 function info(n){
  const l=byCountry[n]||byCountry[n==="Germany"?"European Union":""]||[];const inc=l.filter(r=>r.type==="incident").length,vul=l.filter(r=>r.type==="vuln").length;
