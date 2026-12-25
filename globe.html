@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
-<link rel="stylesheet" href="assets/globe-page.css?v=8">
+<link rel="stylesheet" href="assets/globe-page.css?v=9">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -63,6 +63,7 @@
    <div class="gp-seg gp-mode" role="group" aria-label="Threat focus"><button type="button" data-m="all" class="on">All threats</button><button type="button" data-m="ai">🤖 AI &amp; LLM</button></div>
    <div class="gp-seg gp-period" role="group" aria-label="Period"><button type="button" data-d="1">24 h</button><button type="button" data-d="2">48 h</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button></div>
    <button type="button" id="gp-lines" aria-pressed="true">⟿ Lines</button>
+   <button type="button" id="gp-daynight" aria-pressed="true" title="Show day/night terminator (N)">🌓 Day/Night</button>
    <button type="button" id="gp-pause" aria-pressed="false">⏸ Pause</button>
    <button type="button" data-z="1.2" aria-label="Zoom in">＋</button>
    <button type="button" data-z="0.83" aria-label="Zoom out">－</button>
@@ -76,8 +77,9 @@
  </main>
 </div>
 <script src="assets/d3-geo.min.js?v=1" defer></script>
-<script src="assets/globe.js?v=8" defer></script>
+<script src="assets/globe.js?v=9" defer></script>
 <script src="assets/threat-data.js?v=1" defer></script>
-<script src="assets/globe-page.js?v=9" defer></script>
+<script src="assets/globe-page.js?v=10" defer></script>
+<div id="gp-help" hidden><div class="gp-help-box"><button type="button" class="gp-x" id="gp-help-x" aria-label="Close">✕</button><h3>Keyboard shortcuts</h3><ul><li><b>Space</b> — pause / resume rotation</li><li><b>L</b> — toggle attack lines</li><li><b>N</b> — toggle day / night</li><li><b>F</b> — full screen</li><li><b>R</b> — reset view</li><li><b>A</b> — All threats / AI &amp; LLM</li><li><b>?</b> — this help</li></ul></div></div>
 </body>
 </html>

@@ -22,6 +22,16 @@ const THEMES={
 
 function size(){const r=canvas.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);proj.translate([W/2,H/2]).scale(Math.min(W,H)/2.15*scale)}
 function visible(ll){return G.geoDistance(ll,[-rot[0],-rot[1]])<Math.PI/2-0.02}
+let dayNight=true;
+function subsolar(){const now=new Date();const h=now.getUTCHours()+now.getUTCMinutes()/60+now.getUTCSeconds()/3600;
+ const start=Date.UTC(now.getUTCFullYear(),0,0);const doy=(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-start)/86400000;
+ const dec=-23.44*Math.cos((2*Math.PI/365)*(doy+10));const lon=-15*(h-12);return [lon,dec];}
+function termPoints(S){const d2r=Math.PI/180,lo=S[0]*d2r,la=S[1]*d2r;
+ const s=[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];
+ let u=[-s[1],s[0],0];const un=Math.hypot(u[0],u[1],u[2])||1;u=[u[0]/un,u[1]/un,u[2]/un];
+ const v=[s[1]*u[2]-s[2]*u[1],s[2]*u[0]-s[0]*u[2],s[0]*u[1]-s[1]*u[0]];
+ const pts=[];for(let i=0;i<=120;i++){const a=i/120*2*Math.PI,x=Math.cos(a)*u[0]+Math.sin(a)*v[0],y=Math.cos(a)*u[1]+Math.sin(a)*v[1],z=Math.cos(a)*u[2]+Math.sin(a)*v[2];
+  pts.push([Math.atan2(y,x)/d2r,Math.asin(Math.max(-1,Math.min(1,z)))/d2r]);}return pts;}
 
 function draw(t){
  const R=proj.scale(),cx=W/2,cy=H/2;ctx.clearRect(0,0,W,H);
@@ -30,9 +40,13 @@ function draw(t){
  /* ocean sphere with light */
  g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,TH.ocean[0]);g.addColorStop(.6,TH.ocean[1]);g.addColorStop(1,TH.ocean[2]);ctx.fillStyle=g;ctx.beginPath();path({type:"Sphere"});ctx.fill();
  ctx.strokeStyle=TH.grat;ctx.lineWidth=.6;ctx.beginPath();path(grat);ctx.stroke();
- if(world){for(const f of world.features){const n=f.properties.n,l=lvl(n);ctx.beginPath();path(f);ctx.fillStyle=n===sel?TH.sel:TH.fill[l];ctx.fill();ctx.strokeStyle=n===sel?"#ffffff":TH.border;ctx.lineWidth=n===sel?1.4:.5;ctx.stroke();}
+ const S=dayNight?subsolar():null;
+ if(world){for(const f of world.features){const n=f.properties.n,l=lvl(n);ctx.beginPath();path(f);ctx.fillStyle=n===sel?TH.sel:TH.fill[l];ctx.fill();ctx.strokeStyle=n===sel?"#ffffff":TH.border;ctx.lineWidth=n===sel?1.4:.5;ctx.stroke();
+   if(S&&n!==sel){const c=world.centroids[n];if(c){const d=G.geoDistance(c,S)-Math.PI/2;if(d>0){const a=Math.min(.5,.18+d*.9);ctx.beginPath();path(f);ctx.fillStyle="rgba(4,8,24,"+a+")";ctx.fill()}}}}
   /* activity dots */
   for(const n in counts){const c=world.centroids[n];if(c&&visible(c)){const p=proj(c);ctx.fillStyle=TH.dot;ctx.beginPath();ctx.arc(p[0],p[1],1.8,0,7);ctx.fill()}}}
+ if(S){const pts=termPoints(S);ctx.strokeStyle="rgba(255,214,120,.45)";ctx.lineWidth=1.1;ctx.setLineDash([5,5]);let pen=false;ctx.beginPath();for(const ll of pts){if(!visible(ll)){pen=false;continue}const p=proj(ll);if(!pen){ctx.moveTo(p[0],p[1]);pen=true}else ctx.lineTo(p[0],p[1])}ctx.stroke();ctx.setLineDash([]);
+  const sp=proj(S);if(visible(S)){ctx.fillStyle="rgba(255,221,120,.9)";ctx.shadowColor="rgba(255,221,120,.8)";ctx.shadowBlur=14;ctx.beginPath();ctx.arc(sp[0],sp[1],4,0,7);ctx.fill();ctx.shadowBlur=0}}
  /* terminator-like shading for depth */
  g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.2,cx,cy,R*1.02);g.addColorStop(0,"rgba(255,255,255,.06)");g.addColorStop(.7,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,"+TH.shade+")");ctx.fillStyle=g;ctx.beginPath();path({type:"Sphere"});ctx.fill();
  ctx.strokeStyle=TH.rim;ctx.lineWidth=1;ctx.beginPath();path({type:"Sphere"});ctx.stroke();
@@ -113,6 +127,9 @@ window.RTGlobe={
  setData(c,selected){counts=c||{};max=Math.max(1,...Object.values(counts));sel=selected||""},
  centroid(n){return world&&world.centroids[n]},
  zoom(f){scale=Math.max(.7,Math.min(3,scale*f));size()},
+ dayNight(b){dayNight=b!==false},
+ isDayNight(){return dayNight},
+ reset(){rot=[-40,-18,0];scale=1;size()},
  event(target,label,from,attrFrom,sev,detail){
   if(!world)return;const t0=performance.now();
   const hasArc=from&&target&&G.geoDistance(from,target)>.02;

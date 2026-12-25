@@ -85,6 +85,17 @@ $("gp-panels").onclick=()=>{const g=$("gp"),on=g.classList.toggle("nopanels");$(
 const fsBtn=$("gp-fs");
 fsBtn.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsBtn.textContent=document.fullscreenElement?"✕ Exit full screen":"⛶ Full screen"});
+const dnBtn=$("gp-daynight");if(dnBtn)dnBtn.onclick=()=>{const b=!GL.isDayNight();GL.dayNight(b);dnBtn.setAttribute("aria-pressed",b)};
+const help=$("gp-help");if(help){const hide=()=>help.hidden=true;$("gp-help-x").onclick=hide;help.addEventListener("click",e=>{if(e.target===help)hide()});}
+addEventListener("keydown",e=>{const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;const k=e.key.toLowerCase();
+ if(k===" "||e.key===" "){e.preventDefault();$("gp-pause").click()}
+ else if(k==="l")$("gp-lines").click();
+ else if(k==="n"&&dnBtn)dnBtn.click();
+ else if(k==="f")fsBtn.click();
+ else if(k==="r")GL.reset();
+ else if(k==="a"){const seg=document.querySelector('.gp-mode button[data-m="'+(mode==="all"?"ai":"all")+'"]');if(seg)seg.click()}
+ else if(e.key==="?"||(e.shiftKey&&k==="/")){if(help)help.hidden=!help.hidden}
+ else if(k==="escape"&&help&&!help.hidden)help.hidden=true;});
 if(!document.documentElement.requestFullscreen)fsBtn.hidden=true;
 function setTpl(t){if(!["ocean","neon","command","light","sunset","arctic","redalert","royal","emerald","mono"].includes(t))t="royal";$("gp").dataset.gt=t;$("gp").classList.toggle("tv",["sunset","arctic","redalert","royal","emerald","mono"].includes(t));$("gp-tpl").value=t;GL.setTheme(t);document.querySelector('meta[name="theme-color"]').setAttribute("content",({ocean:"#06121f",neon:"#0b0418",command:"#020803",light:"#eef4fb",sunset:"#1a0812",arctic:"#071425",redalert:"#0a0203",royal:"#060c1c",emerald:"#03100d",mono:"#0a0a0a"}[t]||"#06121f"));try{localStorage.setItem("gp-template2",t)}catch{}}
 $("gp-tpl").onchange=e=>setTpl(e.target.value);
