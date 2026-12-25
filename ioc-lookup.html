@@ -21,7 +21,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/polish.css?v=20">
-<link rel="stylesheet" href="assets/ioc-lookup.css?v=5">
+<link rel="stylesheet" href="assets/ioc-lookup.css?v=7">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -30,7 +30,7 @@
 <a class="skip" href="#ioc-input">Skip to the lookup box</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="ioc-lookup.html" aria-label="IOC Lookup"><img src="icon-64.png" width="44" height="44" alt=""><div><b>IOC Reputation Lookup</b><span>Cyber AI Threat Daily News</span></div></a>
- <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="detection-engineering.html">Detection Studio</a><a class="control" href="osint-intelligence.html">OSINT</a><a class="control" href="regional-threats.html">Regions</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+ <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="#sandbox">Sandbox</a><a class="control" href="detection-engineering.html">Detection Studio</a><a class="control" href="osint-intelligence.html">OSINT</a><a class="control" href="regional-threats.html">Regions</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
 </div></header>
 
 <main class="wrap ioc-main">
@@ -84,6 +84,14 @@
   </section>
  </section>
 
+ <section class="card sb" id="sandbox" aria-labelledby="sb-h">
+  <div class="hq-head"><div><h2 id="sb-h">🧪 File sandbox: static analysis</h2>
+  <p>Drop a suspicious file to check it without running it: hashes, real file type, packing, PE imports, macros, PDF scripts, script red flags and the IOCs inside it. Then check the hash in public dynamic sandboxes. The file stays on your device.</p></div></div>
+  <label class="sb-drop" id="sb-drop"><input type="file" id="sb-file" hidden><span class="sb-ico">📄</span><b>Drop a file here or click to choose</b><small>EXE, DLL, Office, PDF, scripts, LNK, archives · up to 200 MB · nothing is uploaded</small></label>
+  <div class="ioc-actions"><button class="btn" id="sb-eicar" type="button">Try the EICAR test file</button><span id="sb-status" role="status" aria-live="polite"></span></div>
+  <div id="sb-out" hidden></div>
+ </section>
+
  <section class="card ioc-sources">
   <h2>Sources used</h2>
   <ul>
@@ -95,6 +103,7 @@
    <li><b>Reputation tags</b> combine those sources with built-in checks: Tor/VPN/proxy/scanner/C2 tags, exposed risky services, cloud hosting, public resolvers, brand look-alike and phishing-style domains, high-abuse TLDs, the EICAR test file, and CVEs in CISA KEV or this site's own vulnerability ledger.</li>
    <li><b>Pivot links</b> open VirusTotal, AbuseIPDB, GreyNoise, Talos, AlienVault OTX, urlscan, URLhaus and MalwareBazaar in a new tab for a full reputation verdict.</li>
      <li><b>File import:</b> PDFs are read with Mozilla pdf.js, bundled with this site; Excel and Word files are unpacked by your browser. Old .xls and .doc files give text strings only, so check the result.</li>
+     <li><b>File sandbox:</b> static checks run in your browser and the file is never run or uploaded. Sandbox links (VirusTotal, Hybrid Analysis, ANY.RUN, Joe Sandbox, Triage, MalwareBazaar, Filescan.io, OTX) send only the SHA-256 hash, and only when you click.</li>
   </ul>
   <p class="ioc-privacy">"Verdict" here is a quick triage hint from these free sources, not a final reputation score. Always confirm with your own threat-intelligence tools.</p>
  </section>
@@ -103,7 +112,8 @@
 <footer><div class="wrap"><b>IOC Reputation Lookup</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="osint-intelligence.html">OSINT</a> <a href="regional-threats.html">Regions</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
 <script src="assets/file-text.js?v=1" defer></script>
 <script src="assets/hunt-query.js?v=1" defer></script>
-<script src="assets/ioc-lookup.js?v=8" defer></script>
+<script src="assets/ioc-lookup.js?v=9" defer></script>
+<script src="assets/sandbox.js?v=2" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
 </body>
