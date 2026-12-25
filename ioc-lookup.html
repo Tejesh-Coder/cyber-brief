@@ -69,19 +69,20 @@
    <div class="ioc-export"><button class="btn" id="ioc-copy" type="button">Copy</button><button class="btn primary" id="ioc-xlsx" type="button">Download Excel</button><button class="btn" id="ioc-csv" type="button">CSV</button></div>
   </div>
   <div class="ioc-table-wrap"><table class="ioc-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Reputation tags</th><th>Location / owner</th><th>Intel</th><th>Pivot</th></tr></thead><tbody id="ioc-rows"></tbody></table></div>
-  <section class="card hq" id="hunt" aria-labelledby="hq-h">
-   <div class="hq-head"><div><h2 id="hq-h">🎯 Threat-hunting queries</h2><p>Ready-to-run hunts built from these indicators. Pick your platform, copy, and paste into your SIEM or EDR. Review each query before running it.</p></div>
-   <div class="hq-dlbtns"><button class="btn" id="hq-copyall" type="button">Copy all</button><button class="btn primary" id="hq-dl" type="button">Download .txt</button></div></div>
-   <div class="pills hq-tabs" id="hq-tabs" role="tablist" aria-label="Platform"></div>
-   <div class="hq-opts">
-    <label>Look back <select id="hq-range"><option value="1d">24 hours</option><option value="7d" selected>7 days</option><option value="30d">30 days</option><option value="90d">90 days</option></select></label>
-    <label>Use <select id="hq-scope"><option value="all">All indicators</option><option value="flagged">Suspicious &amp; watch only</option></select></label>
-    <label><input type="checkbox" id="hq-priv" checked> Leave out private IPs</label>
-    <label><input type="checkbox" id="hq-good" checked> Leave out known-good (public DNS, test files)</label>
-   </div>
-   <p class="hq-meta" id="hq-meta"></p>
-   <div id="hq-out"></div>
-  </section>
+ </section>
+
+ <section class="card hq" id="hunt" aria-labelledby="hq-h">
+  <div class="hq-head"><div><h2 id="hq-h">🎯 Threat-hunting queries</h2><p>Ready-to-run hunts for your SIEM or EDR. Paste logs or indicators above and press Extract &amp; check to hunt by indicator, or open this from a <a href="trending-malware.html">Trending Malware</a> card to hunt a family by name. Pick your platform, copy, and review each query before running it.</p></div>
+  <div class="hq-dlbtns"><button class="btn" id="hq-copyall" type="button">Copy all</button><button class="btn primary" id="hq-dl" type="button">Download .txt</button></div></div>
+  <div class="pills hq-tabs" id="hq-tabs" role="tablist" aria-label="Platform"></div>
+  <div class="hq-opts">
+   <label>Look back <select id="hq-range"><option value="1d">24 hours</option><option value="7d" selected>7 days</option><option value="30d">30 days</option><option value="90d">90 days</option></select></label>
+   <label>Use <select id="hq-scope"><option value="all">All indicators</option><option value="flagged">Suspicious &amp; watch only</option></select></label>
+   <label><input type="checkbox" id="hq-priv" checked> Leave out private IPs</label>
+   <label><input type="checkbox" id="hq-good" checked> Leave out known-good (public DNS, test files)</label>
+  </div>
+  <p class="hq-meta" id="hq-meta"></p>
+  <div id="hq-out"></div>
  </section>
 
  <section class="card sb" id="sandbox" aria-labelledby="sb-h">
@@ -111,8 +112,8 @@
 
 <footer><div class="wrap"><b>IOC Reputation Lookup</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="osint-intelligence.html">OSINT</a> <a href="regional-threats.html">Regions</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
 <script src="assets/file-text.js?v=1" defer></script>
-<script src="assets/hunt-query.js?v=3" defer></script>
-<script src="assets/ioc-lookup.js?v=9" defer></script>
+<script src="assets/hunt-query.js?v=4" defer></script>
+<script src="assets/ioc-lookup.js?v=10" defer></script>
 <script src="assets/sandbox.js?v=2" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
