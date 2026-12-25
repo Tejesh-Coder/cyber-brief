@@ -309,21 +309,30 @@ async function feedText(terms){
  const text=hits.map(r=>{if(r.source)srcs.add(r.source);return [r.title,r.summary].filter(Boolean).join(" ")}).join("\n");
  return{text,n:hits.length,src:[...srcs].slice(0,6).join(", ")};
 }
-async function loadFeed(terms,label){
- const st=$("ioc-status");st.textContent="Collecting indicators from the threat feed…";
- const {text,n,src}=await feedText(terms);
- if(!n){st.textContent=`No ${label?label+" ":""}reports in the site feed yet to pull indicators from.`;return}
- const head=`# Indicators collected from ${label||"the site threat feed"} (${n} report${n===1?"":"s"}${src?"; sources: "+src:""})\n`;
- const cur=$("ioc-input").value;$("ioc-input").value=(cur?cur+"\n":"")+head+text;chars();
+/* stored on-site IOC collection (assets/family-iocs.json), maintained by scripts/build_family_iocs.py */
+async function storedIOCs(famId){
+ try{const r=await fetch("assets/family-iocs.json",{cache:"no-store"});const d=await r.json();
+  const list=famId?(d.families?.[famId]?.iocs||[]):(d.all||[]);
+  return list.map(x=>x.v);
+ }catch{return[]}
+}
+async function loadFeed(terms,label,famId){
+ const st=$("ioc-status");st.textContent="Collecting indicators…";
+ const [{text,n,src},stored]=await Promise.all([feedText(terms),storedIOCs(famId)]);
+ const pieces=[];
+ if(stored.length)pieces.push(`# Collected indicators${famId?" for "+label:""} (${stored.length} stored on this site)\n`+stored.join("\n"));
+ if(n)pieces.push(`# Mentioned in ${label||"the site threat feed"} (${n} report${n===1?"":"s"}${src?"; sources: "+src:""})\n`+text);
+ if(!pieces.length){st.textContent=`No indicators collected${label?" for "+label:""} yet. As the daily brief grows, they'll appear here automatically.`;return}
+ const cur=$("ioc-input").value;$("ioc-input").value=(cur?cur+"\n":"")+pieces.join("\n");chars();
  await run();
  setTimeout(()=>$("ioc-results")?.scrollIntoView({behavior:"smooth",block:"start"}),300);
 }
-$("ioc-feed")?.addEventListener("click",()=>loadFeed(null,"the site threat feed"));
+$("ioc-feed")?.addEventListener("click",()=>loadFeed(null,"the site threat feed",null));
 
-/* URL params: ?family=NAME&fa=alias1,alias2[&ioc=1] — auto-load that family's indicators */
+/* URL params: ?family=NAME&fa=alias1,alias2[&ioc=1][&fid=id] — auto-load that family's indicators, on this page */
 try{const u=new URLSearchParams(location.search);const fam=u.get("family");
  if(fam){const terms=[fam,...((u.get("fa")||"").split(",").map(s=>s.trim()).filter(Boolean))];
-  if(u.get("ioc")==="1"||u.get("ioc")==="")setTimeout(()=>loadFeed(terms,fam),300);
+  if(u.get("ioc")==="1"||u.get("ioc")==="")setTimeout(()=>loadFeed(terms,fam,u.get("fid")||null),300);
  }}catch{}
 window.iocLoadFeed=loadFeed;
 })();

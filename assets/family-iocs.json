@@ -1,0 +1,399 @@
+{
+ "updated": "2026-12-25",
+ "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
+ "families": {},
+ "all": [
+  {
+   "v": "CVE-2026-126983",
+   "type": "cve",
+   "date": "2026-12-25",
+   "source": "Neowin",
+   "title": "Microsoft warns of unpatched Windows SMB flaw with no fix yet"
+  },
+  {
+   "v": "CVE-2026-125615",
+   "type": "cve",
+   "date": "2026-12-24",
+   "source": "CISA",
+   "title": "CISA adds Movable Type and Quantum CatDV flaws to KEV"
+  },
+  {
+   "v": "CVE-2026-144980",
+   "type": "cve",
+   "date": "2026-12-24",
+   "source": "CISA",
+   "title": "CISA adds Movable Type and Quantum CatDV flaws to KEV"
+  },
+  {
+   "v": "CVE-2026-156441",
+   "type": "cve",
+   "date": "2026-12-24",
+   "source": "CISA",
+   "title": "CISA adds Movable Type and Quantum CatDV flaws to KEV"
+  },
+  {
+   "v": "CVE-2026-156442",
+   "type": "cve",
+   "date": "2026-12-24",
+   "source": "CISA",
+   "title": "CISA adds Movable Type and Quantum CatDV flaws to KEV"
+  },
+  {
+   "v": "CVE-2026-143945",
+   "type": "cve",
+   "date": "2026-12-24",
+   "source": "Socket",
+   "title": "Node.js 26 JSON.parse flaw allows remote code execution"
+  },
+  {
+   "v": "json.parse",
+   "type": "domain",
+   "date": "2026-12-24",
+   "source": "Socket",
+   "title": "Node.js 26 JSON.parse flaw allows remote code execution"
+  },
+  {
+   "v": "CVE-2026-155101",
+   "type": "cve",
+   "date": "2026-12-24",
+   "source": "CVEfeed",
+   "title": "MongoDB Ops Manager flaw lets attackers reset the Global Owner password"
+  },
+  {
+   "v": "CVE-2026-145459",
+   "type": "cve",
+   "date": "2026-12-23",
+   "source": "SOCRadar",
+   "title": "Apple patches iPhone zero-day used in targeted attacks"
+  },
+  {
+   "v": "CVE-2026-138442",
+   "type": "cve",
+   "date": "2026-12-23",
+   "source": "SecurityWeek",
+   "title": "CISA orders urgent patching of ServiceNow zero-day"
+  },
+  {
+   "v": "hunt.io",
+   "type": "domain",
+   "date": "2026-12-23",
+   "source": "SecurityWeek",
+   "title": "AI-assisted campaign targets US and European aerospace organizations"
+  },
+  {
+   "v": "mt-wizard.cgi",
+   "type": "domain",
+   "date": "2026-12-23",
+   "source": "CISA KEV",
+   "title": "Six Apart Movable Type OS Command Injection Vulnerability"
+  },
+  {
+   "v": "skills.sh",
+   "type": "domain",
+   "date": "2026-12-21",
+   "source": "CSA Frontier Ready Digest",
+   "title": "Thousands of fake AI agent skills hit the rankings"
+  },
+  {
+   "v": "CVE-2026-127227",
+   "type": "cve",
+   "date": "2026-12-21",
+   "source": "CVE watch",
+   "title": "Keycloak flaw allows MFA-bypassing account takeover"
+  },
+  {
+   "v": "CVE-2026-142383",
+   "type": "cve",
+   "date": "2026-12-21",
+   "source": "Cloudwave Threat Brief",
+   "title": "FortiWeb flaw used to create rogue admins"
+  },
+  {
+   "v": "CVE-2026-120017",
+   "type": "cve",
+   "date": "2026-12-20",
+   "source": "The Cyber Sec Guru weekly recap",
+   "title": "SAP NetWeaver SAML login broken 30 days after the patch"
+  },
+  {
+   "v": "CVE-2026-131524",
+   "type": "cve",
+   "date": "2026-12-18",
+   "source": "Cybersecurity Help weekly review",
+   "title": "Cisco firewalls hit by a maximum-severity flaw"
+  },
+  {
+   "v": "CVE-2026-151754",
+   "type": "cve",
+   "date": "2026-12-18",
+   "source": "The Hacker News",
+   "title": "Barracuda ESG flaw exploited; patching doesn't clean up"
+  },
+  {
+   "v": "CVE-2026-133146",
+   "type": "cve",
+   "date": "2026-12-18",
+   "source": "The Hacker News",
+   "title": "CISA flags PingAM, Barracuda and Drupal flaws"
+  },
+  {
+   "v": "CVE-2026-154269",
+   "type": "cve",
+   "date": "2026-12-18",
+   "source": "CSA CISO Daily Briefing",
+   "title": "Drupal JSON:API flaw exploited; last fix for Drupal 10"
+  },
+  {
+   "v": "CVE-2026-123903",
+   "type": "cve",
+   "date": "2026-12-18",
+   "source": "Cybersecurity Help",
+   "title": "VMware vCenter and ONLYOFFICE flaws under attack"
+  },
+  {
+   "v": "CVE-2026-142119",
+   "type": "cve",
+   "date": "2026-12-18",
+   "source": "Cybersecurity Help",
+   "title": "VMware vCenter and ONLYOFFICE flaws under attack"
+  },
+  {
+   "v": "CVE-2026-142748",
+   "type": "cve",
+   "date": "2026-12-18",
+   "source": "Weekly Threat Report",
+   "title": "NemesIIS: patched is not the same as clean"
+  },
+  {
+   "v": "asp.net",
+   "type": "domain",
+   "date": "2026-12-10",
+   "source": "CISA KEV",
+   "title": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability"
+  },
+  {
+   "v": "CVE-2026-129244",
+   "type": "cve",
+   "date": "2026-11-27",
+   "source": "CISA KEV",
+   "title": "OSGeo GeoServer XML Injection Vulnerability"
+  },
+  {
+   "v": "CVE-2026-129243",
+   "type": "cve",
+   "date": "2026-11-27",
+   "source": "CISA KEV",
+   "title": "OSGeo GeoServer XML Injection Vulnerability"
+  },
+  {
+   "v": "CVE-2026-129245",
+   "type": "cve",
+   "date": "2026-11-27",
+   "source": "CISA KEV",
+   "title": "OSGeo GeoServer XML Injection Vulnerability"
+  },
+  {
+   "v": "CVE-2026-129242",
+   "type": "cve",
+   "date": "2026-11-27",
+   "source": "CISA KEV",
+   "title": "OSGeo GeoServer XML Injection Vulnerability"
+  },
+  {
+   "v": "CVE-2026-120705",
+   "type": "cve",
+   "date": "2026-11-27",
+   "source": "CISA KEV",
+   "title": "OSGeo GeoServer Incorrect Authorization Vulnerability"
+  },
+  {
+   "v": "CVE-2026-82384",
+   "type": "cve",
+   "date": "2026-11-20",
+   "source": "CISA KEV",
+   "title": "Apache Roller Deserialization of Untrusted Data Vulnerability"
+  },
+  {
+   "v": "CVE-2026-116606",
+   "type": "cve",
+   "date": "2026-11-10",
+   "source": "CISA KEV",
+   "title": "Barracuda Networks Multiple Products OS Command Injection Vulnerability"
+  },
+  {
+   "v": "CVE-2026-111560",
+   "type": "cve",
+   "date": "2026-11-10",
+   "source": "CISA KEV",
+   "title": "Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+  },
+  {
+   "v": "ira.ev",
+   "type": "domain",
+   "date": "2026-11-04",
+   "source": "CERT-In",
+   "title": "Multiple Vulnerabilities in Tata Motors iRA and iRA.ev Application"
+  },
+  {
+   "v": "CVE-2026-104935",
+   "type": "cve",
+   "date": "2026-10-30",
+   "source": "CISA KEV",
+   "title": "Ivanti Connect Secure Missing Authentication for Critical Function Vulnerability"
+  },
+  {
+   "v": "CVE-2026-118527",
+   "type": "cve",
+   "date": "2026-10-30",
+   "source": "CISA KEV",
+   "title": "Ivanti Connect Secure Missing Authentication for Critical Function Vulnerability"
+  },
+  {
+   "v": "CVE-2026-111357",
+   "type": "cve",
+   "date": "2026-10-30",
+   "source": "CISA KEV",
+   "title": "Ivanti Connect Secure Generation of Predictable Numbers or Identifiers Vulnerability"
+  },
+  {
+   "v": "CVE-2026-109618",
+   "type": "cve",
+   "date": "2026-10-28",
+   "source": "CISA KEV",
+   "title": "Linux Kernel Missing Initialization of a Variable Vulnerability"
+  },
+  {
+   "v": "CVE-2026-109619",
+   "type": "cve",
+   "date": "2026-10-28",
+   "source": "CISA KEV",
+   "title": "Linux Kernel Missing Initialization of a Variable Vulnerability"
+  },
+  {
+   "v": "CVE-2026-96654",
+   "type": "cve",
+   "date": "2026-10-20",
+   "source": "CISA KEV",
+   "title": "Plex Media Server Server-Side Request Forgery (SSRF) Vulnerability"
+  },
+  {
+   "v": "CVE-2026-96655",
+   "type": "cve",
+   "date": "2026-10-20",
+   "source": "CISA KEV",
+   "title": "Plex Media Server Server-Side Request Forgery (SSRF) Vulnerability"
+  },
+  {
+   "v": "CVE-2026-96656",
+   "type": "cve",
+   "date": "2026-10-20",
+   "source": "CISA KEV",
+   "title": "Plex Media Server Server-Side Request Forgery (SSRF) Vulnerability"
+  },
+  {
+   "v": "CVE-2026-96652",
+   "type": "cve",
+   "date": "2026-10-20",
+   "source": "CISA KEV",
+   "title": "Plex Media Server Improper Neutralization of Encoded URI Schemes in a Web Page Vulnerability"
+  },
+  {
+   "v": "CVE-2026-105134",
+   "type": "cve",
+   "date": "2026-10-14",
+   "source": "CISA KEV",
+   "title": "Ahsay AhsayCBS Improper Authentication Vulnerability"
+  },
+  {
+   "v": "CVE-2026-105133",
+   "type": "cve",
+   "date": "2026-10-14",
+   "source": "CISA KEV",
+   "title": "Ahsay AhsayCBS Command Injection Vulnerability"
+  },
+  {
+   "v": "updatereceivers.do",
+   "type": "domain",
+   "date": "2026-10-14",
+   "source": "CISA KEV",
+   "title": "Ahsay AhsayCBS Command Injection Vulnerability"
+  },
+  {
+   "v": "CVE-2023-22621",
+   "type": "cve",
+   "date": "2026-10-08",
+   "source": "CISA KEV",
+   "title": "Strapi Cleartext Storage of Sensitive Information Vulnerability"
+  },
+  {
+   "v": "CVE-2026-102490",
+   "type": "cve",
+   "date": "2026-10-02",
+   "source": "CISA KEV",
+   "title": "Zammad GmbH Zammad Session Fixation Vulnerability"
+  },
+  {
+   "v": "CVE-2026-102489",
+   "type": "cve",
+   "date": "2026-10-02",
+   "source": "CISA KEV",
+   "title": "Zammad GmbH Zammad Improper Privilege Management Vulnerability"
+  },
+  {
+   "v": "CVE-2026-86060",
+   "type": "cve",
+   "date": "2026-09-25",
+   "source": "CISA KEV",
+   "title": "Mikrotik RouterOS Improper Enforcement of Behavioral Workflow Vulnerability"
+  },
+  {
+   "v": "CVE-2026-42271",
+   "type": "cve",
+   "date": "2026-09-02",
+   "source": "CISA KEV",
+   "title": "Kludex Starlette HTTP Request/Response Smuggling Vulnerability"
+  },
+  {
+   "v": "CVE-2026-82078",
+   "type": "cve",
+   "date": "2026-08-31",
+   "source": "CISA KEV",
+   "title": "PaperCut NG/MF Missing Authentication for Critical Function Vulnerability"
+  },
+  {
+   "v": "CVE-2026-81578",
+   "type": "cve",
+   "date": "2026-08-31",
+   "source": "CISA KEV",
+   "title": "PaperCut NG/MF Unsafe Reflection Vulnerability"
+  },
+  {
+   "v": "ajax.net",
+   "type": "domain",
+   "date": "2026-08-26",
+   "source": "CISA KEV",
+   "title": "Ajax.NET Professional Deserialization of Untrusted Data Vulnerability"
+  },
+  {
+   "v": "CVE-2026-18556",
+   "type": "cve",
+   "date": "2026-08-03",
+   "source": "CISA KEV",
+   "title": "N-able N-central Authentication Bypass Using an Alternate Path or Channel Vulnerability"
+  },
+  {
+   "v": "CVE-2026-63030",
+   "type": "cve",
+   "date": "2026-07-21",
+   "source": "CISA KEV",
+   "title": "WordPress Core SQL Injection Vulnerability"
+  },
+  {
+   "v": "CVE-2026-60137",
+   "type": "cve",
+   "date": "2026-07-21",
+   "source": "CISA KEV",
+   "title": "WordPress Core Interpretation Conflict Vulnerability"
+  }
+ ]
+}
