@@ -279,31 +279,8 @@ $("rt-fs").onclick=()=>{
 document.addEventListener("fullscreenchange",fsLabel);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&live.classList.contains("rt-max")){live.classList.remove("rt-max");document.body.classList.remove("rt-lock");fsLabel()}});
 
-/* ---------- 3D globe glue ---------- */
-let view3d=true,globeReady=false,prevLL=null;
-function llOf(c){return window.RTGlobe&&(RTGlobe.centroid(c)||RTGlobe.centroid(ALIAS[c]))}
-function setView(is3d){view3d=is3d;$("rt-globe").hidden=!is3d;$("rt-zoom").hidden=!is3d;$("rt-map").hidden=is3d;
- $("rt-v3d").classList.toggle("on",is3d);$("rt-v2d").classList.toggle("on",!is3d);$("rt-v3d").setAttribute("aria-pressed",is3d);$("rt-v2d").setAttribute("aria-pressed",!is3d);
- if(window.RTGlobe){is3d?RTGlobe.start():RTGlobe.stop()}const p=$("rt-pop");if(p){p.hidden=true;p.dataset.auto=""}
- try{localStorage.setItem("rt-view",is3d?"3d":"2d")}catch{}}
-$("rt-v3d").onclick=()=>setView(true);$("rt-v2d").onclick=()=>setView(false);
-$("rt-zoom").querySelectorAll("button").forEach(b=>b.onclick=()=>window.RTGlobe&&RTGlobe.zoom(+b.dataset.z));
-(async()=>{if(!window.RTGlobe){setView(false);return}
- await RTGlobe.init($("rt-globe"),{onPick:(n,x,y)=>globeInfo(n,x,y),onHover:(n,x,y)=>{const pop=$("rt-pop");if(!n){pop.hidden=true;return}const l=mapCounts[n]||mapCounts[n==="Germany"?"European Union":""]||[];pop.innerHTML="<b>"+E(n)+"</b>"+(l.length?l.length+" record"+(l.length>1?"s":"")+" · newest: "+E(l[0].title):"No records in this period")+"<br><small>Click for details</small>";pop.style.left=Math.max(130,Math.min($("rt-globe").clientWidth-130,x))+"px";pop.style.top=Math.max(70,y)+"px";pop.dataset.auto="";pop.hidden=false}});
- globeReady=true;let pref="3d";try{pref=localStorage.getItem("rt-view")||"3d"}catch{}setView(pref!=="2d");globeSync();})();
-
-function globeInfo(n,x,y){
- const box=$("rt-ginfo");const l=(mapCounts[n]||[]);const inc=l.filter(r=>r.type==="incident").length,vul=l.filter(r=>r.type==="vuln").length;
- if(window.RTGlobe)RTGlobe.select(n);
- box.innerHTML='<button type="button" class="rt-gx" aria-label="Close">✕</button><b>'+E(n)+'</b><div class="rt-gstats"><span><strong>'+l.length+'</strong>records</span><span><strong>'+inc+'</strong>attacks</span><span><strong>'+vul+'</strong>advisories</span></div>'+(l.length?'<ol>'+l.slice(0,4).map(r=>'<li><small>'+E(r.date)+' · '+E(TYPE_NAME[r.type])+'</small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")+'</ol>':'<p>No records in this period.</p>')+(C2R[n]?'<button type="button" class="rt-gfilter">Show all for '+E(n)+' ↓</button>':'');
- box.hidden=false;box.querySelector(".rt-gx").onclick=()=>{box.hidden=true;if(window.RTGlobe)RTGlobe.select(state.country)};
- const f=box.querySelector(".rt-gfilter");if(f)f.onclick=()=>{state.region=C2R[n];state.country=n;state.shown=40;render();box.hidden=true;$("rt-cty-h").scrollIntoView({behavior:"smooth"})};
-}
-function globeSync(){if(!globeReady)return;const c={};for(const k in mapCounts)c[k]=mapCounts[k].length;
- if(c["European Union"]){c["Germany"]=(c["Germany"]||0)+c["European Union"];delete c["European Union"]}RTGlobe.setData(c,state.country)}
-function globeEvent(r){if(!globeReady||!view3d)return;const tgt=r.countries.map(llOf).find(Boolean)||null;
- const act=typeof actorOf==="function"?actorOf(r):"";const label=(r.countries.join(", ")||"Global")+" · "+r.title;
- RTGlobe.event(tgt||[20,30],label,showLines?prevLL:null,showLines&&act?llOf(act):null);prevLL=tgt||prevLL}
+/* 3D globe lives on its own page (globe.html) */
+const view3d=false;function globeSync(){}function globeEvent(){}
 
 async function getJSON(p){try{const r=await fetch(p,{cache:"no-store"});return r.ok?r.json():null}catch{return null}}
 async function loadAll(first){
