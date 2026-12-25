@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "latestScan": {
-    "date": "2026-12-25",
-    "from": "2026-12-24",
-    "to": "2026-12-25",
+    "date": "2026-12-26",
+    "from": "2026-12-25",
+    "to": "2026-12-26",
     "status": "partial",
-    "note": "Manual 24–25 December OSINT refresh (Asia/Riyadh): 16/16 pre-existing directory sources attempted; 14 public documentation, index or original-publication reviews verified, OTX returned a loading-only API page and the X entry point was inaccessible. Added one original public disclosure source for Anacron. Its published code-derived hash is not an observed malware-file verdict. Live feeds and gated enrichment remain unconfigured; current indicators are historical and must be independently corroborated."
+    "note": "25–26 December 2026 (Asia/Riyadh), early 26 Dec review: 17/17 registered sources attempted; 16/17 public documentation, index or original publication reviews verified (6 curated publication sources, 10 provider documentation/index reviews, including OTX alternate official terms/docs after loading-only API page). X account access failed twice; no sources skipped. Four providers remain credential-required, six link/index-only, and no live feeds/enrichment ingested. Supplementary CERT-In notes/advisories, CISA KEV (release 23 Dec), Saudi CERT original 23 Dec notice, India banking and GCC public sources considered; CISA advisory pages, I4C/NCIIPC, UAE/Bahrain access and Qatar dated original evidence unavailable/unverified; other regional landing pages did not establish new date-stamped reports. No distinct, source-verified new report or permitted historical indicator in the review window after checking source-watch, briefs/history and existing OSINT reports; all 6 reports and 9 indicators retained. Historical indicators require independent corroboration."
   },
   "sources": [
     {
@@ -15,8 +15,8 @@
       "url": "https://threatfox.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-25",
-      "note": "Official Community API documentation reviewed; Auth-Key required, no authenticated query or feed mirror.",
+      "lastChecked": "2026-12-26",
+      "note": "Official Community API documentation rechecked: Auth-Key and fair-use/commercial usage conditions apply. No credentialed retrieval or IOC mirroring.",
       "terms": "https://threatfox.abuse.ch/api/"
     },
     {
@@ -26,8 +26,8 @@
       "url": "https://urlhaus.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-25",
-      "note": "Official Community API documentation reviewed; Auth-Key and usage terms apply; no live retrieval or republication.",
+      "lastChecked": "2026-12-26",
+      "note": "Official Community API documentation rechecked: Auth-Key required for dataset downloads; fair-use conditions apply. No feed retrieved or republished.",
       "terms": "https://urlhaus.abuse.ch/api/"
     },
     {
@@ -37,8 +37,8 @@
       "url": "https://bazaar.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-25",
-      "note": "Official Community API documentation reviewed; Auth-Key and usage terms apply. No malware samples fetched.",
+      "lastChecked": "2026-12-26",
+      "note": "Official Community API documentation rechecked: Auth-Key required, fair-use/commercial terms apply. No sample download, API query or feed replication.",
       "terms": "https://bazaar.abuse.ch/api/"
     },
     {
@@ -48,8 +48,8 @@
       "url": "https://openphish.com/phishing_feeds.html",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-25",
-      "note": "Official feed information reviewed; no direct ingestion or public republication authorized.",
+      "lastChecked": "2026-12-26",
+      "note": "Official feed information and Terms of Use rechecked; no redistribution permission established, no data ingested.",
       "terms": "https://openphish.com/terms.html"
     },
     {
@@ -59,8 +59,8 @@
       "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-25",
-      "note": "Official DROP documentation reviewed; no raw blocklist mirrored or queried.",
+      "lastChecked": "2026-12-26",
+      "note": "Official DROP documentation and Terms of Use rechecked; no raw blocklist queried or mirrored. Provider link only.",
       "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
     },
     {
@@ -70,8 +70,8 @@
       "url": "https://cert.pl/en/warning-list/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-25",
-      "note": "Official warning-list documentation reviewed. No time-sensitive domain blocklist mirrored.",
+      "lastChecked": "2026-12-26",
+      "note": "Official Warning List documentation rechecked; no domain list retrieved or republished. Listed domains require independent corroboration.",
       "terms": ""
     },
     {
@@ -81,8 +81,8 @@
       "url": "https://www.circl.lu/doc/misp/feed-osint/",
       "mode": "Public index; link only",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-25",
-      "note": "Public MISP directory was reachable and displayed files dated 24 December 2026. Events were not imported or their redistribution rights assessed.",
+      "lastChecked": "2026-12-26",
+      "note": "Official MISP OSINT directory reached; index shows file modification dates of 25 December 2026. These are not event publication dates; no events downloaded or redistribution authorization assessed.",
       "terms": ""
     },
     {
@@ -92,9 +92,9 @@
       "url": "https://otx.alienvault.com/api",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-25",
-      "note": "Public API entry point opened but returned a loading-only page; authenticated retrieval remains unconfigured and was not verified.",
-      "terms": ""
+      "lastChecked": "2026-12-26",
+      "note": "API page still loading-only; alternate official LevelBlue OTX EULA and STIX/TAXII documentation reviewed. Authenticated feeds and credentials remain unconfigured; no ingestion or redistribution.",
+      "terms": "https://www.levelblue.com/legal/otx-eula-terms"
     },
     {
       "id": "greynoise",
@@ -103,8 +103,8 @@
       "url": "https://docs.greynoise.io/docs/using-the-greynoise-community-api",
       "mode": "Provider link / limited API",
       "status": "link-only",
-      "lastChecked": "2026-12-25",
-      "note": "Official Community API documentation reviewed; no authenticated query, response cache or public republication.",
+      "lastChecked": "2026-12-26",
+      "note": "Official Community API documentation rechecked; no API credential, query, response cache or redistribution.",
       "terms": ""
     },
     {
@@ -114,8 +114,8 @@
       "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
       "mode": "Provider link / restricted API",
       "status": "link-only",
-      "lastChecked": "2026-12-25",
-      "note": "Public versus premium API documentation reviewed; no API key or data redistribution configured.",
+      "lastChecked": "2026-12-26",
+      "note": "Official public-versus-premium API documentation rechecked; API key and usage restrictions apply. No lookup, enrichment or redistribution.",
       "terms": ""
     },
     {
@@ -125,8 +125,8 @@
       "url": "https://cyberalberta.ca/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-25",
-      "note": "Original dated TLP:CLEAR CAA-2026-0027 rechecked; no newer distinct report verified in this review.",
+      "lastChecked": "2026-12-26",
+      "note": "Official threat-report listing and original TLP:CLEAR CAA-2026-0027 (15 Dec) rechecked; no new qualifying report verified in 25–26 Dec.",
       "terms": ""
     },
     {
@@ -136,8 +136,8 @@
       "url": "https://www.ic3.gov/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-25",
-      "note": "Original dated IC3 PSA and public listing rechecked; no newer qualifying distinct indicator report verified in the review window.",
+      "lastChecked": "2026-12-26",
+      "note": "Official IC3 PSA listing and existing 5 Dec PSA rechecked; latest dated PSA listing 17 Dec; no new qualifying report verified.",
       "terms": ""
     },
     {
@@ -147,8 +147,8 @@
       "url": "https://www.gendigital.com/blog/insights/research",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-25",
-      "note": "Original research listing rechecked; newest displayed 23 December Lazarus research already included.",
+      "lastChecked": "2026-12-26",
+      "note": "Research listing and original 23 Dec Lazarus publication rechecked; initial direct article opening failed, successful retry via search result. Existing report retained.",
       "terms": ""
     },
     {
@@ -158,8 +158,8 @@
       "url": "https://research.jfrog.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-25",
-      "note": "Original research listing rechecked; newest 23 December research already included. No new qualifying 24–25 December publication verified.",
+      "lastChecked": "2026-12-26",
+      "note": "Official research listing and original 23 Dec model-ingestion investigation rechecked; no newer distinct report verified.",
       "terms": ""
     },
     {
@@ -169,8 +169,8 @@
       "url": "https://blog.cloudflare.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-25",
-      "note": "Original blog listing rechecked; previous AI incident-response report retained. No new distinct threat-indicator report verified in this review.",
+      "lastChecked": "2026-12-26",
+      "note": "Official security blog listing and existing 22 Dec incident-response publication rechecked; no newer qualifying security report verified.",
       "terms": ""
     },
     {
@@ -181,7 +181,7 @@
       "mode": "Public posts, manual review",
       "status": "unavailable",
       "lastChecked": "2026-12-25",
-      "note": "Public X account entry point attempted but inaccessible during this review. Original advisories and reports remain the verification source; no posts or private credentials accessed.",
+      "note": "26 Dec: public account URL attempted twice, both inaccessible. No posts reviewed; last successful/previous check date not advanced, no credentials used.",
       "terms": "https://x.com/en/tos"
     },
     {
@@ -191,8 +191,8 @@
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-25",
-      "note": "Original Google Security Anacron disclosure and Debian maintainer response reviewed. Only a factual hash and original paraphrase included; no exploit code, executable material or mailing-list personal details copied.",
+      "lastChecked": "2026-12-26",
+      "note": "Original 25 Dec mailing-list index and 24 Dec Anacron disclosure rechecked; follow-up discussion and wolfSSL coverage did not justify a new distinct OSINT report.",
       "terms": ""
     }
   ],
