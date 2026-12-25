@@ -205,16 +205,17 @@ function shadeMap(){
  newest=base.filter(r=>r.type==="incident"||(r.type==="vuln"&&/exploit|kev|zero/i.test(r.title+" "+r.tag))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
  if(!newest.length)newest=base.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
  $("rt-ticker").innerHTML=newest.map((r,i)=>'<li data-i="'+i+'"><small><em>'+(r.type==="incident"?"Attack":"Exploited")+'</em><span>'+E(r.date)+'</span><span>'+E(r.countries.join(", ")||"Global")+'</span></small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")||'<li>No attacks in this period.</li>';
+ if(typeof globeSync==="function")globeSync();
  pulseIdx=0;clearInterval(pulseTimer);pulse();pulseTimer=setInterval(pulse,2600);
 }
 function pulse(){
  if(!newest.length||!WORLD||document.hidden)return;const r=newest[pulseIdx%newest.length];pulseIdx++;
  document.querySelectorAll("#rt-ticker li").forEach(li=>li.classList.toggle("now",+li.dataset.i===(pulseIdx-1)%newest.length));
- linesFor(r);document.querySelectorAll(".rt-tl-dot.now").forEach(d=>d.classList.remove("now"));const td=dotFor.get(r);if(td){td.classList.remove("now");void td.offsetWidth;td.classList.add("now")}
+ if(typeof view3d!=="undefined"&&view3d){globeEvent(r)}else linesFor(r);document.querySelectorAll(".rt-tl-dot.now").forEach(d=>d.classList.remove("now"));const td=dotFor.get(r);if(td){td.classList.remove("now");void td.offsetWidth;td.classList.add("now")}
  const g=$("rt-pulses");if(!g)return;
  const spots=(r.countries.length?r.countries:["__global"]).map(c=>WORLD.centroids[c]||WORLD.centroids[ALIAS[c]]||(c==="__global"?[WORLD.w/2,WORLD.h*0.12]:null)).filter(Boolean);
  for(const c of spots){const ring=svgEl("circle",{cx:c[0],cy:c[1],r:2,class:"pulse"}),ring2=svgEl("circle",{cx:c[0],cy:c[1],r:2,class:"pulse",style:"animation-delay:.5s"}),core=svgEl("circle",{cx:c[0],cy:c[1],r:3.2,class:"core"});g.append(ring,ring2,core);setTimeout(()=>{ring.remove();ring2.remove();core.remove()},3200)}
- const c=spots[0];if(c){const svg=$("rt-map"),b=svg.getBoundingClientRect(),wb=svg.parentElement.getBoundingClientRect();const x=b.left-wb.left+c[0]/WORLD.w*b.width,y=b.top-wb.top+c[1]/WORLD.h*b.height;const pop=$("rt-pop");pop.innerHTML="<b>"+E(r.countries.join(", ")||"Global")+" · "+E(r.date)+"</b>"+E(r.title);pop.style.left=Math.max(130,Math.min(wb.width-130,x))+"px";pop.style.top=Math.max(70,y)+"px";pop.hidden=false;pop.dataset.auto="1"}
+ const c=(typeof view3d!=="undefined"&&view3d)?null:spots[0];if(c){const svg=$("rt-map"),b=svg.getBoundingClientRect(),wb=svg.parentElement.getBoundingClientRect();const x=b.left-wb.left+c[0]/WORLD.w*b.width,y=b.top-wb.top+c[1]/WORLD.h*b.height;const pop=$("rt-pop");pop.innerHTML="<b>"+E(r.countries.join(", ")||"Global")+" · "+E(r.date)+"</b>"+E(r.title);pop.style.left=Math.max(130,Math.min(wb.width-130,x))+"px";pop.style.top=Math.max(70,y)+"px";pop.hidden=false;pop.dataset.auto="1"}
 }
 function showPop(e,n,t){const pop=$("rt-pop"),wb=$("rt-map").parentElement.getBoundingClientRect();pop.innerHTML="<b>"+E(n)+"</b>"+E(t);pop.style.left=Math.max(130,Math.min(wb.width-130,e.clientX-wb.left))+"px";pop.style.top=Math.max(70,e.clientY-wb.top)+"px";pop.hidden=false;pop.dataset.auto=""}
 function hidePop(){const p=$("rt-pop");if(p&&!p.dataset.auto)p.hidden=true}
@@ -277,6 +278,24 @@ $("rt-fs").onclick=()=>{
 };
 document.addEventListener("fullscreenchange",fsLabel);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&live.classList.contains("rt-max")){live.classList.remove("rt-max");document.body.classList.remove("rt-lock");fsLabel()}});
+
+/* ---------- 3D globe glue ---------- */
+let view3d=true,globeReady=false,prevLL=null;
+function llOf(c){return window.RTGlobe&&(RTGlobe.centroid(c)||RTGlobe.centroid(ALIAS[c]))}
+function setView(is3d){view3d=is3d;$("rt-globe").hidden=!is3d;$("rt-zoom").hidden=!is3d;$("rt-map").hidden=is3d;
+ $("rt-v3d").classList.toggle("on",is3d);$("rt-v2d").classList.toggle("on",!is3d);$("rt-v3d").setAttribute("aria-pressed",is3d);$("rt-v2d").setAttribute("aria-pressed",!is3d);
+ if(window.RTGlobe){is3d?RTGlobe.start():RTGlobe.stop()}const p=$("rt-pop");if(p){p.hidden=true;p.dataset.auto=""}
+ try{localStorage.setItem("rt-view",is3d?"3d":"2d")}catch{}}
+$("rt-v3d").onclick=()=>setView(true);$("rt-v2d").onclick=()=>setView(false);
+$("rt-zoom").querySelectorAll("button").forEach(b=>b.onclick=()=>window.RTGlobe&&RTGlobe.zoom(+b.dataset.z));
+(async()=>{if(!window.RTGlobe){setView(false);return}
+ await RTGlobe.init($("rt-globe"),n=>{if(C2R[n]){state.region=C2R[n];state.country=n;state.shown=40;render();$("rt-cty-h").scrollIntoView({behavior:"smooth"})}});
+ globeReady=true;let pref="3d";try{pref=localStorage.getItem("rt-view")||"3d"}catch{}setView(pref!=="2d");globeSync();})();
+function globeSync(){if(!globeReady)return;const c={};for(const k in mapCounts)c[k]=mapCounts[k].length;
+ if(c["European Union"]){c["Germany"]=(c["Germany"]||0)+c["European Union"];delete c["European Union"]}RTGlobe.setData(c,state.country)}
+function globeEvent(r){if(!globeReady||!view3d)return;const tgt=r.countries.map(llOf).find(Boolean)||null;
+ const act=typeof actorOf==="function"?actorOf(r):"";const label=(r.countries.join(", ")||"Global")+" · "+r.title;
+ RTGlobe.event(tgt||[20,30],label,showLines?prevLL:null,showLines&&act?llOf(act):null);prevLL=tgt||prevLL}
 
 async function getJSON(p){try{const r=await fetch(p,{cache:"no-store"});return r.ok?r.json():null}catch{return null}}
 async function loadAll(first){

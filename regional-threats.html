@@ -20,7 +20,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/polish.css?v=20">
-<link rel="stylesheet" href="assets/regional-threats.css?v=4">
+<link rel="stylesheet" href="assets/regional-threats.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -34,7 +34,7 @@
 
 <main class="wrap rt-main" id="rt-main">
  <header class="rt-head">
-  <h1>Live threat map &amp; attacks by region</h1>
+  <h1>Live 3D threat map &amp; attacks by region</h1>
   <p>Every story, advisory and incident on this site, grouped by world region and country. Pick a region, then a country, to see what is hitting it.</p>
  </header>
 
@@ -47,9 +47,9 @@
  </section>
 
  <section class="card rt-live" aria-labelledby="rt-live-h">
-  <div class="rt-live-head"><h2 id="rt-live-h"><span class="rt-dot" aria-hidden="true"></span>Live threat map</h2><div class="rt-live-tools"><span class="rt-clock" id="rt-clock" aria-live="off"></span><span id="rt-live-upd" class="rt-live-upd">Loading…</span><button type="button" id="rt-lines" class="rt-tool" aria-pressed="true" title="Show or hide attack timeline lines">⟿ Lines</button><button type="button" id="rt-fs" class="rt-tool" aria-pressed="false" title="Full screen">⛶ Full screen</button></div></div>
+  <div class="rt-live-head"><h2 id="rt-live-h"><span class="rt-dot" aria-hidden="true"></span>Live threat map</h2><div class="rt-live-tools"><span class="rt-clock" id="rt-clock" aria-live="off"></span><span id="rt-live-upd" class="rt-live-upd">Loading…</span><div class="rt-view" role="group" aria-label="Map view"><button type="button" id="rt-v3d" class="on" aria-pressed="true">🌐 3D globe</button><button type="button" id="rt-v2d" aria-pressed="false">🗺 2D map</button></div><button type="button" id="rt-lines" class="rt-tool" aria-pressed="true" title="Show or hide attack timeline lines">⟿ Lines</button><button type="button" id="rt-fs" class="rt-tool" aria-pressed="false" title="Full screen">⛶ Full screen</button></div></div>
   <div class="rt-live-body">
-   <div class="rt-map-wrap"><svg id="rt-map" class="rt-map" role="img" aria-label="World map of the newest reported attacks by country"></svg><div id="rt-pop" class="rt-pop" hidden></div><div class="rt-legend"><span><i class="l0"></i>No records</span><span><i class="l1"></i>Few</span><span><i class="l2"></i>Some</span><span><i class="l3"></i>Many</span><span><i class="lp"></i>Newest attack</span><span><i class="la"></i>Timeline line</span><span><i class="lb"></i>Attributed origin</span></div></div>
+   <div class="rt-map-wrap"><canvas id="rt-globe" class="rt-globe" aria-label="3D globe of the newest reported attacks. Drag to rotate, scroll to zoom, double-click a country to filter."></canvas><div class="rt-zoom" id="rt-zoom"><button type="button" data-z="1.2" aria-label="Zoom in">+</button><button type="button" data-z="0.83" aria-label="Zoom out">−</button></div><svg id="rt-map" hidden class="rt-map" role="img" aria-label="World map of the newest reported attacks by country"></svg><div id="rt-pop" class="rt-pop" hidden></div><div class="rt-legend"><span><i class="l0"></i>No records</span><span><i class="l1"></i>Few</span><span><i class="l2"></i>Some</span><span><i class="l3"></i>Many</span><span><i class="lp"></i>Newest attack</span><span><i class="la"></i>Timeline line</span><span><i class="lb"></i>Attributed origin</span></div></div>
    <aside class="rt-ticker" aria-label="Newest attacks"><h3>Newest attacks</h3><ol id="rt-ticker"></ol></aside>
   </div>
   <div class="rt-timeline-wrap"><div class="rt-tl-head"><h3>Attack timeline</h3><div class="rt-tl-range" role="group" aria-label="Timeline range"><button type="button" data-d="2">48 h</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button></div></div><div class="rt-timeline" id="rt-timeline"><div class="rt-tl-axis" id="rt-tl-axis"></div><div class="rt-tl-dots" id="rt-tl-dots"></div><div class="rt-tl-now" id="rt-tl-now"><span>Now</span></div></div></div>
@@ -73,7 +73,9 @@
 </main>
 
 <footer><div class="wrap"><b>Regional Threat Map</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="ioc-lookup.html">IOC Lookup</a> <a href="osint-intelligence.html">OSINT</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
-<script src="assets/regional-threats.js?v=3" defer></script>
+<script src="assets/d3-geo.min.js?v=1" defer></script>
+<script src="assets/globe.js?v=1" defer></script>
+<script src="assets/regional-threats.js?v=4" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
 </body>
