@@ -47,13 +47,31 @@ function draw(t){
   ctx.strokeStyle="rgba("+col+","+(.95*fade)+")";ctx.shadowColor="rgb("+col+")";ctx.shadowBlur=12;
   ctx.beginPath();let pen=false;for(const p of pts){if(!p){pen=false;continue}if(!pen){ctx.moveTo(p[0],p[1]);pen=true}else ctx.lineTo(p[0],p[1])}ctx.stroke();
   const hd=pts[pts.length-1];if(hd&&k<1){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(hd[0],hd[1],4,0,7);ctx.fill()}
-  ctx.shadowBlur=0;ctx.setLineDash([]);}
+  ctx.shadowBlur=0;ctx.setLineDash([]);
+  if(a.detail){const age=now-a.t0,ca=age<4200?1:Math.max(0,1-(age-4200)/1400);const mp=a.interp(.5);if(ca>0&&visible(mp)){const m=proj(mp);drawCard(m[0],m[1],a.detail,ca,col)}}}
  /* pulses */
  pulses=pulses.filter(p=>now-p.t0<2600);
  for(const p of pulses){if(!visible(p.ll))continue;const q=proj(p.ll),k=(now-p.t0)/2600;
   for(const off of [0,.25]){const kk=Math.max(0,k-off);ctx.strokeStyle="rgba("+TH.arc+","+(1-kk)+")";ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0],q[1],3+kk*28,0,7);ctx.stroke()}
   ctx.fillStyle=TH.pulse;ctx.shadowColor=TH.pulse;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(q[0],q[1],3.4,0,7);ctx.fill();ctx.shadowBlur=0;
-  if(p.label&&k<.85){ctx.font="600 13px Inter,system-ui,sans-serif";const w=Math.min(340,ctx.measureText(p.label).width+18);const x=Math.max(6,Math.min(W-w-6,q[0]+10)),y=Math.max(18,q[1]-14);ctx.fillStyle=TH.label;ctx.strokeStyle=TH.labelBorder;ctx.lineWidth=1;roundRect(x,y-17,w,26,7);ctx.fill();ctx.stroke();ctx.fillStyle=TH.labelText;ctx.fillText(clip(p.label,w-16),x+8,y)}}
+  if(p.detail){const ca=k<.75?1:Math.max(0,1-(k-.75)/.25);if(ca>0)drawCard(q[0],q[1],p.detail,ca,(SEV[p.sev]||{}).col||TH.arc)}
+  else if(p.label&&k<.85){ctx.font="600 13px Inter,system-ui,sans-serif";const w=Math.min(340,ctx.measureText(p.label).width+18);const x=Math.max(6,Math.min(W-w-6,q[0]+10)),y=Math.max(18,q[1]-14);ctx.fillStyle=TH.label;ctx.strokeStyle=TH.labelBorder;ctx.lineWidth=1;roundRect(x,y-17,w,26,7);ctx.fill();ctx.stroke();ctx.fillStyle=TH.labelText;ctx.fillText(clip(p.label,w-16),x+8,y)}}
+}
+function drawCard(px,py,d,alpha,svcol){
+ const pad=10,lh=16,maxW=320;
+ ctx.font="700 11px Inter,system-ui,sans-serif";const head=[d.s,d.k,d.r].filter(Boolean).join("  ·  ");const hw=ctx.measureText(head).width;
+ ctx.font="600 13px Inter,system-ui,sans-serif";const tw=Math.min(maxW,ctx.measureText(d.t||"").width);
+ ctx.font="500 11px Inter,system-ui,sans-serif";const dw=d.d?ctx.measureText(d.d).width:0;
+ const w=Math.min(maxW+pad*2,Math.max(hw,tw,dw)+pad*2),lines=d.d?3:2,h=pad*2+lh*lines-3;
+ let x=px+14,y=py-h-10;x=Math.max(6,Math.min(W-w-6,x));y=Math.max(6,Math.min(H-h-6,y));
+ ctx.save();ctx.globalAlpha=alpha;
+ ctx.fillStyle=TH.label;ctx.strokeStyle="rgba("+svcol+",.9)";ctx.lineWidth=1;roundRect(x,y,w,h,8);ctx.fill();ctx.stroke();
+ ctx.fillStyle="rgb("+svcol+")";roundRect(x,y,4,h,2);ctx.fill();
+ let ty=y+pad+8;
+ ctx.font="700 11px Inter,system-ui,sans-serif";ctx.fillStyle="rgb("+svcol+")";ctx.fillText(clip(head,w-pad*2),x+pad,ty);ty+=lh;
+ ctx.font="600 13px Inter,system-ui,sans-serif";ctx.fillStyle=TH.labelText;ctx.fillText(clip(d.t||"",w-pad*2),x+pad,ty);ty+=lh;
+ if(d.d){ctx.font="500 11px Inter,system-ui,sans-serif";ctx.fillStyle="rgba("+TH.glow+",.85)";ctx.fillText(clip(d.d,w-pad*2),x+pad,ty)}
+ ctx.restore();
 }
 function clip(s,w){if(ctx.measureText(s).width<=w)return s;while(s.length>3&&ctx.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…"}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -95,10 +113,11 @@ window.RTGlobe={
  setData(c,selected){counts=c||{};max=Math.max(1,...Object.values(counts));sel=selected||""},
  centroid(n){return world&&world.centroids[n]},
  zoom(f){scale=Math.max(.7,Math.min(3,scale*f));size()},
- event(target,label,from,attrFrom,sev){
+ event(target,label,from,attrFrom,sev,detail){
   if(!world)return;const t0=performance.now();
-  if(target){pulses.push({ll:target,t0,label});flyTo(target)}
-  if(from&&target&&G.geoDistance(from,target)>.02)arcs.push({interp:G.geoInterpolate(from,target),t0,life:9000,lift:Math.min(.4,.06+G.geoDistance(from,target)*.22),attr:false,sev});
+  const hasArc=from&&target&&G.geoDistance(from,target)>.02;
+  if(target){pulses.push({ll:target,t0,label:(hasArc&&detail)?null:label,detail:hasArc?null:detail,sev});flyTo(target)}
+  if(hasArc)arcs.push({interp:G.geoInterpolate(from,target),t0,life:9000,lift:Math.min(.4,.06+G.geoDistance(from,target)*.22),attr:false,sev,detail});
   if(attrFrom&&target)arcs.push({interp:G.geoInterpolate(attrFrom,target),t0,life:9000,lift:Math.min(.45,.08+G.geoDistance(attrFrom,target)*.25),attr:true});
  }
 };
