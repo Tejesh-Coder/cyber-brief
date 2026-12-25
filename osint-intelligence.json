@@ -2,10 +2,10 @@
   "schema": 1,
   "latestScan": {
     "date": "2026-12-25",
-    "from": "2026-12-05",
+    "from": "2026-12-24",
     "to": "2026-12-25",
     "status": "partial",
-    "note": "Initial OSINT review: selected original published advisories and research, public source directory and limited historical indicators. API-based and restricted feeds are not connected; index checks are not content ingestions. No source is claimed to be live-streaming."
+    "note": "Manual 24–25 December OSINT refresh (Asia/Riyadh): 16/16 pre-existing directory sources attempted; 14 public documentation, index or original-publication reviews verified, OTX returned a loading-only API page and the X entry point was inaccessible. Added one original public disclosure source for Anacron. Its published code-derived hash is not an observed malware-file verdict. Live feeds and gated enrichment remain unconfigured; current indicators are historical and must be independently corroborated."
   },
   "sources": [
     {
@@ -16,7 +16,7 @@
       "mode": "API, credential required",
       "status": "auth-required",
       "lastChecked": "2026-12-25",
-      "note": "Community API documentation reviewed; authenticated retrieval and redistribution not enabled. Review fair-use and commercial terms.",
+      "note": "Official Community API documentation reviewed; Auth-Key required, no authenticated query or feed mirror.",
       "terms": "https://threatfox.abuse.ch/api/"
     },
     {
@@ -27,7 +27,7 @@
       "mode": "API, credential required",
       "status": "auth-required",
       "lastChecked": "2026-12-25",
-      "note": "Link to the provider's defensive malware URL intelligence. No live API key or raw-feed mirror is configured.",
+      "note": "Official Community API documentation reviewed; Auth-Key and usage terms apply; no live retrieval or republication.",
       "terms": "https://urlhaus.abuse.ch/api/"
     },
     {
@@ -38,7 +38,7 @@
       "mode": "API, credential required",
       "status": "auth-required",
       "lastChecked": "2026-12-25",
-      "note": "Hash metadata only when authorised; never download or submit malware samples from this service.",
+      "note": "Official Community API documentation reviewed; Auth-Key and usage terms apply. No malware samples fetched.",
       "terms": "https://bazaar.abuse.ch/api/"
     },
     {
@@ -49,7 +49,7 @@
       "mode": "Provider link",
       "status": "link-only",
       "lastChecked": "2026-12-25",
-      "note": "Community feed terms restrict use. No public republication or automated ingestion without permission.",
+      "note": "Official feed information reviewed; no direct ingestion or public republication authorized.",
       "terms": "https://openphish.com/terms.html"
     },
     {
@@ -60,7 +60,7 @@
       "mode": "Provider link",
       "status": "link-only",
       "lastChecked": "2026-12-25",
-      "note": "Official documentation reviewed; raw JSON was not accessible in this review. Use provider lists directly under its terms; no mirrored blocklist.",
+      "note": "Official DROP documentation reviewed; no raw blocklist mirrored or queried.",
       "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
     },
     {
@@ -71,7 +71,7 @@
       "mode": "Provider link",
       "status": "link-only",
       "lastChecked": "2026-12-25",
-      "note": "Original public warning-list documentation reviewed. Use official files directly; this website does not mirror time-sensitive blocklists.",
+      "note": "Official warning-list documentation reviewed. No time-sensitive domain blocklist mirrored.",
       "terms": ""
     },
     {
@@ -82,7 +82,7 @@
       "mode": "Public index; link only",
       "status": "index-reviewed",
       "lastChecked": "2026-12-25",
-      "note": "Public directory index was reachable; individual events and their redistribution conditions were not imported.",
+      "note": "Public MISP directory was reachable and displayed files dated 24 December 2026. Events were not imported or their redistribution rights assessed.",
       "terms": ""
     },
     {
@@ -93,7 +93,7 @@
       "mode": "API, credential required",
       "status": "auth-required",
       "lastChecked": "2026-12-25",
-      "note": "DirectConnect/TAXII documentation reviewed; no account credentials or bulk feed configured.",
+      "note": "Public API entry point opened but returned a loading-only page; authenticated retrieval remains unconfigured and was not verified.",
       "terms": ""
     },
     {
@@ -104,7 +104,7 @@
       "mode": "Provider link / limited API",
       "status": "link-only",
       "lastChecked": "2026-12-25",
-      "note": "Community lookup documentation reviewed. No API key, bulk lookups or public redistribution configured.",
+      "note": "Official Community API documentation reviewed; no authenticated query, response cache or public republication.",
       "terms": ""
     },
     {
@@ -115,7 +115,7 @@
       "mode": "Provider link / restricted API",
       "status": "link-only",
       "lastChecked": "2026-12-25",
-      "note": "Public API has noncommercial and rate restrictions; no backend key or republished responses.",
+      "note": "Public versus premium API documentation reviewed; no API key or data redistribution configured.",
       "terms": ""
     },
     {
@@ -126,7 +126,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-25",
-      "note": "TLP:CLEAR advisory CAA-2026-0027 reviewed. Limited factual indicators are attributed to the original report.",
+      "note": "Original dated TLP:CLEAR CAA-2026-0027 rechecked; no newer distinct report verified in this review.",
       "terms": ""
     },
     {
@@ -137,7 +137,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-25",
-      "note": "Public PSA I-120526-PSA reviewed. Historical indicators are for correlation, not a current blocking verdict.",
+      "note": "Original dated IC3 PSA and public listing rechecked; no newer qualifying distinct indicator report verified in the review window.",
       "terms": ""
     },
     {
@@ -148,7 +148,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-25",
-      "note": "Original dated research reviewed. Only selected factual hash identifiers are included, not a full feed or copied report.",
+      "note": "Original research listing rechecked; newest displayed 23 December Lazarus research already included.",
       "terms": ""
     },
     {
@@ -159,7 +159,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-25",
-      "note": "Original 23 December model ingestion research reviewed. No personal accounts or shared service domains treated as malicious.",
+      "note": "Original research listing rechecked; newest 23 December research already included. No new qualifying 24–25 December publication verified.",
       "terms": ""
     },
     {
@@ -170,7 +170,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-25",
-      "note": "Original dated report on AI-driven attacks reviewed; reference and paraphrase only.",
+      "note": "Original blog listing rechecked; previous AI incident-response report retained. No new distinct threat-indicator report verified in this review.",
       "terms": ""
     },
     {
@@ -179,13 +179,43 @@
       "category": "Social media early warning",
       "url": "https://x.com/CISAgov",
       "mode": "Public posts, manual review",
-      "status": "link-only",
+      "status": "unavailable",
       "lastChecked": "2026-12-25",
-      "note": "20 official, vendor and researcher accounts (CISA, NCSC, CERT-In, Microsoft Threat Intelligence, Unit 42, Talos, Mandiant, Shadowserver, abuse.ch, GreyNoise and others) are listed in the daily source watch. Posts are treated as early, unverified signals and are confirmed against an original advisory or report before publication.",
+      "note": "Public X account entry point attempted but inaccessible during this review. Original advisories and reports remain the verification source; no posts or private credentials accessed.",
       "terms": "https://x.com/en/tos"
+    },
+    {
+      "id": "oss-security",
+      "name": "oss-security public disclosure list",
+      "category": "Open-source security research",
+      "url": "https://www.openwall.com/lists/oss-security/",
+      "mode": "Curated original public disclosure",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-25",
+      "note": "Original Google Security Anacron disclosure and Debian maintainer response reviewed. Only a factual hash and original paraphrase included; no exploit code, executable material or mailing-list personal details copied.",
+      "terms": ""
     }
   ],
   "reports": [
+    {
+      "id": "oss-security-anacron-20261224",
+      "source": "oss-security",
+      "date": "2026-12-24",
+      "title": "Google Security discloses backdoor in affected Anacron packages",
+      "url": "https://openwall.com/lists/oss-security/2026/12/24/12",
+      "topics": [
+        "malware",
+        "supply",
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Google Security's original disclosure identifies a backdoor in Anacron versions 2.3-46 through 2.3-53, with an embedded expected payload hash. The actual payload and any in-the-wild use remain unknown. Debian's security team reported reverting the malicious change. Inventory affected packages, upgrade to vendor-corrected builds and investigate relevant endpoint evidence.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-159651"
+      ]
+    },
     {
       "id": "gen-lazarus-20261223",
       "source": "gen",
@@ -276,6 +306,17 @@
     }
   ],
   "indicators": [
+    {
+      "id": "anacron-expected-payload-sha256-20261224",
+      "reportId": "oss-security-anacron-20261224",
+      "type": "sha256",
+      "value": "d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d",
+      "date": "2026-12-24",
+      "source": "oss-security",
+      "context": "Expected payload hash embedded in the Anacron backdoor, as documented in the original Google Security disclosure. Actual payload is unknown; this is a static code-derived indicator, not an observed malware-file verdict or evidence of exploitation.",
+      "status": "historical observation",
+      "url": "https://openwall.com/lists/oss-security/2026/12/24/12"
+    },
     {
       "id": "gen-1",
       "reportId": "gen-lazarus-20261223",
