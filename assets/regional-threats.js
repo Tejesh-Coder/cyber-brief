@@ -261,7 +261,7 @@ function renderTimeline(){
    const el=document.createElement("button");el.type="button";el.className="rt-tl-dot";el.style.left=Math.min(99.4,Math.max(.6,x))+"%";el.style.top=lane[r.type]+"%";el.style.setProperty("--c",C[r.type]);el.setAttribute("aria-label",r.date+": "+r.title);
    el.onmouseenter=()=>tlTip(el,r);el.onmouseleave=()=>{const t=document.querySelector(".rt-tl-tip");if(t)t.remove()};el.onfocus=el.onmouseenter;el.onblur=el.onmouseleave;
    el.onclick=()=>window.open(r.url,"_blank","noopener");box.appendChild(el);dotFor.set(r,el)})}
- const ticks=tlDays<=2?[0,6,12,18,24,30,36,42,48].map(h=>[h/48,(h%24===0?new Date(start+h*36e5).toISOString().slice(5,10):String(h%24).padStart(2,"0")+":00")]):Array.from({length:tlDays<=7?tlDays+1:7},(_, i)=>{const k=i/((tlDays<=7?tlDays+1:7)-1);return[k,new Date(start+k*span).toISOString().slice(5,10)]});
+ const ticks=tlDays===1?[0,3,6,9,12,15,18,21,24].map(h=>[h/24,(h===0?latest.slice(5):String(h%24).padStart(2,"0")+":00")]):tlDays<=2?[0,6,12,18,24,30,36,42,48].map(h=>[h/48,(h%24===0?new Date(start+h*36e5).toISOString().slice(5,10):String(h%24).padStart(2,"0")+":00")]):Array.from({length:tlDays<=7?tlDays+1:7},(_, i)=>{const k=i/((tlDays<=7?tlDays+1:7)-1);return[k,new Date(start+k*span).toISOString().slice(5,10)]});
  axis.innerHTML=ticks.map(([k,l])=>'<span style="left:'+(k*100).toFixed(2)+'%">'+l+'</span>').join("");
  if(!items.length)box.innerHTML='<p class="rt-empty" style="padding-top:28px">No attacks in this window.</p>';
 }

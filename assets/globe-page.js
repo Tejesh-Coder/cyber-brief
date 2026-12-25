@@ -22,7 +22,7 @@ function render(){
  GL.setData(counts,"");
  const att=list.filter(r=>r.type==="incident"),exp=list.filter(r=>r.type==="vuln"&&/exploit|kev|zero/i.test(r.title+" "+r.tag));
  $("k-att").textContent=att.length;$("k-exp").textContent=exp.length;$("k-cty").textContent=Object.keys(byCountry).length;$("k-upd").textContent=latest.slice(5);
- $("gp-range-l").textContent=days===2?"last 48 h":"last "+days+" days";
+ $("gp-range-l").textContent=days===1?"last 24 h":days===2?"last 48 h":"last "+days+" days";
  const atkBy={};for(const r of list.filter(TD.isAttack))for(const c of r.countries)atkBy[c]=(atkBy[c]||0)+1;
  const top=Object.entries(atkBy).sort((a,b)=>b[1]-a[1]).slice(0,7),mx=top.length?top[0][1]:1;
  $("gp-top").innerHTML=top.map(([c,v])=>'<li><button type="button" data-c="'+E(c)+'"><span>'+E(c)+'</span><b>'+v+'</b><i style="width:'+Math.max(6,v/mx*100)+'%"></i></button></li>').join("")||'<li style="color:#93aec4;font-size:13px">No country-specific attacks in this period.</li>';
