@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TD=window.ThreatData,GL=window.RTGlobe;
 if(!TD||!GL){document.body.insertAdjacentHTML("beforeend",'<p style="position:fixed;top:45%;width:100%;text-align:center">The globe could not load. <a href="regional-threats.html" style="color:#38e1c6">Open the regional view</a>.</p>');return}
-let mode="all",all=[],days=7,showLines=true,newest=[],idx=0,timer=0,prevLL=null,counts={},byCountry={},nextRefresh=Date.now()+300000;
+let mode="all",all=[],days=30,showLines=true,newest=[],idx=0,timer=0,prevLL=null,counts={},byCountry={},nextRefresh=Date.now()+300000;
 const ALIAS={"European Union":"Germany"};
 const ll=c=>GL.centroid(c)||GL.centroid(ALIAS[c]);
 const HUBS=[[-98,39],[-74,40],[10,50],[2,48],[-0.1,51],[55,25],[77,22],[104,35],[139,36],[151,-33],[-47,-15],[37,55]];
@@ -89,7 +89,7 @@ const fsBtn=$("gp-fs");
 fsBtn.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsBtn.textContent=document.fullscreenElement?"✕ Exit full screen":"⛶ Full screen"});
 const liveBtn=$("gp-live");
-fetch("assets/globe-live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.points)){GL.setLive(d.points);if(liveBtn){liveBtn.disabled=false;liveBtn.title="Show "+d.points.length+" most-reported malicious IPs (C)"}}}).catch(()=>{});
+fetch("assets/globe-live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.points)){GL.setLive(d.points);GL.liveLayer(true);if(liveBtn){liveBtn.disabled=false;liveBtn.setAttribute("aria-pressed","true");liveBtn.title="Show "+d.points.length+" most-reported malicious IPs (C)"}}}).catch(()=>{});
 if(liveBtn)liveBtn.onclick=()=>{const b=!GL.isLive();GL.liveLayer(b);liveBtn.setAttribute("aria-pressed",b)};
 const dnBtn=$("gp-daynight");if(dnBtn)dnBtn.onclick=()=>{const b=!GL.isDayNight();GL.dayNight(b);dnBtn.setAttribute("aria-pressed",b)};
 const help=$("gp-help");if(help){const hide=()=>help.hidden=true;$("gp-help-x").onclick=hide;help.addEventListener("click",e=>{if(e.target===help)hide()});}
