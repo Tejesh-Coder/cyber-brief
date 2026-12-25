@@ -1,510 +1,1176 @@
 {
- "updated": "2026-12-25",
- "note": "Indicators collected daily from public advisories, malware feeds and the X/Twitter intel accounts this site tracks. Verify before use; collected from reporting, not sensor telemetry.",
- "iocs": [
-  {
-   "v": "CVE-2026-126983",
-   "type": "cve",
-   "malware": "",
-   "source": "Neowin",
-   "url": "",
-   "date": "2026-12-25",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-125615",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA",
-   "url": "",
-   "date": "2026-12-24",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-144980",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA",
-   "url": "",
-   "date": "2026-12-24",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-156441",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA",
-   "url": "",
-   "date": "2026-12-24",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-156442",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA",
-   "url": "",
-   "date": "2026-12-24",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-143945",
-   "type": "cve",
-   "malware": "",
-   "source": "Socket",
-   "url": "",
-   "date": "2026-12-24",
-   "x": false
-  },
-  {
-   "v": "json.parse",
-   "type": "domain",
-   "malware": "",
-   "source": "Socket",
-   "url": "",
-   "date": "2026-12-24",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-155101",
-   "type": "cve",
-   "malware": "",
-   "source": "CVEfeed",
-   "url": "",
-   "date": "2026-12-24",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-145459",
-   "type": "cve",
-   "malware": "",
-   "source": "SOCRadar",
-   "url": "",
-   "date": "2026-12-23",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-138442",
-   "type": "cve",
-   "malware": "",
-   "source": "SecurityWeek",
-   "url": "",
-   "date": "2026-12-23",
-   "x": false
-  },
-  {
-   "v": "hunt.io",
-   "type": "domain",
-   "malware": "",
-   "source": "SecurityWeek",
-   "url": "",
-   "date": "2026-12-23",
-   "x": false
-  },
-  {
-   "v": "mt-wizard.cgi",
-   "type": "domain",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-12-23",
-   "x": false
-  },
-  {
-   "v": "skills.sh",
-   "type": "domain",
-   "malware": "",
-   "source": "CSA Frontier Ready Digest",
-   "url": "",
-   "date": "2026-12-21",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-127227",
-   "type": "cve",
-   "malware": "",
-   "source": "CVE watch",
-   "url": "",
-   "date": "2026-12-21",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-142383",
-   "type": "cve",
-   "malware": "",
-   "source": "Cloudwave Threat Brief",
-   "url": "",
-   "date": "2026-12-21",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-120017",
-   "type": "cve",
-   "malware": "",
-   "source": "The Cyber Sec Guru weekly recap",
-   "url": "",
-   "date": "2026-12-20",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-131524",
-   "type": "cve",
-   "malware": "",
-   "source": "Cybersecurity Help weekly review",
-   "url": "",
-   "date": "2026-12-18",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-151754",
-   "type": "cve",
-   "malware": "",
-   "source": "The Hacker News",
-   "url": "",
-   "date": "2026-12-18",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-133146",
-   "type": "cve",
-   "malware": "",
-   "source": "The Hacker News",
-   "url": "",
-   "date": "2026-12-18",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-154269",
-   "type": "cve",
-   "malware": "",
-   "source": "CSA CISO Daily Briefing",
-   "url": "",
-   "date": "2026-12-18",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-123903",
-   "type": "cve",
-   "malware": "",
-   "source": "Cybersecurity Help",
-   "url": "",
-   "date": "2026-12-18",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-142119",
-   "type": "cve",
-   "malware": "",
-   "source": "Cybersecurity Help",
-   "url": "",
-   "date": "2026-12-18",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-142748",
-   "type": "cve",
-   "malware": "",
-   "source": "Weekly Threat Report",
-   "url": "",
-   "date": "2026-12-18",
-   "x": false
-  },
-  {
-   "v": "asp.net",
-   "type": "domain",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-12-10",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-129244",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-27",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-129243",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-27",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-129245",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-27",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-129242",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-27",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-120705",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-27",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-82384",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-20",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-116606",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-10",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-111560",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-11-10",
-   "x": false
-  },
-  {
-   "v": "ira.ev",
-   "type": "domain",
-   "malware": "",
-   "source": "CERT-In",
-   "url": "",
-   "date": "2026-11-04",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-104935",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-30",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-118527",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-30",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-111357",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-30",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-109618",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-28",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-109619",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-28",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-96654",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-20",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-96655",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-20",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-96656",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-20",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-96652",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-20",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-105134",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-14",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-105133",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-14",
-   "x": false
-  },
-  {
-   "v": "updatereceivers.do",
-   "type": "domain",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-14",
-   "x": false
-  },
-  {
-   "v": "CVE-2023-22621",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-08",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-102490",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-02",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-102489",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-10-02",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-86060",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-09-25",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-42271",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-09-02",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-82078",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-08-31",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-81578",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-08-31",
-   "x": false
-  },
-  {
-   "v": "ajax.net",
-   "type": "domain",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-08-26",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-18556",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-08-03",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-63030",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-07-21",
-   "x": false
-  },
-  {
-   "v": "CVE-2026-60137",
-   "type": "cve",
-   "malware": "",
-   "source": "CISA KEV",
-   "url": "",
-   "date": "2026-07-21",
-   "x": false
-  }
- ]
+  "updated": "2026-12-26",
+  "note": "Indicators collected daily from public advisories, malware feeds and the X/Twitter intel accounts this site tracks. Verify before use; collected from reporting, not sensor telemetry.",
+  "iocs": [
+    {
+      "v": "CVE-2026-126983",
+      "type": "cve",
+      "malware": "",
+      "source": "Neowin",
+      "url": "",
+      "date": "2026-12-25",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-125615",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "",
+      "date": "2026-12-24",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-144980",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "",
+      "date": "2026-12-24",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-156441",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "",
+      "date": "2026-12-24",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-156442",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "",
+      "date": "2026-12-24",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-143945",
+      "type": "cve",
+      "malware": "",
+      "source": "Socket",
+      "url": "",
+      "date": "2026-12-24",
+      "x": false
+    },
+    {
+      "v": "json.parse",
+      "type": "domain",
+      "malware": "",
+      "source": "Socket",
+      "url": "",
+      "date": "2026-12-24",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-155101",
+      "type": "cve",
+      "malware": "",
+      "source": "CVEfeed",
+      "url": "",
+      "date": "2026-12-24",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-145459",
+      "type": "cve",
+      "malware": "",
+      "source": "SOCRadar",
+      "url": "",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-138442",
+      "type": "cve",
+      "malware": "",
+      "source": "SecurityWeek",
+      "url": "",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "hunt.io",
+      "type": "domain",
+      "malware": "",
+      "source": "SecurityWeek",
+      "url": "",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "mt-wizard.cgi",
+      "type": "domain",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "skills.sh",
+      "type": "domain",
+      "malware": "",
+      "source": "CSA Frontier Ready Digest",
+      "url": "",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-127227",
+      "type": "cve",
+      "malware": "",
+      "source": "CVE watch",
+      "url": "",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-142383",
+      "type": "cve",
+      "malware": "",
+      "source": "Cloudwave Threat Brief",
+      "url": "",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-120017",
+      "type": "cve",
+      "malware": "",
+      "source": "The Cyber Sec Guru weekly recap",
+      "url": "",
+      "date": "2026-12-20",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-131524",
+      "type": "cve",
+      "malware": "",
+      "source": "Cybersecurity Help weekly review",
+      "url": "",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-151754",
+      "type": "cve",
+      "malware": "",
+      "source": "The Hacker News",
+      "url": "",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-133146",
+      "type": "cve",
+      "malware": "",
+      "source": "The Hacker News",
+      "url": "",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-154269",
+      "type": "cve",
+      "malware": "",
+      "source": "CSA CISO Daily Briefing",
+      "url": "",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-123903",
+      "type": "cve",
+      "malware": "",
+      "source": "Cybersecurity Help",
+      "url": "",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-142119",
+      "type": "cve",
+      "malware": "",
+      "source": "Cybersecurity Help",
+      "url": "",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-142748",
+      "type": "cve",
+      "malware": "",
+      "source": "Weekly Threat Report",
+      "url": "",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "4278827f081f297490d6d26d4d84cd0618ce7d7835cef867e3cee587e550f6cc",
+      "type": "sha256",
+      "malware": "Warden",
+      "source": "Zscaler",
+      "url": "https://www.zscaler.com/blogs/security-research/automated-c2-extraction-warden-information-stealer",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "e38566d272c3815254dd202e625dd9b51f552803ca0cb7a7064386058678cd6f",
+      "type": "sha256",
+      "malware": "Warden",
+      "source": "Zscaler",
+      "url": "https://www.zscaler.com/blogs/security-research/automated-c2-extraction-warden-information-stealer",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "politicsurvey.com",
+      "type": "domain",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "politicrand.org",
+      "type": "domain",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "meet.atlanticcouncil.co",
+      "type": "domain",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "atlanticcouncil.co",
+      "type": "domain",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "meet.atlanticcouncil.live",
+      "type": "domain",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "cbsnews.date",
+      "type": "domain",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "95.164.93.127",
+      "type": "ipv4",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "77.239.120.155",
+      "type": "ipv4",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "8a21ce8b7448f7fae8e1a4122b581d1c0f91952f32c3c83a313fe9123b139930",
+      "type": "sha256",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "afa276e9e3539bf0ba3f946b837fff9013911693b70be4da7118b92f08c7e357",
+      "type": "sha256",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "27c6ce5b3dc4ebda91a54c067542bca3e030572f440dda9a0f28141fa43581e5",
+      "type": "sha256",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "a161b00ecc60e4c53924921336d394f2fc44b2f8f5929738b3015e420ab0b03b",
+      "type": "sha256",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "e1b8f23f390256f5e162c99a579c871cf2d215d932943fe4096e60c9e200a21f",
+      "type": "sha256",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "https://meet.atlanticcouncil.co/RandApp",
+      "type": "url",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "https://cbsnews.date/tgv/RandApp",
+      "type": "url",
+      "malware": "RandApp",
+      "source": "Iru",
+      "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign",
+      "date": "2026-12-17",
+      "x": false
+    },
+    {
+      "v": "CVE-2022-0342",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2022-26771",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2022-32793",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2023-45648",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2024-3157",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2024-25608",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2024-37152",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2024-38474",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2025-4123",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2025-4388",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2025-4576",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2025-29927",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2025-46337",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2025-54249",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-58072",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-58073",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-41225",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-86934",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-145705",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+      "date": "2026-12-16",
+      "x": false
+    },
+    {
+      "v": "38.33.137.165",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "149.104.111.71",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "149.56.17.168",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "132.243.175.158",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "134.255.225.217",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "38.242.137.130",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "38.33.129.162",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "38.33.135.99",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "212.83.162.37",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "45.39.198.18",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "45.248.9.172",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "45.86.68.64",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "179.43.175.22",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "104.243.43.115",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "c05.45-39-198-18.sslip.io",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "kaquanhao.oss-cn-hongkong.aliyuncs.com",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "td-pool-01.f1push-eino.workers.dev",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "888317.xyz",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.165:30858/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://149.104.111.71/nw.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://149.104.111.71/x",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://132.243.175.158:8008/FinalNimAgent.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://45.39.198.18/install.ps1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://45.86.68.64/1.ps1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://45.248.9.172:8518/image/tools/cve.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "http://134.255.225.217:8082/get/uicaNWXeUJ/netsrv.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "92e0ef107b8f1091b57d552075417d246cb2ece5abef48c85da58d63c4bb7bbd",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "f004643fe2538eae4051661e0a567498d46c81c934bf0e0a8ea2ed454e39cc41",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "7ae476e5512cfc5a1b8e43047ffd4e9d04b0e5d4ba80db5e1c0f3c99f655ebfe",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "9b37d451a5ff56a337a5398713326e98b07f70c672e3a1fd642dfc68a016d97b",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "a50d9954c0a50e5804065a8165b18571048160200249766bfa2f75d03c8cb6d0",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "0c1abd84493b0f6b8599c643fdfa448c3f48b50035f2df16e09f4d1f803e39b7",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "56813d5b3e613d332cb471b1a777c111a87cb16bfa568a23b639f7bc16b17666",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "848b00a1917641c94c516f7df6f76cd15430067227fdcb8dbefb75645c8f2259",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "64e12790ce9c2034a88f5ab07bbce5ff7f44a0709e06b908a52df239b0ab8cdb",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "30f1d6969e87afd2412be26dcd1bf2327345a76f718c40bddd5691f6123d28a2",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "29034afdc04c9ba19b0c14c4f62ac3adecebd161366f4dcb511f170b47bc4faa",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "c130b2232e6b2370bb7cc4ebbb370421",
+      "type": "md5",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "1b6e36c446e222d12021ba6574096049",
+      "type": "md5",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "46c4c75c8187157b3ba1fdfa649a0ed0",
+      "type": "md5",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "184c24db0ae29cc0411c4e69675a94f40c16c224",
+      "type": "sha1",
+      "malware": "NemesIIS",
+      "source": "Nopal Cyber",
+      "url": "https://www.nopalcyber.com/threat-hunting-advisory/december-11th-2026",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "asp.net",
+      "type": "domain",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-129244",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-27",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-129243",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-27",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-129245",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-27",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-129242",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-27",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-120705",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-27",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-82384",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-20",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-116606",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-10",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-111560",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-11-10",
+      "x": false
+    },
+    {
+      "v": "ira.ev",
+      "type": "domain",
+      "malware": "",
+      "source": "CERT-In",
+      "url": "",
+      "date": "2026-11-04",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-104935",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-30",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-118527",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-30",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-111357",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-30",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-109618",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-109619",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-96654",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-20",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-96655",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-20",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-96656",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-20",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-96652",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-20",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-105134",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-14",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-105133",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-14",
+      "x": false
+    },
+    {
+      "v": "updatereceivers.do",
+      "type": "domain",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-14",
+      "x": false
+    },
+    {
+      "v": "CVE-2023-22621",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-08",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-102490",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-02",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-102489",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-10-02",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-86060",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-09-25",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-42271",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-09-02",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-82078",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-08-31",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-81578",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "",
+      "date": "2026-08-31",
+      "x": false
+    }
+  ]
 }
