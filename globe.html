@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Di5qW8F+5xLjrp1bvdpQd7eI83Hrr2aGW1H0Pbc4T1Y=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live 3D Cyber Threat Globe | Cyber AI Threat Daily News</title>
+<meta name="description" content="A live 3D globe of the newest reported cyber attacks, incidents and exploited vulnerabilities by country, with attack lines, a live ticker and country details.">
+<meta name="keywords" content="live cyber threat map, 3D threat globe, cyber attack map, real-time cyber attacks, threat intelligence globe">
+<meta property="og:title" content="Live 3D Cyber Threat Globe">
+<meta property="og:description" content="The newest reported cyber attacks on a live 3D globe.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06121f">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/globe.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/globe-page.css?v=2">
+<meta name="google-adsense-account" content="ca-pub-3314489662761635">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
+<script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="globe-page">
+<a class="skip" href="#gp-globe">Skip to the globe</a>
+<div class="gp" id="gp">
+ <header class="gp-top">
+  <a class="gp-brand" href="./" aria-label="Cyber AI Threat Daily News home"><img src="icon-64.png" width="36" height="36" alt=""><div><b>Live Threat Globe</b><span>Cyber AI Threat Daily News</span></div></a>
+  <div class="gp-live"><span class="gp-dot" aria-hidden="true"></span><span id="gp-clock">--:--:--</span></div>
+  <nav class="gp-nav" aria-label="Site"><a href="regional-threats.html">Regions</a><a href="./">Daily news</a><a href="ioc-lookup.html">IOC Lookup</a><a href="osint-intelligence.html">OSINT</a></nav>
+ </header>
+
+ <main class="gp-stage">
+  <canvas id="gp-globe" class="gp-globe" aria-label="3D globe of the newest reported cyber attacks. Drag to rotate, scroll to zoom, click a country for details."></canvas>
+  <div id="gp-tip" class="gp-tip" hidden></div>
+
+  <section class="gp-panel gp-left" aria-label="Threat summary">
+   <h2>Threat summary <small id="gp-range-l"></small></h2>
+   <div class="gp-kpis">
+    <div><strong id="k-att">–</strong><span>Attacks &amp; incidents</span></div>
+    <div><strong id="k-exp">–</strong><span>Exploited flaws</span></div>
+    <div><strong id="k-cty">–</strong><span>Countries hit</span></div>
+    <div><strong id="k-upd">–</strong><span>Latest report</span></div>
+   </div>
+   <h3>Most targeted</h3>
+   <ol id="gp-top" class="gp-top-list"></ol>
+   <h3>Attack types</h3>
+   <div id="gp-mix" class="gp-mix"></div>
+  </section>
+
+  <section class="gp-panel gp-right" aria-label="Newest attacks">
+   <h2>Newest attacks</h2>
+   <ol id="gp-ticker" class="gp-ticker"></ol>
+  </section>
+
+  <section id="gp-info" class="gp-panel gp-info" aria-live="polite" hidden></section>
+
+  <div class="gp-controls" role="toolbar" aria-label="Globe controls">
+   <div class="gp-seg" role="group" aria-label="Period"><button type="button" data-d="2">48 h</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button></div>
+   <button type="button" id="gp-lines" aria-pressed="true">⟿ Lines</button>
+   <button type="button" id="gp-pause" aria-pressed="false">⏸ Pause</button>
+   <button type="button" data-z="1.2" aria-label="Zoom in">＋</button>
+   <button type="button" data-z="0.83" aria-label="Zoom out">－</button>
+   <button type="button" id="gp-fs">⛶ Full screen</button>
+   <button type="button" id="gp-panels" aria-pressed="true">☰ Panels</button>
+  </div>
+
+  <div class="gp-legend"><span><i class="l1"></i>Few</span><span><i class="l2"></i>Some</span><span><i class="l3"></i>Many</span><span><i class="lp"></i>Newest attack</span><span><i class="la"></i>Attack sequence</span><span><i class="lb"></i>Attributed origin</span></div>
+  <p class="gp-note">Newest attacks reported by the sources this site monitors, refreshed every 5 minutes. Not raw sensor telemetry. <a href="regional-threats.html#">Method &amp; full data</a></p>
+ </main>
+</div>
+<script src="assets/d3-geo.min.js?v=1" defer></script>
+<script src="assets/globe.js?v=2" defer></script>
+<script src="assets/threat-data.js?v=1" defer></script>
+<script src="assets/globe-page.js?v=1" defer></script>
+</body>
+</html>

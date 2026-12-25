@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const G=window.d3geo;if(!G)return;
-let canvas,ctx,proj,path,world=null,counts={},max=1,rot=[-40,-18,0],scale=1,W=0,H=0,dpr=1,auto=true,dragging=false,last=null,arcs=[],pulses=[],focus=null,raf=0,running=false,sel="";
+let paused=false,canvas,ctx,proj,path,world=null,counts={},max=1,rot=[-40,-18,0],scale=1,W=0,H=0,dpr=1,auto=true,dragging=false,last=null,arcs=[],pulses=[],focus=null,raf=0,running=false,sel="";
 const grat=G.geoGraticule10();
 const lvl=n=>{const v=counts[n]||0;if(!v)return 0;const k=v/max;return k>.5?3:k>.15?2:1};
 const FILL=["#17344d","#1f6f7a","#2aa39a","#38e1c6"];
@@ -47,7 +47,7 @@ function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,
 function loop(t){
  if(!running)return;
  if(focus){const k=Math.min(1,(t-focus.t0)/1200),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;rot=[focus.a[0]+(focus.b[0]-focus.a[0])*e,focus.a[1]+(focus.b[1]-focus.a[1])*e,0];if(k>=1)focus=null}
- else if(auto&&!dragging&&!document.hidden)rot[0]+=0.06;
+ else if(auto&&!paused&&!dragging&&!document.hidden)rot[0]+=0.06;
  proj.rotate(rot);draw(t);raf=requestAnimationFrame(loop);
 }
 function flyTo(ll){const b=[-ll[0],Math.max(-60,Math.min(60,-ll[1]))];let a=rot.slice(0,2);let d=b[0]-a[0];d=((d+540)%360)-180;focus={a,b:[a[0]+d,b[1]],t0:performance.now()}}
@@ -55,16 +55,26 @@ function flyTo(ll){const b=[-ll[0],Math.max(-60,Math.min(60,-ll[1]))];let a=rot.
 function hit(x,y){if(!world)return "";const ll=proj.invert([x,y]);if(!ll||!visible(ll))return "";for(const f of world.features){if(G.geoContains?G.geoContains(f,ll):false)return f.properties.n}return ""}
 
 window.RTGlobe={
- async init(el,onPick){
+ async init(el,opts){
+  const o=typeof opts==="function"?{onPick:opts}:(opts||{});
   canvas=el;ctx=canvas.getContext("2d");proj=G.geoOrthographic().clipAngle(90).precision(.4);path=G.geoPath(proj,ctx);
   try{const r=await fetch("assets/world-geo.json");world=await r.json()}catch{}
   size();new ResizeObserver(size).observe(canvas);
-  canvas.addEventListener("pointerdown",e=>{dragging=true;auto=false;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener("pointermove",e=>{if(!dragging)return;const s=75/proj.scale();rot[0]+=(e.clientX-last[0])*s*1.2;rot[1]=Math.max(-80,Math.min(80,rot[1]-(e.clientY-last[1])*s*1.2));last=[e.clientX,e.clientY];focus=null});
-  const up=e=>{if(!dragging)return;dragging=false;setTimeout(()=>{auto=true},4000)};canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
+  const at=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const nameAt=xy=>{if(!world)return "";const ll=proj.invert(xy);if(!ll||!visible(ll))return "";for(const f of world.features)if(G.geoContains(f,ll))return f.properties.n;return ""};
+  let downAt=null,moved=0,hoverRaf=0;
+  canvas.addEventListener("pointerdown",e=>{dragging=true;downAt=[e.clientX,e.clientY];moved=0;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener("pointermove",e=>{
+   if(dragging){moved+=Math.abs(e.clientX-last[0])+Math.abs(e.clientY-last[1]);if(moved>4){auto=false;const s=75/proj.scale();rot[0]+=(e.clientX-last[0])*s*1.2;rot[1]=Math.max(-80,Math.min(80,rot[1]-(e.clientY-last[1])*s*1.2));focus=null}last=[e.clientX,e.clientY];return}
+   if(o.onHover&&!hoverRaf){hoverRaf=requestAnimationFrame(()=>{hoverRaf=0;const xy=at(e);o.onHover(nameAt(xy),xy[0],xy[1])})}});
+  canvas.addEventListener("pointerleave",()=>{if(o.onHover)o.onHover("",0,0)});
+  const up=e=>{if(!dragging)return;dragging=false;if(moved<=4&&o.onPick){const xy=at(e),n=nameAt(xy);if(n)o.onPick(n,xy[0],xy[1])}if(moved>4)setTimeout(()=>{if(!paused)auto=true},4000)};
+  canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",()=>{dragging=false});
   canvas.addEventListener("wheel",e=>{e.preventDefault();scale=Math.max(.7,Math.min(3,scale*(e.deltaY<0?1.1:.9)));size()},{passive:false});
-  canvas.addEventListener("dblclick",e=>{const r=canvas.getBoundingClientRect(),ll=proj.invert([e.clientX-r.left,e.clientY-r.top]);if(ll&&onPick&&world){for(const f of world.features){if(window.d3geo.geoContains&&window.d3geo.geoContains(f,ll)){onPick(f.properties.n);break}}}});
  },
+ pause(p){paused=!!p;auto=!paused},
+ isPaused(){return paused},
+ select(n){sel=n||""},
  start(){if(running)return;running=true;size();raf=requestAnimationFrame(loop)},
  stop(){running=false;cancelAnimationFrame(raf)},
  setData(c,selected){counts=c||{};max=Math.max(1,...Object.values(counts));sel=selected||""},
