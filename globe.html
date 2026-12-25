@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
-<link rel="stylesheet" href="assets/globe-page.css?v=10">
+<link rel="stylesheet" href="assets/globe-page.css?v=11">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -74,13 +74,14 @@
   </div>
 
   <div class="gp-legend"><span><i class="l1"></i>Few</span><span><i class="l2"></i>Some</span><span><i class="l3"></i>Many</span><span><i class="lp"></i>Newest attack</span><span><i class="s-c"></i>Critical</span><span><i class="s-h"></i>High</span><span><i class="s-m"></i>Medium</span><span><i class="s-l"></i>Low</span><span><i class="lb"></i>Attributed origin</span><span><i class="lc2"></i>Malicious IP</span></div>
+  <div class="gp-actnote" id="gp-actnote" hidden>Faint red lines show activity flow of listed malicious IPs — illustrative, not confirmed targeted attacks.</div>
   <p class="gp-note">Newest attacks reported by the sources this site monitors, refreshed every 5 minutes. Not raw sensor telemetry. <a href="regional-threats.html#">Method &amp; full data</a></p>
  </main>
 </div>
 <script src="assets/d3-geo.min.js?v=1" defer></script>
-<script src="assets/globe.js?v=11" defer></script>
+<script src="assets/globe.js?v=12" defer></script>
 <script src="assets/threat-data.js?v=1" defer></script>
-<script src="assets/globe-page.js?v=14" defer></script>
+<script src="assets/globe-page.js?v=15" defer></script>
 <div id="gp-help" hidden><div class="gp-help-box"><button type="button" class="gp-x" id="gp-help-x" aria-label="Close">✕</button><h3>Keyboard shortcuts</h3><ul><li><b>Space</b> — pause / resume rotation</li><li><b>L</b> — toggle attack lines</li><li><b>N</b> — toggle day / night</li><li><b>C</b> — toggle malicious-IP layer</li><li><b>F</b> — full screen</li><li><b>R</b> — reset view</li><li><b>A</b> — All threats / AI &amp; LLM</li><li><b>?</b> — this help</li></ul></div></div>
 </body>
 </html>

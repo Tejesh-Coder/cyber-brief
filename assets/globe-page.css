@@ -209,3 +209,5 @@ html,body.globe-page{height:100%;margin:0;background:#050f1b;color:#e8f6ff;overf
 .gp-help-box .gp-x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--gp-mut,#93a4c4);font-size:16px;cursor:pointer}
 #gp-live[aria-pressed="true"]{background:rgba(255,70,80,.18);border-color:rgba(255,70,80,.6);color:#ffd9dc}
 .gp-legend i.lc2{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4650;box-shadow:0 0 6px #ff465099}
+.gp-actnote{position:absolute;right:14px;bottom:36px;z-index:3;font-size:10.5px;color:#8aa0bd;max-width:230px;text-align:right;line-height:1.35;pointer-events:none}
+@media(max-width:760px){.gp-actnote{position:static;order:6;text-align:left;max-width:none;margin-top:4px}}

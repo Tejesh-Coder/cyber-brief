@@ -89,7 +89,10 @@ const fsBtn=$("gp-fs");
 fsBtn.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsBtn.textContent=document.fullscreenElement?"✕ Exit full screen":"⛶ Full screen"});
 const liveBtn=$("gp-live");
-fetch("assets/globe-live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.points)){GL.setLive(d.points);GL.liveLayer(true);if(liveBtn){liveBtn.disabled=false;liveBtn.setAttribute("aria-pressed","true");liveBtn.title="Show "+d.points.length+" most-reported malicious IPs (C)"}}}).catch(()=>{});
+let livePts=[],actTimer=0;
+const ACT_HUBS=[[-98,39],[-74,41],[2,48],[10,51],[-0.1,51.5],[12,42],[37,55],[55,25],[46,24],[77,22],[103,1.3],[104,35],[121,31],[139,36],[127,37],[151,-33],[-47,-15],[-99,19]];
+function fireActivity(){if(!GL.isLive()||GL.isPaused?.()||document.hidden||!livePts.length)return;const n=1+(Math.random()*2|0);for(let i=0;i<n;i++){const s=livePts[Math.random()*livePts.length|0],h=ACT_HUBS[Math.random()*ACT_HUBS.length|0];GL.arc([s.lon,s.lat],h,["low","low","medium","high"][Math.random()*4|0])}}
+fetch("assets/globe-live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.points)){livePts=d.points;GL.setLive(d.points);GL.liveLayer(true);clearInterval(actTimer);actTimer=setInterval(fireActivity,500);if(liveBtn){liveBtn.disabled=false;liveBtn.setAttribute("aria-pressed","true");liveBtn.title="Show "+d.points.length+" most-reported malicious IPs (C)"}const cap=document.getElementById("gp-actnote");if(cap)cap.hidden=false}}).catch(()=>{});
 if(liveBtn)liveBtn.onclick=()=>{const b=!GL.isLive();GL.liveLayer(b);liveBtn.setAttribute("aria-pressed",b)};
 const dnBtn=$("gp-daynight");if(dnBtn)dnBtn.onclick=()=>{const b=!GL.isDayNight();GL.dayNight(b);dnBtn.setAttribute("aria-pressed",b)};
 const help=$("gp-help");if(help){const hide=()=>help.hidden=true;$("gp-help-x").onclick=hide;help.addEventListener("click",e=>{if(e.target===help)hide()});}

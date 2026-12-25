@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IPSUM = "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt"
 DBIP  = "https://raw.githubusercontent.com/sapics/ip-location-db/main/dbip-country/dbip-country-ipv4.csv"
 MIN_SCORE = 5      # how many blocklists must agree
-CAP = 350          # points to plot
+CAP = 1000          # points to plot
 
 # ISO2 -> [lon, lat] approximate country centroid / capital
 CC = {

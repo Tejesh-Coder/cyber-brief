@@ -61,10 +61,10 @@ function draw(t){
   for(let i=0;i<=N*k;i++){const s=i/N,ll=a.interp(s),h=1+Math.sin(Math.PI*s)*a.lift;const p=proj(ll);if(!visible(ll)){pts.push(null);continue}
    const dx=p[0]-cx,dy=p[1]-cy;pts.push([cx+dx*h,cy+dy*h])}
   const sv=a.attr?null:(SEV[a.sev]||null);const col=a.attr?TH.attr:(sv?sv.col:TH.arc);
-  ctx.lineWidth=a.attr?3:(sv?sv.w:3.4);ctx.setLineDash(a.attr?[16,5,3,5]:(sv?sv.dash:[]));ctx.lineCap="round";
-  ctx.strokeStyle="rgba("+col+","+(.95*fade)+")";ctx.shadowColor="rgb("+col+")";ctx.shadowBlur=12;
+  ctx.lineWidth=a.faint?1.2:(a.attr?3:(sv?sv.w:3.4));ctx.setLineDash(a.faint?[]:(a.attr?[16,5,3,5]:(sv?sv.dash:[])));ctx.lineCap="round";
+  ctx.strokeStyle="rgba("+col+","+((a.faint?.5:.95)*fade)+")";ctx.shadowColor="rgb("+col+")";ctx.shadowBlur=a.faint?5:12;
   ctx.beginPath();let pen=false;for(const p of pts){if(!p){pen=false;continue}if(!pen){ctx.moveTo(p[0],p[1]);pen=true}else ctx.lineTo(p[0],p[1])}ctx.stroke();
-  const hd=pts[pts.length-1];if(hd&&k<1){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(hd[0],hd[1],4,0,7);ctx.fill()}
+  const hd=pts[pts.length-1];if(hd&&k<1){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(hd[0],hd[1],a.faint?1.8:4,0,7);ctx.fill()}
   ctx.shadowBlur=0;ctx.setLineDash([]);
   if(a.detail){const age=now-a.t0,ca=age<2200?1:Math.max(0,1-(age-2200)/1000);const mp=a.interp(.5);if(ca>0&&visible(mp)){const m=proj(mp);drawCard(m[0],m[1],a.detail,ca,col)}}}
  /* pulses */
@@ -131,6 +131,7 @@ window.RTGlobe={
  setData(c,selected){counts=c||{};max=Math.max(1,...Object.values(counts));sel=selected||""},
  centroid(n){return world&&world.centroids[n]},
  zoom(f){scale=Math.max(.7,Math.min(3,scale*f));size()},
+ arc(from,target,sev){if(!world||!from||!target)return;const t0=performance.now();if(G.geoDistance(from,target)>.02)arcs.push({interp:G.geoInterpolate(from,target),t0,life:5200,lift:Math.min(.4,.05+G.geoDistance(from,target)*.2),attr:false,sev,faint:true})},
  dayNight(b){dayNight=b!==false},
  isDayNight(){return dayNight},
  setLive(pts){live=Array.isArray(pts)?pts:[]},
