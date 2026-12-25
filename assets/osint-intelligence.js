@@ -51,13 +51,25 @@ function subset(r){
  default:return true;
  }
 }
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const niceDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+MON[+m[2]-1]+' '+m[1]:String(d||'');};
+function populateDates(base,sel){
+ const dates=[...new Set(base.map(x=>String(x.date||'')).filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s)))].sort().reverse();
+ const sig=dates.join(',');if(sel.dataset.sig===sig)return;sel.dataset.sig=sig;
+ const cur=sel.value;
+ sel.replaceChildren();const all=new Option('All dates','');sel.append(all);
+ for(const d of dates)sel.append(new Option(niceDate(d),d));
+ sel.value=dates.includes(cur)?cur:'';
+}
 function render(){
  const [title,desc]=tabs[active]; $('section-title').textContent=title;$('section-description').textContent=desc;
  const isIOC=active==='iocs',isSource=active==='sources';$('type-filter').hidden=!isIOC;$('export').hidden=!isIOC;
  $('search').placeholder=isIOC?'Search IP, domain, URL or hash…':isSource?'Search provider, status or category…':'Search title, CVE, source or topic…';
  const q=norm($('search').value),type=$('type-filter').value;
  const base=isIOC?list(snapshot?.indicators):isSource?list(snapshot?.sources):reportData.filter(subset);
- filtered=base.filter(x=>(!isIOC||!type||x.type===type)&&matches(isIOC?{...x,sourceName:sourceMap.get(x.source),defanged:defang(x.value,x.type)}:isSource?{...x,statusLabel:states[x.status]}:x,q));
+ const df=$('date-filter');df.hidden=isSource;if(isSource)df.value='';else populateDates(base,df);
+ const date=df.hidden?'':df.value;
+ filtered=base.filter(x=>(!isIOC||!type||x.type===type)&&(!date||String(x.date||'')===date)&&matches(isIOC?{...x,sourceName:sourceMap.get(x.source),defanged:defang(x.value,x.type)}:isSource?{...x,statusLabel:states[x.status]}:x,q));
  if(isIOC)filtered.sort(dateSort);
  const pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.min(page,pages);
  $('result-count').textContent=filtered.length+' of '+base.length+' '+(isIOC?'indicators':isSource?'sources':'reports');
@@ -67,7 +79,7 @@ function render(){
  if(!rows.length){result.append(el('div',snapshot===null&&(isIOC||isSource)?'OSINT snapshot unavailable. Try again later.':q||type?'No matching results. Try another search.':'No verified entries in this category yet.','empty'));return;}
  if(isIOC)result.append(table(rows));else{const grid=el('div',undefined,isSource?'source-grid':'report-grid');for(const row of rows)grid.append(isSource?sourceCard(row):reportCard(row));result.append(grid);}
 }
-function selectTab(t,clear=true){active=Object.hasOwn(tabs,t)?t:'overview';page=1;if(clear){$('search').value='';$('type-filter').value='';}for(const btn of $('tabs').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.tab===active));render();}
+function selectTab(t,clear=true){active=Object.hasOwn(tabs,t)?t:'overview';page=1;if(clear){$('search').value='';$('type-filter').value='';$('date-filter').value='';}for(const btn of $('tabs').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.tab===active));render();}
 function combine(){
  sourceMap=new Map(list(snapshot?.sources).map(s=>[s.id,s.name]));
  const curated=list(snapshot?.reports).map(r=>({...r,sourceName:sourceMap.get(r.source)||r.source,origin:'Curated OSINT'}));
@@ -83,8 +95,8 @@ function combine(){
 async function getJSON(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;selectTab(b.dataset.tab);history.replaceState(null,'','#'+active);});
 window.addEventListener('hashchange',()=>selectTab(location.hash.slice(1)));
-$('search').addEventListener('input',()=>{page=1;render();});$('type-filter').addEventListener('change',()=>{page=1;render();});
-$('reset').addEventListener('click',()=>{$('search').value='';$('type-filter').value='';page=1;render();});
+$('search').addEventListener('input',()=>{page=1;render();});$('type-filter').addEventListener('change',()=>{page=1;render();});$('date-filter').addEventListener('change',()=>{page=1;render();});
+$('reset').addEventListener('click',()=>{$('search').value='';$('type-filter').value='';$('date-filter').value='';page=1;render();});
 $('prev').addEventListener('click',()=>{page--;render();});$('next').addEventListener('click',()=>{page++;render();});
 function csvCell(v){let s=String(v??'');if(/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 $('export').addEventListener('click',()=>{if(active!=='iocs'||!filtered.length)return;const rows=[['Indicator (defanged)','Type','Publication date','Source','Context','Status','Original source URL'],...filtered.map(r=>[defang(r.value,r.type),labels[r.type]||r.type,r.date,sourceMap.get(r.source)||r.source,r.context,r.status,r.url])];const blob=new Blob([rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='osint-iocs-'+(snapshot?.latestScan?.date||'export')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
