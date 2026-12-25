@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Di5qW8F+5xLjrp1bvdpQd7eI83Hrr2aGW1H0Pbc4T1Y=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regional Threat Map | Cyber AI Threat Daily News</title>
+<meta name="description" content="Cyber threats, attacks, vulnerabilities and advisories grouped by region and country: GCC and Middle East, South Asia, Europe, North America, Asia-Pacific, Africa and Latin America.">
+<meta name="keywords" content="regional cyber threats, cyber attacks by country, GCC cyber threats, Saudi Arabia cyber, India bank cyber attack, Europe cyber incidents, threat intelligence map">
+<meta property="og:title" content="Regional Threat Map">
+<meta property="og:description" content="Cyber attacks, incidents and advisories by region and country.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#102437">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/regional-threats.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/polish.css?v=20">
+<link rel="stylesheet" href="assets/regional-threats.css?v=1">
+<meta name="google-adsense-account" content="ca-pub-3314489662761635">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
+<script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="portal region-page">
+<a class="skip" href="#rt-main">Skip to the regional view</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="regional-threats.html" aria-label="Regional Threat Map"><img src="icon-64.png" width="44" height="44" alt=""><div><b>Regional Threat Map</b><span>Cyber AI Threat Daily News</span></div></a>
+ <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="ioc-lookup.html">IOC Lookup</a><a class="control" href="osint-intelligence.html">OSINT</a><a class="control" href="detection-engineering.html">Detection Studio</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+
+<main class="wrap rt-main" id="rt-main">
+ <header class="rt-head">
+  <h1>Threats and attacks by region</h1>
+  <p>Every story, advisory and incident on this site, grouped by world region and country. Pick a region, then a country, to see what is hitting it.</p>
+ </header>
+
+ <section class="card rt-controls" aria-label="Filters">
+  <label>Period<select id="rt-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="183">Last 6 months</option></select></label>
+  <label>Type<select id="rt-type"><option value="">All types</option><option value="incident">Attacks &amp; incidents</option><option value="vuln">Vulnerabilities &amp; advisories</option><option value="research">Threat research</option><option value="policy">Policy &amp; regulation</option></select></label>
+  <label class="rt-q">Search<input id="rt-q" type="search" placeholder="Bank, ransomware, CVE, country…"></label>
+  <div class="rt-btns"><button type="button" id="rt-reset" class="ghost">Reset</button><button type="button" id="rt-csv">Export CSV</button></div>
+  <p id="rt-status" class="rt-status" role="status">Loading intelligence…</p>
+ </section>
+
+ <section aria-labelledby="rt-reg-h"><h2 id="rt-reg-h" class="rt-h2">Regions</h2><div id="rt-regions" class="rt-regions"></div></section>
+
+ <section aria-labelledby="rt-cty-h" class="rt-countries-wrap"><h2 id="rt-cty-h" class="rt-h2"><span id="rt-cty-title">Countries</span> <small id="rt-cty-sub"></small></h2><div id="rt-countries" class="rt-countries"></div></section>
+
+ <section aria-labelledby="rt-feed-h"><h2 id="rt-feed-h" class="rt-h2"><span id="rt-feed-title">Latest</span> <small id="rt-feed-count"></small></h2>
+  <div id="rt-topics" class="rt-topics"></div>
+  <div id="rt-feed" class="rt-feed"></div>
+  <button type="button" id="rt-more" class="ghost rt-more" hidden>Show more</button>
+ </section>
+
+ <section class="card rt-note"><h2>How this is built</h2>
+  <p>Records come from this site's daily briefs, the daily source watch and the six-month intelligence history. A record is placed under every country it names, such as a bank, regulator or city in that country. Advisories with no named target are placed under the country of the authority that issued them; global vulnerability alerts such as CISA's known-exploited list sit under <b>Global</b>.</p>
+  <p>Counts are published records, not unique incidents, and coverage follows the sources this site monitors. Always open the original source before acting.</p>
+ </section>
+</main>
+
+<footer><div class="wrap"><b>Regional Threat Map</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="ioc-lookup.html">IOC Lookup</a> <a href="osint-intelligence.html">OSINT</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
+<script src="assets/regional-threats.js?v=1" defer></script>
+<script src="assets/polish.js?v=4" defer></script>
+<script src="assets/ai-fx.js?v=6" defer></script>
+</body>
+</html>
