@@ -798,43 +798,31 @@
     "from": "2026-12-24",
     "to": "2026-12-25",
     "status": "partial",
-    "note": "Full-registry retry: 91/91 publication sources attempted; 60/91 verified through dated official/original publications or listings; 19 inaccessible despite retry; 12 reachable or searched but without verified dated publication evidence (enisa, indonesia, vietnam, qatar, oman, israel, turkey, brazil, argentina, microsoft, nvd, securityweek). Earlier and retry checks combined. FIRST and ITU directories consulted separately. Added verified 24 December documents and reports; no 25 December publication verified in this early review. CISA KEV mirror last released 23 December; no new CVE dated 24–25 December in that snapshot. Partial coverage does not imply no incidents. Rechecked priority news and CISA KEV; duplicates skipped",
+    "note": "Manual refresh, 24–25 December Asia/Riyadh: 91/91 publication sources attempted (original registry pages plus targeted alternate-page searches where needed); 54 sources reverified through dated original evidence in this pass, 63/91 cumulative verified today including earlier same-day checks. 19 remain inaccessible; 9 attempted but not verified (vietnam, qatar, oman, israel, turkey, brazil, argentina, microsoft, nvd). Earlier same-day dated reviews retained; some subsequently inaccessible or undated pages were not counted as new verification. FIRST and ITU directories consulted separately; 20 social discovery links excluded from publication denominator. CISA mirror last released 23 December; zero new KEV CVEs for 24–25 December. Added 10 distinct dated records; duplicate subjects already in briefs/history were skipped. Partial coverage does not establish absence of incidents.",
     "checked": [
       "certin",
       "certin-advisories",
       "cisa-kev",
       "canada",
       "cert-eu",
+      "uk",
       "france",
+      "netherlands",
+      "switzerland",
       "finland",
       "poland",
+      "norway",
+      "sweden",
+      "australia",
       "newzealand",
       "japan",
-      "china",
       "singapore",
       "hongkong",
-      "sweden",
-      "unit42",
-      "talos",
-      "crowdstrike",
-      "helpnet",
-      "krebsonsecurity",
-      "thn",
-      "bleeping",
-      "darkreading",
-      "record",
-      "indianexpress",
-      "toi",
-      "cloudflare",
-      "apple",
-      "jfrog",
-      "gitlab",
-      "netherlands",
-      "uk",
-      "norway",
-      "australia",
       "korea",
       "taiwan",
+      "china",
+      "malaysia",
+      "indonesia",
       "thailand",
       "pakistan",
       "bangladesh",
@@ -844,47 +832,250 @@
       "morocco",
       "rbi",
       "sebi",
+      "sama",
       "ms-threat",
       "cisco",
       "paloalto",
       "google",
+      "apple",
+      "aws",
+      "oracle",
+      "cloudflare",
       "github-advisory",
+      "unit42",
+      "crowdstrike",
+      "talos",
+      "jfrog",
+      "gitlab",
+      "thn",
+      "bleeping",
+      "securityweek",
+      "darkreading",
+      "record",
+      "krebsonsecurity",
+      "helpnet",
       "cybernews",
       "securityaffairs",
       "cyberscoop",
       "theregister",
+      "indianexpress",
       "economictimes",
       "deccanchronicle",
       "financialexpress",
-      "switzerland",
-      "sama",
-      "aws",
-      "oracle",
-      "securityweek"
+      "toi"
     ],
     "unavailable": [
       "cisa",
-      "nciipc",
-      "i4c",
-      "infosecurity",
-      "uae",
-      "bahrain",
-      "fortinet",
+      "enisa",
       "germany",
       "italy",
       "spain",
       "belgium",
-      "malaysia",
       "philippines",
+      "uae",
+      "bahrain",
       "chile",
       "southafrica",
       "kenya",
       "egypt",
       "nigeria",
-      "f5"
+      "nciipc",
+      "i4c",
+      "fortinet",
+      "f5",
+      "infosecurity"
     ]
   },
   "records": [
+    {
+      "id": "JVN42431444",
+      "date": "2026-12-25",
+      "source": "japan",
+      "kind": "advisory",
+      "title": "JPKI Android user software browser integration exposure",
+      "url": "https://jvn.jp/en/jp/JVN42431444/",
+      "topics": [
+        "vulnerabilities",
+        "identity",
+        "mobile"
+      ],
+      "region": "Japan",
+      "sector": "government",
+      "severity": "",
+      "summary": "JPCERT/CC reports overly permissive browser integration in the Japanese public-key identity application for Android. Unintended websites may redirect the user and obtain sensitive information. Update to the vendor-corrected version; JVN rates the flaw CVSS 4.0 7.1.",
+      "cves": [
+        "CVE-2026-157056"
+      ]
+    },
+    {
+      "id": "JVNVU92356658",
+      "date": "2026-12-25",
+      "source": "japan",
+      "kind": "advisory",
+      "title": "Sleipnir Mobile iOS browser interface spoofing vulnerability",
+      "url": "https://jvn.jp/en/vu/JVNVU92356658/",
+      "topics": [
+        "vulnerabilities",
+        "fraud",
+        "mobile"
+      ],
+      "region": "Japan / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "JVN reports a UI misrepresentation issue in Sleipnir Mobile for iPhone and iPad that may facilitate phishing. Upgrade affected standard and Black Edition browser installations; JVN reports CVSS 4.0 5.1.",
+      "cves": [
+        "CVE-2026-158846"
+      ]
+    },
+    {
+      "id": "news-sbi-life-suspected-incident-20261225",
+      "date": "2026-12-25",
+      "source": "financialexpress",
+      "kind": "news",
+      "title": "SBI Life investigates suspicious traffic to internet-facing application",
+      "url": "https://www.financialexpress.com/business/banking-finance/boi-halts-online-fund-transfers-after-cyber-scare-sbi-life-detects-suspicious-activity/4419047/",
+      "topics": [
+        "network",
+        "fraud",
+        "identity"
+      ],
+      "region": "India",
+      "sector": "finance",
+      "severity": "",
+      "summary": "Financial Express reports SBI Life's separate stock-exchange disclosure: anomalous application request volumes prompted blocking of identified addresses and investigation with its incident-response partner. The insurer reported normal operations; the impact remains under assessment.",
+      "cves": []
+    },
+    {
+      "id": "news-wolfssl-mtls-disclosure-20261225",
+      "date": "2026-12-25",
+      "source": "thn",
+      "kind": "news",
+      "title": "Researcher reports patched wolfSSL client certificate validation bypasses",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "topics": [
+        "vulnerabilities",
+        "identity",
+        "network"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "The Hacker News reports three client-certificate authentication weaknesses reproduced in a specific wolfSSL/nginx integration. Fixes are reported in wolfSSL 5.9.4 and 5.9.6; dedicated CVEs and vendor severity ratings for these three behaviors were not identified. Inventory mTLS deployments and verify upgraded certificate enforcement. No attacks were reported.",
+      "cves": []
+    },
+    {
+      "id": "JVN57662308",
+      "date": "2026-12-24",
+      "source": "japan",
+      "kind": "advisory",
+      "title": "ASTEMPO SMART plus mobile app credential protection weakness",
+      "url": "https://jvn.jp/en/jp/JVN57662308/",
+      "topics": [
+        "vulnerabilities",
+        "identity",
+        "mobile"
+      ],
+      "region": "Japan",
+      "sector": "",
+      "severity": "",
+      "summary": "Japan Vulnerability Notes identifies inadequate protection of stored credentials in the ASTEMPO SMART plus application and affected related mobile applications. Apply developer updates; JVN reports CVSS 4.0 5.1.",
+      "cves": [
+        "CVE-2026-149253"
+      ]
+    },
+    {
+      "id": "ch-bacs-ai-holiday-20261224",
+      "date": "2026-12-24",
+      "source": "switzerland",
+      "kind": "advisory",
+      "title": "Swiss NCSC urges additional holiday security measures against AI-enabled attacks",
+      "url": "https://www.bacs.admin.ch/en/26-bedrohung-festtage-en",
+      "topics": [
+        "ai",
+        "policy",
+        "exploitation"
+      ],
+      "region": "Switzerland",
+      "sector": "critical infrastructure",
+      "severity": "",
+      "summary": "Swiss NCSC reports elevated threat activity affecting businesses and critical infrastructure and recommends temporary reduction of internet-facing attack surfaces over the holidays. Ensure prompt review of EDR/XDR and WAF alerts and expedited patching.",
+      "cves": []
+    },
+    {
+      "id": "ALAS2MATE-DESKTOP1.X-2026-012",
+      "date": "2026-12-24",
+      "source": "aws",
+      "kind": "vendor",
+      "title": "Amazon Linux 2 MATE desktop updates Atril document viewer",
+      "url": "https://alas.aws.amazon.com/AL2/ALAS2MATE-DESKTOP1.X-2026-012.html",
+      "topics": [
+        "vulnerabilities",
+        "cloud"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "important",
+      "summary": "AWS's dated Important advisory addresses two document-processing vulnerabilities in the Atril package for Amazon Linux 2 MATE desktop Extra. Inventory affected desktops and apply the vendor's package update.",
+      "cves": [
+        "CVE-2026-115544",
+        "CVE-2026-151237"
+      ]
+    },
+    {
+      "id": "news-nhg-health-crm-20261224",
+      "date": "2026-12-24",
+      "source": "bleeping",
+      "kind": "news",
+      "title": "Singapore NHG Health discloses unauthorized CRM access",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "topics": [
+        "breach",
+        "cloud",
+        "identity"
+      ],
+      "region": "Singapore",
+      "sector": "healthcare",
+      "severity": "",
+      "summary": "NHG Health and Synapxe disclosed unauthorized access to a separately hosted CRM system affecting approximately 1.1 million individuals. Investigators identified suspicious historical access and possible misuse of a session key. Medical records and financial data were reportedly not accessed. Review vendor authentication and session-token controls.",
+      "cves": []
+    },
+    {
+      "id": "news-kfc-japan-provider-20261224",
+      "date": "2026-12-24",
+      "source": "bleeping",
+      "kind": "news",
+      "title": "KFC Japan investigates third-party analytics service data exposure",
+      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+      "topics": [
+        "breach",
+        "cloud",
+        "supply"
+      ],
+      "region": "Japan",
+      "sector": "retail",
+      "severity": "",
+      "summary": "KFC Japan disclosed an incident at its cloud analytics provider involving unauthorized data extraction. The affected population has not been established; the app has about 17.45 million users, and the company reported no payment-card data was stored. Validate vendor access and customer notification obligations.",
+      "cves": []
+    },
+    {
+      "id": "news-scylladb-cloud-20261224",
+      "date": "2026-12-24",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "Scylla Cloud incident exposes service credentials and triggers customer investigation",
+      "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "topics": [
+        "breach",
+        "cloud",
+        "identity",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "SecurityWeek reports on the Scylla Cloud incident. ScyllaDB's own statement identifies stolen credentials, unauthorized access into cloud management environments and possible customer-cluster data access; investigation of the initial entry point is ongoing. The vendor states the database software itself was not affected. Review cloud audit events and rotate exposed credentials according to vendor guidance.",
+      "cves": []
+    },
     {
       "id": "nl-ncsc-ibm-verify-access-20261224",
       "date": "2026-12-24",
@@ -1120,6 +1311,24 @@
       "cves": [
         "CVE-2026-133146"
       ]
+    },
+    {
+      "id": "cyberscoop-2026-12-24-ai-agents-us-government",
+      "date": "2026-12-24",
+      "source": "cyberscoop",
+      "kind": "news",
+      "title": "Exposed attacker servers show AI agents doing most of the work against US government targets",
+      "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers",
+      "topics": [
+        "ai",
+        "exploitation",
+        "research"
+      ],
+      "region": "United States",
+      "sector": "government",
+      "severity": "high",
+      "summary": "Recovered attacker workspaces document five campaigns in which humans chose targets and AI agents carried out much of the intrusion work, reaching 51 US government organizations and defense suppliers.",
+      "cves": []
     },
     {
       "id": "singapore-2026-12-23-letter",
@@ -1395,24 +1604,6 @@
       "sector": "",
       "severity": "",
       "summary": "Canada's Cyber Centre cites vendor-confirmed exploitation of a Trellix HX flaw and recommends applying the relevant updates.",
-      "cves": []
-    },
-    {
-      "id": "cyberscoop-2026-12-24-ai-agents-us-government",
-      "date": "2026-12-24",
-      "source": "cyberscoop",
-      "kind": "news",
-      "title": "Exposed attacker servers show AI agents doing most of the work against US government targets",
-      "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers",
-      "topics": [
-        "ai",
-        "exploitation",
-        "research"
-      ],
-      "region": "United States",
-      "sector": "government",
-      "severity": "high",
-      "summary": "Recovered attacker workspaces document five campaigns in which humans chose targets and AI agents carried out much of the intrusion work, reaching 51 US government organizations and defense suppliers.",
       "cves": []
     }
   ]
