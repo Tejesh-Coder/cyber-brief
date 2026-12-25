@@ -130,12 +130,27 @@ cs(I,R){const out=[],v=a=>"["+a.map(dq).join(", ")+"]";
  return out}
 };
 
+/* ---------- name / behaviour hunts for a malware family ---------- */
+function BN(terms,R){
+ const T=terms.filter(Boolean),out=[];if(!T.length)return out;
+ const or=(f,q=dq)=>T.map(t=>`${f} ${q(t)}`);
+ if(platform==="splunk")out.push({t:`Keyword hunt for "${T[0]}"`,q:`index=* earliest=${R[1]} latest=now\n( ${T.map(dq).join(" OR ")} )\n| stats count min(_time) AS first_seen max(_time) AS last_seen values(sourcetype) AS sourcetypes values(host) AS hosts BY index\n| convert ctime(first_seen) ctime(last_seen)\n| sort - count`,n:`Searches every log for the family name and aliases. A hit is a lead to investigate, not proof. Add your EDR / proxy / AV indexes to narrow it.`});
+ else if(platform==="sentinel")out.push({t:`Keyword hunt for "${T[0]}"`,q:`let terms = dynamic([${T.map(dq).join(", ")}]);\nlet lookback = ${R[2]};\nunion isfuzzy=true\n (DeviceProcessEvents | where TimeGenerated > ago(lookback) | where ProcessCommandLine has_any (terms) or FileName has_any (terms) | project TimeGenerated, Table="DeviceProcessEvents", Device=DeviceName, Detail=ProcessCommandLine),\n (DeviceFileEvents | where TimeGenerated > ago(lookback) | where FileName has_any (terms) or FolderPath has_any (terms) | project TimeGenerated, Table="DeviceFileEvents", Device=DeviceName, Detail=FolderPath),\n (SecurityAlert | where TimeGenerated > ago(lookback) | where AlertName has_any (terms) or Description has_any (terms) | project TimeGenerated, Table="SecurityAlert", Device=CompromisedEntity, Detail=AlertName)\n| sort by TimeGenerated desc`,n:`Looks for the family name in process command lines, file paths and existing alerts. isfuzzy skips tables you don't have.`});
+ else if(platform==="defender")out.push({t:`Keyword hunt for "${T[0]}"`,q:`let terms = dynamic([${T.map(dq).join(", ")}]);\nunion DeviceProcessEvents, DeviceFileEvents\n| where Timestamp > ago(${R[2]})\n| where ProcessCommandLine has_any (terms) or FileName has_any (terms) or FolderPath has_any (terms)\n| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName\n| sort by Timestamp desc\n| union (AlertInfo | where Timestamp > ago(${R[2]}) | where Title has_any (terms) | project Timestamp, Title, Severity, Category)`,n:`Also check Microsoft's own detection name for the family if it has one.`});
+ else if(platform==="qradar")out.push({t:`Keyword hunt for "${T[0]}"`,q:`SELECT DATEFORMAT(starttime,'yyyy-MM-dd HH:mm:ss') AS "Time", LOGSOURCENAME(logsourceid) AS "Log source", QIDNAME(qid) AS "Event", sourceip, destinationip, username\nFROM events\nWHERE ${T.map(t=>`UTF8(payload) ILIKE ${sq("%"+t+"%")}`).join("\n   OR ")}\nORDER BY starttime DESC\n${R[3]}`,n:`Payload search is slow; add a device-type filter for your AV / EDR logs.`});
+ else if(platform==="elastic")out.push({t:`Keyword hunt for "${T[0]}"`,q:[...or("process.command_line :",dq),...or("file.name :",dq),...or("file.path :",dq),...or("rule.name :",dq),...or("threat.software.name :",dq)].join("\n  or "),n:`Set the time picker to the last ${R[0]}. Uses ECS field names.`});
+ else if(platform==="s1")out.push({t:`Keyword hunt for "${T[0]}"`,q:[`TgtProcCmdLine In Contains Anycase (${T.map(dq).join(", ")})`,`TgtFilePath In Contains Anycase (${T.map(dq).join(", ")})`,`SrcProcCmdLine In Contains Anycase (${T.map(dq).join(", ")})`].join("\nOR "),n:`Deep Visibility. Set the range to the last ${R[0]}.`});
+ else if(platform==="secops")out.push({t:`Keyword hunt for "${T[0]}"`,q:[...T.map(t=>`target.process.command_line = /${re(t)}/ nocase`),...T.map(t=>`target.file.full_path = /${re(t)}/ nocase`),...T.map(t=>`security_result.threat_name = /${re(t)}/ nocase`)].join(" OR\n"),n:`UDM search. Set the time range to the last ${R[0]}.`});
+ else if(platform==="cs")out.push({t:`Keyword hunt for "${T[0]}"`,q:`#event_simpleName=/ProcessRollup2|PeFileWritten|NewExecutableWritten/\n| CommandLine=/${T.map(re).join("|")}/i OR FileName=/${T.map(re).join("|")}/i OR FilePath=/${T.map(re).join("|")}/i\n| groupBy([ComputerName, FileName], function=[count(), collect([CommandLine], limit=5)])`,n:`Falcon LogScale. Set the range to the last ${R[0]}.`});
+ return out;
+}
+
 function build(){
  const I=collect(),R=RANGE[$("hq-range").value]||RANGE["7d"];
- const qs=B[platform](I,R);
+ const qs=[...BN(nameTerms,R),...B[platform](I,R)];
  const cnt=[["IP",I.ip],["domain",I.domain],["URL",I.url],["hash",I.hash],["email",I.email],["CVE",I.cve]].filter(([,a])=>a.length).map(([l,a])=>`${a.length} ${l}${a.length>1?(l==="hash"?"es":"s"):""}`);
- $("hq-meta").textContent=cnt.length?`Built from ${cnt.join(", ")} · last ${R[0]}${I.cut?` · capped at ${CAP} per type`:""}`:"";
- $("hq-out").innerHTML=qs.length?qs.map((x,i)=>`<article class="hq-card"><header><h3>${E(x.t)}</h3><button class="btn" type="button" data-copy="${i}">Copy</button></header><pre tabindex="0"><code>${E(x.q)}</code></pre>${x.n?`<p>${E(x.n)}</p>`:""}</article>`).join(""):`<p class="hq-empty">No indicators for this platform with the current options. Try "All indicators", or untick "Leave out private IPs".</p>`;
+ $("hq-meta").textContent=(nameTerms.length?`Hunting for the ${nameTerms[0]} family by name · `:"")+(cnt.length?`Built from ${cnt.join(", ")} · `:"")+`last ${R[0]}${I.cut?` · capped at ${CAP} per type`:""}`;
+ $("hq-out").innerHTML=qs.length?qs.map((x,i)=>`<article class="hq-card"><header><h3>${E(x.t)}</h3><button class="btn" type="button" data-copy="${i}">Copy</button></header><pre tabindex="0"><code>${E(x.q)}</code></pre>${x.n?`<p>${E(x.n)}</p>`:""}</article>`).join(""):`<p class="hq-empty">Paste logs or indicators in the box above and press <b>Extract &amp; check</b> — the hunting queries build from what's found. Or open this from a <a href="trending-malware.html">Trending Malware</a> card to hunt a family by name.</p>`;
  $("hq-out").querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(qs[+b.dataset.copy].q,b));
  $("hq-copyall").disabled=$("hq-dl").disabled=!qs.length;
  $("hq-copyall").onclick=e=>copy(all(qs),e.currentTarget);
@@ -146,11 +161,16 @@ function copy(t,b){const ok=()=>{const o=b.textContent;b.textContent="Copied ✓
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(ok,()=>{b.textContent="Copy blocked"});
  else{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch{}ta.remove()}}
 
+let nameTerms=[];
+try{const u=new URLSearchParams(location.search);const f=u.get("family");if(f){nameTerms=[f,...((u.get("fa")||"").split(",").map(s=>s.trim()).filter(Boolean))].slice(0,6)}}catch{}
+
 function init(){
  const tabs=$("hq-tabs");if(!tabs)return;
  tabs.innerHTML=PLATFORMS.map(([k,l])=>`<button class="pill" type="button" role="tab" data-p="${k}" aria-selected="${k===platform}">${l}</button>`).join("");
  tabs.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{platform=b.dataset.p;try{localStorage.setItem("hunt-platform",platform)}catch{}tabs.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-selected",x===b));build()});
  for(const id of ["hq-range","hq-scope","hq-priv","hq-good"])$(id).addEventListener("change",build);
+ build();
+ if(nameTerms.length)setTimeout(()=>document.getElementById("hunt")?.scrollIntoView({behavior:"smooth",block:"start"}),400);
 }
 window.HuntQ={init,attach(fn){getRows=fn},update(){if($("hq-out"))build()}};
 init();
