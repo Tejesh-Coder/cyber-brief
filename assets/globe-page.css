@@ -175,3 +175,28 @@ html,body.globe-page{height:100%;margin:0;background:#050f1b;color:#e8f6ff;overf
 .sv-critical{color:#fff;background:#d92626}.sv-high{color:#1a0a00;background:#ff8c28}.sv-medium{color:#1a1500;background:#facc15}.sv-low{color:#04121f;background:#7dd3fc}
 @media(max-width:1180px){.gp-right{width:320px}.gp-left{width:250px}}
 @media(max-width:760px){.gp-right,.gp-left{width:auto}}
+/* medium-size, more visible side info */
+.gp-panel{padding:14px 16px}
+.gp-panel h2{font-size:17px}
+.gp-panel h2 small{font-size:12px}
+.gp-panel h3{font-size:12px;margin:14px 0 8px}
+.gp-left{width:320px}
+.gp-right{width:400px}
+.gp-kpis strong{font-size:28px}
+.gp-kpis span{font-size:13px}
+.gp-top-list li button{font-size:15px;padding:3px 0}
+.gp-top-list i{height:5px}
+.gp-mix{font-size:14px;gap:7px}
+.gp-mix i{width:11px;height:11px}
+.gp-ticker li{font-size:15px;line-height:1.4;padding:11px 13px}
+.gp-ticker small{font-size:12.5px}
+.gp-ticker .sv{font-size:11px;padding:1px 6px}
+.gp-tabs button{font-size:15px;height:38px}
+.gp-aiclasses span{font-size:13px;padding:4px 10px}
+.gp-info{font-size:15px}.gp-info li{font-size:14px}
+.gp-tip{font-size:13px;max-width:300px}
+.gp-legend{font-size:13px;gap:14px}
+.gp-legend .s-c,.gp-legend .s-h,.gp-legend .s-m,.gp-legend .s-l{width:26px;border-top-width:4px!important}
+.gp-controls button{font-size:14px;height:36px}
+@media(max-width:1280px){.gp-left{width:270px}.gp-right{width:330px}.gp-kpis strong{font-size:24px}}
+@media(max-width:760px){.gp-left,.gp-right{width:auto}}
