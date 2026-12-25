@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IPSUM = "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt"
 DBIP  = "https://raw.githubusercontent.com/sapics/ip-location-db/main/dbip-country/dbip-country-ipv4.csv"
 MIN_SCORE = 5      # how many blocklists must agree
-CAP = 1000          # points to plot
+CAP = 2500         # points to plot
 
 # ISO2 -> [lon, lat] approximate country centroid / capital
 CC = {
@@ -90,7 +90,7 @@ def main():
         base = CC[cc]
         # spread multiple IPs in one country so they don't stack
         k = seen_cc.get(cc, 0); seen_cc[cc] = k + 1
-        jx = rnd.uniform(-2.2, 2.2); jy = rnd.uniform(-1.8, 1.8)
+        jx = rnd.uniform(-5.0, 5.0); jy = rnd.uniform(-3.6, 3.6)
         pts.append({"ip": ip, "score": score, "cc": cc,
                     "lon": round(base[0] + jx, 2), "lat": round(base[1] + jy, 2)})
         if len(pts) >= CAP:
