@@ -279,7 +279,18 @@ $("ioc-clear").onclick=()=>{$("ioc-input").value="";rows=[];$("ioc-results").hid
 $("ioc-run").onclick=run;
 const chars=()=>{const n=$("ioc-input").value.length;$("ioc-chars").textContent=n?`(${n.toLocaleString()} of ${MAXCH.toLocaleString()} characters${n>MAXCH?", the rest is ignored":""})`:`(up to ${MAXCH.toLocaleString()} characters)`};
 $("ioc-input").addEventListener("input",chars);chars();
-$("ioc-file").addEventListener("change",async e=>{const fs=[...e.target.files];if(!fs.length)return;let t="";for(const f of fs){if(f.size>20e6){$("ioc-status").textContent=`${f.name} is over 20 MB, skipped.`;continue}t+=(t?"\n":"")+await f.text()}$("ioc-input").value=($("ioc-input").value?$("ioc-input").value+"\n":"")+t;chars();e.target.value="";$("ioc-status").textContent=`Loaded ${fs.length} file${fs.length>1?"s":""}. Press Extract & check.`});
+$("ioc-file").addEventListener("change",async e=>{const fs=[...e.target.files];if(!fs.length)return;e.target.value="";const st=$("ioc-status"),parts=[],ok=[],bad=[];
+ for(const f of fs){
+  if(f.size>50e6){bad.push(`${f.name}: over 50 MB`);continue}
+  st.textContent=`Reading ${f.name}…`;
+  try{const r=window.FileText?await FileText.read(f,(i,n)=>st.textContent=`Reading ${f.name}: page ${i} of ${n}…`):{text:await f.text(),kind:"text"};
+   if(!r.text.trim()){bad.push(`${f.name}: no text found`);continue}
+   parts.push(`### ${f.name}\n${r.text}`);ok.push(`${f.name} (${r.kind})`)}
+  catch(err){bad.push(`${f.name}: ${err?.message||"could not be read"}`)}
+ }
+ if(parts.length){const cur=$("ioc-input").value;$("ioc-input").value=(cur?cur+"\n":"")+parts.join("\n");chars()}
+ st.textContent=(ok.length?`Loaded ${ok.join(", ")}. Press Extract & check.`:"")+(bad.length?` Skipped ${bad.join("; ")}.`:"");
+});
 window.HuntQ?.attach(()=>rows);
 $("ioc-input").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")run()});
 for(const id of ["opt-private","opt-cc"])$(id).addEventListener("input",()=>rows.length&&render());
