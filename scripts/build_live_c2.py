@@ -10,8 +10,8 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IPSUM = "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt"
 DBIP  = "https://raw.githubusercontent.com/sapics/ip-location-db/main/dbip-country/dbip-country-ipv4.csv"
-MIN_SCORE = 5      # how many blocklists must agree
-CAP = 2500         # points to plot
+MIN_SCORE = 4      # how many blocklists must agree
+CAP = 5000         # points to plot
 
 # ISO2 -> [lon, lat] approximate country centroid / capital
 CC = {

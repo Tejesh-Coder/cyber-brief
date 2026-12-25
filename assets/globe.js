@@ -51,18 +51,21 @@ function draw(t){
  g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.2,cx,cy,R*1.02);g.addColorStop(0,"rgba(255,255,255,.06)");g.addColorStop(.7,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,"+TH.shade+")");ctx.fillStyle=g;ctx.beginPath();path({type:"Sphere"});ctx.fill();
  ctx.strokeStyle=TH.rim;ctx.lineWidth=1;ctx.beginPath();path({type:"Sphere"});ctx.stroke();
  /* live malicious-IP layer */
- if(liveOn&&live.length){const tw=(t||performance.now())/600;for(const m of live){const ll=[m.lon,m.lat];if(!visible(ll))continue;const p=proj(ll);
-   const pulse=.5+.5*Math.sin(tw+(m.lon+m.lat));ctx.fillStyle="rgba(255,70,80,"+(.5+pulse*.4)+")";ctx.beginPath();ctx.arc(p[0],p[1],2.2,0,7);ctx.fill();
-   ctx.strokeStyle="rgba(255,70,80,"+(.4*(1-pulse))+")";ctx.lineWidth=1;ctx.beginPath();ctx.arc(p[0],p[1],2.2+pulse*5,0,7);ctx.stroke();}}
+ if(liveOn&&live.length){const tw=(t||performance.now())/600,B=4,buck=[[],[],[],[]],fi=Math.floor((t||0)/40);let j=0;
+   for(const m of live){const ll=[m.lon,m.lat];if(!visible(ll)){j++;continue}const p=proj(ll);
+     const pulse=.5+.5*Math.sin(tw+(m.lon+m.lat));buck[Math.min(B-1,pulse*B|0)].push(p);
+     if(((j+fi)%45)===0){ctx.strokeStyle="rgba(255,70,80,"+(.35*(1-pulse))+")";ctx.lineWidth=1;ctx.beginPath();ctx.arc(p[0],p[1],2.2+pulse*5,0,7);ctx.stroke()}
+     j++}
+   for(let b=0;b<B;b++){const arr=buck[b];if(!arr.length)continue;ctx.fillStyle="rgba(255,70,80,"+(.5+((b+.5)/B)*.4)+")";ctx.beginPath();for(const p of arr){ctx.moveTo(p[0]+2.2,p[1]);ctx.arc(p[0],p[1],2.2,0,7)}ctx.fill()}}
  /* great-circle arcs */
  const now=t||performance.now();
  arcs=arcs.filter(a=>now-a.t0<a.life);
- for(const a of arcs){const k=Math.min(1,(now-a.t0)/1400),fade=Math.max(0,1-(now-a.t0-1400)/(a.life-1400));const N=48,pts=[];
+ for(const a of arcs){const k=Math.min(1,(now-a.t0)/1400),fade=Math.max(0,1-(now-a.t0-1400)/(a.life-1400));const N=a.faint?22:48,pts=[];
   for(let i=0;i<=N*k;i++){const s=i/N,ll=a.interp(s),h=1+Math.sin(Math.PI*s)*a.lift;const p=proj(ll);if(!visible(ll)){pts.push(null);continue}
    const dx=p[0]-cx,dy=p[1]-cy;pts.push([cx+dx*h,cy+dy*h])}
   const sv=a.attr?null:(SEV[a.sev]||null);const col=a.attr?TH.attr:(sv?sv.col:TH.arc);
   ctx.lineWidth=a.faint?1.2:(a.attr?3:(sv?sv.w:3.4));ctx.setLineDash(a.faint?[]:(a.attr?[16,5,3,5]:(sv?sv.dash:[])));ctx.lineCap="round";
-  ctx.strokeStyle="rgba("+col+","+((a.faint?.5:.95)*fade)+")";ctx.shadowColor="rgb("+col+")";ctx.shadowBlur=a.faint?5:12;
+  ctx.strokeStyle="rgba("+col+","+((a.faint?.5:.95)*fade)+")";ctx.shadowColor=a.faint?"transparent":"rgb("+col+")";ctx.shadowBlur=a.faint?0:12;
   ctx.beginPath();let pen=false;for(const p of pts){if(!p){pen=false;continue}if(!pen){ctx.moveTo(p[0],p[1]);pen=true}else ctx.lineTo(p[0],p[1])}ctx.stroke();
   const hd=pts[pts.length-1];if(hd&&k<1){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(hd[0],hd[1],a.faint?1.8:4,0,7);ctx.fill()}
   ctx.shadowBlur=0;ctx.setLineDash([]);
