@@ -3,7 +3,7 @@
 "use strict";
 const $=id=>document.getElementById(id), E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=x=>{try{const u=new URL(x);return u.protocol==="https:"?u.href:""}catch{return ""}};
-const kindName={advisory:"Official advisory",kev:"CISA KEV",vendor:"Vendor research / advisory",news:"Reported news"};
+const kindName={advisory:"Official advisory",kev:"CISA KEV",vendor:"Vendor research / advisory",news:"Reported news",social:"Social media (unverified)"};
 function remediation(r){
  if(r.action)return r.action;
  const t=(r.title+" "+(r.summary||"")).toLowerCase(),cv=(r.cves||[]).length?" ("+r.cves.join(", ")+")":"";
@@ -13,6 +13,7 @@ function remediation(r){
   if(/phish|social engineering|scam/.test(t))return "Warn users about the lure, block the listed domains and senders, and enforce phishing-resistant MFA.";
   return "Read the advisory, identify affected products and versions in your estate, and apply the listed fixes"+cv+". Prioritise internet-facing and critical systems; apply workarounds where patches are not yet available.";
  }
+ if(r.kind==="social")return "Early social-media signal: confirm it against the vendor advisory or original research before acting, then check your exposure"+cv+".";
  if(r.kind==="vendor")return "Apply the vendor's update or mitigation"+cv+", confirm affected versions in your inventory, and monitor for exploitation attempts.";
  if(/breach|leak|stolen|exposed/.test(t))return "Check whether you use the affected service or vendor, rotate exposed credentials or keys, and watch for follow-on phishing and fraud.";
  if(/ransomware/.test(t))return "Verify offline backups, restrict remote access with MFA, and hunt for the group's known tools and techniques.";
@@ -41,7 +42,7 @@ function dailyTiles(d,day=""){
  const x=d?.records.filter(r=>day?r.date===day:(r.date>=d.latestScan.from&&r.date<=d.latestScan.to))||[], known=!!d;
  const n=k=>known?x.filter(r=>r.kind===k).length:"—";
  const h=k=>"#"+(day?day+"/":"")+k;
- return [["Official advisories",n("advisory"),h("advisories/daily")],["CISA KEV additions",n("kev"),h("advisories/daily-cisa")],["News / research",known?x.filter(r=>r.kind==="news"||r.kind==="vendor").length:"—",h("news/daily")],["Sources checked",known?(scanned?checkedCount(d)+"/"+activeSources(d).length:"Not scanned"):"—","#analytics/coverage"]];
+ return [["Official advisories",n("advisory"),h("advisories/daily")],["CISA KEV additions",n("kev"),h("advisories/daily-cisa")],["News / research",known?x.filter(r=>r.kind==="news"||r.kind==="social"||r.kind==="vendor").length:"—",h("news/daily")],["Sources checked",known?(scanned?checkedCount(d)+"/"+activeSources(d).length:"Not scanned"):"—","#analytics/coverage"]];
 }
 function numbers(day=""){
  const nice=x=>new Date(x+"T00:00:00Z").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
@@ -61,7 +62,7 @@ function base(r){
  const [v,s]=context.split("/");
  if(s==="daily-india")return r.region==="India"||data.sourceMap.get(r.source)?.region==="India";
  if(s==="daily-cisa")return r.kind==="kev";
- if(v==="news")return r.kind==="news"||r.kind==="vendor";
+ if(v==="news")return r.kind==="news"||r.kind==="vendor"||r.kind==="social";
  if(v==="vulnerabilities")return r.kind==="kev"||(r.topics||[]).includes("vulnerabilities");
  if(v==="threats")return (r.topics||[]).some(t=>["exploitation","malware","phishing","ransomware","supply","identity","fraud","breach","ai"].includes(t));
  if(v==="ai")return (r.topics||[]).includes("ai");
@@ -93,7 +94,7 @@ function render(){
  if(!data||$("source-watch-panel").hidden)return;
  const rows=data.records.filter(base), q=$("watch-q").value.toLowerCase().trim(),date=$("watch-date").value,region=$("watch-region").value,source=$("watch-source").value,kind=$("watch-kind").value;
  filtered=rows.filter(r=>(!date||r.date===date)&&(!region||r.region===region)&&(!source||r.source===source)&&(!kind||r.kind===kind)&&(!q||[r.id,r.title,r.summary,r.region,r.sector,data.sourceMap.get(r.source).name,...(r.cves||[])].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
- const m=[["Records in view",rows.length],["Official advisories",rows.filter(r=>r.kind==="advisory").length],["CISA KEV CVEs",rows.filter(r=>r.kind==="kev").length],["News / research",rows.filter(r=>r.kind==="news"||r.kind==="vendor").length]];
+ const m=[["Records in view",rows.length],["Official advisories",rows.filter(r=>r.kind==="advisory").length],["CISA KEV CVEs",rows.filter(r=>r.kind==="kev").length],["News / research",rows.filter(r=>r.kind==="news"||r.kind==="social"||r.kind==="vendor").length]];
  $("watch-metrics").innerHTML=m.map(([l,n])=>'<div><span>'+E(l)+'</span><strong>'+n+'</strong></div>').join("");
  $("watch-count").textContent=filtered.length+" matching records"+(filtered.length>120?" · showing newest 120; use filters or CSV for all":"");
  $("watch-grid").innerHTML=filtered.length?filtered.slice(0,120).map(card).join(""):'<div class="catalog-empty"><h3>No matching verified records</h3><p>Try another date or source. This does not mean there were no threats.</p></div>';

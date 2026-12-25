@@ -172,6 +172,17 @@
       "lastChecked": "2026-12-25",
       "note": "Original dated report on AI-driven attacks reviewed; reference and paraphrase only.",
       "terms": ""
+    },
+    {
+      "id": "x-threat-intel",
+      "name": "X (Twitter) threat-intelligence accounts",
+      "category": "Social media early warning",
+      "url": "https://x.com/CISAgov",
+      "mode": "Public posts, manual review",
+      "status": "link-only",
+      "lastChecked": "2026-12-25",
+      "note": "20 official, vendor and researcher accounts (CISA, NCSC, CERT-In, Microsoft Threat Intelligence, Unit 42, Talos, Mandiant, Shadowserver, abuse.ch, GreyNoise and others) are listed in the daily source watch. Posts are treated as early, unverified signals and are confirmed against an original advisory or report before publication.",
+      "terms": "https://x.com/en/tos"
     }
   ],
   "reports": [

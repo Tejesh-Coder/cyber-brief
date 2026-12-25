@@ -651,6 +651,146 @@
       "region": "India",
       "kind": "news",
       "url": "https://timesofindia.indiatimes.com/"
+    },
+    {
+      "id": "x-cisa",
+      "name": "CISA on X (@CISAgov)",
+      "region": "United States",
+      "kind": "social",
+      "url": "https://x.com/CISAgov"
+    },
+    {
+      "id": "x-ncsc-uk",
+      "name": "UK NCSC on X (@NCSC)",
+      "region": "United Kingdom",
+      "kind": "social",
+      "url": "https://x.com/NCSC"
+    },
+    {
+      "id": "x-cert-in",
+      "name": "CERT-In on X (@IndianCERT)",
+      "region": "India",
+      "kind": "social",
+      "url": "https://x.com/IndianCERT"
+    },
+    {
+      "id": "x-cert-pl",
+      "name": "CERT Polska on X (@CERT_Polska_en)",
+      "region": "Poland",
+      "kind": "social",
+      "url": "https://x.com/CERT_Polska_en"
+    },
+    {
+      "id": "x-msti",
+      "name": "Microsoft Threat Intelligence on X (@MsftSecIntel)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/MsftSecIntel"
+    },
+    {
+      "id": "x-unit42",
+      "name": "Unit 42 on X (@Unit42_Intel)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/Unit42_Intel"
+    },
+    {
+      "id": "x-talos",
+      "name": "Cisco Talos on X (@TalosSecurity)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/TalosSecurity"
+    },
+    {
+      "id": "x-mandiant",
+      "name": "Mandiant on X (@Mandiant)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/Mandiant"
+    },
+    {
+      "id": "x-eset",
+      "name": "ESET Research on X (@ESETresearch)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/ESETresearch"
+    },
+    {
+      "id": "x-volexity",
+      "name": "Volexity on X (@Volexity)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/Volexity"
+    },
+    {
+      "id": "x-huntress",
+      "name": "Huntress on X (@HuntressLabs)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/HuntressLabs"
+    },
+    {
+      "id": "x-shadowserver",
+      "name": "Shadowserver on X (@Shadowserver)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/Shadowserver"
+    },
+    {
+      "id": "x-abusech",
+      "name": "abuse.ch on X (@abuse_ch)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/abuse_ch"
+    },
+    {
+      "id": "x-greynoise",
+      "name": "GreyNoise on X (@GreyNoiseIO)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/GreyNoiseIO"
+    },
+    {
+      "id": "x-sans-isc",
+      "name": "SANS Internet Storm Center on X (@sans_isc)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/sans_isc"
+    },
+    {
+      "id": "x-dfirreport",
+      "name": "The DFIR Report on X (@TheDFIRReport)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/TheDFIRReport"
+    },
+    {
+      "id": "x-malwrhunter",
+      "name": "MalwareHunterTeam on X (@malwrhunterteam)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/malwrhunterteam"
+    },
+    {
+      "id": "x-beaumont",
+      "name": "Kevin Beaumont on X (@GossiTheDog)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/GossiTheDog"
+    },
+    {
+      "id": "x-bleeping",
+      "name": "BleepingComputer on X (@BleepinComputer)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/BleepinComputer"
+    },
+    {
+      "id": "x-thn",
+      "name": "The Hacker News on X (@TheHackersNews)",
+      "region": "Global",
+      "kind": "social",
+      "url": "https://x.com/TheHackersNews"
     }
   ],
   "latestScan": {
