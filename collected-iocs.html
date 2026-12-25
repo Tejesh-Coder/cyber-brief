@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Di5qW8F+5xLjrp1bvdpQd7eI83Hrr2aGW1H0Pbc4T1Y=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collected IOCs | Cyber AI Threat Daily News</title>
+<meta name="description" content="A daily-updated list of collected indicators of compromise (IPs, domains, URLs, file hashes, CVEs) with a quick verdict, sources and the malware family, gathered from advisories, malware feeds and X/Twitter threat intel.">
+<meta name="keywords" content="IOC lookup, bulk IP lookup, IP reputation, domain reputation, hash lookup, threat intelligence, Tor exit node, phishing domain, ASN lookup">
+<meta property="og:title" content="Bulk IOC Reputation Lookup">
+<meta property="og:description" content="Extract and enrich IPs, domains, URLs and hashes in bulk. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#102437">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/collected-iocs.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A bulk indicator-of-compromise lookup tool: paste logs, netstat output or ticket text, extract IPv4, IPv6, domains, URLs, emails, CVEs and MD5/SHA-1/SHA-256 hashes (defanged or not), flag private and reserved ranges, enrich IPs with geolocation, ASN, open ports, tags and known CVEs, resolve domains, check hashes against a known-good database, filter, and export to Excel, CSV or clipboard with one-click pivots to reputation sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/polish.css?v=20">
+<link rel="stylesheet" href="assets/ioc-lookup.css?v=7">
+<meta name="google-adsense-account" content="ca-pub-3314489662761635">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
+<script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body class="portal">
+<a class="skip" href="#ci-main">Skip to the indicators</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="collected-iocs.html" aria-label="Collected IOCs"><img src="icon-64.png" width="44" height="44" alt=""><div><b>Collected IOCs</b><span>Cyber AI Threat Daily News</span></div></a>
+ <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="ioc-lookup.html">IOC Lookup</a><a class="control" href="trending-malware.html">Malware</a><a class="control" href="regional-threats.html">Regions</a><a class="control" href="osint-intelligence.html">OSINT</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+
+<main class="wrap ioc-main" id="ci-main">
+ <header class="ioc-head">
+  <h1>Collected indicators of compromise</h1>
+  <p>Indicators gathered automatically each day from public advisories, malware feeds and the X / Twitter threat-intel accounts this site tracks, each with a quick static verdict, the malware family and its source. Updated daily; a verdict here is a fast triage hint, not a final reputation score &mdash; open the full <a href="ioc-lookup.html">IOC Lookup</a> for live geo, ports and C2 checks.</p>
+  <p class="ci-updatedline"><span id="ci-updated"></span></p>
+ </header>
+
+ <section class="card ci-controls" aria-label="Filters">
+  <label>Window <select id="ci-range"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all" selected>All</option></select></label>
+  <label>Type <select id="ci-type"><option value="all">All</option><option value="ipv4">IPs</option><option value="domain">Domains</option><option value="url">URLs</option><option value="hash">Hashes</option><option value="cve">CVEs</option></select></label>
+  <label>Verdict <select id="ci-verdict"><option value="all">All</option><option value="bad">Suspicious</option><option value="warn">Review</option><option value="ok">Benign</option><option value="muted">Needs check</option></select></label>
+  <label><input type="checkbox" id="ci-x"> From 𝕏 only</label>
+  <input type="search" id="ci-q" placeholder="Search indicator, malware, source…" aria-label="Search">
+  <span class="ci-count" id="ci-count"></span>
+  <span class="ci-exp"><button class="btn" id="ci-check" type="button">Check shown in lookup</button><button class="btn" id="ci-csv" type="button">CSV</button></span>
+ </section>
+ <div class="ci-summary" id="ci-summary"></div>
+ <div class="ci-wrap"><table class="ioc-table ci-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Malware</th><th>Source</th><th>Date</th><th>Pivot</th></tr></thead><tbody id="ci-rows"></tbody></table></div>
+</main>
+
+<footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News · collected for defenders, verify before use. <a href="./">Home</a> · <a href="ioc-lookup.html">IOC Lookup</a></p></div></footer>
+
+<script src="assets/ioc-verdict.js?v=1" defer></script>
+<script src="assets/collected-page.js?v=1" defer></script>
+<script src="assets/polish.js?v=4" defer></script>
+<script src="assets/ai-fx.js?v=6" defer></script>
+</body>
+</html>

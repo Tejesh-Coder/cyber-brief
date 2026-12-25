@@ -30,7 +30,7 @@
 <a class="skip" href="#ioc-input">Skip to the lookup box</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="ioc-lookup.html" aria-label="IOC Lookup"><img src="icon-64.png" width="44" height="44" alt=""><div><b>IOC Reputation Lookup</b><span>Cyber AI Threat Daily News</span></div></a>
- <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="#sandbox">Sandbox</a><a class="control" href="detection-engineering.html">Detection Studio</a><a class="control" href="trending-malware.html">Malware</a><a class="control" href="osint-intelligence.html">OSINT</a><a class="control" href="regional-threats.html">Regions</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+ <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="#sandbox">Sandbox</a><a class="control" href="detection-engineering.html">Detection Studio</a><a class="control" href="trending-malware.html">Malware</a><a class="control" href="collected-iocs.html">IOC feed</a><a class="control" href="osint-intelligence.html">OSINT</a><a class="control" href="regional-threats.html">Regions</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
 </div></header>
 
 <main class="wrap ioc-main">
@@ -53,7 +53,7 @@
   <div class="ioc-actions">
    <button class="btn primary" id="ioc-run" type="button">Extract &amp; check</button>
    <button class="btn" id="ioc-sample" type="button">Try a sample</button>
-   <button class="btn" id="ioc-feed" type="button" title="Pull indicators mentioned across this site's briefs and X/Twitter watch feed">Load from threat feed</button>
+   <span class="ioc-feedwrap"><button class="btn" id="ioc-feed" type="button" title="Pull indicators mentioned across this site's briefs and X/Twitter watch feed">Load from threat feed</button><select id="ioc-feed-range" aria-label="Threat feed time window" title="Time window"><option value="1">24 hours</option><option value="7" selected>7 days</option><option value="30">30 days</option><option value="all">All time</option></select></span>
    <button class="btn" id="ioc-xfeed" type="button" title="Load only indicators collected from the X / Twitter threat-intel accounts this site tracks">𝕏 Search X for IOCs</button>
    <label class="btn ioc-filebtn" title="Text, log, CSV, JSON, PDF, Excel (.xlsx, .xls), Word and OpenDocument files">Import file<input type="file" id="ioc-file" accept=".txt,.log,.csv,.tsv,.json,.xml,.eml,.md,.html,.htm,.pdf,.xlsx,.xlsm,.xls,.ods,.docx,.doc,text/*,application/pdf" multiple hidden></label>
    <button class="btn" id="ioc-clear" type="button">Clear</button>
@@ -128,7 +128,7 @@
 <script src="assets/threat-data.js?v=1" defer></script>
 <script src="assets/file-text.js?v=1" defer></script>
 <script src="assets/hunt-query.js?v=4" defer></script>
-<script src="assets/ioc-lookup.js?v=15" defer></script>
+<script src="assets/ioc-lookup.js?v=18" defer></script>
 <script src="assets/sandbox.js?v=2" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
