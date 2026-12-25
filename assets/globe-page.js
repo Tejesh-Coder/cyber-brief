@@ -68,4 +68,7 @@ const fsBtn=$("gp-fs");
 fsBtn.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsBtn.textContent=document.fullscreenElement?"✕ Exit full screen":"⛶ Full screen"});
 if(!document.documentElement.requestFullscreen)fsBtn.hidden=true;
+function setTpl(t){if(!["ocean","neon","command","light"].includes(t))t="ocean";$("gp").dataset.gt=t;$("gp-tpl").value=t;GL.setTheme(t);document.querySelector('meta[name="theme-color"]').setAttribute("content",{ocean:"#06121f",neon:"#0b0418",command:"#020803",light:"#eef4fb"}[t]);try{localStorage.setItem("gp-template",t)}catch{}}
+$("gp-tpl").onchange=e=>setTpl(e.target.value);
+let t0="ocean";try{t0=new URLSearchParams(location.search).get("template")||localStorage.getItem("gp-template")||"ocean"}catch{}setTpl(t0);
 })();
