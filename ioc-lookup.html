@@ -53,6 +53,7 @@
   <div class="ioc-actions">
    <button class="btn primary" id="ioc-run" type="button">Extract &amp; check</button>
    <button class="btn" id="ioc-sample" type="button">Try a sample</button>
+   <button class="btn" id="ioc-feed" type="button" title="Pull indicators mentioned across this site's briefs and X/Twitter watch feed">Load from threat feed</button>
    <label class="btn ioc-filebtn" title="Text, log, CSV, JSON, PDF, Excel (.xlsx, .xls), Word and OpenDocument files">Import file<input type="file" id="ioc-file" accept=".txt,.log,.csv,.tsv,.json,.xml,.eml,.md,.html,.htm,.pdf,.xlsx,.xlsm,.xls,.ods,.docx,.doc,text/*,application/pdf" multiple hidden></label>
    <button class="btn" id="ioc-clear" type="button">Clear</button>
    <span id="ioc-status" role="status" aria-live="polite"></span>
@@ -111,9 +112,10 @@
 </main>
 
 <footer><div class="wrap"><b>IOC Reputation Lookup</b><p class="flinks"><a href="./">Cyber news</a> <a href="detection-engineering.html">Detection Studio</a> <a href="osint-intelligence.html">OSINT</a> <a href="regional-threats.html">Regions</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
+<script src="assets/threat-data.js?v=1" defer></script>
 <script src="assets/file-text.js?v=1" defer></script>
 <script src="assets/hunt-query.js?v=4" defer></script>
-<script src="assets/ioc-lookup.js?v=10" defer></script>
+<script src="assets/ioc-lookup.js?v=12" defer></script>
 <script src="assets/sandbox.js?v=2" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>

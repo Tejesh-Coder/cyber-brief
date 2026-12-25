@@ -296,4 +296,34 @@ $("ioc-input").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==
 for(const id of ["opt-private","opt-cc"])$(id).addEventListener("input",()=>rows.length&&render());
 $("ioc-q").addEventListener("input",()=>rows.length&&render());
 window.iocExtract=extract;
+
+/* ---------- auto-collect indicators from the site's own threat feed ---------- */
+const esc=s=>String(s).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+async function feedText(terms){
+ if(!window.ThreatData)return{text:"",n:0,src:""};
+ let recs=[];try{recs=await ThreatData.load()}catch{return{text:"",n:0,src:""}}
+ let rx=null;if(terms&&terms.length)rx=new RegExp("(?:^|[^a-z0-9])(?:"+terms.map(esc).join("|")+")(?:[^a-z0-9]|$)","i");
+ const hits=recs.filter(r=>!rx||rx.test((r.title||"")+" "+(r.summary||"")+" "+(r.topics||[]).join(" ")));
+ const srcs=new Set();
+ // Use title + summary only; the article URL is the source, not an indicator.
+ const text=hits.map(r=>{if(r.source)srcs.add(r.source);return [r.title,r.summary].filter(Boolean).join(" ")}).join("\n");
+ return{text,n:hits.length,src:[...srcs].slice(0,6).join(", ")};
+}
+async function loadFeed(terms,label){
+ const st=$("ioc-status");st.textContent="Collecting indicators from the threat feed…";
+ const {text,n,src}=await feedText(terms);
+ if(!n){st.textContent=`No ${label?label+" ":""}reports in the site feed yet to pull indicators from.`;return}
+ const head=`# Indicators collected from ${label||"the site threat feed"} (${n} report${n===1?"":"s"}${src?"; sources: "+src:""})\n`;
+ const cur=$("ioc-input").value;$("ioc-input").value=(cur?cur+"\n":"")+head+text;chars();
+ await run();
+ setTimeout(()=>$("ioc-results")?.scrollIntoView({behavior:"smooth",block:"start"}),300);
+}
+$("ioc-feed")?.addEventListener("click",()=>loadFeed(null,"the site threat feed"));
+
+/* URL params: ?family=NAME&fa=alias1,alias2[&ioc=1] — auto-load that family's indicators */
+try{const u=new URLSearchParams(location.search);const fam=u.get("family");
+ if(fam){const terms=[fam,...((u.get("fa")||"").split(",").map(s=>s.trim()).filter(Boolean))];
+  if(u.get("ioc")==="1"||u.get("ioc")==="")setTimeout(()=>loadFeed(terms,fam),300);
+ }}catch{}
+window.iocLoadFeed=loadFeed;
 })();
