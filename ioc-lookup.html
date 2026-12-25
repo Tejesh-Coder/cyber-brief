@@ -73,6 +73,18 @@
   <div class="ioc-table-wrap"><table class="ioc-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Reputation tags</th><th>Location / owner</th><th>Intel</th><th>Pivot</th></tr></thead><tbody id="ioc-rows"></tbody></table></div>
  </section>
 
+ <section class="card ioc-collected" id="collected" aria-labelledby="col-h">
+  <div class="hq-head"><div><h2 id="col-h">📡 Collected indicators</h2><p>Indicators gathered automatically each day from public advisories, malware feeds and the X / Twitter intel accounts this site tracks. Updated daily; verify before use.</p></div>
+  <div class="hq-dlbtns"><button class="btn" id="col-check" type="button">Check all above</button><button class="btn" id="col-csv" type="button">CSV</button></div></div>
+  <div class="hq-opts">
+   <label>Show <select id="col-type"><option value="all">All types</option><option value="ipv4">IPs</option><option value="domain">Domains</option><option value="url">URLs</option><option value="hash">Hashes</option><option value="cve">CVEs</option></select></label>
+   <label><input type="checkbox" id="col-x"> From 𝕏 / Twitter only</label>
+   <input type="search" id="col-q" placeholder="Filter…" aria-label="Filter collected indicators" style="height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px">
+   <span class="hq-meta" id="col-meta"></span>
+  </div>
+  <div class="col-wrap"><table class="ioc-table col-table"><thead><tr><th>Indicator</th><th>Type</th><th>Malware</th><th>Source</th><th>Date</th></tr></thead><tbody id="col-rows"></tbody></table></div>
+ </section>
+
  <section class="card hq" id="hunt" aria-labelledby="hq-h">
   <div class="hq-head"><div><h2 id="hq-h">🎯 Threat-hunting queries</h2><p>Ready-to-run hunts for your SIEM or EDR. Paste logs or indicators above and press Extract &amp; check to hunt by indicator, or open this from a <a href="trending-malware.html">Trending Malware</a> card to hunt a family by name. Pick your platform, copy, and review each query before running it.</p></div>
   <div class="hq-dlbtns"><button class="btn" id="hq-copyall" type="button">Copy all</button><button class="btn primary" id="hq-dl" type="button">Download .txt</button></div></div>
@@ -116,7 +128,7 @@
 <script src="assets/threat-data.js?v=1" defer></script>
 <script src="assets/file-text.js?v=1" defer></script>
 <script src="assets/hunt-query.js?v=4" defer></script>
-<script src="assets/ioc-lookup.js?v=14" defer></script>
+<script src="assets/ioc-lookup.js?v=15" defer></script>
 <script src="assets/sandbox.js?v=2" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>

@@ -339,4 +339,29 @@ try{const u=new URLSearchParams(location.search);const fam=u.get("family");
   if(u.get("ioc")==="1"||u.get("ioc")==="")setTimeout(()=>loadFeed(terms,fam,u.get("fid")||null),300);
  }}catch{}
 window.iocLoadFeed=loadFeed;
+
+/* ---------- Collected indicators panel (assets/collected-iocs.json), auto-displayed ---------- */
+(async function collected(){
+ const body=$("col-rows");if(!body)return;
+ let data=[];
+ try{const r=await fetch("assets/collected-iocs.json",{cache:"no-store"});const d=await r.json();data=d.iocs||[]}
+ catch{try{const r=await fetch("assets/family-iocs.json",{cache:"no-store"});const d=await r.json();data=(d.all||[]).map(e=>({v:e.v,type:e.type,malware:"",source:e.source||"",url:"",date:e.date||"",x:!!e.x}))}catch{}}
+ const grp=t=>["md5","sha1","sha256"].includes(t)?"hash":(t==="ipv4"||t==="ipv6")?"ipv4":t;
+ const draw=()=>{
+  const ty=$("col-type").value,xo=$("col-x").checked,q=($("col-q").value||"").trim().toLowerCase();
+  const rows=data.filter(e=>(ty==="all"||grp(e.type)===ty)&&(!xo||e.x)&&(!q||(e.v+" "+(e.malware||"")+" "+(e.source||"")).toLowerCase().includes(q)))
+   .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  $("col-meta").textContent=`${rows.length} indicator${rows.length===1?"":"s"}${data.some(e=>e.x)?` · ${data.filter(e=>e.x).length} from 𝕏`:""}`;
+  body.innerHTML=rows.slice(0,300).map(e=>`<tr><td><code>${E(e.v)}</code></td><td>${E(TYPE[e.type]||e.type)}</td><td>${E(e.malware||"—")}</td><td>${e.x?'<span class="tm-x">𝕏 </span>':""}${E(e.source||"—")}</td><td>${E(e.date||"")}</td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mute);padding:14px">No collected indicators yet. The daily IOC task adds them here.</td></tr>`;
+  window._colShown=rows;
+ };
+ for(const id of ["col-type","col-x","col-q"])$(id)?.addEventListener("input",draw);
+ $("col-check")?.addEventListener("click",()=>{const rows=window._colShown||[];if(!rows.length)return;
+  const cur=$("ioc-input").value;$("ioc-input").value=(cur?cur+"\n":"")+`# Collected indicators (${rows.length})\n`+rows.map(e=>e.v).join("\n");chars();run();
+  setTimeout(()=>$("ioc-results")?.scrollIntoView({behavior:"smooth",block:"start"}),300);});
+ $("col-csv")?.addEventListener("click",()=>{const rows=window._colShown||[];const cell=x=>'"'+String(x??"").replace(/"/g,'""')+'"';
+  const csv=["Indicator,Type,Malware,Source,Date,FromX",...rows.map(e=>[e.v,e.type,e.malware,e.source,e.date,e.x?"yes":""].map(cell).join(","))].join("\r\n");
+  const a=document.createElement("a"),u=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.href=u;a.download="collected-iocs.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)});
+ draw();
+})();
 })();

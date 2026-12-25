@@ -121,3 +121,12 @@
 .sb-actions{margin-top:12px}
 @media(max-width:760px){.sb-grid{grid-template-columns:1fr}.sb-verdict{flex-direction:column;align-items:flex-start}.sb-verdict>div{border:0;padding:0}.sb-files{columns:1}}
 .sb-mini{height:26px!important;min-height:0!important;padding:0 8px!important;line-height:24px}
+/* collected indicators panel */
+.ioc-collected{margin-top:22px;padding:20px;border-radius:16px}
+.ioc-collected h2{margin:0 0 4px;font-size:20px}
+.col-wrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.col-table{width:100%;border-collapse:collapse;font-size:13px}
+.col-table th{position:sticky;top:0;background:var(--panel);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.col-table td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.col-table code{word-break:break-all}
+.tm-x{color:#0f766e;font-weight:600}[data-theme=dark] .tm-x{color:#5eead4}
