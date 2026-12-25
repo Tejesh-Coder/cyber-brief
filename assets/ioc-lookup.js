@@ -9,7 +9,8 @@ setThemeBtn();
 $("theme").onclick=()=>{const r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("cyber-portal-theme",n)}catch{}setThemeBtn()};
 
 /* ---------- extraction ---------- */
-const LIMITS={ip:300,domain:200,hash:200};
+const LIMITS={ip:1000,domain:500,hash:500};
+const MAXCH=5000000;
 const LONG_TLD=new Set("com net org info biz name pro edu gov mil int aero coop museum mobi asia tel travel jobs cat xyz top online site club shop store tech cloud live app dev ai io page blog news link click space website icu buzz fun host press digital network agency email solutions services support center company group world today life media one zone global social tools systems software security cyber bank finance capital money tokyo moscow london berlin paris amazon google microsoft apple run work loan win bid date men party review stream download racing science accountant faith trade webcam cricket gdn kim ltd ink wiki design studio art photo pics gallery market sale deals best vip lol xxx porn sex rocks ninja guru expert legal law health care help hosting domains report".split(" "));
 const FILE_EXT=new Set("exe dll sys bat cmd ps1 psm1 vbs log txt json xml csv tsv zip rar 7z gz tar png jpg jpeg gif bmp svg pdf doc docx xls xlsx ppt pptx html htm php asp aspx jsp cfg ini tmp dat bin py sh md yml yaml conf lnk msi iso img js css map so dylib jar class".split(" "));
 function refang(t){
@@ -203,13 +204,14 @@ function render(){
  const topc=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([a,n])=>`${a} ${n}`).join(" · ");
  $("ioc-summary").innerHTML=[["Indicators",rows.length],["Suspicious",bad,"bad"],["Watch / exposed",warn,"warn"],["Private / reserved",priv]].map(([l,n,c])=>`<div class="ioc-tile ${c||""}"><span>${l}</span><strong>${n}</strong></div>`).join("")+(top||topc?`<p class="ioc-mix">${topc?`Top countries: ${E(topc)}`:""}${top&&topc?" · ":""}${top?`Top ASNs: ${E(top)}`:""}</p>`:"");
  for(const id of ["ioc-copy","ioc-xlsx","ioc-csv"])$(id).disabled=!list.length;
+ window.HuntQ?.update();
 }
 
 async function run(){
  if(running)return;
  const text=$("ioc-input").value;if(!text.trim()){$("ioc-status").textContent="Paste some text first.";return}
  running=true;$("ioc-run").disabled=true;
- const found=extract(text.slice(0,500000));
+ const found=extract(text.slice(0,MAXCH));if(text.length>MAXCH)$("ioc-status").textContent=`Only the first ${MAXCH.toLocaleString()} characters were scanned.`;
  rows=found.map(x=>({...x,reserved:reserved(x.v,x.type),errs:[]}));
  rows.forEach(applyReputation);
  $("ioc-results").hidden=false;filter="all";render();
@@ -272,10 +274,13 @@ EDR: suspicious file invoice_2026.exe SHA256 275a021bbfb6489e54d471899f7db9d1663
 EDR: test file eicar.com MD5 44d88612fea8a8f36de82e1278abb02f
 netstat: ESTABLISHED 192.168.1.20:49832 1.1.1.1:443  2001:4860:4860::8888
 ticket: user reported email from billing@invoices-update[.]net about CVE-2026-131524`;
-$("ioc-sample").onclick=()=>{$("ioc-input").value=SAMPLE;$("ioc-chars").textContent=`(${SAMPLE.length.toLocaleString()} characters)`};
-$("ioc-clear").onclick=()=>{$("ioc-input").value="";rows=[];$("ioc-results").hidden=true;$("ioc-status").textContent="";$("ioc-chars").textContent=""};
+$("ioc-sample").onclick=()=>{$("ioc-input").value=SAMPLE;$("ioc-input").dispatchEvent(new Event("input"))};
+$("ioc-clear").onclick=()=>{$("ioc-input").value="";rows=[];$("ioc-results").hidden=true;$("ioc-status").textContent="";$("ioc-input").dispatchEvent(new Event("input"))};
 $("ioc-run").onclick=run;
-$("ioc-input").addEventListener("input",()=>{const n=$("ioc-input").value.length;$("ioc-chars").textContent=n?`(${n.toLocaleString()} characters)`:""});
+const chars=()=>{const n=$("ioc-input").value.length;$("ioc-chars").textContent=n?`(${n.toLocaleString()} of ${MAXCH.toLocaleString()} characters${n>MAXCH?", the rest is ignored":""})`:`(up to ${MAXCH.toLocaleString()} characters)`};
+$("ioc-input").addEventListener("input",chars);chars();
+$("ioc-file").addEventListener("change",async e=>{const fs=[...e.target.files];if(!fs.length)return;let t="";for(const f of fs){if(f.size>20e6){$("ioc-status").textContent=`${f.name} is over 20 MB, skipped.`;continue}t+=(t?"\n":"")+await f.text()}$("ioc-input").value=($("ioc-input").value?$("ioc-input").value+"\n":"")+t;chars();e.target.value="";$("ioc-status").textContent=`Loaded ${fs.length} file${fs.length>1?"s":""}. Press Extract & check.`});
+window.HuntQ?.attach(()=>rows);
 $("ioc-input").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")run()});
 for(const id of ["opt-private","opt-cc"])$(id).addEventListener("input",()=>rows.length&&render());
 $("ioc-q").addEventListener("input",()=>rows.length&&render());
