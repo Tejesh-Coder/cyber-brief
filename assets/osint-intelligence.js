@@ -76,7 +76,7 @@ function combine(){
  for(const r of list(watch?.records)){const key=canonical(r.url);if(!https(r.url)||known.has(key))continue;known.add(key);context.push({...r,sourceName:wnames.get(r.source)||r.source,origin:'Daily source watch'});}
  reportData=[...curated,...context].sort(dateSort);
  $('metric-iocs').textContent=snapshot?list(snapshot.indicators).length:'—';$('metric-reports').textContent=snapshot?curated.length:'—';$('metric-sources').textContent=snapshot?list(snapshot.sources).length:'—';$('metric-watch').textContent=watch?context.length:'—';
- $('scan-date').textContent=snapshot?.latestScan?.date||'Unavailable';$('scan-status').textContent=snapshot?.latestScan?.status==='complete'?'Review complete':snapshot?'Partial review':'Snapshot unavailable';
+ (()=>{const d=snapshot?.latestScan?.date;let out='Unavailable';if(d){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);if(m){const M=['January','February','March','April','May','June','July','August','September','October','November','December'];out=(+m[3])+' '+M[+m[2]-1]+' '+m[1];}else out=d;}$('scan-date').textContent=out;})();$('scan-status').textContent=snapshot?.latestScan?.status==='complete'?'Review complete':snapshot?'Partial review':'Snapshot unavailable';
  $('scan-note').textContent=(snapshot?.latestScan?.note||'The OSINT snapshot could not be read.')+(watch?'':' Daily source-watch context could not be loaded.');
  render();
 }
