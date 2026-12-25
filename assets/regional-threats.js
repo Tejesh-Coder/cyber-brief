@@ -168,7 +168,7 @@ function renderFeed(){
  $("rt-feed").querySelectorAll(".rt-flags button").forEach(b=>b.onclick=()=>{state.country=b.dataset.c;state.region=C2R[b.dataset.c];state.shown=40;render();window.scrollTo({top:$("rt-cty-h").offsetTop-90,behavior:"smooth"});});
  $("rt-more").hidden=list.length<=state.shown;
 }
-function render(){shadeMap();renderRegions();renderCountries();renderFeed();
+function render(){shadeMap();renderTimeline();renderRegions();renderCountries();renderFeed();
  try{const p=new URLSearchParams();if(state.region)p.set("region",state.region);if(state.country)p.set("country",state.country);history.replaceState(null,"",p.toString()?"#"+p.toString():location.pathname);}catch{}}
 
 function csv(){
@@ -184,12 +184,12 @@ const ALIAS={"European Union":"Germany"};
 function svgEl(t,a){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
 function drawMap(){
  const svg=$("rt-map");if(!WORLD||!svg)return;svg.setAttribute("viewBox","0 0 "+WORLD.w+" "+WORLD.h);svg.innerHTML="";
- const defs=svgEl("defs",{});defs.innerHTML='<linearGradient id="rtscan" x1="0" x2="1"><stop offset="0" stop-color="#38e1c6" stop-opacity="0"/><stop offset=".5" stop-color="#38e1c6" stop-opacity=".35"/><stop offset="1" stop-color="#38e1c6" stop-opacity="0"/></linearGradient>';svg.appendChild(defs);
+ const defs=svgEl("defs",{});defs.innerHTML='<linearGradient id="rtscan" x1="0" x2="1"><stop offset="0" stop-color="#38e1c6" stop-opacity="0"/><stop offset=".5" stop-color="#38e1c6" stop-opacity=".35"/><stop offset="1" stop-color="#38e1c6" stop-opacity="0"/></linearGradient><linearGradient id="rtarc" x1="0" x2="1"><stop offset="0" stop-color="#38e1c6"/><stop offset="1" stop-color="#ff5a5f"/></linearGradient>';svg.appendChild(defs);
  svg.appendChild(svgEl("path",{d:WORLD.sphere,class:"sphere"}));
  const g=svgEl("g",{id:"rt-countries-g"});
  for(const c of WORLD.countries){const p=svgEl("path",{d:c.d,class:"c","data-n":c.n});p.appendChild(svgEl("title",{})).textContent=c.n;g.appendChild(p)}
  svg.appendChild(g);svg.appendChild(svgEl("rect",{x:0,y:0,width:140,height:WORLD.h,class:"scan"}));
- svg.appendChild(svgEl("g",{id:"rt-pings"}));svg.appendChild(svgEl("g",{id:"rt-pulses"}));
+ svg.appendChild(svgEl("g",{id:"rt-pings"}));svg.appendChild(svgEl("g",{id:"rt-arcs"}));svg.appendChild(svgEl("g",{id:"rt-pulses"}));
  g.addEventListener("click",e=>{const n=e.target.getAttribute&&e.target.getAttribute("data-n");if(n&&C2R[n]){state.region=C2R[n];state.country=n;state.shown=40;render();$("rt-cty-h").scrollIntoView({behavior:"smooth"});}});
  g.addEventListener("mousemove",e=>{const n=e.target.getAttribute&&e.target.getAttribute("data-n");if(!n)return hidePop();const k=(mapCounts[n]||[]);showPop(e,n,k.length?k.length+" record"+(k.length>1?"s":"")+" · newest: "+k[0].title:"No records in this period")});
  g.addEventListener("mouseleave",hidePop);
@@ -210,6 +210,7 @@ function shadeMap(){
 function pulse(){
  if(!newest.length||!WORLD||document.hidden)return;const r=newest[pulseIdx%newest.length];pulseIdx++;
  document.querySelectorAll("#rt-ticker li").forEach(li=>li.classList.toggle("now",+li.dataset.i===(pulseIdx-1)%newest.length));
+ linesFor(r);document.querySelectorAll(".rt-tl-dot.now").forEach(d=>d.classList.remove("now"));const td=dotFor.get(r);if(td){td.classList.remove("now");void td.offsetWidth;td.classList.add("now")}
  const g=$("rt-pulses");if(!g)return;
  const spots=(r.countries.length?r.countries:["__global"]).map(c=>WORLD.centroids[c]||WORLD.centroids[ALIAS[c]]||(c==="__global"?[WORLD.w/2,WORLD.h*0.12]:null)).filter(Boolean);
  for(const c of spots){const ring=svgEl("circle",{cx:c[0],cy:c[1],r:2,class:"pulse"}),ring2=svgEl("circle",{cx:c[0],cy:c[1],r:2,class:"pulse",style:"animation-delay:.5s"}),core=svgEl("circle",{cx:c[0],cy:c[1],r:3.2,class:"core"});g.append(ring,ring2,core);setTimeout(()=>{ring.remove();ring2.remove();core.remove()},3200)}
@@ -217,6 +218,65 @@ function pulse(){
 }
 function showPop(e,n,t){const pop=$("rt-pop"),wb=$("rt-map").parentElement.getBoundingClientRect();pop.innerHTML="<b>"+E(n)+"</b>"+E(t);pop.style.left=Math.max(130,Math.min(wb.width-130,e.clientX-wb.left))+"px";pop.style.top=Math.max(70,e.clientY-wb.top)+"px";pop.hidden=false;pop.dataset.auto=""}
 function hidePop(){const p=$("rt-pop");if(p&&!p.dataset.auto)p.hidden=true}
+
+/* ---------- attack lines, clock, timeline, full screen ---------- */
+let showLines=true,prevSpot=null,tlDays=7,nextRefresh=Date.now()+300000;const dotFor=new Map();
+const ACTOR=[[/russia|russian|apt28|apt29|sandworm|fancy bear|cozy bear|gru\b/i,"Russia"],[/china-nexus|chinese state|prc-nexus|\bprc\b|volt typhoon|salt typhoon|apt41|apt40|chinese hackers/i,"China"],[/north korea|dprk|lazarus|kimsuky|andariel/i,"North Korea"],[/iranian|iran-linked|muddywater|apt35|charming kitten|apt33/i,"Iran"]];
+function actorOf(r){const t=r.title+" "+r.summary;for(const [rx,c] of ACTOR)if(rx.test(t)&&!r.countries.every(x=>x===c))return c;return ""}
+function spotOf(c){return WORLD.centroids[c]||WORLD.centroids[ALIAS[c]]||null}
+function drawArc(a,b,cls,label){
+ const g=$("rt-arcs");if(!g||!a||!b)return;const dx=b[0]-a[0],dy=b[1]-a[1],dist=Math.hypot(dx,dy);if(dist<4)return;
+ const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-Math.min(140,dist*.35);
+ const d="M"+a[0]+","+a[1]+" Q"+mx+","+my+" "+b[0]+","+b[1];
+ const path=svgEl("path",{d,class:"arc "+(cls||"")}),head=svgEl("circle",{r:2.4,class:"arc-head"});g.append(path,head);
+ const L=path.getTotalLength();path.style.strokeDasharray=cls==="attr"?"4 3":L+" "+L;if(cls!=="attr")path.style.strokeDashoffset=L;
+ const t0=performance.now(),dur=1300;
+ (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);if(cls!=="attr")path.style.strokeDashoffset=L*(1-e);const pt=path.getPointAtLength(L*e);head.setAttribute("cx",pt.x);head.setAttribute("cy",pt.y);if(k<1)requestAnimationFrame(step);else{head.remove();
+   if(label){const tx=svgEl("text",{x:b[0]+6,y:b[1]-6,class:"arc-lbl"});tx.textContent=label;g.appendChild(tx);setTimeout(()=>tx.remove(),2200)}
+   setTimeout(()=>{path.setAttribute("class","trail");},1600);setTimeout(()=>path.remove(),12000)}})(t0);
+}
+function linesFor(r){
+ if(!showLines||!WORLD)return;const tgt=(r.countries.map(spotOf).filter(Boolean)[0])||[WORLD.w/2,WORLD.h*0.12];
+ if(prevSpot)drawArc(prevSpot,tgt,"",r.date);
+ const act=actorOf(r);if(act){const src=spotOf(act);if(src)drawArc(src,tgt,"attr","Attributed: "+act)}
+ prevSpot=tgt;
+}
+function tick(){
+ const n=new Date(),f=o=>n.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",...o});
+ let riy;try{riy=f({timeZone:"Asia/Riyadh"})}catch{riy=f({})}
+ const left=Math.max(0,nextRefresh-Date.now()),m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);
+ $("rt-clock").textContent="Riyadh "+riy+" · UTC "+f({timeZone:"UTC"})+" · refresh "+m+":"+String(sec).padStart(2,"0");
+}
+setInterval(tick,1000);
+function renderTimeline(){
+ const box=$("rt-tl-dots"),axis=$("rt-tl-axis");if(!box)return;dotFor.clear();
+ const base=filtered("region");const latest=all.reduce((x,r)=>r.date>x?r.date:x,"0000-00-00");
+ const end=Date.parse(latest+"T23:59:59Z"),start=end-tlDays*864e5,span=end-start;
+ const items=base.filter(r=>{const t=Date.parse(r.date+"T12:00:00Z");return t>=start&&t<=end&&(r.type!=="vuln"||/exploit|kev|zero/i.test(r.title+" "+r.tag))});
+ const byDay={};items.forEach(r=>(byDay[r.date]=byDay[r.date]||[]).push(r));
+ const lane={incident:22,vuln:46,research:66,policy:66};const C={incident:"#e5484d",vuln:"#f5a524",research:"#4f8cff",policy:"#8e6bf2"};
+ box.innerHTML="";
+ for(const [day,list] of Object.entries(byDay)){const d0=Date.parse(day+"T00:00:00Z");list.forEach((r,i)=>{const t=d0+(i+1)/(list.length+1)*864e5;const x=(t-start)/span*100;
+   const el=document.createElement("button");el.type="button";el.className="rt-tl-dot";el.style.left=Math.min(99.4,Math.max(.6,x))+"%";el.style.top=lane[r.type]+"%";el.style.setProperty("--c",C[r.type]);el.setAttribute("aria-label",r.date+": "+r.title);
+   el.onmouseenter=()=>tlTip(el,r);el.onmouseleave=()=>{const t=document.querySelector(".rt-tl-tip");if(t)t.remove()};el.onfocus=el.onmouseenter;el.onblur=el.onmouseleave;
+   el.onclick=()=>window.open(r.url,"_blank","noopener");box.appendChild(el);dotFor.set(r,el)})}
+ const ticks=tlDays<=2?[0,6,12,18,24,30,36,42,48].map(h=>[h/48,(h%24===0?new Date(start+h*36e5).toISOString().slice(5,10):String(h%24).padStart(2,"0")+":00")]):Array.from({length:tlDays<=7?tlDays+1:7},(_, i)=>{const k=i/((tlDays<=7?tlDays+1:7)-1);return[k,new Date(start+k*span).toISOString().slice(5,10)]});
+ axis.innerHTML=ticks.map(([k,l])=>'<span style="left:'+(k*100).toFixed(2)+'%">'+l+'</span>').join("");
+ if(!items.length)box.innerHTML='<p class="rt-empty" style="padding-top:28px">No attacks in this window.</p>';
+}
+function tlTip(el,r){const old=document.querySelector(".rt-tl-tip");if(old)old.remove();const t=document.createElement("div");t.className="rt-tl-tip";t.innerHTML="<b>"+E(r.date)+" · "+E(r.countries.join(", ")||"Global")+"</b><br>"+E(r.title);const wrap=$("rt-timeline");t.style.left=el.style.left;t.style.top=el.style.top;wrap.appendChild(t)}
+document.querySelectorAll(".rt-tl-range button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".rt-tl-range button").forEach(x=>x.classList.toggle("on",x===b));tlDays=+b.dataset.d;renderTimeline()});
+$("rt-lines").onclick=()=>{showLines=!showLines;$("rt-lines").setAttribute("aria-pressed",showLines);if(!showLines){const g=$("rt-arcs");if(g)g.innerHTML="";prevSpot=null}};
+const live=document.querySelector(".rt-live");
+function fsOn(){return document.fullscreenElement===live||live.classList.contains("rt-max")}
+function fsLabel(){const on=fsOn();$("rt-fs").textContent=on?"✕ Exit full screen":"⛶ Full screen";$("rt-fs").setAttribute("aria-pressed",on)}
+$("rt-fs").onclick=()=>{
+ if(fsOn()){if(document.fullscreenElement)document.exitFullscreen();live.classList.remove("rt-max");document.body.classList.remove("rt-lock");fsLabel();return}
+ if(live.requestFullscreen){live.requestFullscreen().catch(()=>{live.classList.add("rt-max");document.body.classList.add("rt-lock");fsLabel()})}else{live.classList.add("rt-max");document.body.classList.add("rt-lock")}
+ fsLabel();
+};
+document.addEventListener("fullscreenchange",fsLabel);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&live.classList.contains("rt-max")){live.classList.remove("rt-max");document.body.classList.remove("rt-lock");fsLabel()}});
 
 async function getJSON(p){try{const r=await fetch(p,{cache:"no-store"});return r.ok?r.json():null}catch{return null}}
 async function loadAll(first){
@@ -231,7 +291,7 @@ async function loadAll(first){
  render();
 }
 loadAll(true);
-setInterval(()=>{if(!document.hidden)loadAll(false)},300000);
+setInterval(()=>{if(!document.hidden){nextRefresh=Date.now()+300000;loadAll(false)}},300000);
 ["rt-period","rt-type"].forEach(id=>$(id).addEventListener("change",()=>{state.shown=40;render()}));
 let qt;$("rt-q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{state.shown=40;render()},200)});
 $("rt-reset").onclick=()=>{$("rt-period").value="30";$("rt-type").value="";$("rt-q").value="";state={region:"",country:"",shown:40};render();};
