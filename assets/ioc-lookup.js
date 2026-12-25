@@ -356,6 +356,9 @@ window.iocLoadFeed=loadFeed;
  let data=[];
  try{const r=await fetch("assets/collected-iocs.json",{cache:"no-store"});const d=await r.json();data=d.iocs||[]}
  catch{try{const r=await fetch("assets/family-iocs.json",{cache:"no-store"});const d=await r.json();data=(d.all||[]).map(e=>({v:e.v,type:e.type,malware:"",source:e.source||"",url:"",date:e.date||"",x:!!e.x}))}catch{}}
+ try{const r=await fetch("assets/globe-live.json",{cache:"no-store"});const g=await r.json();const have=new Set(data.map(e=>String(e.v).toLowerCase()));
+  for(const p of (g.points||[]))if(!have.has(String(p.ip).toLowerCase()))data.push({v:p.ip,type:"ipv4",malware:"",source:"IPsum blocklists ("+p.score+" lists)",url:"https://github.com/stamparm/ipsum",date:g.updated||"",x:false});
+ }catch{}
  const grp=t=>["md5","sha1","sha256"].includes(t)?"hash":(t==="ipv4"||t==="ipv6")?"ipv4":t;
  const draw=()=>{
   const ty=$("col-type").value,xo=$("col-x").checked,q=($("col-q").value||"").trim().toLowerCase();

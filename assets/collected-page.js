@@ -13,6 +13,11 @@ async function init(){
  try{const r=await fetch("assets/collected-iocs.json",{cache:"no-store"});const d=await r.json();
   data=(d.iocs||[]);if(d.updated)$("ci-updated").textContent="Updated "+d.updated;}
  catch{body.innerHTML='<tr><td colspan="7" style="padding:16px;color:var(--mute)">Could not load the collected indicators.</td></tr>';return}
+ // merge the globe's daily malicious-IP feed (IPsum) so those IPs are checkable here too
+ try{const r=await fetch("assets/globe-live.json",{cache:"no-store"});const g=await r.json();
+  const have=new Set(data.map(e=>String(e.v).toLowerCase()));
+  for(const p of (g.points||[]))if(!have.has(String(p.ip).toLowerCase()))data.push({v:p.ip,type:"ipv4",malware:"",source:"IPsum blocklists ("+p.score+" lists)",url:"https://github.com/stamparm/ipsum",date:g.updated||"",x:false});
+ }catch{}
  // precompute verdicts
  for(const e of data){const a=window.IOCVerdict?window.IOCVerdict.assess(e.v,e.type):{verdict:["",""],tags:[]};e._v=a.verdict;e._cls=a.verdict[1];}
  for(const id of ["ci-range","ci-type","ci-verdict","ci-x","ci-q"])$(id)?.addEventListener("input",draw);
