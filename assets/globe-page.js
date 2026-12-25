@@ -43,9 +43,9 @@ function render(){
   $("gp-aiclasses").innerHTML=AI_CLASS.filter(([n])=>cc[n]).map(([n,,c])=>'<span style="--c:'+c+'"><i></i>'+n+' <b>'+cc[n]+'</b></span>').join("")}
  else $("gp-mix").innerHTML=Object.entries(mix).map(([k,v])=>'<div><i style="background:'+COL[k]+'"></i>'+TYPE[k]+'<b>'+v+'</b></div>').join("");
  $("gp-aiclasses").hidden=mode!=="ai";
- newest=(mode==="ai"?list:list.filter(r=>TD.isAttack(r)||isKEV(r))).sort((a,b)=>b.date.localeCompare(a.date)||(a.type==="incident"?-1:1)).slice(0,24);
+ newest=(mode==="ai"?list:list.filter(r=>TD.isAttack(r)||isKEV(r))).sort((a,b)=>b.date.localeCompare(a.date)||(a.type==="incident"?-1:1)) .slice(0,80);
  $("gp-ticker").innerHTML=newest.map((r,i)=>'<li data-i="'+i+'"><small><em>'+(mode==="ai"?"🤖 "+({"Agentic / AI-run intrusion":"Agentic intrusion","Prompt injection & jailbreak":"Prompt injection","Model & AI supply chain":"AI supply chain","AI-assisted fraud, theft & deepfakes":"AI fraud / theft","AI-assisted malware":"AI malware","AI platform vulnerabilities":"AI platform flaw","AI security policy & defence":"AI policy / defence"}[aiClass(r)]):(r.type==="incident"?"Attack":"Exploited"))+'</em><span class="sv sv-'+sevOf(r)+'">'+sevOf(r)+'</span><span>'+E(r.date)+'</span><span>'+E(r.countries.join(", ")||"Global")+'</span></small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")||'<li>'+(mode==="ai"?"No AI or LLM attacks in this period.":"No attacks in this period.")+'</li>';
- idx=0;clearInterval(timer);step();timer=setInterval(step,3200);
+ idx=0;clearInterval(timer);step();timer=setInterval(step,1300);
 }
 function step(){
  if(!newest.length||document.hidden)return;const r=newest[idx%newest.length];

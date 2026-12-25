@@ -66,7 +66,7 @@ function draw(t){
   ctx.beginPath();let pen=false;for(const p of pts){if(!p){pen=false;continue}if(!pen){ctx.moveTo(p[0],p[1]);pen=true}else ctx.lineTo(p[0],p[1])}ctx.stroke();
   const hd=pts[pts.length-1];if(hd&&k<1){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(hd[0],hd[1],4,0,7);ctx.fill()}
   ctx.shadowBlur=0;ctx.setLineDash([]);
-  if(a.detail){const age=now-a.t0,ca=age<4200?1:Math.max(0,1-(age-4200)/1400);const mp=a.interp(.5);if(ca>0&&visible(mp)){const m=proj(mp);drawCard(m[0],m[1],a.detail,ca,col)}}}
+  if(a.detail){const age=now-a.t0,ca=age<2200?1:Math.max(0,1-(age-2200)/1000);const mp=a.interp(.5);if(ca>0&&visible(mp)){const m=proj(mp);drawCard(m[0],m[1],a.detail,ca,col)}}}
  /* pulses */
  pulses=pulses.filter(p=>now-p.t0<2600);
  for(const p of pulses){if(!visible(p.ll))continue;const q=proj(p.ll),k=(now-p.t0)/2600;
