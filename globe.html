@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
-<link rel="stylesheet" href="assets/globe-page.css?v=11">
+<link rel="stylesheet" href="assets/globe-page.css?v=12">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -62,6 +62,7 @@
   <div class="gp-controls" role="toolbar" aria-label="Globe controls">
    <div class="gp-seg gp-mode" role="group" aria-label="Threat focus"><button type="button" data-m="all" class="on">All threats</button><button type="button" data-m="ai">🤖 AI &amp; LLM</button></div>
    <div class="gp-seg gp-period" role="group" aria-label="Period"><button type="button" data-d="1">24 h</button><button type="button" data-d="2">48 h</button><button type="button" data-d="7">7 days</button><button type="button" data-d="30" class="on">30 days</button></div>
+   <div class="gp-seg gp-kind" role="group" aria-label="Attack type"><button type="button" data-k="all" class="on">All</button><button type="button" data-k="incident">Attacks</button><button type="button" data-k="vuln">Exploited</button><button type="button" data-k="research">Research</button><button type="button" data-k="policy">Policy</button></div>
    <button type="button" id="gp-lines" aria-pressed="true">⟿ Lines</button>
    <button type="button" id="gp-daynight" aria-pressed="true" title="Show day/night terminator (N)">🌓 Day/Night</button>
    <button type="button" id="gp-live" aria-pressed="true" title="Show most-reported malicious IPs (C)">🛑 Threat IPs</button>
@@ -70,6 +71,7 @@
    <button type="button" data-z="0.83" aria-label="Zoom out">－</button>
    <button type="button" id="gp-fs">⛶ Full screen</button>
    <button type="button" id="gp-panels" aria-pressed="true">☰ Panels</button>
+   <button type="button" id="gp-embed" title="Get embed code for this map">⧉ Embed</button>
    <label class="gp-tpl">🎨<select id="gp-tpl" aria-label="Template"><option value="ocean">Ocean</option><option value="neon">Neon</option><option value="command">Command</option><option value="light">Daylight</option><option value="sunset">Sunset</option><option value="arctic">Arctic</option><option value="redalert">Red Alert</option><option value="royal">Royal Gold</option><option value="emerald">Emerald</option><option value="mono">Mono</option></select></label>
   </div>
 
@@ -81,7 +83,8 @@
 <script src="assets/d3-geo.min.js?v=1" defer></script>
 <script src="assets/globe.js?v=12" defer></script>
 <script src="assets/threat-data.js?v=1" defer></script>
-<script src="assets/globe-page.js?v=15" defer></script>
+<script src="assets/globe-page.js?v=16" defer></script>
+<div id="gp-embed-modal" hidden><div class="gp-embed-box"><button type="button" class="gp-x" id="gp-embed-x" aria-label="Close">✕</button><h3>Embed this live threat map</h3><p>Paste this into any web page to show the live globe. It updates automatically.</p><textarea id="gp-embed-code" readonly rows="3" aria-label="Embed code"></textarea><button type="button" id="gp-embed-copy" class="gp-embed-copy">Copy code</button><p class="gp-embed-credit">Please keep a visible link back to <b>cyberaithreatdailynews.news</b>.</p></div></div>
 <div id="gp-help" hidden><div class="gp-help-box"><button type="button" class="gp-x" id="gp-help-x" aria-label="Close">✕</button><h3>Keyboard shortcuts</h3><ul><li><b>Space</b> — pause / resume rotation</li><li><b>L</b> — toggle attack lines</li><li><b>N</b> — toggle day / night</li><li><b>C</b> — toggle malicious-IP layer</li><li><b>F</b> — full screen</li><li><b>R</b> — reset view</li><li><b>A</b> — All threats / AI &amp; LLM</li><li><b>?</b> — this help</li></ul></div></div>
 </body>
 </html>

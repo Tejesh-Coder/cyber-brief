@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TD=window.ThreatData,GL=window.RTGlobe;
 if(!TD||!GL){document.body.insertAdjacentHTML("beforeend",'<p style="position:fixed;top:45%;width:100%;text-align:center">The globe could not load. <a href="regional-threats.html" style="color:#38e1c6">Open the regional view</a>.</p>');return}
-let mode="all",all=[],days=30,showLines=true,newest=[],idx=0,timer=0,prevLL=null,counts={},byCountry={},nextRefresh=Date.now()+300000;
+let mode="all",all=[],days=30,kind="all",showLines=true,newest=[],idx=0,timer=0,prevLL=null,counts={},byCountry={},nextRefresh=Date.now()+300000;
 const ALIAS={"European Union":"Germany"};
 const ll=c=>GL.centroid(c)||GL.centroid(ALIAS[c]);
 const HUBS=[[-98,39],[-74,40],[10,50],[2,48],[-0.1,51],[55,25],[77,22],[104,35],[139,36],[151,-33],[-47,-15],[37,55]];
@@ -23,7 +23,7 @@ function inRange(){
  if(!all.length)return {list:[],latest:"—"};
  const latest=all.reduce((m,r)=>r.date>m?r.date:m,"0000-00-00");
  const cut=new Date(Date.parse(latest+"T00:00:00Z")-(days-1)*864e5).toISOString().slice(0,10);
- return {list:all.filter(r=>r.date>=cut&&(mode!=="ai"||isAI(r))),latest};
+ return {list:all.filter(r=>r.date>=cut&&(mode!=="ai"||isAI(r))&&(kind==="all"||r.type===kind)),latest};
 }
 function render(){
  const {list,latest}=inRange();byCountry={};counts={};
@@ -77,6 +77,15 @@ async function load(){const a=await TD.load();if(a.length)all=a;render()}
 })();
 
 document.querySelectorAll(".gp-period button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".gp-period button").forEach(x=>x.classList.toggle("on",x===b));days=+b.dataset.d;prevLL=null;render()});
+document.querySelectorAll(".gp-kind button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".gp-kind button").forEach(x=>x.classList.toggle("on",x===b));kind=b.dataset.k;prevLL=null;$("gp-info").hidden=true;GL.select("");render()});
+(function(){const m=$("gp-embed-modal");if(!m)return;const ta=$("gp-embed-code"),copy=$("gp-embed-copy"),x=$("gp-embed-x");
+ function snippet(){let base;try{const u=new URL(location.href);u.search="";u.hash="";base=u.href}catch{base="https://cyberaithreatdailynews.news/globe.html"}
+  const q=[];if(mode==="ai")q.push("focus=ai");const tpl=$("gp-tpl")&&$("gp-tpl").value;if(tpl&&tpl!=="royal")q.push("template="+tpl);const src=base+(q.length?"?"+q.join("&"):"");
+  return '<iframe src="'+src+'" title="Live Cyber Threat Globe" width="100%" height="560" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>\n<p style="font:13px system-ui;margin:6px 0"><a href="https://cyberaithreatdailynews.news/globe.html" target="_blank" rel="noopener">Live threat map by Cyber AI Threat Daily News</a></p>'}
+ $("gp-embed").onclick=()=>{ta.value=snippet();m.hidden=false;ta.focus();ta.select()};
+ const hide=()=>m.hidden=true;x.onclick=hide;m.addEventListener("click",e=>{if(e.target===m)hide()});
+ copy.onclick=()=>{ta.select();let ok=false;try{ok=document.execCommand("copy")}catch{}if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(()=>{},()=>{});copy.textContent=ok||navigator.clipboard?"Copied ✓":"Press Ctrl+C";setTimeout(()=>copy.textContent="Copy code",1800)};
+})();
 function setMode(m){mode=m;prevLL=null;document.querySelectorAll(".gp-mode button").forEach(x=>x.classList.toggle("on",x.dataset.m===m));$("tab-all").classList.toggle("on",m==="all");$("tab-ai").classList.toggle("on",m==="ai");$("tab-all").setAttribute("aria-selected",m==="all");$("tab-ai").setAttribute("aria-selected",m==="ai");$("gp").classList.toggle("aimode",m==="ai");$("gp-info").hidden=true;GL.select("");render();try{const u=new URL(location.href);m==="ai"?u.searchParams.set("focus","ai"):u.searchParams.delete("focus");history.replaceState(null,"",u)}catch{}}
 document.querySelectorAll(".gp-mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 $("tab-all").onclick=()=>setMode("all");$("tab-ai").onclick=()=>setMode("ai");
@@ -105,7 +114,7 @@ addEventListener("keydown",e=>{const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$
  else if(k==="r")GL.reset();
  else if(k==="a"){const seg=document.querySelector('.gp-mode button[data-m="'+(mode==="all"?"ai":"all")+'"]');if(seg)seg.click()}
  else if(e.key==="?"||(e.shiftKey&&k==="/")){if(help)help.hidden=!help.hidden}
- else if(k==="escape"&&help&&!help.hidden)help.hidden=true;});
+ else if(k==="escape"){if(help&&!help.hidden)help.hidden=true;const em=$("gp-embed-modal");if(em&&!em.hidden)em.hidden=true;}});
 if(!document.documentElement.requestFullscreen)fsBtn.hidden=true;
 function setTpl(t){if(!["ocean","neon","command","light","sunset","arctic","redalert","royal","emerald","mono"].includes(t))t="royal";$("gp").dataset.gt=t;$("gp").classList.toggle("tv",["sunset","arctic","redalert","royal","emerald","mono"].includes(t));$("gp-tpl").value=t;GL.setTheme(t);document.querySelector('meta[name="theme-color"]').setAttribute("content",({ocean:"#06121f",neon:"#0b0418",command:"#020803",light:"#eef4fb",sunset:"#1a0812",arctic:"#071425",redalert:"#0a0203",royal:"#060c1c",emerald:"#03100d",mono:"#0a0a0a"}[t]||"#06121f"));try{localStorage.setItem("gp-template2",t)}catch{}}
 $("gp-tpl").onchange=e=>setTpl(e.target.value);
