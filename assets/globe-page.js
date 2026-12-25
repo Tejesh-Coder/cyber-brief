@@ -5,32 +5,41 @@ const $=id=>document.getElementById(id);
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TD=window.ThreatData,GL=window.RTGlobe;
 if(!TD||!GL){document.body.insertAdjacentHTML("beforeend",'<p style="position:fixed;top:45%;width:100%;text-align:center">The globe could not load. <a href="regional-threats.html" style="color:#38e1c6">Open the regional view</a>.</p>');return}
-let all=[],days=7,showLines=true,newest=[],idx=0,timer=0,prevLL=null,counts={},byCountry={},nextRefresh=Date.now()+300000;
+let mode="all",all=[],days=7,showLines=true,newest=[],idx=0,timer=0,prevLL=null,counts={},byCountry={},nextRefresh=Date.now()+300000;
 const ALIAS={"European Union":"Germany"};
 const ll=c=>GL.centroid(c)||GL.centroid(ALIAS[c]);
 const TYPE=TD.TYPE_NAME,COL={incident:"#ff5a5f",vuln:"#f5a524",research:"#4f8cff",policy:"#8e6bf2"};
 
+
+const AI_RX=/\bAI\b|\bLLMs?\b|large language|agentic|AI[- ]agents?|AI[- ]assisted|AI[- ]powered|AI[- ]driven|autonomous agent|agent (?:skill|framework)|prompt injection|jailbreak|hugging ?face|model (?:supply|repositor|weights|poison)|deepfake|voice clon|artex|chatgpt|openai|gpt-\d|copilot|chatbot|mcp server|machine learning/i;
+const isAI=r=>(r.topics||[]).map(String).some(t=>/^ai$|^ai attacks$/i.test(t))||/^ai/i.test(r.tag||"")||AI_RX.test(r.title+" "+r.summary);
+const AI_CLASS=[["Agentic / AI-run intrusion",/agentic|ai[- ]agents?|autonomous|artex|agent framework|operator, (?:one|290)|solo attacker/i,"#f5c451"],["Prompt injection & jailbreak",/prompt injection|jailbreak|indirect injection/i,"#ff6b6b"],["Model & AI supply chain",/hugging ?face|model|pypi|pymilvus|npm|skills?|plugin|mcp|supply chain/i,"#60a5fa"],["AI-assisted fraud & deepfakes",/deepfake|voice clon|fraud|phish|scam|impersonat/i,"#f472b6"],["AI-assisted malware",/malware|ransomware|backdoor|android/i,"#a78bfa"],["AI platform vulnerabilities",/vulnerab|flaw|cve-|zero-day|patch|exploit/i,"#fb923c"],["AI security policy & defence",/./,"#34d399"]];
+const aiClass=r=>{const t=r.title+" "+r.summary;for(const [n,rx] of AI_CLASS)if(rx.test(t))return n;return AI_CLASS[AI_CLASS.length-1][0]};
 function inRange(){
  const latest=all.reduce((m,r)=>r.date>m?r.date:m,"0000-00-00");
  const cut=new Date(Date.parse(latest+"T00:00:00Z")-(days-1)*864e5).toISOString().slice(0,10);
- return {list:all.filter(r=>r.date>=cut),latest};
+ return {list:all.filter(r=>r.date>=cut&&(mode!=="ai"||isAI(r))),latest};
 }
 function render(){
  const {list,latest}=inRange();byCountry={};counts={};
  for(const r of list)for(const c of r.countries){(byCountry[c]=byCountry[c]||[]).push(r)}
  for(const c in byCountry){byCountry[c].sort((a,b)=>b.date.localeCompare(a.date));const k=ALIAS[c]&&!GL.centroid(c)?ALIAS[c]:c;counts[k]=(counts[k]||0)+byCountry[c].length}
  GL.setData(counts,"");
- const att=list.filter(r=>r.type==="incident"),exp=list.filter(r=>r.type==="vuln"&&/exploit|kev|zero/i.test(r.title+" "+r.tag));
+ const att=mode==="ai"?list:list.filter(r=>r.type==="incident"),exp=mode==="ai"?list.filter(r=>r.type==="incident"):list.filter(r=>r.type==="vuln"&&/exploit|kev|zero/i.test(r.title+" "+r.tag));
+ $("gp-sum-title").textContent=mode==="ai"?"AI & LLM threat summary":"Threat summary";$("k-att-l").textContent=mode==="ai"?"AI & LLM records":"Attacks & incidents";$("k-exp-l").textContent=mode==="ai"?"AI-enabled attacks":"Exploited flaws";$("gp-mix-title").textContent=mode==="ai"?"AI attack classes":"Attack types";
  $("k-att").textContent=att.length;$("k-exp").textContent=exp.length;$("k-cty").textContent=Object.keys(byCountry).length;$("k-upd").textContent=latest.slice(5);
  $("gp-range-l").textContent=days===1?"last 24 h":days===2?"last 48 h":"last "+days+" days";
- const atkBy={};for(const r of list.filter(TD.isAttack))for(const c of r.countries)atkBy[c]=(atkBy[c]||0)+1;
+ const atkBy={};for(const r of (mode==="ai"?list:list.filter(TD.isAttack)))for(const c of r.countries)atkBy[c]=(atkBy[c]||0)+1;
  const top=Object.entries(atkBy).sort((a,b)=>b[1]-a[1]).slice(0,7),mx=top.length?top[0][1]:1;
  $("gp-top").innerHTML=top.map(([c,v])=>'<li><button type="button" data-c="'+E(c)+'"><span>'+E(c)+'</span><b>'+v+'</b><i style="width:'+Math.max(6,v/mx*100)+'%"></i></button></li>').join("")||'<li style="color:#93aec4;font-size:13px">No country-specific attacks in this period.</li>';
  $("gp-top").querySelectorAll("button").forEach(b=>b.onclick=()=>{const c=b.dataset.c;info(c);const p=ll(c);if(p)GL.event(p,c,null,null)});
  const mix={incident:0,vuln:0,research:0,policy:0};list.forEach(r=>mix[r.type]++);
- $("gp-mix").innerHTML=Object.entries(mix).map(([k,v])=>'<div><i style="background:'+COL[k]+'"></i>'+TYPE[k]+'<b>'+v+'</b></div>').join("");
- newest=list.filter(TD.isAttack).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,18);
- $("gp-ticker").innerHTML=newest.map((r,i)=>'<li data-i="'+i+'"><small><em>'+(r.type==="incident"?"Attack":"Exploited")+'</em><span>'+E(r.date)+'</span><span>'+E(r.countries.join(", ")||"Global")+'</span></small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")||'<li>No attacks in this period.</li>';
+ if(mode==="ai"){const cc={};list.forEach(r=>{const k=aiClass(r);cc[k]=(cc[k]||0)+1});$("gp-mix").innerHTML=AI_CLASS.filter(([n])=>cc[n]).map(([n,,c])=>'<div><i style="background:'+c+'"></i>'+n+'<b>'+cc[n]+'</b></div>').join("")||'<div>No AI records in this period.</div>';
+  $("gp-aiclasses").innerHTML=AI_CLASS.filter(([n])=>cc[n]).map(([n,,c])=>'<span style="--c:'+c+'"><i></i>'+n+' <b>'+cc[n]+'</b></span>').join("")}
+ else $("gp-mix").innerHTML=Object.entries(mix).map(([k,v])=>'<div><i style="background:'+COL[k]+'"></i>'+TYPE[k]+'<b>'+v+'</b></div>').join("");
+ $("gp-aiclasses").hidden=mode!=="ai";
+ newest=(mode==="ai"?list:list.filter(TD.isAttack)).sort((a,b)=>b.date.localeCompare(a.date)||(a.type==="incident"?-1:1)).slice(0,18);
+ $("gp-ticker").innerHTML=newest.map((r,i)=>'<li data-i="'+i+'"><small><em>'+(mode==="ai"?"🤖 "+({"Agentic / AI-run intrusion":"Agentic intrusion","Prompt injection & jailbreak":"Prompt injection","Model & AI supply chain":"AI supply chain","AI-assisted fraud & deepfakes":"AI fraud / deepfake","AI-assisted malware":"AI malware","AI platform vulnerabilities":"AI platform flaw","AI security policy & defence":"AI policy / defence"}[aiClass(r)]):(r.type==="incident"?"Attack":"Exploited"))+'</em><span>'+E(r.date)+'</span><span>'+E(r.countries.join(", ")||"Global")+'</span></small><a href="'+E(r.url)+'" target="_blank" rel="noopener noreferrer">'+E(r.title)+'</a></li>').join("")||'<li>'+(mode==="ai"?"No AI or LLM attacks in this period.":"No attacks in this period.")+'</li>';
  idx=0;clearInterval(timer);step();timer=setInterval(step,3200);
 }
 function step(){
@@ -59,7 +68,11 @@ async function load(){const a=await TD.load();if(a.length)all=a;render()}
  setInterval(()=>{if(!document.hidden){nextRefresh=Date.now()+300000;load()}},300000);
 })();
 
-document.querySelectorAll(".gp-seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".gp-seg button").forEach(x=>x.classList.toggle("on",x===b));days=+b.dataset.d;prevLL=null;render()});
+document.querySelectorAll(".gp-period button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".gp-period button").forEach(x=>x.classList.toggle("on",x===b));days=+b.dataset.d;prevLL=null;render()});
+function setMode(m){mode=m;prevLL=null;document.querySelectorAll(".gp-mode button").forEach(x=>x.classList.toggle("on",x.dataset.m===m));$("tab-all").classList.toggle("on",m==="all");$("tab-ai").classList.toggle("on",m==="ai");$("tab-all").setAttribute("aria-selected",m==="all");$("tab-ai").setAttribute("aria-selected",m==="ai");$("gp").classList.toggle("aimode",m==="ai");$("gp-info").hidden=true;GL.select("");render();try{const u=new URL(location.href);m==="ai"?u.searchParams.set("focus","ai"):u.searchParams.delete("focus");history.replaceState(null,"",u)}catch{}}
+document.querySelectorAll(".gp-mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$("tab-all").onclick=()=>setMode("all");$("tab-ai").onclick=()=>setMode("ai");
+try{if(new URLSearchParams(location.search).get("focus")==="ai"){mode="ai";setTimeout(()=>setMode("ai"),0)}}catch{}
 $("gp-lines").onclick=()=>{showLines=!showLines;$("gp-lines").setAttribute("aria-pressed",showLines);prevLL=null};
 $("gp-pause").onclick=()=>{const p=!GL.isPaused();GL.pause(p);$("gp-pause").setAttribute("aria-pressed",p);$("gp-pause").textContent=p?"▶ Rotate":"⏸ Pause"};
 document.querySelectorAll(".gp-controls [data-z]").forEach(b=>b.onclick=()=>GL.zoom(+b.dataset.z));

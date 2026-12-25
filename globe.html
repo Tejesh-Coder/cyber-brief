@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
-<link rel="stylesheet" href="assets/globe-page.css?v=5">
+<link rel="stylesheet" href="assets/globe-page.css?v=6">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -38,28 +38,30 @@
   <div id="gp-tip" class="gp-tip" hidden></div>
 
   <section class="gp-panel gp-left" aria-label="Threat summary">
-   <h2>Threat summary <small id="gp-range-l"></small></h2>
+   <h2><span id="gp-sum-title">Threat summary</span> <small id="gp-range-l"></small></h2>
    <div class="gp-kpis">
-    <div><strong id="k-att">–</strong><span>Attacks &amp; incidents</span></div>
-    <div><strong id="k-exp">–</strong><span>Exploited flaws</span></div>
+    <div><strong id="k-att">–</strong><span id="k-att-l">Attacks &amp; incidents</span></div>
+    <div><strong id="k-exp">–</strong><span id="k-exp-l">Exploited flaws</span></div>
     <div><strong id="k-cty">–</strong><span>Countries hit</span></div>
     <div><strong id="k-upd">–</strong><span>Latest report</span></div>
    </div>
    <h3>Most targeted</h3>
    <ol id="gp-top" class="gp-top-list"></ol>
-   <h3>Attack types</h3>
+   <h3 id="gp-mix-title">Attack types</h3>
    <div id="gp-mix" class="gp-mix"></div>
   </section>
 
   <section class="gp-panel gp-right" aria-label="Newest attacks">
-   <h2>Newest attacks</h2>
+   <div class="gp-tabs" role="tablist" aria-label="Feed"><button type="button" role="tab" id="tab-all" aria-selected="true" class="on">Newest attacks</button><button type="button" role="tab" id="tab-ai" aria-selected="false">🤖 AI &amp; LLM</button></div>
+   <div id="gp-aiclasses" class="gp-aiclasses" hidden></div>
    <ol id="gp-ticker" class="gp-ticker"></ol>
   </section>
 
   <section id="gp-info" class="gp-panel gp-info" aria-live="polite" hidden></section>
 
   <div class="gp-controls" role="toolbar" aria-label="Globe controls">
-   <div class="gp-seg" role="group" aria-label="Period"><button type="button" data-d="1">24 h</button><button type="button" data-d="2">48 h</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button></div>
+   <div class="gp-seg gp-mode" role="group" aria-label="Threat focus"><button type="button" data-m="all" class="on">All threats</button><button type="button" data-m="ai">🤖 AI &amp; LLM</button></div>
+   <div class="gp-seg gp-period" role="group" aria-label="Period"><button type="button" data-d="1">24 h</button><button type="button" data-d="2">48 h</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button></div>
    <button type="button" id="gp-lines" aria-pressed="true">⟿ Lines</button>
    <button type="button" id="gp-pause" aria-pressed="false">⏸ Pause</button>
    <button type="button" data-z="1.2" aria-label="Zoom in">＋</button>
@@ -76,6 +78,6 @@
 <script src="assets/d3-geo.min.js?v=1" defer></script>
 <script src="assets/globe.js?v=4" defer></script>
 <script src="assets/threat-data.js?v=1" defer></script>
-<script src="assets/globe-page.js?v=5" defer></script>
+<script src="assets/globe-page.js?v=7" defer></script>
 </body>
 </html>
