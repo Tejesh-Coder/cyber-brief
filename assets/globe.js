@@ -22,7 +22,7 @@ const THEMES={
 
 function size(){const r=canvas.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);proj.translate([W/2,H/2]).scale(Math.min(W,H)/2.15*scale)}
 function visible(ll){return G.geoDistance(ll,[-rot[0],-rot[1]])<Math.PI/2-0.02}
-let dayNight=true;
+let dayNight=true,live=[],liveOn=false;
 function subsolar(){const now=new Date();const h=now.getUTCHours()+now.getUTCMinutes()/60+now.getUTCSeconds()/3600;
  const start=Date.UTC(now.getUTCFullYear(),0,0);const doy=(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-start)/86400000;
  const dec=-23.44*Math.cos((2*Math.PI/365)*(doy+10));const lon=-15*(h-12);return [lon,dec];}
@@ -50,6 +50,10 @@ function draw(t){
  /* terminator-like shading for depth */
  g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.2,cx,cy,R*1.02);g.addColorStop(0,"rgba(255,255,255,.06)");g.addColorStop(.7,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,"+TH.shade+")");ctx.fillStyle=g;ctx.beginPath();path({type:"Sphere"});ctx.fill();
  ctx.strokeStyle=TH.rim;ctx.lineWidth=1;ctx.beginPath();path({type:"Sphere"});ctx.stroke();
+ /* live malicious-IP layer */
+ if(liveOn&&live.length){const tw=(t||performance.now())/600;for(const m of live){const ll=[m.lon,m.lat];if(!visible(ll))continue;const p=proj(ll);
+   const pulse=.5+.5*Math.sin(tw+(m.lon+m.lat));ctx.fillStyle="rgba(255,70,80,"+(.5+pulse*.4)+")";ctx.beginPath();ctx.arc(p[0],p[1],2.2,0,7);ctx.fill();
+   ctx.strokeStyle="rgba(255,70,80,"+(.4*(1-pulse))+")";ctx.lineWidth=1;ctx.beginPath();ctx.arc(p[0],p[1],2.2+pulse*5,0,7);ctx.stroke();}}
  /* great-circle arcs */
  const now=t||performance.now();
  arcs=arcs.filter(a=>now-a.t0<a.life);
@@ -129,6 +133,9 @@ window.RTGlobe={
  zoom(f){scale=Math.max(.7,Math.min(3,scale*f));size()},
  dayNight(b){dayNight=b!==false},
  isDayNight(){return dayNight},
+ setLive(pts){live=Array.isArray(pts)?pts:[]},
+ liveLayer(b){liveOn=!!b},
+ isLive(){return liveOn},
  reset(){rot=[-40,-18,0];scale=1;size()},
  event(target,label,from,attrFrom,sev,detail){
   if(!world)return;const t0=performance.now();

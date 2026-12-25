@@ -85,12 +85,16 @@ $("gp-panels").onclick=()=>{const g=$("gp"),on=g.classList.toggle("nopanels");$(
 const fsBtn=$("gp-fs");
 fsBtn.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsBtn.textContent=document.fullscreenElement?"✕ Exit full screen":"⛶ Full screen"});
+const liveBtn=$("gp-live");
+fetch("assets/globe-live.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.points)){GL.setLive(d.points);if(liveBtn){liveBtn.disabled=false;liveBtn.title="Show "+d.points.length+" most-reported malicious IPs (C)"}}}).catch(()=>{});
+if(liveBtn)liveBtn.onclick=()=>{const b=!GL.isLive();GL.liveLayer(b);liveBtn.setAttribute("aria-pressed",b)};
 const dnBtn=$("gp-daynight");if(dnBtn)dnBtn.onclick=()=>{const b=!GL.isDayNight();GL.dayNight(b);dnBtn.setAttribute("aria-pressed",b)};
 const help=$("gp-help");if(help){const hide=()=>help.hidden=true;$("gp-help-x").onclick=hide;help.addEventListener("click",e=>{if(e.target===help)hide()});}
 addEventListener("keydown",e=>{const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;const k=e.key.toLowerCase();
  if(k===" "||e.key===" "){e.preventDefault();$("gp-pause").click()}
  else if(k==="l")$("gp-lines").click();
  else if(k==="n"&&dnBtn)dnBtn.click();
+ else if(k==="c"&&liveBtn)liveBtn.click();
  else if(k==="f")fsBtn.click();
  else if(k==="r")GL.reset();
  else if(k==="a"){const seg=document.querySelector('.gp-mode button[data-m="'+(mode==="all"?"ai":"all")+'"]');if(seg)seg.click()}

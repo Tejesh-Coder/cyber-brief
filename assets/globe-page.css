@@ -207,3 +207,5 @@ html,body.globe-page{height:100%;margin:0;background:#050f1b;color:#e8f6ff;overf
 .gp-help-box ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
 .gp-help-box b{display:inline-block;min-width:54px;padding:1px 7px;margin-right:8px;background:#1b2b45;border:1px solid #2c4166;border-radius:6px;font:600 12px ui-monospace,monospace;text-align:center;border-color:#2c4166}
 .gp-help-box .gp-x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--gp-mut,#93a4c4);font-size:16px;cursor:pointer}
+#gp-live[aria-pressed="true"]{background:rgba(255,70,80,.18);border-color:rgba(255,70,80,.6);color:#ffd9dc}
+.gp-legend i.lc2{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4650;box-shadow:0 0 6px #ff465099}
