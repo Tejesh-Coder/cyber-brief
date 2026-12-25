@@ -299,35 +299,39 @@ window.iocExtract=extract;
 
 /* ---------- auto-collect indicators from the site's own threat feed ---------- */
 const esc=s=>String(s).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-async function feedText(terms){
+const isX=r=>/social|\(x\)|twitter/i.test((r.tag||"")+" "+(r.source||""));
+async function feedText(terms,xOnly){
  if(!window.ThreatData)return{text:"",n:0,src:""};
  let recs=[];try{recs=await ThreatData.load()}catch{return{text:"",n:0,src:""}}
  let rx=null;if(terms&&terms.length)rx=new RegExp("(?:^|[^a-z0-9])(?:"+terms.map(esc).join("|")+")(?:[^a-z0-9]|$)","i");
- const hits=recs.filter(r=>!rx||rx.test((r.title||"")+" "+(r.summary||"")+" "+(r.topics||[]).join(" ")));
+ const hits=recs.filter(r=>(!rx||rx.test((r.title||"")+" "+(r.summary||"")+" "+(r.topics||[]).join(" ")))&&(!xOnly||isX(r)));
  const srcs=new Set();
  // Use title + summary only; the article URL is the source, not an indicator.
  const text=hits.map(r=>{if(r.source)srcs.add(r.source);return [r.title,r.summary].filter(Boolean).join(" ")}).join("\n");
  return{text,n:hits.length,src:[...srcs].slice(0,6).join(", ")};
 }
 /* stored on-site IOC collection (assets/family-iocs.json), maintained by scripts/build_family_iocs.py */
-async function storedIOCs(famId){
+async function storedIOCs(famId,xOnly){
  try{const r=await fetch("assets/family-iocs.json",{cache:"no-store"});const d=await r.json();
-  const list=famId?(d.families?.[famId]?.iocs||[]):(d.all||[]);
+  let list=famId?(d.families?.[famId]?.iocs||[]):(d.all||[]);
+  if(xOnly)list=list.filter(x=>x.x);
   return list.map(x=>x.v);
  }catch{return[]}
 }
-async function loadFeed(terms,label,famId){
- const st=$("ioc-status");st.textContent="Collecting indicators…";
- const [{text,n,src},stored]=await Promise.all([feedText(terms),storedIOCs(famId)]);
+async function loadFeed(terms,label,famId,xOnly){
+ const st=$("ioc-status");st.textContent=xOnly?"Searching X / Twitter intel for indicators…":"Collecting indicators…";
+ const [{text,n,src},stored]=await Promise.all([feedText(terms,xOnly),storedIOCs(famId,xOnly)]);
+ const tag=xOnly?"from 𝕏 / Twitter intel":"";
  const pieces=[];
- if(stored.length)pieces.push(`# Collected indicators${famId?" for "+label:""} (${stored.length} stored on this site)\n`+stored.join("\n"));
- if(n)pieces.push(`# Mentioned in ${label||"the site threat feed"} (${n} report${n===1?"":"s"}${src?"; sources: "+src:""})\n`+text);
- if(!pieces.length){st.textContent=`No indicators collected${label?" for "+label:""} yet. As the daily brief grows, they'll appear here automatically.`;return}
+ if(stored.length)pieces.push(`# Collected indicators${famId?" for "+label:""} ${tag} (${stored.length} stored on this site)\n`+stored.join("\n"));
+ if(n)pieces.push(`# ${xOnly?"Posted on 𝕏 / Twitter intel":"Mentioned in "+(label||"the site threat feed")} (${n} ${xOnly?"post":"report"}${n===1?"":"s"}${src?"; sources: "+src:""})\n`+text);
+ if(!pieces.length){st.textContent=xOnly?"No indicators found in the X / Twitter intel feed yet. The daily scan adds them as researchers post IOCs.":`No indicators collected${label?" for "+label:""} yet. As the daily brief grows, they'll appear here automatically.`;return}
  const cur=$("ioc-input").value;$("ioc-input").value=(cur?cur+"\n":"")+pieces.join("\n");chars();
  await run();
  setTimeout(()=>$("ioc-results")?.scrollIntoView({behavior:"smooth",block:"start"}),300);
 }
-$("ioc-feed")?.addEventListener("click",()=>loadFeed(null,"the site threat feed",null));
+$("ioc-feed")?.addEventListener("click",()=>loadFeed(null,"the site threat feed",null,false));
+$("ioc-xfeed")?.addEventListener("click",()=>loadFeed(null,"X intel",null,true));
 
 /* URL params: ?family=NAME&fa=alias1,alias2[&ioc=1][&fid=id] — auto-load that family's indicators, on this page */
 try{const u=new URLSearchParams(location.search);const fam=u.get("family");

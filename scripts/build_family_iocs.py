@@ -65,12 +65,15 @@ def records():
         d = day.get("date", "")
         items = ([{**day["lead"]}] if day.get("lead") else []) + (day.get("items") or [])
         for it in items:
-            yield d, it.get("title",""), it.get("summary",""), it.get("source","Daily brief"), it.get("url","")
+            yield d, it.get("title",""), it.get("summary",""), it.get("source","Daily brief"), it.get("url",""), False
     names = {s.get("id"): s.get("name") for s in (WATCH.get("sources") or [])}
+    kinds = {s.get("id"): s.get("kind") for s in (WATCH.get("sources") or [])}
     for r in (WATCH.get("records") or []):
-        yield r.get("date",""), r.get("title",""), r.get("summary",""), names.get(r.get("source"), r.get("source","")), r.get("url","")
+        sid = r.get("source")
+        is_x = r.get("kind") == "social" or kinds.get(sid) == "social"
+        yield r.get("date",""), r.get("title",""), r.get("summary",""), names.get(sid, sid or ""), r.get("url",""), is_x
     for r in (HIST.get("records") or []):
-        yield r.get("date",""), r.get("title",""), r.get("summary",""), r.get("source",""), r.get("url","")
+        yield r.get("date",""), r.get("title",""), r.get("summary",""), r.get("source",""), r.get("url",""), bool(r.get("social"))
 
 def fam_regex(f):
     terms = [f["name"]] + (f.get("aliases") or [])
@@ -84,25 +87,28 @@ store = load("assets/family-iocs.json", {})
 fams = store.get("families", {})
 allb = {x["v"]: x for x in store.get("all", [])}
 
-def add(bucket, v, typ, date, source, title):
+def add(bucket, v, typ, date, source, title, is_x=False):
     e = bucket.get(v)
     if e:
         if date and (not e.get("date") or date > e["date"]): e["last"] = date
+        if is_x: e["x"] = True
         return
-    bucket[v] = {"v": v, "type": typ, "date": date, "source": source, "title": title[:140]}
+    e = {"v": v, "type": typ, "date": date, "source": source, "title": title[:140]}
+    if is_x: e["x"] = True
+    bucket[v] = e
 
 fam_buckets = {fid: {x["v"]: x for x in fams.get(fid, {}).get("iocs", [])} for fid in REGEX}
 
-for date, title, summary, source, url in records():
+for date, title, summary, source, url, is_x in records():
     text = f"{title} {summary}"
     iocs = extract(text)
     if not iocs: continue
     for fid, rx in REGEX.items():
         if rx.search(text):
             for v, typ in iocs.items():
-                add(fam_buckets[fid], v, typ, date, source, title)
+                add(fam_buckets[fid], v, typ, date, source, title, is_x)
     for v, typ in iocs.items():
-        add(allb, v, typ, date, source, title)
+        add(allb, v, typ, date, source, title, is_x)
 
 # ---- optional: enrich per-family IOCs from ThreatFox (abuse.ch), server-side only ----
 # Set THREATFOX_AUTH_KEY (free from auth.abuse.ch) in the environment to enable.
