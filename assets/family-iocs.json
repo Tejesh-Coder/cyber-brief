@@ -1,8 +1,50 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
  "families": {},
  "all": [
+  {
+   "v": "CVE-2026-139968",
+   "type": "cve",
+   "date": "2026-12-27",
+   "source": "SecurityWeek",
+   "title": "Third Movable Type flaw now exploited, and it needs the newer patch"
+  },
+  {
+   "v": "103.69.197.43",
+   "type": "ipv4",
+   "date": "2026-12-27",
+   "source": "The Hacker News",
+   "title": "WordPress attacker scanned 351,000 sites from a university's hijacked firewall"
+  },
+  {
+   "v": "103.69.197.44",
+   "type": "ipv4",
+   "date": "2026-12-27",
+   "source": "The Hacker News",
+   "title": "WordPress attacker scanned 351,000 sites from a university's hijacked firewall"
+  },
+  {
+   "v": "CVE-2026-159651",
+   "type": "cve",
+   "date": "2026-12-27",
+   "source": "Cloud Security Alliance",
+   "title": "Anacron backdoor: Ubuntu's fixed version can look vulnerable to scanners"
+  },
+  {
+   "v": "CVE-2026-145693",
+   "type": "cve",
+   "date": "2026-12-26",
+   "source": "CISA KEV",
+   "title": "Microsoft Exchange OWA flaw joins CISA's exploited list — patch now"
+  },
+  {
+   "v": "CVE-2026-41225",
+   "type": "cve",
+   "date": "2026-12-26",
+   "source": "CISA KEV",
+   "title": "F5 BIG-IP privileged-API flaw added to CISA KEV"
+  },
   {
    "v": "CVE-2026-126983",
    "type": "cve",
