@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "latestScan": {
-    "date": "2026-12-26",
-    "from": "2026-12-25",
-    "to": "2026-12-26",
+    "date": "2026-12-27",
+    "from": "2026-12-26",
+    "to": "2026-12-27",
     "status": "partial",
-    "note": "25–26 December 2026 (Asia/Riyadh), early 26 Dec review: 17/17 registered sources attempted; 16/17 public documentation, index or original publication reviews verified (6 curated publication sources, 10 provider documentation/index reviews, including OTX alternate official terms/docs after loading-only API page). X account access failed twice; no sources skipped. Four providers remain credential-required, six link/index-only, and no live feeds/enrichment ingested. Supplementary CERT-In notes/advisories, CISA KEV (release 23 Dec), Saudi CERT original 23 Dec notice, India banking and GCC public sources considered; CISA advisory pages, I4C/NCIIPC, UAE/Bahrain access and Qatar dated original evidence unavailable/unverified; other regional landing pages did not establish new date-stamped reports. No distinct, source-verified new report or permitted historical indicator in the review window after checking source-watch, briefs/history and existing OSINT reports; all 6 reports and 9 indicators retained. Historical indicators require independent corroboration."
+    "note": "26–27 Dec 2026 (Asia/Riyadh; early 27 Dec): 17/17 registered sources attempted, 16/17 verified public documentation/index/original publication reviews (6 curated publication sources and 10 provider documentation/index reviews). X account inaccessible after alternate-domain retry; none skipped. OTX API pages loading-only; official LevelBlue terms and historical STIX/TAXII documentation verified. Four providers credential-required, six link/index-only; no live feeds or enrichment queried. Original oss-security disclosures dated 26 Dec added: Apache MINA SSHD authentication workflow and CPAN Security Group MIME-Lite vulnerabilities; 2 new reports, no new permitted historical indicators. No duplication found in latest source-watch, briefs/history or existing OSINT reports; all previous reports and indicators retained. Supplementary CERT-In advisories/24 Dec note, official CISA KEV mirror (23 Dec release) and CISA GovDelivery bulletin, Saudi CERT 23 Dec alert, RBI/SEBI public pages and GCC portals considered. Direct CISA advisories, I4C/NCIIPC, SAMA and UAE/Bahrain inaccessible; Qatar dated evidence unavailable; Oman dated index older. No additional dated regional threat report verified in this window. Partial review does not indicate an absence of incidents; corroborate historical indicators before use."
   },
   "sources": [
     {
@@ -15,7 +15,7 @@
       "url": "https://threatfox.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-27",
       "note": "Official Community API documentation rechecked: Auth-Key and fair-use/commercial usage conditions apply. No credentialed retrieval or IOC mirroring.",
       "terms": "https://threatfox.abuse.ch/api/"
     },
@@ -26,7 +26,7 @@
       "url": "https://urlhaus.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-27",
       "note": "Official Community API documentation rechecked: Auth-Key required for dataset downloads; fair-use conditions apply. No feed retrieved or republished.",
       "terms": "https://urlhaus.abuse.ch/api/"
     },
@@ -37,7 +37,7 @@
       "url": "https://bazaar.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-27",
       "note": "Official Community API documentation rechecked: Auth-Key required, fair-use/commercial terms apply. No sample download, API query or feed replication.",
       "terms": "https://bazaar.abuse.ch/api/"
     },
@@ -48,8 +48,8 @@
       "url": "https://openphish.com/phishing_feeds.html",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-26",
-      "note": "Official feed information and Terms of Use rechecked; no redistribution permission established, no data ingested.",
+      "lastChecked": "2026-12-27",
+      "note": "Official feed information and Terms of Use rechecked: personal/research use conditions; no permission for automated retrieval or redistribution established. No feed accessed.",
       "terms": "https://openphish.com/terms.html"
     },
     {
@@ -59,7 +59,7 @@
       "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-27",
       "note": "Official DROP documentation and Terms of Use rechecked; no raw blocklist queried or mirrored. Provider link only.",
       "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
     },
@@ -70,7 +70,7 @@
       "url": "https://cert.pl/en/warning-list/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-27",
       "note": "Official Warning List documentation rechecked; no domain list retrieved or republished. Listed domains require independent corroboration.",
       "terms": ""
     },
@@ -81,8 +81,8 @@
       "url": "https://www.circl.lu/doc/misp/feed-osint/",
       "mode": "Public index; link only",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-26",
-      "note": "Official MISP OSINT directory reached; index shows file modification dates of 25 December 2026. These are not event publication dates; no events downloaded or redistribution authorization assessed.",
+      "lastChecked": "2026-12-27",
+      "note": "Official MISP OSINT directory reached; index shows file modification dates of 26 Dec 2026. These are not event publication dates; no events downloaded or redistribution authorization assessed.",
       "terms": ""
     },
     {
@@ -92,8 +92,8 @@
       "url": "https://otx.alienvault.com/api",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-26",
-      "note": "API page still loading-only; alternate official LevelBlue OTX EULA and STIX/TAXII documentation reviewed. Authenticated feeds and credentials remain unconfigured; no ingestion or redistribution.",
+      "lastChecked": "2026-12-27",
+      "note": "Registered API page and alternate API domain loading-only; official LevelBlue OTX EULA and historical STIX/TAXII documentation reviewed instead. API credentials required; no ingestion or redistribution.",
       "terms": "https://www.levelblue.com/legal/otx-eula-terms"
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://docs.greynoise.io/docs/using-the-greynoise-community-api",
       "mode": "Provider link / limited API",
       "status": "link-only",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-27",
       "note": "Official Community API documentation rechecked; no API credential, query, response cache or redistribution.",
       "terms": ""
     },
@@ -114,7 +114,7 @@
       "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
       "mode": "Provider link / restricted API",
       "status": "link-only",
-      "lastChecked": "2026-12-26",
+      "lastChecked": "2026-12-27",
       "note": "Official public-versus-premium API documentation rechecked; API key and usage restrictions apply. No lookup, enrichment or redistribution.",
       "terms": ""
     },
@@ -125,8 +125,8 @@
       "url": "https://cyberalberta.ca/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-26",
-      "note": "Official threat-report listing and original TLP:CLEAR CAA-2026-0027 (15 Dec) rechecked; no new qualifying report verified in 25–26 Dec.",
+      "lastChecked": "2026-12-27",
+      "note": "Official threat report listing and original TLP:CLEAR 15 Dec report reviewed; no newer qualifying publication verified in 26–27 Dec.",
       "terms": ""
     },
     {
@@ -136,8 +136,8 @@
       "url": "https://www.ic3.gov/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-26",
-      "note": "Official IC3 PSA listing and existing 5 Dec PSA rechecked; latest dated PSA listing 17 Dec; no new qualifying report verified.",
+      "lastChecked": "2026-12-27",
+      "note": "Official IC3 PSA listing and original 5 Dec PSA reviewed; latest dated listing 17 Dec, no new qualifying report verified.",
       "terms": ""
     },
     {
@@ -147,8 +147,8 @@
       "url": "https://www.gendigital.com/blog/insights/research",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-26",
-      "note": "Research listing and original 23 Dec Lazarus publication rechecked; initial direct article opening failed, successful retry via search result. Existing report retained.",
+      "lastChecked": "2026-12-27",
+      "note": "Official research listing and 23 Dec Lazarus report reviewed; no new distinct qualifying report verified.",
       "terms": ""
     },
     {
@@ -158,8 +158,8 @@
       "url": "https://research.jfrog.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-26",
-      "note": "Official research listing and original 23 Dec model-ingestion investigation rechecked; no newer distinct report verified.",
+      "lastChecked": "2026-12-27",
+      "note": "Official research listing and 23 Dec model-ingestion report reviewed; no newer qualifying report verified.",
       "terms": ""
     },
     {
@@ -169,8 +169,8 @@
       "url": "https://blog.cloudflare.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-26",
-      "note": "Official security blog listing and existing 22 Dec incident-response publication rechecked; no newer qualifying security report verified.",
+      "lastChecked": "2026-12-27",
+      "note": "Official security blog listing and 22 Dec incident-response publication reviewed; no newer qualifying report verified.",
       "terms": ""
     },
     {
@@ -181,7 +181,7 @@
       "mode": "Public posts, manual review",
       "status": "unavailable",
       "lastChecked": "2026-12-25",
-      "note": "26 Dec: public account URL attempted twice, both inaccessible. No posts reviewed; last successful/previous check date not advanced, no credentials used.",
+      "note": "27 Dec: X and alternate Twitter public account URLs attempted; both inaccessible. No posts reviewed, previous lastChecked retained, no credentials used.",
       "terms": "https://x.com/en/tos"
     },
     {
@@ -191,12 +191,51 @@
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-26",
-      "note": "Original 25 Dec mailing-list index and 24 Dec Anacron disclosure rechecked; follow-up discussion and wolfSSL coverage did not justify a new distinct OSINT report.",
+      "lastChecked": "2026-12-27",
+      "note": "Original 26 Dec public disclosure index reviewed; Apache MINA SSHD and CPAN Security Group MIME-Lite original publications verified following retry. No live feed ingestion.",
       "terms": ""
     }
   ],
   "reports": [
+    {
+      "id": "oss-security-apache-mina-sshd-20261226",
+      "source": "oss-security",
+      "date": "2026-12-26",
+      "title": "Apache MINA SSHD authentication workflow vulnerability",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/26/11",
+      "topics": [
+        "vulnerabilities",
+        "identity"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Apache's disclosure describes an authentication workflow flaw in affected MINA SSHD releases that may undermine failed-login limits and, with a specific authentication configuration, result in incorrect user identity association. Review embedded Java SSH dependencies and upgrade to 2.21.0 or 3.0.0-M8 as applicable. The disclosure does not establish active exploitation.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-145781"
+      ]
+    },
+    {
+      "id": "oss-security-perl-mime-lite-20261226",
+      "source": "oss-security",
+      "date": "2026-12-26",
+      "title": "CPAN Security Group discloses four MIME-Lite vulnerabilities",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/26/6",
+      "topics": [
+        "vulnerabilities",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "The CPAN Security Group reports four weaknesses in Perl MIME-Lite versions preceding 3.039, affecting message structure, header integrity, resource consumption and recipient handling. Inventory applications using the library, particularly automated email workflows, and update to 3.039 or newer. The disclosure does not establish active exploitation.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-118506",
+        "CVE-2026-118507",
+        "CVE-2026-118508",
+        "CVE-2026-118509"
+      ]
+    },
     {
       "id": "oss-security-anacron-20261224",
       "source": "oss-security",
