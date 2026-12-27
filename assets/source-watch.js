@@ -90,12 +90,14 @@ function card(r){
  const cves=(r.cves||[]).join(", ");
  return '<article class="history-item card"><div class="history-item-meta"><span class="history-kind '+E(r.kind)+'">'+E(kindName[r.kind])+'</span>'+ (r.severity?'<span class="history-severity '+E(r.severity==='known exploited'?'exploited':r.severity)+'">'+E(r.severity)+'</span>':"")+'<span>'+E(r.date)+'</span></div><div class="history-item-id">'+E(r.region)+' · '+E(r.kind==="kev"||r.kind==="advisory"?r.id:data.sourceMap.get(r.source).name)+'</div><h3>'+E(r.title)+'</h3>'+(r.summary?'<p class="history-summary">'+E(r.summary)+'</p>':"")+(cves?'<p class="history-cve"><b>CVEs:</b> '+E(cves)+'</p>':"")+'<div class="history-tags">'+(r.topics||[]).map(t=>'<span>'+E(t)+'</span>').join("")+(r.sector?'<span>'+E(r.sector)+'</span>':"")+'</div><details class="history-action"><summary>Remediation</summary><p>'+E(remediation(r))+'</p></details><div class="history-item-footer">'+sourceLink(r)+archive+'</div></article>';
 }
+let kevTotal=0;
 function render(){
  if(!data||$("source-watch-panel").hidden)return;
  const rows=data.records.filter(base), q=$("watch-q").value.toLowerCase().trim(),date=$("watch-date").value,region=$("watch-region").value,source=$("watch-source").value,kind=$("watch-kind").value;
  filtered=rows.filter(r=>(!date||r.date===date)&&(!region||r.region===region)&&(!source||r.source===source)&&(!kind||r.kind===kind)&&(!q||[r.id,r.title,r.summary,r.region,r.sector,data.sourceMap.get(r.source).name,...(r.cves||[])].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
- const m=[["Records in view",rows.length],["Official advisories",rows.filter(r=>r.kind==="advisory").length],["CISA KEV CVEs",rows.filter(r=>r.kind==="kev").length],["News / research",rows.filter(r=>r.kind==="news"||r.kind==="social"||r.kind==="vendor").length]];
- $("watch-metrics").innerHTML=m.map(([l,n])=>'<div><span>'+E(l)+'</span><strong>'+n+'</strong></div>').join("");
+ const m=[["Records in view",rows.length],["Official advisories",rows.filter(r=>r.kind==="advisory").length],["New CISA KEV CVEs",rows.filter(r=>r.kind==="kev"&&r.date>=daysAgo(30)).length],["News / research",rows.filter(r=>r.kind==="news"||r.kind==="social"||r.kind==="vendor").length]];
+ const kevNote='<small class="watch-metric-note">'+'Last 30 days. '+(kevTotal?'<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">'+kevTotal.toLocaleString()+' in CISA\'s full list ↗</a> · ':"")+'<a href="#advisories/cisa">Last six months</a></small>';
+ $("watch-metrics").innerHTML=m.map(([l,n])=>'<div><span>'+E(l)+'</span><strong>'+n+'</strong>'+(l==="New CISA KEV CVEs"?kevNote:"")+'</div>').join("");
  $("watch-count").textContent=filtered.length+" matching records"+(filtered.length>120?" · showing newest 120; use filters or CSV for all":"");
  $("watch-grid").innerHTML=filtered.length?filtered.slice(0,120).map(card).join(""):'<div class="catalog-empty"><h3>No matching verified records</h3><p>Try another date or source. This does not mean there were no threats.</p></div>';
  for(const id of ["watch-export","watch-copy","watch-xlsx"])$(id).disabled=!filtered.length;
@@ -164,7 +166,8 @@ const daysAgo=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
 const liveJSON=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(u,{signal:c.signal,cache:"no-cache",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 async function liveKEV(){
  const j=await liveJSON(LIVE_KEV);if(!Array.isArray(j.vulnerabilities))throw Error("Invalid KEV");
- return j.vulnerabilities.filter(v=>/^CVE-\d{4}-\d+$/.test(v.cveID||"")&&v.dateAdded>=daysAgo(14)).map(v=>({id:v.cveID,date:v.dateAdded,source:"cisa-kev",kind:"kev",title:v.vulnerabilityName||v.cveID,url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+v.cveID,topics:["exploitation","vulnerabilities"],region:"United States",sector:"",severity:"known exploited",summary:v.shortDescription||"",cves:[v.cveID]}));
+ kevTotal=j.vulnerabilities.length;
+ return j.vulnerabilities.filter(v=>/^CVE-\d{4}-\d+$/.test(v.cveID||"")&&v.dateAdded>=daysAgo(30)).map(v=>({id:v.cveID,date:v.dateAdded,source:"cisa-kev",kind:"kev",title:v.vulnerabilityName||v.cveID,url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+v.cveID,topics:["exploitation","vulnerabilities"],region:"United States",sector:"",severity:"known exploited",summary:v.shortDescription||"",cves:[v.cveID]}));
 }
 async function liveGHSA(){
  const j=await liveJSON(LIVE_GHSA);if(!Array.isArray(j))throw Error("Invalid advisories");
