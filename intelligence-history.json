@@ -1,7 +1,7 @@
 {
-  "from": "2026-06-27",
-  "to": "2026-12-27",
-  "asOf": "2026-12-27",
+  "from": "2026-06-28",
+  "to": "2026-12-28",
+  "asOf": "2026-12-28",
   "kevCatalogVersion": "2026.12.23",
   "coverage": "CISA KEV additions for 24 June–24 December 2026; CERT-In advisories and verified vulnerability notes (selected, expanded backfill); CERT-EU security advisories and monthly cyber briefs; selected India/global news. Sources may publish overlapping documents; records are not unique incidents. Source coverage is not exhaustive.",
   "records": [
@@ -15047,7 +15047,67 @@
       "summary": "A year-old backdoor in Debian's anacron package lets local attackers run payloads as root; Ubuntu 26.10 was also affected.",
       "action": "",
       "url": "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html"
+    },
+    {
+      "id": "securityaffairs-2026-12-27-china-payment-firms-ai-attacks",
+      "date": "2026-12-27",
+      "source": "securityaffairs",
+      "kind": "news",
+      "region": "China",
+      "title": "AI-driven attacks reported at more than 50 Chinese payment firms",
+      "severity": "high",
+      "cves": [],
+      "topics": [
+        "ai",
+        "fraud",
+        "breach"
+      ],
+      "sectors": [
+        "finance"
+      ],
+      "summary": "Caixin, citing industry sources, reports that attackers abused ERP systems and direct bank links at more than 50 payment firms to send fraudulent transfers; not independently confirmed.",
+      "action": "",
+      "url": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html"
+    },
+    {
+      "id": "securityaffairs-2026-12-27-orlando-health-artex",
+      "date": "2026-12-27",
+      "source": "securityaffairs",
+      "kind": "news",
+      "region": "United States",
+      "title": "Orlando Health names Artex AI tool in hospital attack",
+      "severity": "high",
+      "cves": [],
+      "topics": [
+        "ai",
+        "breach"
+      ],
+      "sectors": [
+        "health"
+      ],
+      "summary": "Orlando Health says the Artex AI-driven framework was behind the attack that led it to take systems offline on 20 December.",
+      "action": "",
+      "url": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html"
+    },
+    {
+      "id": "securityaffairs-2026-12-27-uk-flights-gps-spoofing",
+      "date": "2026-12-27",
+      "source": "securityaffairs",
+      "kind": "news",
+      "region": "United Kingdom",
+      "title": "UK airlines recorded 2,355 GPS spoofing incidents in a year",
+      "severity": "",
+      "cves": [],
+      "topics": [
+        "research"
+      ],
+      "sectors": [
+        "transport"
+      ],
+      "summary": "SkAI Data Services figures show about 1,500 of the incidents near the Russian border; Russian responsibility is suspected, not proven.",
+      "action": "",
+      "url": "https://securityaffairs.com/206627/cyber-warfare-2/russia-suspected-of-gps-spoofing-against-thousands-of-british-flights.html"
     }
   ],
-  "updatedAt": "2026-12-27"
+  "updatedAt": "2026-12-28"
 }

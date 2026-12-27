@@ -794,11 +794,11 @@
     }
   ],
   "latestScan": {
-    "date": "2026-12-27",
-    "from": "2026-12-26",
-    "to": "2026-12-27",
+    "date": "2026-12-28",
+    "from": "2026-12-27",
+    "to": "2026-12-28",
     "status": "partial",
-    "note": "25 of 111 sources checked, about half only through domain-restricted search because most source pages could not be opened in this run; CISA's KEV catalog could not be read directly, so an absence of new records does not mean nothing was published.",
+    "note": "30 of 111 sources checked, most only through domain-restricted search because source pages could not be opened in this run; CISA's KEV catalog could not be read directly, so an absence of new records does not mean nothing was published.",
     "checked": [
       "certin-advisories",
       "canada",
@@ -806,28 +806,32 @@
       "japan",
       "singapore",
       "hongkong",
-      "saudi",
-      "rbi",
-      "sebi",
-      "ms-threat",
       "unit42",
       "talos",
       "thn",
       "bleeping",
       "securityweek",
-      "darkreading",
-      "record",
-      "krebsonsecurity",
       "cybernews",
       "securityaffairs",
       "cyberscoop",
       "infosecurity",
       "cisa",
       "qatar",
-      "x-msti"
+      "x-msti",
+      "certin",
+      "cert-eu",
+      "uk",
+      "germany",
+      "netherlands",
+      "helpnet",
+      "crowdstrike",
+      "huntress",
+      "greynoise",
+      "sans-isc",
+      "eset",
+      "x-thn"
     ],
     "unavailable": [
-      "helpnet",
       "theregister",
       "indianexpress",
       "economictimes",
@@ -835,10 +839,7 @@
       "deccanchronicle",
       "financialexpress",
       "cisa-kev",
-      "certin",
-      "cert-eu",
       "enisa",
-      "uk",
       "australia",
       "korea",
       "sama",
@@ -846,18 +847,20 @@
       "bahrain",
       "oman",
       "israel",
-      "germany",
-      "netherlands",
       "nciipc",
-      "cisco",
-      "paloalto",
-      "fortinet",
       "google",
-      "aws",
-      "github-advisory",
-      "crowdstrike",
-      "gitlab",
-      "apple"
+      "saudi",
+      "rbi",
+      "sebi",
+      "darkreading",
+      "record",
+      "krebsonsecurity",
+      "ms-threat",
+      "beaumont",
+      "x-cisa",
+      "x-ncsc-uk",
+      "x-bleeping",
+      "x-malwrhunter"
     ]
   },
   "records": [
@@ -1656,6 +1659,57 @@
       "cves": [
         "CVE-2026-159651"
       ]
+    },
+    {
+      "id": "securityaffairs-2026-12-27-china-payment-firms-ai-attacks",
+      "date": "2026-12-27",
+      "source": "securityaffairs",
+      "kind": "news",
+      "title": "AI-driven attacks reported at more than 50 Chinese payment firms",
+      "url": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html",
+      "topics": [
+        "ai",
+        "fraud",
+        "breach"
+      ],
+      "region": "China",
+      "sector": "finance",
+      "severity": "high",
+      "summary": "Caixin, citing industry sources, reports that attackers abused ERP systems and direct bank links at more than 50 payment firms to send fraudulent transfers; not independently confirmed.",
+      "cves": []
+    },
+    {
+      "id": "securityaffairs-2026-12-27-orlando-health-artex",
+      "date": "2026-12-27",
+      "source": "securityaffairs",
+      "kind": "news",
+      "title": "Orlando Health names Artex AI tool in hospital attack",
+      "url": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html",
+      "topics": [
+        "ai",
+        "breach"
+      ],
+      "region": "United States",
+      "sector": "health",
+      "severity": "high",
+      "summary": "Orlando Health says the Artex AI-driven framework was behind the attack that led it to take systems offline on 20 December.",
+      "cves": []
+    },
+    {
+      "id": "securityaffairs-2026-12-27-uk-flights-gps-spoofing",
+      "date": "2026-12-27",
+      "source": "securityaffairs",
+      "kind": "news",
+      "title": "UK airlines recorded 2,355 GPS spoofing incidents in a year",
+      "url": "https://securityaffairs.com/206627/cyber-warfare-2/russia-suspected-of-gps-spoofing-against-thousands-of-british-flights.html",
+      "topics": [
+        "research"
+      ],
+      "region": "United Kingdom",
+      "sector": "transport",
+      "severity": "",
+      "summary": "SkAI Data Services figures show about 1,500 of the incidents near the Russian border; Russian responsibility is suspected, not proven.",
+      "cves": []
     }
   ]
 }
