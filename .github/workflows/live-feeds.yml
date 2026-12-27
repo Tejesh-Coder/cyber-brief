@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [draft]
-    paths: ["scripts/live_feeds.py", "scripts/vendor_direct.py", "scripts/live_feeds.json", ".github/workflows/live-feeds.yml"]
+    paths: ["scripts/live_feeds.py", "scripts/vendor_direct.py", "scripts/ai_models.py", "scripts/live_feeds.json", ".github/workflows/live-feeds.yml"]
 permissions:
   contents: write
 concurrency:
@@ -16,14 +16,14 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Load the previous live data
         run: |
           mkdir -p live-out
           if git fetch --depth 1 origin live-data; then
-            for f in live-feed.json vendor-attacks.json vendor-direct.json globe-live.json threat-domains.json; do
+            for f in live-feed.json vendor-attacks.json vendor-direct.json ai-models.json globe-live.json threat-domains.json; do
               git show "FETCH_HEAD:$f" > "live-out/$f" 2>/dev/null || rm -f "live-out/$f"
             done
           fi
@@ -38,6 +38,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: timeout 420 python3 scripts/vendor_direct.py live-out || echo "Vendor pages not refreshed; previous data kept"
+      - name: Read AI model data every six hours
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ] || [ ! -f live-out/ai-models.json ] || [ $((10#$(date -u +%H) % 6)) -eq 0 ]; then
+            timeout 420 python3 scripts/ai_models.py live-out || echo "AI model data not refreshed; previous data kept"
+          fi
       - name: Refresh malicious IPs and domains every six hours
         run: |
           if [ ! -f live-out/globe-live.json ] || [ ! -f live-out/threat-domains.json ] || [ $((10#$(date -u +%H) % 6)) -eq 0 ]; then
