@@ -795,92 +795,69 @@
   ],
   "latestScan": {
     "date": "2026-12-27",
-    "from": "2026-12-25",
+    "from": "2026-12-26",
     "to": "2026-12-27",
     "status": "partial",
-    "note": "25–27 December 2026 (Asia/Riyadh), including 25 December overlap after the prior scan: 91/91 publication sources attempted; 70/91 reviewed through dated original listings, feeds/APIs or publications; 9 inaccessible and 12 attempted but unverified after retries. Inaccessible: italy, spain, philippines, uae, southafrica, egypt, nigeria, nciipc, i4c. Unverified: germany, belgium, indonesia, vietnam, qatar, oman, bahrain, israel, turkey, brazil, kenya, sama. FIRST and ITU directories reviewed separately; all 20 public social-discovery links attempted and blocked, excluded from publication counts. Original CERT-In notes/advisory listings, Saudi CERT/NCA warnings, RBI press releases and SEBI circulars reviewed. CISA original notices were reachable via GovDelivery; the primary advisory listing and RSS were blocked. Official CISA KEV mirror version 2026.12.23 contained zero CVEs with dateAdded in the review window. Alternate dated NVD API, Chile ANCI, Argentine CNC, publication feeds and selected vendor research pages recovered partial coverage; some original alert portals and F5 advisory article views remained unavailable. Added 8 distinct official DGSSI documents and 5 distinct news records. Grouped corroboration and excluded existing PaperCut, Bank of India/CSB and Anacron subjects. Partial review does not establish absence of incidents.",
+    "note": "25 of 111 sources checked, about half only through domain-restricted search because most source pages could not be opened in this run; CISA's KEV catalog could not be read directly, so an absence of new records does not mean nothing was published.",
     "checked": [
-      "certin",
       "certin-advisories",
-      "cisa-kev",
-      "cisa",
       "canada",
-      "cert-eu",
-      "enisa",
-      "uk",
       "france",
-      "netherlands",
-      "switzerland",
-      "finland",
-      "poland",
-      "norway",
-      "sweden",
-      "australia",
-      "newzealand",
       "japan",
       "singapore",
       "hongkong",
-      "korea",
-      "taiwan",
-      "china",
-      "malaysia",
-      "thailand",
-      "pakistan",
-      "bangladesh",
-      "srilanka",
       "saudi",
-      "argentina",
-      "chile",
-      "colombia",
-      "morocco",
       "rbi",
       "sebi",
-      "microsoft",
       "ms-threat",
-      "cisco",
-      "paloalto",
-      "fortinet",
-      "google",
-      "apple",
-      "aws",
-      "oracle",
-      "cloudflare",
-      "f5",
-      "nvd",
-      "github-advisory",
       "unit42",
-      "crowdstrike",
       "talos",
-      "jfrog",
-      "gitlab",
       "thn",
       "bleeping",
       "securityweek",
       "darkreading",
       "record",
       "krebsonsecurity",
-      "infosecurity",
-      "helpnet",
       "cybernews",
       "securityaffairs",
       "cyberscoop",
+      "infosecurity",
+      "cisa",
+      "qatar",
+      "x-msti"
+    ],
+    "unavailable": [
+      "helpnet",
       "theregister",
       "indianexpress",
       "economictimes",
+      "toi",
       "deccanchronicle",
       "financialexpress",
-      "toi"
-    ],
-    "unavailable": [
-      "italy",
-      "spain",
-      "philippines",
+      "cisa-kev",
+      "certin",
+      "cert-eu",
+      "enisa",
+      "uk",
+      "australia",
+      "korea",
+      "sama",
       "uae",
-      "southafrica",
-      "egypt",
-      "nigeria",
+      "bahrain",
+      "oman",
+      "israel",
+      "germany",
+      "netherlands",
       "nciipc",
-      "i4c"
+      "cisco",
+      "paloalto",
+      "fortinet",
+      "google",
+      "aws",
+      "github-advisory",
+      "crowdstrike",
+      "gitlab",
+      "apple"
     ]
   },
   "records": [
@@ -1644,285 +1621,41 @@
       "cves": []
     },
     {
-      "id": "DGSSI-73682512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI advises upgrading Adminer to address critical remote code execution",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilite-critique-dexecution-de-code-distance-affectant-adminer/",
-      "topics": [
-        "vulnerabilities"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "critical",
-      "summary": "La DGSSI signale une faille d’exécution de code à distance dans Adminer jusqu’à la version 6.3.3. Recenser les interfaces d’administration exposées et passer à la version 6.3.4 ou à une version ultérieure.",
-      "cves": []
-    },
-    {
-      "id": "DGSSI-73662512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI warns of a critical facileManager SQL injection vulnerability",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilite-critique-affectant-facilemanager/",
-      "topics": [
-        "vulnerabilities"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "critical",
-      "summary": "La DGSSI indique qu’une injection SQL dans facileManager peut exposer des données sans authentification. Recenser les installations et appliquer la version 6.0.11 ou une version ultérieure selon les recommandations du projet.",
-      "cves": [
-        "CVE-2026-159443"
-      ]
-    },
-    {
-      "id": "DGSSI-73652512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI warns of two critical Certimate vulnerabilities",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-critiques-dans-certimate/",
-      "topics": [
-        "vulnerabilities",
-        "identity"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "critical",
-      "summary": "Deux failles affectent Certimate jusqu’à la version 0.4.42. La DGSSI signale un risque d’interception ou d’usurpation. Vérifier les déploiements de gestion des certificats et appliquer les mises à jour du projet.",
-      "cves": [
-        "CVE-2026-159425",
-        "CVE-2026-159426"
-      ]
-    },
-    {
-      "id": "DGSSI-73642512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI issues Red Hat Enterprise Linux and OpenShift vulnerability bulletin",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-dans-les-produits-red-hat-3/",
-      "topics": [
-        "vulnerabilities",
-        "cloud"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "important",
-      "summary": "La DGSSI réunit les avis Red Hat touchant notamment Enterprise Linux et OpenShift. Les impacts possibles incluent l’élévation de privilèges, le contournement des autorisations et l’indisponibilité. Appliquer les correctifs Red Hat correspondant aux produits installés.",
-      "cves": [
-        "CVE-2026-157950",
-        "CVE-2026-159548",
-        "CVE-2026-159594"
-      ]
-    },
-    {
-      "id": "DGSSI-73632512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI flags critical vulnerabilities in Argo CD deployments",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-dans-argo-cd/",
-      "topics": [
-        "vulnerabilities",
-        "cloud",
-        "identity"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "critical",
-      "summary": "La DGSSI regroupe des vulnérabilités d’Argo CD pouvant affecter l’exécution de commandes, les contrôles d’accès et la confidentialité. Recenser les instances GitOps et suivre les versions corrigées indiquées pour chaque branche par le projet.",
-      "cves": [
-        "CVE-2026-159537",
-        "CVE-2026-159562",
-        "CVE-2026-159564",
-        "CVE-2026-159565",
-        "CVE-2026-159566",
-        "CVE-2026-159567",
-        "CVE-2026-159568",
-        "CVE-2026-159569",
-        "CVE-2026-159570",
-        "CVE-2026-159571",
-        "CVE-2026-159572",
-        "CVE-2026-159574",
-        "CVE-2026-159575",
-        "CVE-2026-159576",
-        "CVE-2026-159577",
-        "CVE-2026-159579",
-        "CVE-2026-159580",
-        "CVE-2026-159581"
-      ]
-    },
-    {
-      "id": "DGSSI-73622512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI issues Dell infrastructure and management software security bulletin",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-critiques-dans-les-produits-dell/",
-      "topics": [
-        "vulnerabilities",
-        "cloud"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "critical",
-      "summary": "La DGSSI recense des correctifs pour plusieurs produits Dell, dont System Update, Container Storage Modules, Unisphere for PowerMax et OpenManage Ansible Modules. Vérifier les versions installées et appliquer les mises à jour correspondant à chaque produit.",
-      "cves": [
-        "CVE-2026-67269",
-        "CVE-2026-101215",
-        "CVE-2026-101216",
-        "CVE-2026-101217",
-        "CVE-2026-128930",
-        "CVE-2026-128932",
-        "CVE-2026-128937",
-        "CVE-2026-128940",
-        "CVE-2026-128946",
-        "CVE-2026-128949",
-        "CVE-2026-128953",
-        "CVE-2026-128955",
-        "CVE-2026-133808",
-        "CVE-2026-133809",
-        "CVE-2026-133810",
-        "CVE-2026-138777",
-        "CVE-2026-138778",
-        "CVE-2026-143922",
-        "CVE-2026-143923",
-        "CVE-2026-152239",
-        "CVE-2026-154061",
-        "CVE-2026-154062",
-        "CVE-2026-154063",
-        "CVE-2026-154064",
-        "CVE-2026-111512"
-      ]
-    },
-    {
-      "id": "DGSSI-73612512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI flags critical Convex Auth account security vulnerabilities",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilite-critique-dans-convex-auth/",
-      "topics": [
-        "vulnerabilities",
-        "identity"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "critical",
-      "summary": "La DGSSI signale trois failles dans Convex Auth avant la version 0.0.100, dont des risques de contournement de l’authentification et de prise de contrôle de compte. Vérifier les dépendances utilisées et suivre les avis du projet.",
-      "cves": [
-        "CVE-2026-159417",
-        "CVE-2026-159420",
-        "CVE-2026-159421"
-      ]
-    },
-    {
-      "id": "DGSSI-73572512-26",
-      "date": "2026-12-25",
-      "source": "morocco",
-      "kind": "advisory",
-      "title": "DGSSI issues Apache Tomcat access-control vulnerability bulletin",
-      "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilite-dans-apache-tomcat-5/",
-      "topics": [
-        "vulnerabilities",
-        "identity"
-      ],
-      "region": "Morocco / Global",
-      "sector": "",
-      "severity": "important",
-      "summary": "La DGSSI signale qu’une faille Tomcat peut compromettre les contrôles de sécurité, la confidentialité et l’intégrité des données. Pour les branches concernées, consulter l’avis Apache et passer au minimum aux versions 9.0.125, 10.1.63 ou 11.0.30 selon la branche.",
-      "cves": [
-        "CVE-2026-138046"
-      ]
-    },
-    {
-      "id": "news-karur-vysya-bank-dlite-20261226",
-      "date": "2026-12-26",
-      "source": "toi",
-      "kind": "news",
-      "title": "Karur Vysya Bank restores DLite after suspected security event",
-      "url": "https://timesofindia.indiatimes.com/city/chennai/kvb-observes-suspected-event-in-mobile-application/articleshow/137060577.cms",
-      "topics": [
-        "mobile",
-        "network"
-      ],
-      "region": "India",
-      "sector": "finance",
-      "severity": "",
-      "summary": "Karur Vysya Bank reported suspicious network activity involving DLite. The bank said it blocked the identified traffic, temporarily paused app services as a precaution, then restored them. Financial Express independently reported the bank’s exchange disclosure. The available reporting does not establish a data breach.",
-      "cves": []
-    },
-    {
-      "id": "news-nexi-payment-data-20261226",
+      "id": "thn-2026-12-26-nexi-card-data-breach",
       "date": "2026-12-26",
       "source": "thn",
       "kind": "news",
-      "title": "Nexi clarifies payment data exposure in December incident",
+      "title": "Nexi breach exposes card data from about 42,000 transactions",
       "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
       "topics": [
         "breach",
         "fraud"
       ],
-      "region": "Italy / Europe",
+      "region": "Italy",
       "sector": "finance",
-      "severity": "",
-      "summary": "The Hacker News reports Nexi's follow-up statement that card data associated with about 42,000 transactions was affected. Nexi said it notified the affected customers and payment schemes. The figure refers to transactions.",
+      "severity": "high",
+      "summary": "Italian payments group Nexi says an intrusion detected on 10 December exposed card details from about 42,000 transactions, including some CVVs.",
       "cves": []
     },
     {
-      "id": "news-supre-checkout-skimmer-20261226",
+      "id": "securityaffairs-2026-12-26-anacron-backdoor",
       "date": "2026-12-26",
-      "source": "thn",
+      "source": "securityaffairs",
       "kind": "news",
-      "title": "Supré reports suspected payment-card exposure from checkout skimmer",
-      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "title": "Google finds hidden root backdoor in Linux anacron",
+      "url": "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html",
       "topics": [
-        "breach",
-        "fraud",
-        "supply"
+        "supply",
+        "vulnerabilities",
+        "malware"
       ],
-      "region": "Australia",
-      "sector": "retail",
-      "severity": "",
-      "summary": "The Hacker News reports that a checkout skimmer may have exposed payment details for more than 32,000 Supré customers. The retailer said the skimmer was removed. Review checkout-script inventories and payment-page integrity monitoring.",
-      "cves": []
-    },
-    {
-      "id": "news-orlando-health-cyber-disruption-20261226",
-      "date": "2026-12-26",
-      "source": "bleeping",
-      "kind": "news",
-      "title": "Orlando Health links operational disruption to cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "topics": [
-        "ai",
-        "network"
-      ],
-      "region": "United States",
-      "sector": "healthcare",
-      "severity": "",
-      "summary": "BleepingComputer reports that Orlando Health took selected systems offline to contain an attack it linked to ARTEX. Orlando Health reported partial restoration of MyChart access and said emergency departments remained open. It did not disclose whether patient or employee data was accessed.",
-      "cves": []
-    },
-    {
-      "id": "news-coinbase-deposit-processing-20261226",
-      "date": "2026-12-26",
-      "source": "bleeping",
-      "kind": "news",
-      "title": "Coinbase says deposit-processing flaw was exploited and patched",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "topics": [
-        "exploitation",
-        "fraud"
-      ],
-      "region": "United States / Global",
-      "sector": "finance",
-      "severity": "",
-      "summary": "BleepingComputer reports Coinbase confirmed exploitation of a deposit-processing flaw that resulted in theft of corporate funds. Coinbase says it patched the issue and customer funds were unaffected. It did not establish a confirmed loss amount.",
-      "cves": []
+      "region": "Global",
+      "sector": "technology",
+      "severity": "critical",
+      "summary": "A year-old backdoor in Debian's anacron package lets local attackers run payloads as root; Ubuntu 26.10 was also affected.",
+      "cves": [
+        "CVE-2026-159651"
+      ]
     }
   ]
 }

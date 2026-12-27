@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "Indicators collected daily from public advisories, malware feeds and the X/Twitter intel accounts this site tracks. Verify before use; collected from reporting, not sensor telemetry.",
   "iocs": [
     {
@@ -534,6 +534,150 @@
       "x": false
     },
     {
+      "v": "b7217257bdbaf0e06cb13ead893ab020bac323d0ecee346263e420037a72f3b7",
+      "type": "sha256",
+      "malware": "Holiday phishing (FlowerStorm/CodeStorm)",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "f5f4d00a01c78f86eaca09dccef50e0708f00d08eb49c7854c087c8253f67279",
+      "type": "sha256",
+      "malware": "Holiday phishing (FlowerStorm/CodeStorm)",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "dinnerivparty.brainworks.digital",
+      "type": "domain",
+      "malware": "Holiday phishing (FlowerStorm/CodeStorm)",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "endyeardinnerparty.brainworks.digital",
+      "type": "domain",
+      "malware": "Holiday phishing (FlowerStorm/CodeStorm)",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "christmasdinnerparty.brainworks.digital",
+      "type": "domain",
+      "malware": "Holiday phishing (FlowerStorm/CodeStorm)",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "solidladder.fearandthefarbank.surf",
+      "type": "domain",
+      "malware": "Holiday phishing (FlowerStorm/CodeStorm)",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "ptgbyas.com",
+      "type": "domain",
+      "malware": "Fake Christmas giveaway",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "uqwtrcf.com",
+      "type": "domain",
+      "malware": "Fake Christmas giveaway",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "arcorglowhamper.com",
+      "type": "domain",
+      "malware": "Fake Christmas giveaway",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "rzwec.com",
+      "type": "domain",
+      "malware": "Fake Christmas giveaway",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "walmart-noelpack.com",
+      "type": "domain",
+      "malware": "Fake Christmas giveaway",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "urospinxmas.com",
+      "type": "domain",
+      "malware": "Fake Christmas giveaway",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "msfoodsantapack.com",
+      "type": "domain",
+      "malware": "Fake Christmas giveaway",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "fundline.vu",
+      "type": "domain",
+      "malware": "Fake greeting card / ScreenConnect",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "pub-b0a888112eb34edbbe8e9e462ae4ab9d.r2.dev/shanemsi.msi",
+      "type": "url",
+      "malware": "Fake greeting card / ScreenConnect",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "2.26.172.181",
+      "type": "ipv4",
+      "malware": "Fake greeting card / ScreenConnect",
+      "source": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/holiday-phishing-2026/",
+      "date": "2026-12-15",
+      "x": false
+    },
+    {
       "v": "38.33.137.165",
       "type": "ipv4",
       "malware": "NemesIIS",
@@ -917,6 +1061,321 @@
       "malware": "",
       "source": "CISA KEV",
       "url": "",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "106.54.13.23",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "114.66.36.40",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "120.199.9.131",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "130.94.109.54",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "149.104.83.63",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "154.66.106.155",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "162.35.108.23",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "182.255.88.100",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "189.105.65.64",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "198.200.58.21",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "39.109.109.18",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "47.97.197.89",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "58.87.96.44",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "70.34.206.199",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "91.92.43.233",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "113.44.130.39",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "115.231.176.128",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "130.12.182.25",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "200.125.32.10",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "200.125.32.102",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "203.91.76.102",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "252e15d1ecbe64f51a634a0ce8903021c7c46ac0cae695f6dd86f298da064541",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "2d21e9a8eb5c3ce00c1e24486c2553aedc05797c79b63dd7be259a5f1aa063ef",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "74e4899e69fefb32e1655dc637601fbd5b9902cc8e302d437e872017d8ddff09",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "8f88e784da8eb0a402c5f4ff9acd384803ed9b6de124f859ffb34863d486c1e4",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "b67e9477a0abebe0d9eafdb295c6f085dd8f003f368c138e5529f9e3e728ec6a",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "dffb8d9dabf39a4c7acde03b7874cd697293aaa0526be7363fe3c68e1e72b764",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "179.43.175.22.nip.io",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://ai4education.me/lGHVDcUniB/app_windows_amd64.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://179.43.175.22.nip.io/dl/avkiller_2d.zip",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://179.43.175.22.nip.io/dl/v8agent.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://filebin.net/nemesiis2026/p-08.ps1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://files.catbox.moe/0zkly4.ps1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://tmpfiles.org/dl/1796874002.228e8d8348086436/wZAdI59jzQq7/v13.ps1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://raw.githubusercontent.com/atht-sudo/index/refs/heads/main/anka.html",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
       "date": "2026-12-10",
       "x": false
     },
