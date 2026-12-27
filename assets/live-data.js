@@ -12,7 +12,7 @@ const live=name=>{
 };
 const day=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||""),https=u=>{try{return new URL(u).protocol==="https:"}catch{return false}};
 const key=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,"")+x.pathname.replace(/\/$/,"")+x.search}catch{return u}};
-const KINDS=new Set(["advisory","kev","vendor"]);
+const KINDS=new Set(["advisory","kev","vendor","news"]);
 /* Sources that publish mainly in another language. Hidden unless the visitor asks for them. */
 const OTHER=new Set(["thailand","germany","france","netherlands","sweden","norway","taiwan","spain","italy","korea","china","vietnam","indonesia","turkey","brazil","argentina","chile","colombia","morocco"]);
 const foreign=r=>OTHER.has(r.source)||(r.title.match(/[\u0370-\u1fff\u3040-\ud7ff]/g)||[]).length>r.title.length*.3;
@@ -23,7 +23,7 @@ function mergeWatch(w,l){
  const today=new Date(Date.now()+864e5).toISOString().slice(0,10),all=allLangs();let newest="",hidden=0;
  for(const r of l.records.slice(0,1500)){
   const s=src.get(r.source);
-  if(!s||s.kind==="news"||s.kind==="social"||!KINDS.has(r.kind)||!day(r.date)||r.date>today||!https(r.url)||typeof r.title!=="string"||typeof r.id!=="string"||ids.has(r.id))continue;
+  if(!s||s.kind==="social"||!KINDS.has(r.kind)||!day(r.date)||r.date>today||!https(r.url)||typeof r.title!=="string"||typeof r.id!=="string"||ids.has(r.id))continue;
   if(r.kind!=="kev"&&urls.has(key(r.url)))continue;
   if(!all&&foreign(r)){hidden++;continue}
   ids.add(r.id);if(r.kind!=="kev")urls.add(key(r.url));
@@ -34,8 +34,10 @@ function mergeWatch(w,l){
  const at=new Date(l.generatedAt),fresh=Date.now()-at<26*36e5,read=(Array.isArray(l.read)?l.read:[]).filter(x=>src.has(x));
  if(fresh&&read.length){
   w.latestScan.checked=[...new Set([...(w.latestScan.checked||[]),...read])];
-  w.latestScan.unavailable=(w.latestScan.unavailable||[]).filter(x=>!read.includes(x));
-  w.latestScan.note=read.length+" official and vendor feeds were read automatically at "+at.toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+". Last nightly review: "+(w.latestScan.note||"");
+  const extra=w.latestScan.checked.filter(x=>!read.includes(x)&&src.has(x)&&src.get(x).kind!=="social"&&src.get(x).kind!=="directory").length;
+  const failed=(Array.isArray(l.failed)?l.failed:[]).filter(x=>src.has(x)&&!w.latestScan.checked.includes(x));
+  w.latestScan.unavailable=[...new Set([...(w.latestScan.unavailable||[]).filter(x=>!w.latestScan.checked.includes(x)),...failed])];w.latestScan.auto=read.length;w.latestScan.autoAt=l.generatedAt;
+  w.latestScan.note=read.length+" sources were read automatically at "+at.toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(extra?", and "+extra+" more in the nightly review":"")+". "+(failed.length?failed.length+" could not be read because the site blocks automated readers, is offline or has no readable list. ":"")+"X accounts are not counted.";
  }
  if(day(w.latestScan.to)&&newest>w.latestScan.to)w.latestScan.to=newest;
  return w;

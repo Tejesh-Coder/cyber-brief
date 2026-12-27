@@ -45,7 +45,8 @@
   "urls": [
    "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/feed",
    "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed"
-  ]
+  ],
+  "timeout": 60
  },
  "finland": {
   "urls": [
@@ -92,7 +93,8 @@
   "pages": [
    "https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133",
    "https://www.krcert.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133"
-  ]
+  ],
+  "min": 2
  },
  "taiwan": {
   "urls": [
@@ -117,7 +119,8 @@
   "pages": [
    "https://www.cert.gov.lk/alerts/",
    "https://www.cert.gov.lk/"
-  ]
+  ],
+  "min": 2
  },
  "brazil": {
   "urls": [
@@ -328,7 +331,12 @@
  "shadowserver": {
   "urls": [
    "https://www.shadowserver.org/feed/"
-  ]
+  ],
+  "pages": [
+   "https://www.shadowserver.org/news-insights/",
+   "https://www.shadowserver.org/news/"
+  ],
+  "match": ".{25,}"
  },
  "greynoise": {
   "urls": [
@@ -467,13 +475,15 @@
   "pages": [
    "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02&year=2026",
    "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02"
-  ]
+  ],
+  "timeout": 60
  },
  "certin-advisories": {
   "urls": [],
   "pages": [
    "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02"
-  ]
+  ],
+  "timeout": 60
  },
  "switzerland": {
   "urls": [],

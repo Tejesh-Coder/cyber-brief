@@ -12,10 +12,10 @@ MAX=5_000_000
 # source id -> candidate feed addresses, first working one wins
 FEEDS=json.load(open(os.path.join(ROOT,"scripts/live_feeds.json"),encoding="utf-8"))
 CYBER=re.compile(r"cyber|vulnerab|malware|ransom|phish|\bCVE-|exploit|security (update|advisor|flaw|bulletin|alert|incident)|patch|backdoor|botnet|breach|threat|hack|zero-day|vulnérab|sicherheitsl|schwachstelle|kwetsba|sårbar|haavoittuv|vulnerabilidad|podatno",re.I)
-def get(u,headers=None):
+def get(u,headers=None,wait=25):
     if not u.startswith("https://"): raise ValueError("not https")
     r=urllib.request.Request(u,headers={"User-Agent":UA,"Accept":"application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, text/html;q=0.8, */*;q=0.5",**(headers or {})})
-    with urllib.request.urlopen(r,timeout=25) as x:
+    with urllib.request.urlopen(r,timeout=wait) as x:
         b=x.read(MAX+1)
     if len(b)>MAX: raise ValueError("too large")
     return b
@@ -53,7 +53,7 @@ def record(sid,src,title,link,d,extra,**kw):
     return {"id":kw.pop("id",f"auto-{sid}-{hashlib.sha256(link.encode()).hexdigest()[:12]}"),"date":d.isoformat(),"source":sid,"kind":kw.pop("kind",{"official":"advisory","news":"news"}.get(src["kind"],"vendor")),"title":title,"url":link,"topics":kw.pop("topics",topics(title)),"region":src["region"],"sector":"","severity":kw.pop("severity",""),"summary":kw.pop("summary","Collected automatically from the publisher's public feed. Not reviewed by the editor."),"cves":c,"auto":True}
 def from_feed(sid,src,url):
     base={site(urllib.parse.urlsplit(url).hostname),site(urllib.parse.urlsplit(src["url"]).hostname),*FEEDS.get(sid,{}).get("hosts",[])}
-    strict=FEEDS.get(sid,{}).get("filter",False); items=parse(get(url)); out=[]
+    strict=FEEDS.get(sid,{}).get("filter",False); items=parse(get(url,wait=FEEDS.get(sid,{}).get("timeout",25))); out=[]
     if not items: raise ValueError("no items")
     for t,l,when,desc in items:
         t=clean(t,220); l=urllib.parse.urljoin(url,(l or "").strip()); d=day(when)
@@ -71,13 +71,13 @@ def from_page(sid,src,url,prev):
     """Sources without a feed: remember the links on the listing page and report the ones that appear later."""
     conf=FEEDS.get(sid,{}); want=re.compile(conf["match"]) if conf.get("match") else CYBER
     base={site(urllib.parse.urlsplit(url).hostname),site(urllib.parse.urlsplit(src["url"]).hostname)}; found={}
-    body=re.sub(r"(?is)<(script|style|nav|footer)\b.*?</\1>"," ",get(url).decode("utf-8","replace"))
+    body=re.sub(r"(?is)<(script|style|nav|footer)\b.*?</\1>"," ",get(url,wait=conf.get("timeout",25)).decode("utf-8","replace"))
     for h,t in re.findall(r"""(?is)<a\b[^>]*?href=["']([^"'#]+)["'][^>]*>(.*?)</a>""",body):
         t=clean(t,220); l=urllib.parse.urljoin(url,html.unescape(h).strip())
         if l.startswith("http://"): l="https://"+l[7:]
         p=urllib.parse.urlsplit(l)
         if p.scheme=="https" and site(p.hostname) in base and len(t)>=(8 if conf.get("match") else 22) and want.search(t): found.setdefault(l,t)
-    if len(found)<3: raise ValueError(f"only {len(found)} advisory links on the page")
+    if len(found)<conf.get("min",3): raise ValueError(f"only {len(found)} advisory links on the page")
     known=(prev.get("pages") or {}).get(sid); seen=dict(known or {}); out=[]
     for l,t in found.items():
         k=hashlib.sha256(l.encode()).hexdigest()[:12]
