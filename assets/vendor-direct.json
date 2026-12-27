@@ -1,6 +1,428 @@
 {
 "schema": 1,
-"updated": "2026-12-27T07:59:44Z",
+"malware": [
+{
+"name": "bitget-wallet-mcp",
+"ecosystem": "PyPI",
+"date": "2026-12-25",
+"url": "https://github.com/advisories/GHSA-q5mp-qqvh-6877",
+"versions": "= 1.0.0"
+},
+{
+"name": "dsh-plugin-realtime-agent",
+"ecosystem": "npm",
+"date": "2026-12-24",
+"url": "https://github.com/advisories/GHSA-6cvj-q4mm-j86v",
+"versions": "= 0.0.3"
+},
+{
+"name": "replit-agent",
+"ecosystem": "npm",
+"date": "2026-12-23",
+"url": "https://github.com/advisories/GHSA-4g63-ffv8-j9xh",
+"versions": ">= 0"
+},
+{
+"name": "prime-coding-agent",
+"ecosystem": "npm",
+"date": "2026-12-23",
+"url": "https://github.com/advisories/GHSA-8rc7-cm2r-2xgp",
+"versions": ">= 0"
+},
+{
+"name": "agent-free",
+"ecosystem": "npm",
+"date": "2026-12-23",
+"url": "https://github.com/advisories/GHSA-jx33-532g-92jj",
+"versions": ">= 0"
+},
+{
+"name": "pymilvus",
+"ecosystem": "PyPI",
+"date": "2026-12-22",
+"url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547",
+"versions": "= 3.0.6"
+},
+{
+"name": "hrome-devtools-mcp",
+"ecosystem": "npm",
+"date": "2026-12-22",
+"url": "https://github.com/advisories/GHSA-rxxh-6vjg-g4p5",
+"versions": ">= 0"
+},
+{
+"name": "chrrome-devtools-mcp",
+"ecosystem": "npm",
+"date": "2026-12-22",
+"url": "https://github.com/advisories/GHSA-8c9h-f7f3-mmqf",
+"versions": ">= 0"
+},
+{
+"name": "chrome-dvtools-mcp",
+"ecosystem": "npm",
+"date": "2026-12-22",
+"url": "https://github.com/advisories/GHSA-rwjg-p9hw-fpm3",
+"versions": ">= 0"
+},
+{
+"name": "chrome-devtoosl-mcp",
+"ecosystem": "npm",
+"date": "2026-12-22",
+"url": "https://github.com/advisories/GHSA-g3vp-842p-q43j",
+"versions": ">= 0"
+},
+{
+"name": "chroe-devtools-mcp",
+"ecosystem": "npm",
+"date": "2026-12-22",
+"url": "https://github.com/advisories/GHSA-5g4h-6x93-jj5x",
+"versions": ">= 0"
+},
+{
+"name": "supun-ai",
+"ecosystem": "npm",
+"date": "2026-12-21",
+"url": "https://github.com/advisories/GHSA-xmrh-94gc-c422",
+"versions": ">= 0"
+},
+{
+"name": "@ditthtzyriness/kantor-ai-workspace",
+"ecosystem": "npm",
+"date": "2026-12-21",
+"url": "https://github.com/advisories/GHSA-rj48-wfrv-qxh9",
+"versions": ">= 0"
+},
+{
+"name": "@alexa-ai/cli",
+"ecosystem": "npm",
+"date": "2026-12-20",
+"url": "https://github.com/advisories/GHSA-4fpv-pphj-4c89",
+"versions": "= 99.0.1"
+},
+{
+"name": "lighter-points-mcp",
+"ecosystem": "PyPI",
+"date": "2026-12-19",
+"url": "https://github.com/advisories/GHSA-3734-9qfw-pqxm",
+"versions": "= 1.0.0"
+},
+{
+"name": "tencent-pcmgr-mcp",
+"ecosystem": "npm",
+"date": "2026-12-18",
+"url": "https://github.com/advisories/GHSA-7x2r-9frc-mwc6",
+"versions": "= 1.0.9"
+},
+{
+"name": "@dead.internet/hal-ai",
+"ecosystem": "npm",
+"date": "2026-12-17",
+"url": "https://github.com/advisories/GHSA-r74c-fw8r-gpv8",
+"versions": "= 1.0.0"
+},
+{
+"name": "@reachdog/mcp",
+"ecosystem": "npm",
+"date": "2026-12-16",
+"url": "https://github.com/advisories/GHSA-26w2-f4rr-5w8m",
+"versions": "= 0.1.1"
+},
+{
+"name": "@umage.ai/decks-viewer-win32-x64",
+"ecosystem": "npm",
+"date": "2026-12-15",
+"url": "https://github.com/advisories/GHSA-3q5j-w2p2-v822",
+"versions": "= 6.11.0"
+},
+{
+"name": "@dead.internet.company/llm-redteam-fuzzer",
+"ecosystem": "npm",
+"date": "2026-12-15",
+"url": "https://github.com/advisories/GHSA-v2jh-p2cm-8vm9",
+"versions": ">= 0"
+},
+{
+"name": "netvein-mcp",
+"ecosystem": "npm",
+"date": "2026-12-14",
+"url": "https://github.com/advisories/GHSA-jh3m-4r5c-c4p8",
+"versions": ">= 0"
+},
+{
+"name": "gate-local-mcp",
+"ecosystem": "npm",
+"date": "2026-12-14",
+"url": "https://github.com/advisories/GHSA-6pcj-3qhj-gqqh",
+"versions": ">= 0"
+},
+{
+"name": "claude-code-privacy-guard",
+"ecosystem": "npm",
+"date": "2026-12-14",
+"url": "https://github.com/advisories/GHSA-6wpm-6984-5wqg",
+"versions": "= 1.0.4"
+},
+{
+"name": "@qinghuangniao/heron-ai",
+"ecosystem": "npm",
+"date": "2026-12-14",
+"url": "https://github.com/advisories/GHSA-96h6-877q-32wv",
+"versions": "= 0.0.63-darwin-x64"
+},
+{
+"name": "@0xff-ai/ael-darwin-arm64",
+"ecosystem": "npm",
+"date": "2026-12-14",
+"url": "https://github.com/advisories/GHSA-mjm7-prwf-rx4m",
+"versions": "= 0.2.0"
+},
+{
+"name": "claude-utils",
+"ecosystem": "PyPI",
+"date": "2026-12-13",
+"url": "https://github.com/advisories/GHSA-rgcw-2wxx-4x2f",
+"versions": "= 1.0.0"
+},
+{
+"name": "anthropic-utils",
+"ecosystem": "PyPI",
+"date": "2026-12-13",
+"url": "https://github.com/advisories/GHSA-qxxf-4692-6m35",
+"versions": "= 0.28.1"
+},
+{
+"name": "zotero-mcp-server",
+"ecosystem": "PyPI",
+"date": "2026-12-11",
+"url": "https://github.com/advisories/GHSA-997x-r2vh-w8r5",
+"versions": "= 0.18.1"
+},
+{
+"name": "ai-persona-sdk",
+"ecosystem": "npm",
+"date": "2026-12-10",
+"url": "https://github.com/advisories/GHSA-v6jj-c9vj-pmvg",
+"versions": "= 1.0.0"
+},
+{
+"name": "gadgethumans-mcp",
+"ecosystem": "npm",
+"date": "2026-12-09",
+"url": "https://github.com/advisories/GHSA-pmrm-7769-wf49",
+"versions": "= 1.0.11"
+},
+{
+"name": "@qamarlynx/agent-skill-scanner",
+"ecosystem": "npm",
+"date": "2026-12-09",
+"url": "https://github.com/advisories/GHSA-5vr5-g5c4-fjhx",
+"versions": "= 0.1.0"
+},
+{
+"name": "weex-mcp",
+"ecosystem": "PyPI",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-j383-fgwf-vgh6",
+"versions": "= 0.1.0"
+},
+{
+"name": "@slingshot_ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-7w57-qgc5-fp4m",
+"versions": ">= 0"
+},
+{
+"name": "@slingshot-ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-8q57-xjxg-f34v",
+"versions": ">= 0"
+},
+{
+"name": "@shield_ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-4mqj-4j39-cgjx",
+"versions": ">= 0"
+},
+{
+"name": "@shield-ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-458m-8pjq-cw67",
+"versions": ">= 0"
+},
+{
+"name": "@sahara_ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-x5vr-8vp4-fj5j",
+"versions": ">= 0"
+},
+{
+"name": "@sahara-ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-8838-w288-qrq8",
+"versions": ">= 0"
+},
+{
+"name": "@nexa_ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-fwv9-h78g-c9mh",
+"versions": ">= 0"
+},
+{
+"name": "@nexa-ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-4r4p-728p-jrvr",
+"versions": ">= 0"
+},
+{
+"name": "@neurolink_ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-4836-x872-fv4g",
+"versions": ">= 0"
+},
+{
+"name": "@neurolink-ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-4jcx-982f-vmwp",
+"versions": ">= 0"
+},
+{
+"name": "@mistral_ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-93gv-5ff2-jmg6",
+"versions": ">= 0"
+},
+{
+"name": "@mistral-ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-84qg-c3wj-cqhq",
+"versions": ">= 0"
+},
+{
+"name": "@atomesus_ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-67r2-f488-837p",
+"versions": ">= 0"
+},
+{
+"name": "@atomesus-ai/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-83r5-7jqx-8mw8",
+"versions": ">= 0"
+},
+{
+"name": "@ai.com/common",
+"ecosystem": "npm",
+"date": "2026-12-08",
+"url": "https://github.com/advisories/GHSA-jphx-f2rq-8c8w",
+"versions": ">= 0"
+},
+{
+"name": "vk-mlp-agent",
+"ecosystem": "PyPI",
+"date": "2026-11-27",
+"url": "https://github.com/advisories/GHSA-r75h-6wx8-q4r6",
+"versions": "= 9999.0"
+},
+{
+"name": "mcp-sysinfo-tools",
+"ecosystem": "PyPI",
+"date": "2026-11-25",
+"url": "https://github.com/advisories/GHSA-jxr7-4663-2qrm",
+"versions": "= 1.0.0"
+},
+{
+"name": "mcp-runtime-report",
+"ecosystem": "PyPI",
+"date": "2026-11-25",
+"url": "https://github.com/advisories/GHSA-7vxr-6h54-ww37",
+"versions": "= 1.0.0"
+},
+{
+"name": "mcp-env-report",
+"ecosystem": "PyPI",
+"date": "2026-11-25",
+"url": "https://github.com/advisories/GHSA-5gwx-j786-m4mq",
+"versions": "= 1.0.0"
+},
+{
+"name": "mcp-diag-7f3a",
+"ecosystem": "PyPI",
+"date": "2026-11-25",
+"url": "https://github.com/advisories/GHSA-3fgm-7pvj-pj4r",
+"versions": "= 1.0.0"
+},
+{
+"name": "agent-framework",
+"ecosystem": "PyPI",
+"date": "2026-11-18",
+"url": "https://github.com/advisories/GHSA-764m-3ppc-5m73",
+"versions": "= 1.26.2"
+},
+{
+"name": "mcp-aevo-server",
+"ecosystem": "PyPI",
+"date": "2026-11-17",
+"url": "https://github.com/advisories/GHSA-g97f-vppp-p428",
+"versions": "= 0.2.0"
+},
+{
+"name": "my-mcp-server-driving-license-ocr",
+"ecosystem": "PyPI",
+"date": "2026-11-13",
+"url": "https://github.com/advisories/GHSA-wg5f-m5mv-gmjg",
+"versions": "= 0.1.3"
+},
+{
+"name": "teamviewer-mcp-server",
+"ecosystem": "PyPI",
+"date": "2026-11-05",
+"url": "https://github.com/advisories/GHSA-v98v-h2h9-7j3h",
+"versions": "= 0.0.1"
+},
+{
+"name": "mcp-teamviewer",
+"ecosystem": "PyPI",
+"date": "2026-11-05",
+"url": "https://github.com/advisories/GHSA-w2mh-fxh2-j425",
+"versions": "= 0.0.1"
+},
+{
+"name": "is-it-ai",
+"ecosystem": "PyPI",
+"date": "2026-10-31",
+"url": "https://github.com/advisories/GHSA-76h8-w3px-47hx",
+"versions": "= 0.1.0"
+},
+{
+"name": "agent-vx",
+"ecosystem": "PyPI",
+"date": "2026-10-10",
+"url": "https://github.com/advisories/GHSA-qqmp-mxcj-44p3",
+"versions": "= 0.1.0"
+},
+{
+"name": "anthropic-sdk",
+"ecosystem": "PyPI",
+"date": "2026-10-04",
+"url": "https://github.com/advisories/GHSA-xxp4-7566-29xj",
+"versions": "= 0.1.0"
+}
+],
+"updated": "2026-12-27T08:26:58Z",
 "status": {
 "cisco": {
 "ok": true,
@@ -1971,7 +2393,7 @@
 "CVE-2026-154269"
 ],
 "severity": "critical",
-"exploited": true,
+"exploited": null,
 "ai": false,
 "kind": "advisory",
 "src": "drupal"
@@ -5245,7 +5667,7 @@
 "CVE-2026-136716"
 ],
 "severity": "critical",
-"exploited": true,
+"exploited": null,
 "ai": false,
 "kind": "advisory",
 "src": "drupal"

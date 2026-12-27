@@ -55,19 +55,22 @@ function renderDirect(from,q){
 const linkTo=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+E(safe(u))+'">'+E(t)+' ↗</a>';
 const RISK=window.AI_RISKS;
 /* Real items whose own wording matches a risk. Confirmed flaws first, then news, then vendor advisories. */
-function examples(rx){
+const AGENTS=new Set(["Anthropic","OpenAI","Google","GitHub","Cursor","LangChain","Flowise","Langflow","CrewAI","Dify","Model Context Protocol"]);
+function examples(rx,id){
  if(!rx)return [];
+ const agent=id.startsWith("ASI"),supply=/04$/.test(id),isCase=new Set(cases.map(c=>c.url));
  const seen=new Set(),out=[];
  const add=(t,u,d,k,x)=>{if(rx.test(x)&&safe(u)&&!seen.has(u)){seen.add(u);out.push({t,u,d,k})}};
- items.filter(x=>isAI(x)).forEach(x=>add(x.title,x.reported?x.link:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+x.cve,x.added,x.reported?"Reported":"CISA confirmed",x.title+" "+x.desc));
- news.forEach(n=>add(n.title,n.url,n.date,"News",n.title+" "+n.summary));
- direct.filter(r=>r.ai&&r.kind!=="post").forEach(r=>add(r.vendor+": "+r.title,r.url,r.date,"Advisory",r.title));
+ if(supply)cases.forEach(c=>{if(!seen.has(c.url)){seen.add(c.url);out.push({t:c.title,u:c.url,d:c.date,k:"Reported case"})}});
+ items.filter(x=>isAI(x)&&(!agent||AGENTS.has(x.vendor))).forEach(x=>add(x.title,x.reported?x.link:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+x.cve,x.added,x.reported?"Reported":"CISA confirmed",x.title+" "+x.desc));
+ news.filter(n=>supply||!isCase.has(n.url)).forEach(n=>add(n.title,n.url,n.date,"News",n.title+" "+n.summary));
+ direct.filter(r=>r.ai&&r.kind!=="post"&&(!agent||AGENTS.has(r.vendor))).forEach(r=>add(r.vendor+": "+r.title,r.url,r.date,"Advisory",r.title));
  return out;
 }
 function owaspHTML(q){
  const L=RISK[list];
  return '<h2>'+E(L.title)+'</h2><p class="va-hint">'+E(L.when)+' by the OWASP GenAI Security Project. '+linkTo("https://genai.owasp.org/","Read the official lists")+'. Explanations are in our own words. Examples are matched automatically by wording, not by OWASP.</p><div class="va-groups" role="group" aria-label="OWASP list"><button type="button" data-l="llm" aria-pressed="'+(list==="llm")+'">LLM apps</button><button type="button" data-l="agent" aria-pressed="'+(list==="agent")+'">AI agents</button></div><ol class="va-risks">'+L.items.map(([id,name,what,fix,rx])=>{
-  const ex=examples(rx),hit=!q||(id+" "+name+" "+what).toLowerCase().includes(q);if(!hit)return "";
+  const ex=examples(rx,id),hit=!q||(id+" "+name+" "+what).toLowerCase().includes(q);if(!hit)return "";
   return '<li class="va-card'+(/04$/.test(id)?" hot":"")+'"><div class="va-tags"><span class="va-tag plain">'+id+'</span>'+(/04$/.test(id)?'<button type="button" class="va-inline" data-w="supply">See supply chain attacks</button>':"")+'</div><h3>'+E(name)+'</h3><p>'+E(what)+'</p><p><b>What to do:</b> '+E(fix)+'</p>'+(ex.length?'<details><summary>'+ex.length+' related '+(ex.length===1?"item":"items")+' on this site</summary><ul>'+ex.slice(0,6).map(e=>'<li>'+linkTo(e.u,e.t)+'<span>'+E(e.k)+" · "+E(fmt(e.d))+'</span></li>').join("")+'</ul></details>':'<p class="va-small">No matching items on this site yet.</p>')+'</li>'}).join("")+'</ol>';
 }
 function supplyHTML(from,q){
@@ -130,7 +133,7 @@ async function load(){
  }
  /* Supply chain cases: reviewed brief stories and archive records that mention both AI and the supply chain. */
  const SC=/supply[- ]chain|malicious (package|version|skill|model|repositor)|poisoned (package|version)|fake .{0,20}skills?|rotsquat|updater|pull requests? opened|repositories built to probe/i,AIW=/\bAI\b|LLM|\bagent|\bmodels?\b|MCP|Milvus|Hugging Face|\bskills?\b/i,seen=new Set();
- cases=[...(b.status==="fulfilled"&&Array.isArray(b.value)?b.value.flatMap(d=>(d.items||[]).map(i=>({date:d.date,title:i.title,summary:i.summary||"",url:i.url,tag:i.tag||""}))):[]),...(h.status==="fulfilled"&&Array.isArray(h.value.records)?h.value.records.map(r=>({date:r.date,title:r.title,summary:r.summary||"",url:r.url,tag:(r.topics||[]).includes("supply")?"Supply chain":""})):[])].filter(c=>{const t=c.title+" "+c.summary;if(!iso(c.date)||!safe(c.url)||!AIW.test(t)||!(SC.test(t)||/supply chain/i.test(c.tag))||seen.has(c.title))return false;seen.add(c.title);return true}).sort((x,y)=>y.date.localeCompare(x.date));
+ cases=[...(b.status==="fulfilled"&&Array.isArray(b.value)?b.value.flatMap(d=>(d.items||[]).map(i=>({date:d.date,title:i.title,summary:i.summary||"",url:i.url,tag:i.tag||"",brief:true}))):[]),...(h.status==="fulfilled"&&Array.isArray(h.value.records)?h.value.records.map(r=>({date:r.date,title:r.title,summary:r.summary||"",url:r.url,tag:(r.topics||[]).includes("supply")?"Supply chain":""})):[])].filter(c=>{const t=c.title+" "+c.summary;if(!iso(c.date)||!safe(c.url)||!AIW.test(t)||!(SC.test(t)||(c.brief&&/supply chain/i.test(c.tag)))||seen.has(c.title))return false;seen.add(c.title);return true}).sort((x,y)=>y.date.localeCompare(x.date));
  $("va-updated").textContent="CISA list read "+new Date(meta.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(meta.catalog?" · catalog version "+meta.catalog:"")+" · refreshes about every hour";
  render();fromHash();
 }
