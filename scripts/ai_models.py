@@ -10,7 +10,7 @@ TASKS=[("chat","text-generation"),("vision","image-text-to-text"),("vision","any
 FIELDS=["downloads","downloadsAllTime","likes","gated","tags","lastModified","createdAt","author","pipeline_tag","safetensors","gguf","disabled"]
 TOP=100; SCANS=380
 # Well-known makers whose main models are always listed, whatever their download rank.
-MAKERS=["meta-llama","mistralai","google","openai","deepseek-ai","microsoft","nvidia","moonshotai","zai-org","MiniMaxAI","xai-org","CohereLabs","ibm-granite","tiiuae","Qwen","allenai","ai21labs","amazon","apple","tencent","baidu","ByteDance-Seed","XiaomiMiMo","stepfun-ai","LiquidAI","HuggingFaceTB","stabilityai","black-forest-labs","databricks","Snowflake","ServiceNow-AI","LGAI-EXAONE","inceptionai","humain-ai","QCRI","sarvamai","swiss-ai","bigcode","arcee-ai","NousResearch"]
+MAKERS=["meta-llama","mistralai","google","openai","deepseek-ai","microsoft","nvidia","moonshotai","zai-org","MiniMaxAI","xai-org","CohereLabs","ibm-granite","tiiuae","Qwen","allenai","ai21labs","amazon","apple","tencent","baidu","ByteDance-Seed","XiaomiMiMo","stepfun-ai","LiquidAI","HuggingFaceTB","stabilityai","black-forest-labs","Snowflake","ServiceNow-AI","LGAI-EXAONE","inceptionai","humain-ai","QCRI","sarvamai","swiss-ai","bigcode","arcee-ai","NousResearch"]
 CATOF={}
 CODE=re.compile(r"(?:^|[-_/.])(code|coder|codestral|starcoder|codellama|devstral|codegen|codegemma)(?:$|[-_.\d])",re.I)
 SAFE=re.compile(r"guard|shield|prompt-?injection|moderation|toxic|jailbreak",re.I)
@@ -35,8 +35,10 @@ def parse(j,fixed):
         i=m.get("id") or m.get("modelId") or ""
         if not re.fullmatch(r"[\w.\-]+(/[\w.\-]+)?",i) or m.get("disabled"): continue
         tag=m.get("pipeline_tag") or ""; cat=fixed or CATOF.get(tag)
+        tags=m.get("tags") or []
+        if not cat and not tag and (set(tags)&{"text-generation","causal-lm","conversational"} or re.search(r"/(jais|grok|allam|k2-)",i,re.I)): cat="chat"
         if not cat: continue
-        tags=m.get("tags") or []; l,k=lic(tags); st=m.get("safetensors") or {}
+        l,k=lic(tags); st=m.get("safetensors") or {}
         c="rerank" if cat=="classify" and re.search(r"rerank",i,re.I) else "code" if cat=="chat" and CODE.search(i) else "safety" if cat in("chat","classify") and SAFE.search(i) else cat
         out.append({"id":i,"cat":c,"task":tag,"by":m.get("author") or i.split("/")[0],"d30":int(m.get("downloads") or 0),"all":int(m.get("downloadsAllTime") or 0),"likes":int(m.get("likes") or 0),"license":l,"lk":k,"gated":bool(m.get("gated")),"updated":(m.get("lastModified") or "")[:10],"created":(m.get("createdAt") or "")[:10],"params":int(st.get("total") or (m.get("gguf") or {}).get("total") or 0),"safe":"safetensors" in tags,"gguf":"gguf" in tags,"code":"custom_code" in tags,"unfiltered":bool(UNF.search(i+" "+" ".join(tags)))})
     return out
