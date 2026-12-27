@@ -1,0 +1,52 @@
+name: Live feeds
+# Reads public feeds from official and vendor sources every hour and publishes them to the
+# live-data branch only. Never writes to main or draft, and never touches the written brief.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [draft]
+    paths: ["scripts/live_feeds.py", "scripts/live_feeds.json", ".github/workflows/live-feeds.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: live-feeds
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load the previous live data
+        run: |
+          mkdir -p live-out
+          if git fetch --depth 1 origin live-data; then
+            for f in live-feed.json globe-live.json threat-domains.json; do
+              git show "FETCH_HEAD:$f" > "live-out/$f" 2>/dev/null || rm -f "live-out/$f"
+            done
+          fi
+      - name: Read the feeds
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "push" ]; then python3 scripts/live_feeds.py live-out --discover; else python3 scripts/live_feeds.py live-out; fi
+      - name: Refresh malicious IPs and domains every six hours
+        run: |
+          if [ ! -f live-out/globe-live.json ] || [ ! -f live-out/threat-domains.json ] || [ $((10#$(date -u +%H) % 6)) -eq 0 ]; then
+            if python3 scripts/build_live_c2.py; then cp assets/globe-live.json live-out/; fi
+            if python3 scripts/build_live_domains.py; then cp assets/threat-domains.json live-out/; fi
+          fi
+      - name: Publish to the live-data branch
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for f in live-out/*.json; do python3 -m json.tool "$f" > /dev/null; done
+          cd live-out
+          git init -q -b live-data
+          git add -- *.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Live data $(date -u +%FT%H:%MZ)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" live-data:live-data
