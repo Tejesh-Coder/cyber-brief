@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"updated": "2026-12-27T07:49:42Z",
+"updated": "2026-12-27T07:53:06Z",
 "status": {
 "cisco": {
 "ok": true,
@@ -339,21 +339,6 @@
 "src": "gh:vllm-project/vllm"
 },
 {
-"vendor": "Microsoft",
-"product": "",
-"title": "LibVNCServer through 0.9.15 Heap Buffer Overflow in Tight Encoder",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-157866",
-"date": "2026-12-24",
-"cves": [
-"CVE-2026-157866"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
 "vendor": "Sophos",
 "product": "",
 "title": "Advisory: Logz.io Security Incident",
@@ -478,51 +463,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:sgl-project/sglang"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-92292",
-"date": "2026-12-22",
-"cves": [
-"CVE-2026-92292"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-155242: Use after free in FileAPI in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155242",
-"date": "2026-12-22",
-"cves": [
-"CVE-2026-155242"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153241: Buffer overflow in Tint in Google Chrome on on Android",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153241",
-"date": "2026-12-22",
-"cves": [
-"CVE-2026-153241"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
 },
 {
 "vendor": "Sophos",
@@ -759,34 +699,6 @@
 "src": "apple"
 },
 {
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-"url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-"date": "2026-12-21",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "In MIT krb5 (aka Kerberos 5) 1.22.4, an authenticated attacker can cause kadmind to free an invalid pointer during a password-change request.",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155441",
-"date": "2026-12-21",
-"cves": [
-"CVE-2026-155441"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
 "vendor": "Apple",
 "product": "",
 "title": "HomeView Software Version 27.3.1",
@@ -816,501 +728,6 @@
 "ai": false,
 "kind": "advisory",
 "src": "apple"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Dragonball: missing length validation in virtio-blk allows guest-to-host VM escape",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-93417",
-"date": "2026-12-21",
-"cves": [
-"CVE-2026-93417"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Wasmtime: cranelift: various jump offsets could overflow at extreme ends of ranges.",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147386",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147386"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Wasmtime: cranelift spillslot offsets wrap for very large function frames",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147383",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147383"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Undefined behavior in the JavaScript Engine: JIT component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147058",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147058"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155046",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155046"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a variable lookup frees the value being read",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155034",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155034"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155041",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155041"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside COMPILE_DIR via parent-directory elements in a template name",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155035",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155035"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to select output filters that run code",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155036",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155036"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155042",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155042"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155040",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155040"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-155037",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-155037"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape in the Safe Browsing component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147073",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147073"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape in the DOM: Workers component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147089",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147089"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to use-after-free in the Places component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147065",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147065"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to use-after-free in the Networking: Cache component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147030",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147030"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to use-after-free in the IPC component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147068",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147068"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to invalid pointer in the Storage: IndexedDB component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147028",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147028"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to invalid pointer in the Storage: IndexedDB component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147055",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147055"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to incorrect boundary conditions in the XPCOM component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147064",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147064"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebRender component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147047",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147047"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147098",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147098"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to incorrect boundary conditions in the Graphics: CanvasWebGL component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147099",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147099"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to incorrect boundary conditions in the DLL Services component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147091",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147091"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Sandbox escape due to incorrect boundary conditions in the Console component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147041",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147041"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Same-origin policy bypass in the Reader Mode component in Firefox for Android",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147105",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147105"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Privilege escalation in the Graphics: WebRender component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147045",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147045"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Mitigation bypass in the DOM: Web Authentication component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147121",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147121"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Mitigation bypass in the DOM: Web Authentication component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147124",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147124"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Mitigation bypass in the DOM: Networking component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147123",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147123"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Mitigation bypass in the DOM: Core & HTML component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147131",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147131"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Mitigation bypass in the CSS Parsing and Computation component",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147130",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-147130"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-141751: Use after free in Writing Assistance in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141751",
-"date": "2026-12-19",
-"cves": [
-"CVE-2026-141751"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
 },
 {
 "vendor": "Palo Alto Networks",
@@ -1358,36 +775,6 @@
 "src": "paloalto"
 },
 {
-"vendor": "Microsoft",
-"product": "",
-"title": "xfrm: fix selector matching for IPv6 atomic fragments",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-146029",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-146029"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "usbip: clear actual_length after a failed receive",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-146174",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-146174"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
 "vendor": "Model Context Protocol",
 "product": "MCP servers",
 "title": "server-filesystem: read_text_file with head or tail takes time quadratic in the file size",
@@ -1399,36 +786,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:modelcontextprotocol/servers"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "nvmet-tcp: reserve connect header digest and align PDUs",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-146213",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-146213"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "nvme: reject a controller type change on reinitialization",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-146045",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-146045"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
 },
 {
 "vendor": "Model Context Protocol",
@@ -1496,111 +853,6 @@
 "src": "chrome"
 },
 {
-"vendor": "Microsoft",
-"product": "",
-"title": "Shell escaping bypass with legacy charsets can lead to command injection",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128988",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-128988"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "PgBouncer releases server connection mid-packet, allowing SQL execution as another user",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145683",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-145683"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "PgBouncer authentication bypass for replication connections with LDAP HBA rules",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145679",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-145679"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "PgBouncer accepts \"md5\" as password when auth_query returns NULL password",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145678",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-145678"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "PgBouncer SCRAM authentication accepts empty password",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145680",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-145680"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "PHP Apache module use-after-free during internal redirects",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-151113",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-151113"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "PHP Apache module memory corruption after an included script is aborted",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-150630",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-150630"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
 "vendor": "BerriAI",
 "product": "LiteLLM",
 "title": "OAuth endpoints taken from an MCP server's discovery document let unauthenticated callers send proxy requests to internal hosts",
@@ -1612,21 +864,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:BerriAI/litellm"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "MySQL string escaping bypass with the gb18030 charset can lead to SQL injection",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-151070",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-151070"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
 },
 {
 "vendor": "BerriAI",
@@ -1653,261 +890,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:modelcontextprotocol/inspector"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "JIT memory corruption after a process is terminated during a compilation",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-150691",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-150691"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Clone versions before 0.53 for Perl leave data held in threads::shared arrays shared with the clone, so writes to the clone change the original",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-151077",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-151077"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Clone versions before 0.53 for Perl give new data a stale clone when a tied FETCH frees data already cloned and the new data reuses its address",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-151078",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-151078"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153285: Use after free in Navigation in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153285",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153285"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153284: Use after free in SiteIsolation in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153284",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153284"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153281: Use after free in Navigation in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153281",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153281"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153280: Use after free in BFCache in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153280",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153280"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153270: Use after free in SVG in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153270",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153270"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153268: Use after free in Network in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153268",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153268"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153260: Use after free in Core in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153260",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153260"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153172: Use after free in Navigation in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153172",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153172"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153124: Use after free in Layout in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153124",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153124"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153119: Use after free in Navigation in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153119",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153119"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153117: Use after free in WebAppInstalls in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153117",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153117"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153115: Use after free in Views in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153115",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153115"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153102: Use after free in Contextual Tasks in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153102",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153102"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
-},
-{
-"vendor": "Microsoft",
-"product": "",
-"title": "Chromium CVE-2026-153100: Use after free in BFCache in Google Chrome",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153100",
-"date": "2026-12-18",
-"cves": [
-"CVE-2026-153100"
-],
-"severity": "critical",
-"exploited": null,
-"ai": false,
-"kind": "advisory",
-"src": "microsoft"
 },
 {
 "vendor": "BerriAI",
@@ -2145,6 +1127,66 @@
 },
 {
 "vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Purview Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148",
+"date": "2026-12-17",
+"cves": [
+"CVE-2026-125148"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Exchange Online Spoofing Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139928",
+"date": "2026-12-17",
+"cves": [
+"CVE-2026-139928"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Entra ID Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109489",
+"date": "2026-12-17",
+"cves": [
+"CVE-2026-109489"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Dataverse Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186",
+"date": "2026-12-17",
+"cves": [
+"CVE-2026-122186"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
 "product": "Copilot and AI",
 "title": "M365 Copilot Information Disclosure Vulnerability",
 "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124115",
@@ -2352,6 +1394,21 @@
 "ai": false,
 "kind": "advisory",
 "src": "aws"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Azure Synapse Spoofing Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136560",
+"date": "2026-12-17",
+"cves": [
+"CVE-2026-136560"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
 },
 {
 "vendor": "Microsoft",
@@ -2890,19 +1947,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:BerriAI/litellm"
-},
-{
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "How Brex is testing Daybreak to speed up security reviews",
-"url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-"date": "2026-12-16",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
 },
 {
 "vendor": "BerriAI",
@@ -3730,19 +2774,6 @@
 "src": "gh:vllm-project/vllm"
 },
 {
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-"url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-"date": "2026-12-11",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
-},
-{
 "vendor": "vLLM",
 "product": "vLLM",
 "title": "Explicit truncation_side disables tokenizer-level prompt truncation",
@@ -3853,6 +2884,21 @@
 "ai": false,
 "kind": "advisory",
 "src": "fortinet"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Teams SDK Spoofing Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933",
+"date": "2026-12-10",
+"cves": [
+"CVE-2026-139933"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
 },
 {
 "vendor": "Microsoft",
@@ -4351,6 +3397,696 @@
 "src": "fortinet"
 },
 {
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows SymCrypt Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128287",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-128287"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122199",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122199"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125602",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-125602"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Local Security Authority (LSA) Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122202",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122202"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Imaging Component Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126515",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-126515"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-116709",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-116709"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-116711",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-116711"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118284",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-118284"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119973",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-119973"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122200",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122200"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122203",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122203"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122209",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122209"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122212",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122212"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122214",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122214"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122218",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122218"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122272",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122272"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122277",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122277"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125605",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-125605"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125609",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-125609"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126507",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-126507"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126520",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-126520"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128282",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-128282"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129197",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129197"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-116713",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-116713"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118121",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-118121"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118281",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-118281"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122201",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122201"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122216",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122216"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122217",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122217"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122275",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122275"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125601",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-125601"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125610",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-125610"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125611",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-125611"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-126517",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-126517"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128272",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-128272"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Hyper-V Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129199",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129199"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows GDI+ Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122219",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122219"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows DNS Server Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125604",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-125604"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows DNS Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122206",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122206"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Cryptographic Services Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122215",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122215"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows Connected User Experiences and Telemetry Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129198",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129198"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows CNG Key Isolation Service Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129200",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129200"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows App Client for Windows Desktop Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122208",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122208"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows App Client for Windows Desktop Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122213",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122213"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows App Client for Windows Desktop Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122273",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122273"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Windows App Client for Windows Desktop Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129196",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129196"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
 "vendor": "vLLM",
 "product": "vLLM",
 "title": "Uncontrolled resource consumption: the outer prompt-count bound enforced on /v1/completions is absent from /score, /rerank, /pooling and /classify, which create one engine request per list element",
@@ -4417,6 +4153,216 @@
 },
 {
 "vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Windows Search Component Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124096",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-124096"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Windows Codecs Library Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122205",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122205"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122804",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122804"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129213",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129213"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130095",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-130095"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130098",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-130098"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Excel Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122940",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-122940"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Excel Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129208",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129208"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Excel Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129209",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129209"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Excel Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129210",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129210"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Office Excel Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129212",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129212"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Graphics Component Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128283",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-128283"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-118158"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Microsoft Exchange Online Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-128173"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
 "product": "Copilot and AI",
 "title": "Microsoft Copilot Elevation of Privilege Vulnerability",
 "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118743",
@@ -4442,6 +4388,21 @@
 "severity": "important",
 "exploited": false,
 "ai": true,
+"kind": "advisory",
+"src": "microsoft"
+},
+{
+"vendor": "Microsoft",
+"product": "",
+"title": "Line Printer Daemon Service (LPD) Remote Code Execution Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129192",
+"date": "2026-12-08",
+"cves": [
+"CVE-2026-129192"
+],
+"severity": "critical",
+"exploited": false,
+"ai": false,
 "kind": "advisory",
 "src": "microsoft"
 },
@@ -5050,19 +5011,6 @@
 "src": "splunk"
 },
 {
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-"url": "https://openai.com/business/customer-stories/godaddy",
-"date": "2026-12-02",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
-},
-{
 "vendor": "Cisco",
 "product": "",
 "title": "Vulnerability in PHP Affecting Cisco Products: November 2026",
@@ -5106,19 +5054,6 @@
 "ai": false,
 "kind": "advisory",
 "src": "sophos"
-},
-{
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "Smart Biz iT builds a cyber coach for small businesses with dots",
-"url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
-"date": "2026-11-30",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
 },
 {
 "vendor": "Meta",
@@ -5310,7 +5245,7 @@
 "CVE-2026-136716"
 ],
 "severity": "critical",
-"exploited": true,
+"exploited": null,
 "ai": false,
 "kind": "advisory",
 "src": "drupal"
@@ -5554,19 +5489,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "microsoft"
-},
-{
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "Explore the Codex Security Plugin",
-"url": "https://openai.com/business/learn/codex-security-plugin-demo",
-"date": "2026-11-19",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
 },
 {
 "vendor": "CrewAI",
@@ -5826,7 +5748,7 @@
 "CVE-2026-132165"
 ],
 "severity": "critical",
-"exploited": false,
+"exploited": null,
 "ai": false,
 "kind": "advisory",
 "src": "drupal"
@@ -5843,19 +5765,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:modelcontextprotocol/inspector"
-},
-{
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "Strengthening NATO and allied cyber defenses with AI",
-"url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
-"date": "2026-11-17",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
 },
 {
 "vendor": "Langflow",
@@ -6451,19 +6360,6 @@
 "src": "microsoft"
 },
 {
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "Cogent and OpenAI build cyber defense factories for enterprises",
-"url": "https://openai.com/index/cogent-security",
-"date": "2026-11-10",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
-},
-{
 "vendor": "Cisco",
 "product": "",
 "title": "Cisco Identity Services Engine Authorization Bypass Vulnerabilities",
@@ -6533,19 +6429,6 @@
 "src": "cisco"
 },
 {
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "Partnering with Hacktron to find vulnerabilities in OpenAI’s systems",
-"url": "https://openai.com/index/partnering-with-hacktron",
-"date": "2026-11-06",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
-},
-{
 "vendor": "Model Context Protocol",
 "product": "MCP Inspector",
 "title": "Unvalidated runtimeArguments and identifier in server.json import & unvalidated URL scheme in web ElicitationUrlModalBody",
@@ -6585,19 +6468,6 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:langflow-ai/langflow"
-},
-{
-"vendor": "OpenAI",
-"product": "OpenAI security posts",
-"title": "GPT‑6 Cyber: Advancing the frontier of aligned cybersecurity agents",
-"url": "https://openai.com/index/introducing-gpt-6-cyber",
-"date": "2026-11-05",
-"cves": [],
-"severity": "",
-"exploited": null,
-"ai": true,
-"kind": "post",
-"src": "openai-news"
 },
 {
 "vendor": "Model Context Protocol",
@@ -6801,6 +6671,19 @@
 "src": "cisco"
 },
 {
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "How Check Point accelerates vulnerability research with Daybreak",
+"url": "https://openai.com/index/check-point-daybreak",
+"date": "2026-10-27",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
+},
+{
 "vendor": "GPUStack",
 "product": "GPUStack",
 "title": "World-readable jwt_secret_key and cluster tokens in /var/lib/gpustack let a local user forge admin JWTs (authentication bypass)",
@@ -6916,6 +6799,19 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:gpustack/gpustack"
+},
+{
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "How Ultrafast cut incident investigation from hours to minutes at OpenAI",
+"url": "https://openai.com/index/openai-cut-incident-investigation",
+"date": "2026-10-26",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
 },
 {
 "vendor": "GPUStack",
@@ -7398,6 +7294,19 @@
 "src": "gh:anthropics/claude-code"
 },
 {
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "Disrupting AI-enabled “false front” operations",
+"url": "https://openai.com/index/disrupting-ai-enabled-false-front-operations",
+"date": "2026-10-08",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
+},
+{
 "vendor": "LangChain",
 "product": "LangGraph",
 "title": "Unencoded identifiers in LangGraph SDK v3 streaming can redirect authenticated GET requests",
@@ -7591,6 +7500,19 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:modelcontextprotocol/python-sdk"
+},
+{
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "Disrupting a coordinated model-distillation campaign",
+"url": "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign",
+"date": "2026-09-30",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
 },
 {
 "vendor": "Anthropic",
@@ -8180,6 +8102,19 @@
 "src": "gh:FlowiseAI/Flowise"
 },
 {
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "The Hugging Face incident and the road ahead",
+"url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead",
+"date": "2026-08-26",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
+},
+{
 "vendor": "GitLab",
 "product": "",
 "title": "GitLab Patch Release: 19.3.1, 19.2.5, 19.1.7",
@@ -8199,6 +8134,19 @@
 "ai": false,
 "kind": "advisory",
 "src": "gitlab"
+},
+{
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "Disrupting a new covert influence campaign from Russia",
+"url": "https://openai.com/index/disrupting-malicious-uses-of-ai-influence-campaign-russia",
+"date": "2026-08-25",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
 },
 {
 "vendor": "Dify",
@@ -8393,6 +8341,19 @@
 "src": "gh:langflow-ai/langflow"
 },
 {
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "Disrupting a Cambodia-based criminal scam operation",
+"url": "https://openai.com/index/disrupting-malicious-uses-of-ai-criminal-scam-operation",
+"date": "2026-07-31",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
+},
+{
 "vendor": "GPUStack",
 "product": "GPUStack",
 "title": "Authentication bypass via trusted loopback source (reverse-proxy TCP peer or X-GPUStack-Real-IP header) grants unauthenticated admin",
@@ -8584,6 +8545,32 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:mlflow/mlflow"
+},
+{
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "NTT DATA Group cuts incident analysis to 30 minutes with Codex",
+"url": "https://openai.com/index/ntt-data",
+"date": "2026-07-22",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
+},
+{
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "OpenAI and Hugging Face partner to address security incident during model evaluation",
+"url": "https://openai.com/index/hugging-face-model-evaluation-security-incident",
+"date": "2026-07-21",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
 },
 {
 "vendor": "ComfyUI",
@@ -9897,6 +9884,19 @@
 "ai": true,
 "kind": "advisory",
 "src": "gh:gradio-app/gradio"
+},
+{
+"vendor": "OpenAI",
+"product": "OpenAI security posts",
+"title": "Disrupting malicious uses of AI | February 2026",
+"url": "https://openai.com/index/disrupting-malicious-ai-uses",
+"date": "2026-02-25",
+"cves": [],
+"severity": "",
+"exploited": null,
+"ai": true,
+"kind": "post",
+"src": "openai-news"
 },
 {
 "vendor": "LangChain",
