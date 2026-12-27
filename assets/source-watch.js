@@ -189,7 +189,7 @@ async function syncNow(){
   data=null;pending=null;
   const [rev,kev,gh]=await Promise.allSettled([load(),liveKEV(),liveGHSA()]);
   if(rev.status==="rejected"){if(!old)throw Error("No data");data=old;pending=null}
-  const live=(name,r)=>{if(r.status==="rejected")return name+": could not be reached";const n=addLive(r.value);return name+": "+(n?n+" new":"nothing new")};
+  const live=(name,r)=>{if(r.status==="rejected")return name+": could not be reached";const n=addLive(r.value),last=r.value.map(x=>x.date).sort().pop();return name+": "+(n?n+" recent "+(n===1?"entry":"entries")+" added to this view":"nothing to add")+(last?", newest dated "+last:"")};
   msg.push(live("CISA KEV",kev),live("GitHub advisories",gh));
   msg.push(rev.status==="fulfilled"?"Other sources: latest review "+data.latestScan.date+", "+checkedCount(data)+" of "+activeSources(data).length+" checked":"Other sources: could not refresh, showing the earlier review");
   const keep=ids.map(id=>$(id).value);updateOptions();ids.forEach((id,i)=>{$(id).value=keep[i];if($(id).selectedIndex<0)$(id).value=""});
