@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Di5qW8F+5xLjrp1bvdpQd7eI83Hrr2aGW1H0Pbc4T1Y=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Models | Cyber AI Threat Daily News</title>
+<meta name="description" content="AI model tracker: the most downloaded Hugging Face models by function, with download share, licence, security scan and file format, plus popular AI projects on GitHub.">
+<meta name="keywords" content="most downloaded AI models, Hugging Face downloads, open LLM list, AI model licence, AI model security">
+<meta property="og:title" content="AI Models">
+<meta property="og:description" content="AI model tracker: the most downloaded Hugging Face models by function, with download share, licence, security scan and file format, plus popular AI projects on GitHub.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#102437">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/ai-models.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/polish.css?v=20">
+<link rel="stylesheet" href="assets/vendor-attacks.css?v=4">
+<link rel="stylesheet" href="assets/ai-models.css?v=1">
+<meta name="google-adsense-account" content="ca-pub-3314489662761635">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
+<script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body class="portal va-page am-page">
+<a class="skip" href="#am-main">Skip to the model list</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="ai-models.html" aria-label="AI Models"><img src="icon-64.png" width="44" height="44" alt=""><div><b>AI Models</b><span>Cyber AI Threat Daily News</span></div></a>
+ <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="vendor-attacks.html#ai">AI attacks</a><a class="control" href="vendor-attacks.html#ai-supply-chain">AI supply chain</a><a class="control" href="globe.html">3D Globe</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+
+<main class="wrap va-main" id="am-main">
+ <h1>AI models people download most</h1>
+ <p class="va-intro">The most downloaded models on Hugging Face, grouped by what they do, with checks to make before using one at work.</p>
+ <p class="va-note">No worldwide body approves AI models, so nothing here is “approved”. The checks below use facts published by Hugging Face. Your organisation still has to make the decision.</p>
+ <p class="va-small" id="am-updated">Loading…</p>
+ <div class="va-nums" id="am-nums"></div>
+ <div class="va-groups va-views" id="am-tabs" role="group" aria-label="Section"><button type="button" data-t="models" aria-pressed="true">Models</button><button type="button" data-t="publishers" aria-pressed="false">Publishers</button><button type="button" data-t="github" aria-pressed="false">GitHub projects</button></div>
+
+ <section id="am-models">
+  <h2>Downloads by function</h2>
+  <p class="va-hint">Share of downloads among the models tracked here, over the last 30 days. Tap a function to filter the list.</p>
+  <div class="am-cats" id="am-cats" role="group" aria-label="Function"></div>
+  <h2 id="am-title">All functions</h2>
+  <p class="va-hint" id="am-what"></p>
+  <section class="card va-controls" aria-label="Filters">
+   <label>Search<input type="search" id="am-q" placeholder="Model, publisher or licence"></label>
+   <label>Basic checks<select id="am-check"><option value="">All</option><option value="pass">Passed</option><option value="review">Review first</option><option value="caution">Caution</option></select></label>
+   <label>Sort by<select id="am-sort"><option value="d30">Downloads, last 30 days</option><option value="all">Downloads, all time</option><option value="likes">Likes</option><option value="updated">Recently updated</option></select></label>
+  </section>
+  <p class="va-small" id="am-count" aria-live="polite"></p>
+  <div class="va-tablewrap" tabindex="0" role="region" aria-label="Models"><table class="va-table am-table"><thead><tr><th>Model</th><th>Function</th><th class="n">Downloads, 30 days</th><th class="n">Share of its function</th><th>Basic checks</th><th>Licence</th><th>Security scan</th><th>File format</th><th class="n">Size</th><th>Updated</th></tr></thead><tbody id="am-rows"></tbody></table></div>
+  <button type="button" class="am-more" id="am-more" hidden>Show more</button> <button type="button" class="am-more" id="am-csv">Download CSV</button>
+ </section>
+ <section id="am-publishers" hidden><h2>Publishers by downloads</h2><p class="va-hint">Who uploads the models people download. Some accounts repackage models that others made.</p><div class="va-tablewrap" tabindex="0" role="region" aria-label="Publishers"><table class="va-table"><thead><tr><th>Publisher</th><th class="n">Downloads, 30 days</th><th class="n">Share of tracked downloads</th><th class="n">Tracked models</th></tr></thead><tbody id="am-pub"></tbody></table></div></section>
+ <section id="am-github" hidden><h2>Popular AI projects on GitHub</h2><p class="va-hint">Projects tagged with AI topics, by stars. Stars show interest, not safety, and can be bought. The security score is the OpenSSF Scorecard, from 0 to 10, where one is published.</p><div class="va-tablewrap" tabindex="0" role="region" aria-label="GitHub projects"><table class="va-table am-gh"><thead><tr><th>Project</th><th>Type</th><th class="n">Stars</th><th class="n">Forks</th><th>Licence</th><th class="n">Security score</th><th>Last code change</th></tr></thead><tbody id="am-repos"></tbody></table></div></section>
+
+ <section class="card va-foot">
+  <p><b>Passed</b> means an open licence, a clean Hugging Face scan, a safe file format (Safetensors or GGUF), and no custom code to run. It does not test how the model behaves or whether its answers are right.</p>
+  <p><b>Review first</b> means something needs a look: a custom, non-commercial or missing licence, access on request, an unfinished or missing scan, or files that are not Safetensors or GGUF. Some other formats can hide code.</p>
+  <p><b>Caution</b> means Hugging Face's scan flagged a file, the model comes with its own code, or its name or tags say its safety limits were removed.</p>
+  <p><b>About the percentages:</b> they cover Hugging Face downloads only, and automated systems cause many of them. They are not a share of worldwide use. ChatGPT, Claude and Gemini are not downloaded from Hugging Face, so they are not in this list.</p>
+ </section>
+</main>
+
+<footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. Data from Hugging Face, GitHub and OpenSSF. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+
+<script src="assets/live-data.js?v=5" defer></script>
+<script src="assets/ai-models.js?v=1" defer></script>
+<script src="assets/polish.js?v=5" defer></script>
+</body>
+</html>
