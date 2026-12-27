@@ -3,11 +3,11 @@ name: Live feeds
 # live-data branch only. Never writes to main or draft, and never touches the written brief.
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
   push:
     branches: [draft]
-    paths: ["scripts/live_feeds.py", "scripts/vendor_direct.py", "scripts/ai_models.py", "scripts/live_feeds.json", ".github/workflows/live-feeds.yml"]
+    paths: ["scripts/live_feeds.py", "scripts/vendor_direct.py", "scripts/ai_models.py", "scripts/live_feeds.json", "briefs.json", ".github/workflows/live-feeds.yml"]
 permissions:
   contents: write
 concurrency:

@@ -1,0 +1,40 @@
+name: Detection library
+# Collects detection rules from the original open projects once a day and publishes them to the
+# detection-data branch only. Never writes to main or draft. Downloaded rules are read, never run.
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [draft]
+    paths: ["scripts/detection_collector.py", "scripts/build_detection_catalog.py", "briefs.json", ".github/workflows/detection-library.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: detection-library
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load the previous library
+        run: |
+          mkdir -p previous out
+          if git fetch --depth 1 origin detection-data; then git archive FETCH_HEAD | tar -x -C previous; else cp assets/detection-library/* previous/; fi
+      - name: Collect the rules
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/detection_collector.py out --previous previous
+      - name: Publish to the detection-data branch
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 -m json.tool out/manifest.json > /dev/null
+          cd out
+          git init -q -b detection-data
+          git add -- *.json *.txt
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Detection library $(date -u +%FT%H:%MZ)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" detection-data:detection-data

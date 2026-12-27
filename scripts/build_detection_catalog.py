@@ -25,8 +25,8 @@ def normalized(s):return re.sub(r'[^a-z0-9]+','',s.lower())
 def cate(path,log,title):
  s=(path+' '+log+' '+title).lower()
  for pattern,name in [
-  (r'kubernetes|k8s|container|docker|eks|aks|gke|openshift','Kubernetes / Containers'),
-  (r'cloudflare|waf|webshell|web shell|web server|http request|apache|nginx|iis|api gateway','Web / WAF / API'),
+  (r'kubernetes|k8s|container|docker|openshift|\b(eks|aks|gke)\b','Kubernetes / Containers'),
+  (r'cloudflare|waf|webshell|web shell|web server|http request|apache|nginx|\biis\b|api gateway','Web / WAF / API'),
   (r'phish|mailbox|office365|exchange|email|smtp|proofpoint','Email / SaaS'),
   (r'aws|azure|gcp|google cloud|oci |oracle cloud|cloudtrail|cloud infrastructure|cloud audit|cloud/','Cloud / Infrastructure'),
   (r'identity|entra|active directory|authentication|logon|login|password|kerberos|account|privilege assignment|ldap|/iam|okta|adfs','Identity / AD'),

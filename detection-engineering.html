@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Di5qW8F+5xLjrp1bvdpQd7eI83Hrr2aGW1H0Pbc4T1Y=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Di5qW8F+5xLjrp1bvdpQd7eI83Hrr2aGW1H0Pbc4T1Y=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Detection Engineering Studio | Cyber AI Threat Daily News</title>
@@ -20,7 +20,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=1">
-<link rel="stylesheet" href="assets/detection-studio.css?v=7">
+<link rel="stylesheet" href="assets/detection-studio.css?v=8">
 <link rel="stylesheet" href="assets/polish.css?v=20">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
@@ -48,6 +48,7 @@
     </div>
     <div id="framework-context" class="framework-context" hidden><span id="framework-description"></span><a id="framework-matrix" target="_blank" rel="noopener noreferrer">Official framework ↗</a></div>
    </nav>
+   <div class="query-quick" id="query-quick" role="group" aria-label="Quick filters" hidden><button type="button" id="quick-new" aria-pressed="false"></button><button type="button" id="quick-ai" aria-pressed="false"></button></div>
    <div class="card query-controls-card">
     <form id="query-search-form" role="search" aria-label="Search detection queries">
      <label class="query-search-label" for="query-search">Search detection queries</label>
@@ -64,12 +65,16 @@
      <label class="search-control"><span>Severity</span><select id="query-severity"><option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="informational">Informational</option><option value="unspecified">Not specified</option></select></label>
      <label class="search-control"><span>Rule source</span><select id="query-source"></select></label>
      </div>
+     <div class="query-controls">
+     <label class="search-control"><span>Added</span><select id="query-age"><option value="">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
+     <label class="search-control"><span>Sort by</span><select id="query-sort"><option value="">Standard order</option><option value="new">Newest first</option></select></label>
+     </div>
      <div class="query-filter-actions"><button id="query-reset" class="btn" type="button">Reset all filters</button><button id="query-expand" class="btn" type="button">Expand page queries</button></div>
     </details>
     <div class="query-toolbar"><p id="query-count" aria-live="polite"></p><button id="query-export" class="btn" type="button">Download results</button></div>
    </div>
    <p class="query-note">Templates and rule specifications for authorized defensive use. Verify field mappings, log sources, thresholds and native syntax before deployment.</p>
-   <p id="query-source-status" class="query-note" aria-live="polite">Loading attributed upstream rules…</p>
+   <p id="query-source-status" class="query-note" aria-live="polite">Loading rules from open projects…</p>
    <p id="query-feedback" role="status" class="note"></p>
    <div id="query-list" class="query-catalog"></div>
    <div id="query-page-controls" class="query-pagination" aria-label="Results pagination"><button id="query-prev" class="btn" type="button">Previous</button><span id="query-page-status" aria-live="polite"></span><button id="query-next" class="btn" type="button">Next</button></div>
@@ -89,7 +94,7 @@
 </main>
 <footer><div class="wrap"><b>Detection Engineering Studio</b><p class="flinks"><a href="./">Cyber news</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p></div></footer>
 <script src="assets/framework-detections.js?v=2" defer></script>
-<script src="assets/detection-queries.js?v=5" defer></script>
+<script src="assets/detection-queries.js?v=6" defer></script>
 <script src="assets/detection-page.js?v=2" defer></script>
 <script src="assets/polish.js?v=5" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
