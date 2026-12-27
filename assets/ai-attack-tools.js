@@ -40,6 +40,9 @@ window.AI_ATTACK_TOOLS={checked:"27 December 2026",items:[
  ["They are used to write convincing scams, but reports rarely tie one to a named breach. Many are copies or simple wrappers around normal AI models.","Rapid7","https://www.rapid7.com/blog/post/tr-criminal-ai-underground-market-operationalizing-cybercrime-2026/"]]},
 {name:"Villager",group:"framework",level:"watch",what:"An AI hacking tool from China, downloaded about 11,000 times by late 2025.",did:[
  ["Public reports do not prove its use in a named breach.","CloudsPress","https://www.cloudspress.com/ai-powered-villager-pen-testing-tool-reached-nearly-11000-pypi-downloads-amid-abuse-concerns/"]]},
+{name:"Claude-Red",group:"framework",level:"watch",what:"A free library of 78 hacking skills that anyone can add to Claude. Made by SnailSploit, not by Anthropic, for authorised testing.",did:[
+ ["It covers web, wireless, cloud and Active Directory attacks, and ways to avoid security tools. It had more than 13,000 GitHub stars on 27 December 2026.","Jonathan's Blog","https://jonathansblog.co.uk/claude-red-offensive-security-skills-for-claude"],
+ ["We found no public report of its use in a real attack. Copies exist under other names, so read each skill file before loading it and test only in an isolated environment.","WPNews","https://wpnews.pro/news/claude-red-78-offensive-security-skills-for-claude-and-what-to-check-before-you"]]},
 {name:"PROMPTFLUX and PROMPTLOCK",group:"malware",level:"watch",what:"Malware that uses AI to rewrite itself, and ransomware that uses AI to write its own scripts.",did:[
  ["Google lists both as experimental.","Google","https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools"]]}
 ]};
