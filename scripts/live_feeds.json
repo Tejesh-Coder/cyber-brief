@@ -1,0 +1,227 @@
+{
+ "cisa": {
+  "urls": [
+   "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  ]
+ },
+ "canada": {
+  "urls": [
+   "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en",
+   "https://www.cyber.gc.ca/webservice/en/rss/alerts"
+  ]
+ },
+ "cert-eu": {
+  "urls": [
+   "https://cert.europa.eu/publications/security-advisories-rss"
+  ]
+ },
+ "uk": {
+  "urls": [
+   "https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml",
+   "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"
+  ]
+ },
+ "france": {
+  "urls": [
+   "https://www.cert.ssi.gouv.fr/feed/",
+   "https://cert.cyber.gouv.fr/feed/"
+  ],
+  "hosts": [
+   "cyber.gouv.fr",
+   "ssi.gouv.fr"
+  ]
+ },
+ "germany": {
+  "urls": [
+   "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
+  ]
+ },
+ "netherlands": {
+  "urls": [
+   "https://advisories.ncsc.nl/rss/advisories"
+  ]
+ },
+ "spain": {
+  "urls": [
+   "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/feed",
+   "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed"
+  ]
+ },
+ "finland": {
+  "urls": [
+   "https://www.kyberturvallisuuskeskus.fi/feed/rss/en"
+  ],
+  "filter": true
+ },
+ "poland": {
+  "urls": [
+   "https://cert.pl/en/rss.xml",
+   "https://cert.pl/rss.xml"
+  ]
+ },
+ "sweden": {
+  "urls": [
+   "https://www.cert.se/feed.rss"
+  ]
+ },
+ "australia": {
+  "urls": [
+   "https://www.cyber.gov.au/rss/alerts",
+   "https://www.cyber.gov.au/rss/advisories"
+  ]
+ },
+ "japan": {
+  "urls": [
+   "https://jvn.jp/en/rss/jvn.rdf",
+   "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf"
+  ],
+  "hosts": [
+   "jvn.jp"
+  ]
+ },
+ "hongkong": {
+  "urls": [
+   "https://www.hkcert.org/getrss/security-bulletin"
+  ]
+ },
+ "korea": {
+  "urls": [
+   "https://knvd.krcert.or.kr/rss/securityNotice.do",
+   "https://knvd.krcert.or.kr/rss/securityInfo.do"
+  ]
+ },
+ "taiwan": {
+  "urls": [
+   "https://www.twcert.org.tw/tw/rss-104-1.xml"
+  ]
+ },
+ "bangladesh": {
+  "urls": [
+   "https://www.cirt.gov.bd/feed/"
+  ],
+  "filter": true
+ },
+ "srilanka": {
+  "urls": [
+   "https://www.cert.gov.lk/feed/"
+  ],
+  "filter": true
+ },
+ "brazil": {
+  "urls": [
+   "https://www.cert.br/rss/certbr-rss.xml"
+  ]
+ },
+ "rbi": {
+  "urls": [
+   "https://www.rbi.org.in/notifications_rss.xml"
+  ],
+  "filter": true
+ },
+ "sebi": {
+  "urls": [
+   "https://www.sebi.gov.in/sebirss.xml"
+  ],
+  "filter": true
+ },
+ "microsoft": {
+  "urls": [
+   "https://api.msrc.microsoft.com/update-guide/rss"
+  ]
+ },
+ "ms-threat": {
+  "urls": [
+   "https://www.microsoft.com/en-us/security/blog/feed/"
+  ]
+ },
+ "cisco": {
+  "urls": [
+   "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml"
+  ]
+ },
+ "paloalto": {
+  "urls": [
+   "https://security.paloaltonetworks.com/rss.xml"
+  ]
+ },
+ "fortinet": {
+  "urls": [
+   "https://filestore.fortinet.com/fortiguard/rss/ir.xml"
+  ],
+  "hosts": [
+   "fortiguard.com",
+   "fortinet.com"
+  ]
+ },
+ "google": {
+  "urls": [
+   "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v"
+  ],
+  "hosts": [
+   "google.com"
+  ]
+ },
+ "aws": {
+  "urls": [
+   "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+  ]
+ },
+ "oracle": {
+  "urls": [
+   "https://www.oracle.com/ocom/groups/public/@otn/documents/webcontent/rss-otn-sec.xml"
+  ]
+ },
+ "cloudflare": {
+  "urls": [
+   "https://blog.cloudflare.com/tag/security/rss/"
+  ],
+  "filter": true
+ },
+ "unit42": {
+  "urls": [
+   "https://unit42.paloaltonetworks.com/feed/"
+  ],
+  "filter": true
+ },
+ "crowdstrike": {
+  "urls": [
+   "https://www.crowdstrike.com/en-us/blog/feed"
+  ],
+  "filter": true
+ },
+ "talos": {
+  "urls": [
+   "https://blog.talosintelligence.com/rss/"
+  ],
+  "filter": true
+ },
+ "gitlab": {
+  "urls": [
+   "https://about.gitlab.com/security-releases.xml"
+  ],
+  "hosts": [
+   "gitlab.com"
+  ]
+ },
+ "norway": {
+  "urls": [
+   "https://nsm.no/rss/nyheter-fra-nsm/"
+  ],
+  "filter": true
+ },
+ "singapore": {
+  "urls": [
+   "https://www.csa.gov.sg/alerts-and-advisories/rss.xml"
+  ]
+ },
+ "thailand": {
+  "urls": [
+   "https://www.thaicert.or.th/feed/"
+  ]
+ },
+ "jfrog": {
+  "urls": [
+   "https://research.jfrog.com/rss.xml"
+  ]
+ }
+}

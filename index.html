@@ -68,7 +68,7 @@
 </div></section>
 <section id="source-watch-panel" class="workspace-panel" hidden><div class="wrap">
  <div class="history-heading"><div><h2 id="watch-title">Daily source watch</h2><p id="watch-status" role="status">Loading…</p></div><div class="watch-actions"><button id="watch-copy" class="btn" type="button" disabled>Copy to clipboard</button><button id="watch-xlsx" class="btn primary" type="button" disabled>Download Excel</button><button id="watch-export" class="btn" type="button" disabled>CSV</button></div></div>
- <div class="watch-sync"><button id="watch-sync" class="watch-sync-btn" type="button" aria-describedby="watch-sync-note"><span class="watch-sync-icon" aria-hidden="true">↻</span><span id="watch-sync-label">Sync now</span></button><div><p id="watch-sync-note">Checks CISA KEV and GitHub advisories live, and loads our newest review of all other sources.</p><p id="watch-sync-result" role="status"></p></div></div>
+ <div class="watch-sync"><button id="watch-sync" class="watch-sync-btn" type="button" aria-describedby="watch-sync-note"><span class="watch-sync-icon" aria-hidden="true">↻</span><span id="watch-sync-label">Sync now</span></button><div><p id="watch-sync-note">CISA KEV and GitHub advisories update live. Other official and vendor feeds refresh about every hour.</p><p id="watch-sync-result" role="status"></p></div></div>
  <div class="history-metrics" id="watch-metrics"></div>
  <div class="watch-controls">
   <label class="search-control"><span>Search intelligence</span><input type="search" id="watch-q" placeholder="CVE, organization, headline…"></label>
@@ -151,13 +151,14 @@
 <section id="brief-export" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Export the daily briefing</h2><p id="export-summary"></p></div><div class="export-actions"><button id="copy-brief" class="btn">Copy briefing</button><button id="download-brief" class="btn primary">Download Markdown</button><button id="export-ledger-link" class="btn">Vulnerability CSV</button></div></div><div class="card preview-card"><h3>Briefing preview</h3><pre id="export-preview"></pre></div></div></section>
 <section id="archive-search" class="workspace-panel" hidden><div class="wrap"><div class="head"><div><h2>Search the archive</h2><p>Find stories across your published briefing history.</p></div><div class="archive-controls"><label class="search-control"><span>Search archive</span><input id="archive-q" type="search" placeholder="Keyword, product, source or date"></label><label class="search-control"><span>Topic</span><select id="archive-topic"><option value="all">All topics</option><option value="lead">Lead stories</option><option value="exploited">Exploited and patch now</option><option value="breach">Breaches</option><option value="ai">AI and agents</option><option value="research">Research and threat intel</option><option value="policy">Policy and regulation</option></select></label></div></div><div class="result-count workspace-count" id="archive-count" aria-live="polite"></div><div class="catalog-grid" id="archive-results"></div></div></section>
 </main>
-<footer><div class="wrap"><b>Cyber AI Threat Daily News</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a> <a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></p></div></footer>
+<footer><div class="wrap"><b>Cyber AI Threat Daily News</b><p>Curated by Venkata Tejesh Reddy Boreddy. Researched with AI each morning from public sources and reviewed by the curator before publication. Items marked “Automatic, not reviewed” come straight from official and vendor feeds. Check the linked source before acting on or sharing any item.</p><p class="flinks"><a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a> <a href="https://www.linkedin.com/company/145659145/" rel="noopener">LinkedIn</a></p></div></footer>
 </div>
 </div>
 
+<script src="assets/live-data.js?v=1" data-records="yes" defer></script>
 <script src="assets/lifecycle.js?v=2" defer></script>
 <script src="assets/intelligence-history.js?v=20261224j" defer></script>
-<script src="assets/source-watch.js?v=20261227a" defer></script>
+<script src="assets/source-watch.js?v=20261227c" defer></script>
 <script src="assets/dashboard.js?v=20261225a" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>

@@ -1,0 +1,114 @@
+"""Hourly live collector. Reads public feeds of official and vendor sources only (never news or X)
+and writes OUT/live-feed.json. Copies title, date and link; every item is marked automatic.
+A source that fails keeps its previous items. Runs in GitHub Actions; output goes to the live-data branch."""
+import concurrent.futures as cf, datetime as dt, email.utils, hashlib, html, json, os, re, sys, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
+OUT=sys.argv[1] if len(sys.argv)>1 else "live-out"
+DISCOVER="--discover" in sys.argv
+NOW=dt.datetime.now(dt.timezone.utc); TODAY=NOW.date(); OLDEST=TODAY-dt.timedelta(days=14)
+UA="CyberAIThreatDailyNews-feedreader/1.0 (+https://cyberaithreatdailynews.news)"
+MAX=5_000_000
+# source id -> candidate feed addresses, first working one wins
+FEEDS=json.load(open(os.path.join(ROOT,"scripts/live_feeds.json"),encoding="utf-8"))
+CYBER=re.compile(r"cyber|vulnerab|malware|ransom|phish|\bCVE-|exploit|security (update|advisor|flaw|bulletin|alert|incident)|patch|backdoor|botnet|breach|threat|hack|zero-day|vulnérab|sicherheitsl|schwachstelle|kwetsba|sårbar|haavoittuv|vulnerabilidad|podatno",re.I)
+def get(u,headers=None):
+    if not u.startswith("https://"): raise ValueError("not https")
+    r=urllib.request.Request(u,headers={"User-Agent":UA,"Accept":"application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, text/html;q=0.8, */*;q=0.5",**(headers or {})})
+    with urllib.request.urlopen(r,timeout=25) as x:
+        b=x.read(MAX+1)
+    if len(b)>MAX: raise ValueError("too large")
+    return b
+def clean(s,n):
+    s=html.unescape(re.sub(r"<[^>]+>"," ",html.unescape(s or "")))
+    s=re.sub(r"[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069]"," ",s); s=re.sub(r"\s+"," ",s).strip()
+    return s if len(s)<=n else s[:n-1].rstrip()+"…"
+def day(s):
+    s=(s or "").strip()
+    try: return email.utils.parsedate_to_datetime(s).date()
+    except Exception: pass
+    m=re.match(r"(\d{4})-(\d{2})-(\d{2})",s)
+    try: return dt.date(*map(int,m.groups())) if m else None
+    except ValueError: return None
+site=lambda h:".".join((h or "").lower().split(".")[-3:] if re.search(r"\.(gov|govt|gob|gouv|co|com|or|go|org|ac|admin|gc|bund)\.[a-z]{2}$",(h or "").lower()) else (h or "").lower().split(".")[-2:])
+def parse(b):
+    if re.search(rb"<!(DOCTYPE|ENTITY)",b[:4000],re.I) or b"<!ENTITY" in b: raise ValueError("DTD refused")
+    root=ET.fromstring(b.strip()); out=[]; loc=lambda e:e.tag.rsplit("}",1)[-1].lower()
+    for it in root.iter():
+        if loc(it) not in ("item","entry"): continue
+        f={}
+        for c in it:
+            k=loc(c)
+            if k=="link":
+                h=c.get("href") or (c.text or "").strip()
+                if h and (c.get("rel") in (None,"alternate")): f.setdefault("link",h)
+            elif (c.text or "").strip(): f.setdefault(k,c.text)
+        out.append((f.get("title"),f.get("link") or f.get("guid") or f.get("id"),f.get("pubdate") or f.get("published") or f.get("date") or f.get("issued") or f.get("updated")," ".join(f.get(k) or "" for k in("description","summary","content"))))
+    return out
+def topics(t):
+    t=t.lower(); r=[k for k,p in {"ransomware":"ransom","phishing":"phish","malware":"malware|botnet|trojan|backdoor","ai":r"\bai\b|\bllm","exploitation":"actively exploit|exploited in the wild|known exploited","breach":"data breach|leak","cloud":"cloud|aws|azure","vulnerabilities":"vulnerab|cve-|patch|security update|flaw|advisor"}.items() if re.search(p,t)]
+    return r or ["vulnerabilities"]
+def record(sid,src,title,link,d,extra,**kw):
+    c=sorted(set(re.findall(r"CVE-\d{4}-\d{4,7}",(title+" "+extra).upper())))[:12]
+    return {"id":kw.pop("id",f"auto-{sid}-{hashlib.sha256(link.encode()).hexdigest()[:12]}"),"date":d.isoformat(),"source":sid,"kind":kw.pop("kind","advisory" if src["kind"]=="official" else "vendor"),"title":title,"url":link,"topics":kw.pop("topics",topics(title)),"region":src["region"],"sector":"","severity":kw.pop("severity",""),"summary":kw.pop("summary","Collected automatically from the publisher's public feed. Not reviewed by the editor."),"cves":c,"auto":True}
+def from_feed(sid,src,url):
+    base={site(urllib.parse.urlsplit(url).hostname),site(urllib.parse.urlsplit(src["url"]).hostname),*FEEDS.get(sid,{}).get("hosts",[])}
+    strict=FEEDS.get(sid,{}).get("filter",False); items=parse(get(url)); out=[]
+    if not items: raise ValueError("no items")
+    for t,l,when,desc in items:
+        t=clean(t,220); l=urllib.parse.urljoin(url,(l or "").strip()); d=day(when)
+        if l.startswith("http://"): l="https://"+l[7:]
+        p=urllib.parse.urlsplit(l)
+        if not t or not d or not(OLDEST<=d<=TODAY) or p.scheme!="https" or site(p.hostname) not in base: continue
+        if strict and not CYBER.search(t+" "+clean(desc,600)): continue
+        out.append(record(sid,src,t,l,d,clean(desc,3000)))
+    out.sort(key=lambda r:r["date"],reverse=True); return out[:25]
+def kev(sid,src):
+    j=json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"))
+    return [record(sid,src,clean(v["vulnerabilityName"],220),"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+v["cveID"],day(v["dateAdded"]),v["cveID"],id=v["cveID"],kind="kev",severity="known exploited",topics=["exploitation","vulnerabilities"],summary=clean(v.get("shortDescription"),500)) for v in j["vulnerabilities"] if re.fullmatch(r"CVE-\d{4}-\d{4,7}",v["cveID"]) and OLDEST<=day(v["dateAdded"])<=TODAY]
+def ghsa(sid,src):
+    h={"Accept":"application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"): h["Authorization"]="Bearer "+os.environ["GITHUB_TOKEN"]
+    j=json.loads(get("https://api.github.com/advisories?type=reviewed&severity=critical&sort=published&direction=desc&per_page=30",h))
+    return [record(sid,src,clean(a["summary"],220),a["html_url"],day(a["published_at"]),a.get("cve_id") or "",id=a["ghsa_id"],kind="advisory",severity="critical",summary="Critical open-source package advisory. Collected automatically; not evidence of exploitation.") for a in j if not a.get("withdrawn_at") and OLDEST<=day(a["published_at"])<=TODAY and a["html_url"].startswith("https://github.com/advisories/")]
+SPECIAL={"cisa-kev":kev,"github-advisory":ghsa}
+def discover(src):
+    b=get(src["url"]).decode("utf-8","replace"); out=[]
+    for m in re.findall(r"<link\b[^>]*>",b,re.I):
+        if re.search(r"application/(rss|atom)\+xml",m,re.I):
+            h=re.search(r'href=["\']([^"\']+)',m,re.I)
+            if h: out.append(urllib.parse.urljoin(src["url"],html.unescape(h.group(1))))
+    out+=[urllib.parse.urljoin(src["url"],html.unescape(x)) for x in re.findall(r'href=["\']([^"\']*(?:rss|/feed|atom\.xml|\.rdf)[^"\']*)',b,re.I)]
+    return list(dict.fromkeys(u for u in out if u.startswith("https://")))[:6]
+def run(sid,src):
+    if sid in SPECIAL:
+        try: return sid,SPECIAL[sid](sid,src),{"ok":True}
+        except Exception as e: return sid,None,{"ok":False,"error":f"{type(e).__name__}: {e}"[:160]}
+    urls=list(FEEDS.get(sid,{}).get("urls",[])); errs=[]
+    if DISCOVER:
+        try: urls+=discover(src)
+        except Exception as e: errs.append(f"home {type(e).__name__}: {e}"[:120])
+    for u in dict.fromkeys(urls):
+        try: return sid,from_feed(sid,src,u),{"ok":True,"feed":u}
+        except Exception as e: errs.append(f"{u} {type(e).__name__}: {e}"[:200])
+    return sid,None,{"ok":False,"error":" ; ".join(errs)[:900] or "no public feed known"}
+def main():
+    S={s["id"]:s for s in json.load(open(os.path.join(ROOT,"daily-source-watch.json"),encoding="utf-8"))["sources"] if s["kind"] in("official","vendor")}
+    todo=S if DISCOVER else {k:v for k,v in S.items() if k in FEEDS or k in SPECIAL}
+    prev={}
+    try: prev=json.load(open(os.path.join(OUT,"live-feed.json"),encoding="utf-8"))
+    except Exception: pass
+    recs=[]; st={}
+    with cf.ThreadPoolExecutor(8) as ex:
+        for sid,r,s in ex.map(lambda kv:run(*kv),todo.items()):
+            st[sid]=s
+            if r is None: r=[x for x in prev.get("records",[]) if x["source"]==sid and x["date"]>=OLDEST.isoformat()]
+            s["items"]=len(r); recs+=r
+    seen=set(); recs=[r for r in recs if not(r["id"] in seen or seen.add(r["id"]))]
+    recs.sort(key=lambda r:(r["date"],r["id"]),reverse=True)
+    ok=sorted(k for k,v in st.items() if v["ok"])
+    if not ok: sys.exit("every feed failed; keeping the previous file")
+    os.makedirs(OUT,exist_ok=True)
+    json.dump({"schema":1,"generatedAt":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"note":"Automatic, not reviewed. Official and vendor feeds only.","read":ok,"failed":sorted(k for k in st if k not in ok),"status":st,"records":recs},open(os.path.join(OUT,"live-feed.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)
+    print(len(ok),"of",len(st),"feeds read,",len(recs),"items")
+if __name__=="__main__": main()
