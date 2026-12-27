@@ -24,3 +24,20 @@
 @media(max-width:500px){.watch-source-grid{grid-template-columns:1fr}.source-numbers .number-grid>a{padding:9px 11px}.source-numbers .number-grid strong{font-size:23px}}
 .number-heading span[id$="-label"]{font-size:13px;color:var(--ink);font-weight:750}
 .watch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Visitor sync button */
+.watch-sync{display:flex;align-items:center;gap:16px;padding:14px 16px;margin:12px 0;background:var(--card);border:2px solid var(--acc);border-radius:10px}
+.watch-sync p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.watch-sync #watch-sync-result{color:var(--ink);font-weight:600}
+.watch-sync #watch-sync-result:not(:empty){margin-top:4px}
+.watch-sync-btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--acc);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;animation:watch-sync-glow 2.4s ease-out infinite}
+.watch-sync-btn:hover{filter:brightness(1.08)}
+.watch-sync-btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.watch-sync-btn:disabled{animation:none;opacity:.75;cursor:default}
+.watch-sync-icon{font-size:20px;line-height:1}
+.watch-sync-btn.busy .watch-sync-icon{animation:watch-sync-spin 1s linear infinite}
+@keyframes watch-sync-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 50%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@keyframes watch-sync-spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.watch-sync{flex-direction:column;align-items:stretch}.watch-sync-btn{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.watch-sync-btn,.watch-sync-btn.busy .watch-sync-icon{animation:none}}
+@media print{.watch-sync{display:none}}

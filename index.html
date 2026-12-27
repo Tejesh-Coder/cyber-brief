@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lMGgMd7/7TAO1rQGMy8hOeuZwdHqt/jmhPULVRxWStc=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lMGgMd7/7TAO1rQGMy8hOeuZwdHqt/jmhPULVRxWStc=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber AI Threat Daily News | Daily Threat Intelligence</title>
@@ -22,7 +22,7 @@
 
 <link rel="stylesheet" href="assets/dashboard.css?v=20261224c">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=20261224c">
-<link rel="stylesheet" href="assets/source-watch.css?v=20261224g">
+<link rel="stylesheet" href="assets/source-watch.css?v=20261227a">
 <link rel="stylesheet" href="assets/dashboard-motion.css?v=20261224c">
 <link rel="stylesheet" href="assets/lifecycle.css?v=2">
 <link rel="stylesheet" href="assets/polish.css?v=20">
@@ -68,6 +68,7 @@
 </div></section>
 <section id="source-watch-panel" class="workspace-panel" hidden><div class="wrap">
  <div class="history-heading"><div><h2 id="watch-title">Daily source watch</h2><p id="watch-status" role="status">Loading…</p></div><div class="watch-actions"><button id="watch-copy" class="btn" type="button" disabled>Copy to clipboard</button><button id="watch-xlsx" class="btn primary" type="button" disabled>Download Excel</button><button id="watch-export" class="btn" type="button" disabled>CSV</button></div></div>
+ <div class="watch-sync"><button id="watch-sync" class="watch-sync-btn" type="button" aria-describedby="watch-sync-note"><span class="watch-sync-icon" aria-hidden="true">↻</span><span id="watch-sync-label">Sync now</span></button><div><p id="watch-sync-note">Checks CISA KEV and GitHub advisories live, and loads our newest review of all other sources.</p><p id="watch-sync-result" role="status"></p></div></div>
  <div class="history-metrics" id="watch-metrics"></div>
  <div class="watch-controls">
   <label class="search-control"><span>Search intelligence</span><input type="search" id="watch-q" placeholder="CVE, organization, headline…"></label>
@@ -156,7 +157,7 @@
 
 <script src="assets/lifecycle.js?v=2" defer></script>
 <script src="assets/intelligence-history.js?v=20261224j" defer></script>
-<script src="assets/source-watch.js?v=20261225a" defer></script>
+<script src="assets/source-watch.js?v=20261227a" defer></script>
 <script src="assets/dashboard.js?v=20261225a" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
