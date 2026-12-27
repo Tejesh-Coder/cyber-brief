@@ -37,7 +37,7 @@ const CO={openai:"OpenAI",anthropic:"Anthropic (Claude)",google:"Google","x-ai":
 const OUT={text:"Text",image:"Images",speech:"Speech",audio:"Audio",video:"Video",embeddings:"Embeddings",transcription:"Transcripts",rerank:"Search ranking",decisions:"Decisions"},IN={text:"Text",image:"Images",audio:"Audio",video:"Video",file:"Files"};
 const word=(o,k)=>o[k]||k.charAt(0).toUpperCase()+k.slice(1),coOf=m=>m.by==="meta-llama"?"meta":m.by,svcText=m=>(m.name+" "+m.id+" "+(CO[coOf(m)]||"")).toLowerCase();
 let co="",sshown=40;
-const usd=(v,m)=>typeof v==="number"&&v>0&&m.out.includes("text")?"$"+(v>=1?v.toFixed(2):String(+v.toFixed(3))):"–";
+const usd=(v,m)=>typeof v==="number"&&v>0&&m.out.includes("text")?"$"+v.toFixed(3).replace(/0$/,""):"–";
 function services(){
  const q=$("am-sq").value.toLowerCase().trim(),o=$("am-sout").value;
  $("am-cos").innerHTML=[["","All companies"],...Object.entries(CO).filter(([k])=>D.services.some(m=>coOf(m)===k))].map(([k,n])=>'<button type="button" data-k="'+E(k)+'" aria-pressed="'+(co===k)+'">'+E(n)+'</button>').join("");
