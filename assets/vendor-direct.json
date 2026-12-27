@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"updated": "2026-12-27T07:53:06Z",
+"updated": "2026-12-27T07:59:44Z",
 "status": {
 "cisco": {
 "ok": true,
@@ -2449,7 +2449,7 @@
 "CVE-2026-123158"
 ],
 "severity": "",
-"exploited": false,
+"exploited": null,
 "ai": false,
 "kind": "advisory",
 "src": "fortinet"
@@ -3135,7 +3135,7 @@
 "CVE-2026-149133"
 ],
 "severity": "",
-"exploited": false,
+"exploited": null,
 "ai": false,
 "kind": "advisory",
 "src": "fortinet"
@@ -3391,7 +3391,7 @@
 "CVE-2026-147577"
 ],
 "severity": "",
-"exploited": false,
+"exploited": true,
 "ai": false,
 "kind": "advisory",
 "src": "fortinet"
@@ -5245,7 +5245,7 @@
 "CVE-2026-136716"
 ],
 "severity": "critical",
-"exploited": null,
+"exploited": true,
 "ai": false,
 "kind": "advisory",
 "src": "drupal"
@@ -5470,7 +5470,7 @@
 "CVE-2026-123634"
 ],
 "severity": "",
-"exploited": false,
+"exploited": null,
 "ai": false,
 "kind": "advisory",
 "src": "splunk"
