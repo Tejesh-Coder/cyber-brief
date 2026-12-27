@@ -31,7 +31,8 @@ function render(){
  $("am-count").textContent=rows.length+" models"+(rows.length>shown?", showing "+shown:"");
  $("am-rows").innerHTML=rows.slice(0,shown).map(m=>'<tr><td data-l="Model"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/'+E(m.id)+'">'+E(m.id)+' ↗</a></td><td data-l="Function">'+E(CAT[m.cat][0])+'</td><td data-l="Downloads, 30 days" class="n">'+big(m.d30)+'</td><td data-l="Share of its function" class="n">'+pct(m.d30,D.categories[m.cat].d30)+'</td><td data-l="Basic checks"><span class="am-chk '+m.chk[0]+'">'+m.chk[1]+'</span>'+(m.chk[2].length?'<small>'+E(m.chk[2].join(", "))+'</small>':"")+'</td><td data-l="Licence">'+E(LK[m.lk])+(m.license?'<small>'+E(m.license)+'</small>':"")+'</td><td data-l="Security scan">'+E(SCAN[m.scan]||SCAN.unknown)+'</td><td data-l="File format">'+(m.safe?"Safetensors":m.gguf?"GGUF":"Other")+'</td><td data-l="Size" class="n">'+(m.params?big(m.params)+" parameters":"–")+'</td><td data-l="Updated">'+day(m.updated)+'</td></tr>').join("")||'<tr><td colspan="10">No models match. Try another function or clear the search.</td></tr>';
  $("am-more").hidden=rows.length<=shown;
- const x=q?D.services.filter(m=>svcText(m).includes(q)).length:0;$("am-cross").hidden=!x;$("am-cross").textContent="See "+x+" matching commercial model"+(x===1?"":"s");
+ const n1=q?D.services.filter(m=>svcText(m).includes(q)).length:0,n2=q?D.security.filter(r=>toolText(r).includes(q)).length:0;
+ $("am-cross").innerHTML=(n1?'<button type="button" class="am-more" data-x="commercial">See '+n1+' matching commercial model'+(n1===1?"":"s")+'</button>':"")+(n2?'<button type="button" class="am-more" data-x="security">See '+n2+' matching AI security tool'+(n2===1?"":"s")+'</button>':"");
 }
 const CO={openai:"OpenAI",anthropic:"Anthropic (Claude)",google:"Google","x-ai":"xAI (Grok)",microsoft:"Microsoft",amazon:"Amazon",meta:"Meta",mistralai:"Mistral",cohere:"Cohere",perplexity:"Perplexity",deepseek:"DeepSeek",qwen:"Qwen",moonshotai:"Moonshot (Kimi)","z-ai":"Z.ai (GLM)",minimax:"MiniMax",nvidia:"NVIDIA"};
 const OUT={text:"Text",image:"Images",speech:"Speech",audio:"Audio",video:"Video",embeddings:"Embeddings",transcription:"Transcripts",rerank:"Search ranking",decisions:"Decisions"},IN={text:"Text",image:"Images",audio:"Audio",video:"Video",file:"Files"};
@@ -48,35 +49,42 @@ function services(){
 }
 const TYPE=[["MCP and tools",/\bmcp\b/i],["Coding assistant",/coding|code-?(assistant|agent|review)|copilot|claude-code|codex|\bide\b|vibe/i],["Agents",/agent|crewai|autogpt/i],["Runs models",/inference|serving|llama|ollama|vllm|local-?(llm|ai)|quantiz/i],["Search and RAG",/\brag\b|vector|retriev|knowledge|search/i],["Training",/fine-?tun|training|lora|rlhf|pytorch|deep-?learning/i],["Learning",/course|tutorial|awesome|prompts?|learn|book|guide/i],["Image and video",/image|diffusion|video/i],["Chat app",/chat|ui\b|assistant/i]];
 const typeOf=r=>(TYPE.find(([,x])=>x.test(r.name+" "+(r.topics||[]).slice(0,6).join(" ")))||TYPE.find(([,x])=>x.test(r.desc))||["Other AI project"])[0];
+const isArtex=r=>/\/artex(-global|-ultra)?$/i.test(r.name),toolText=r=>(r.name+" "+r.desc+" "+(r.topics||[]).join(" ")).toLowerCase();
+const repoRow=r=>'<tr><td data-l="Project">'+(isArtex(r)?'<b>'+E(r.name)+'</b> <span class="am-chk caution">ARTEX version, see warning above</span>':'<a target="_blank" rel="noopener noreferrer" href="https://github.com/'+E(r.name)+'">'+E(r.name)+' ↗</a>')+(r.desc?'<small>'+E(r.desc)+'</small>':"")+'</td><td data-l="Type">'+(r.kind?(r.kind==="attack"?"Attack testing":"Defence and AI testing"):E(typeOf(r)))+'</td><td data-l="Stars" class="n">'+big(r.stars)+'</td><td data-l="Forks" class="n">'+big(r.forks)+'</td><td data-l="Licence">'+E(!r.license?"Not stated":r.license==="NOASSERTION"?"Custom terms":r.license)+'</td><td data-l="Security score" class="n">'+(typeof r.score==="number"?r.score.toFixed(1)+" / 10":"Not published")+'</td><td data-l="Last code change">'+day(r.pushed)+'</td></tr>';
+function tools(){
+ const q=$("am-tq").value.toLowerCase().trim(),k=$("am-tk").value,r=D.security.filter(x=>okId(x.name)&&(!k||x.kind===k)&&(!q||toolText(x).includes(q)));
+ $("am-tcount").textContent=r.length+" projects, by GitHub stars";$("am-tools").innerHTML=r.map(repoRow).join("")||'<tr><td colspan="7">No tools match. Try another word.</td></tr>';
+}
 function other(){
  $("am-pub").innerHTML=D.publishers.filter(p=>okId(p.name)).map(p=>'<tr><td><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/'+E(p.name)+'">'+E(p.name)+' ↗</a></td><td class="n">'+big(p.d30)+'</td><td class="n">'+pct(p.d30,D.total30)+'</td><td class="n">'+p.n+'</td></tr>').join("");
- $("am-repos").innerHTML=D.repos.filter(r=>okId(r.name)).map(r=>'<tr><td data-l="Project"><a target="_blank" rel="noopener noreferrer" href="https://github.com/'+E(r.name)+'">'+E(r.name)+' ↗</a>'+(r.desc?'<small>'+E(r.desc)+'</small>':"")+'</td><td data-l="Type">'+E(typeOf(r))+'</td><td data-l="Stars" class="n">'+big(r.stars)+'</td><td data-l="Forks" class="n">'+big(r.forks)+'</td><td data-l="Licence">'+E(!r.license?"Not stated":r.license==="NOASSERTION"?"Custom terms":r.license)+'</td><td data-l="Security score" class="n">'+(typeof r.score==="number"?r.score.toFixed(1)+" / 10":"Not published")+'</td><td data-l="Last code change">'+day(r.pushed)+'</td></tr>').join("");
+ $("am-repos").innerHTML=D.repos.filter(r=>okId(r.name)).map(repoRow).join("");
 }
 function csv(){
  const c=x=>{let t=String(x??"");if(/^\s*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
  const out=[["Model","Function","Downloads 30 days","Downloads all time","Share of its function %","Basic checks","Reasons","Licence","Licence type","Security scan","File format","Parameters","Updated","URL"],...rows.map(m=>[m.id,CAT[m.cat][0],m.d30,m.all,(100*m.d30/D.categories[m.cat].d30).toFixed(2),m.chk[1],m.chk[2].join("; "),m.license,LK[m.lk],SCAN[m.scan],m.safe?"Safetensors":m.gguf?"GGUF":"Other",m.params||"",m.updated,"https://huggingface.co/"+m.id])];
  const a=document.createElement("a"),u=URL.createObjectURL(new Blob(["\ufeff"+out.map(r=>r.map(c).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="ai-models.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
 }
-const tab=t=>{["models","commercial","publishers","github"].forEach(x=>{$("am-"+x).hidden=x!==t});$("am-tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t))};
+const tab=t=>{["models","commercial","security","publishers","github"].forEach(x=>{$("am-"+x).hidden=x!==t});$("am-tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t))};
 const setHash=h=>history.replaceState(null,"",h?"#"+h:location.pathname);
 $("am-tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab(b.dataset.t);setHash(b.dataset.t==="models"?cat:b.dataset.t)});
 $("am-cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;cat=b.dataset.c;shown=40;setHash(cat);render()});
 for(const id of ["am-check","am-sort"])$(id).addEventListener("change",()=>{shown=40;if(D)render()});
 $("am-q").addEventListener("input",()=>{shown=40;if(D)render()});$("am-cos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;co=b.dataset.k;sshown=40;services()});
 $("am-sq").addEventListener("input",()=>{sshown=40;if(D)services()});$("am-sout").addEventListener("change",()=>{sshown=40;if(D)services()});$("am-smore").addEventListener("click",()=>{sshown+=60;services()});
-$("am-cross").addEventListener("click",()=>{$("am-sq").value=$("am-q").value;co="";sshown=40;services();tab("commercial");setHash("commercial");$("am-tabs").scrollIntoView({block:"center"})});
+$("am-cross").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.x;if(t==="commercial"){$("am-sq").value=$("am-q").value;co="";sshown=40;services()}else{$("am-tq").value=$("am-q").value;tools()}tab(t);setHash(t);$("am-tabs").scrollIntoView({block:"center"})});
+$("am-tq").addEventListener("input",()=>{if(D)tools()});$("am-tk").addEventListener("change",()=>{if(D)tools()});
 $("am-more").addEventListener("click",()=>{shown+=60;render()});$("am-csv").addEventListener("click",()=>{if(D)csv()});
 const root=document.documentElement,paint=()=>{const d=root.dataset.theme==="dark";$("theme").querySelector(".theme-glyph").textContent=d?"☀":"☾";$("theme").querySelector(".theme-label").textContent=d?"Light":"Dark"};paint();
 $("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("cyber-portal-theme",root.dataset.theme)}catch{}paint()});
-function fromHash(){const h=location.hash.slice(1);if(["commercial","publishers","github"].includes(h))tab(h);else if(CAT[h]&&D.categories[h]){cat=h;tab("models")}}
+function fromHash(){const h=location.hash.slice(1);if(["commercial","security","publishers","github"].includes(h))tab(h);else if(CAT[h]&&D.categories[h]){cat=h;tab("models")}}
 addEventListener("hashchange",()=>{if(D){fromHash();render()}});
 fetch("assets/ai-models.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
  if(!Array.isArray(d.models)||!d.categories)throw Error("Invalid data");
- d.models=d.models.filter(m=>okId(m.id)&&CAT[m.cat]&&d.categories[m.cat]);d.models.forEach(m=>{m.chk=check(m)});d.publishers=d.publishers||[];d.repos=d.repos||[];d.services=(d.services||[]).filter(m=>/^[\w.\-]+\/[\w.\-]+$/.test(m.id||"")).map(m=>({...m,in:m.in||[],out:m.out||[]}));D=d;
+ d.models=d.models.filter(m=>okId(m.id)&&CAT[m.cat]&&d.categories[m.cat]);d.models.forEach(m=>{m.chk=check(m)});d.publishers=d.publishers||[];d.repos=d.repos||[];d.security=d.security||[];[...d.repos,...d.security].forEach(r=>{r.desc=String(r.desc||"").replace(/[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]+/g," ").replace(/\s+/g," ").replace(/^[^\p{L}\p{N}]+/u,"").trim();if(!/[A-Za-z]{3}.*[A-Za-z]{3}/.test(r.desc))r.desc=""});d.services=(d.services||[]).filter(m=>/^[\w.\-]+\/[\w.\-]+$/.test(m.id||"")).map(m=>({...m,in:m.in||[],out:m.out||[]}));D=d;
  $("am-sout").insertAdjacentHTML("beforeend",[...new Set(d.services.flatMap(m=>m.out))].map(k=>'<option value="'+E(k)+'">'+E(word(OUT,k))+"</option>").join(""));
  const n=k=>d.models.filter(m=>m.chk[0]===k).length;
  $("am-updated").textContent="Read from Hugging Face and GitHub on "+new Date(d.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" · refreshes about every 6 hours";
  $("am-nums").innerHTML=[["Models tracked",d.tracked.toLocaleString("en-GB")],["Their downloads, 30 days",big(d.total30)],["Commercial and hosted models",d.services.length.toLocaleString("en-GB")],["Listed: passed basic checks",n("pass")+" of "+d.models.length],["Listed: caution",n("caution")]].map(([l,v])=>'<div><span>'+l+'</span><b>'+E(v)+'</b></div>').join("");
- fromHash();render();services();other();
+ fromHash();render();services();tools();other();
 }).catch(()=>{$("am-updated").textContent="The data could not be loaded. Reload the page to try again."});
 })();

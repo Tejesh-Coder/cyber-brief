@@ -64,13 +64,27 @@ def services():
             except (TypeError,ValueError): return None
         out.append({"id":i,"name":L.clean(m.get("name"),90),"by":i.split("/")[0],"added":time.strftime("%Y-%m-%d",time.gmtime(int(m.get("created") or 0))),"in":a.get("input_modalities") or [],"out":a.get("output_modalities") or [],"ctx":int(m.get("context_length") or 0),"pin":price("prompt"),"pout":price("completion"),"hf":m.get("hugging_face_id") or "","ends":(m.get("expiration_date") or "")[:10]})
     return sorted(out,key=lambda x:x["added"],reverse=True)
-def repos():
+GENERAL=[q+" stars:>5000" for q in ("topic:llm","topic:ai-agents","topic:mcp","topic:rag","topic:generative-ai","topic:llmops")]
+SECURITY=["topic:ai-security stars:>1000","topic:llm-security stars:>1000","topic:ai-pentesting stars:>1000","topic:pentesting topic:llm stars:>1000","topic:pentesting topic:ai-agents stars:>1000","topic:red-team topic:llm stars:>1000","topic:prompt-injection stars:>1000","artex in:name stars:>1000"]
+# Kits whose stated purpose is removing an AI product's safety limits are left out, as are general lists.
+SKIP=re.compile(r"\u7834\u7532|bypass|jailbreak|dsh-pojia|dsh-purge|cheat|awesome|ultimate-guide|AI-Engineer|h4cker|Scanners-Box|CVE-\d{4}|lean-ctx|secure-code-game|keypaste|jadx",re.I)
+KIND={"microsoft/PyRIT":"defence","microsoft/AI-Red-Teaming-Playground-Labs":"defence","ThreatDefence/agentic-attack-detections":"defence","j3ssie/osmedeus":"attack","Kritt-ai/open-kritt":"attack"}
+ATTACK=re.compile(r"pen-?test|penetration|offensive|red[- ]?team|hack|bug[- ]?(bounty|hunt)|exploit|artex",re.I)
+GUARD=re.compile(r"guardrail|scanner for|evaluation & testing|protects your|vulnerability scanner|test your prompts|toolkit for llm|observability|honeypot|securing (ai|agents|skills)|agent runtime|security operations center|finding, validating, and fixing",re.I)
+def security():
+    out=[]
+    for r in repos(SECURITY,60):
+        t=r["name"]+" "+r["desc"]
+        if SKIP.search(t) or not r["desc"] and "artex" not in t.lower(): continue
+        r["kind"]=KIND.get(r["name"]) or ("attack" if not GUARD.search(t) and ATTACK.search(t) else "defence"); out.append(r)
+    return out
+def repos(queries=GENERAL,top=80):
     seen={}
-    for q in ("topic:llm","topic:ai-agents","topic:mcp","topic:rag","topic:generative-ai","topic:llmops"):
-        try: j=json.loads(L.get("https://api.github.com/search/repositories?"+urllib.parse.urlencode({"q":q+" stars:>5000 archived:false","sort":"stars","order":"desc","per_page":50}),GH))
+    for q in queries:
+        try: j=json.loads(L.get("https://api.github.com/search/repositories?"+urllib.parse.urlencode({"q":q+" archived:false","sort":"stars","order":"desc","per_page":50}),GH))
         except Exception as e: print(q,e); continue
         for r in j.get("items",[]): seen.setdefault(r["full_name"],{"name":r["full_name"],"url":r["html_url"],"desc":L.clean(r.get("description"),180),"stars":r["stargazers_count"],"forks":r["forks_count"],"license":(r.get("license") or {}).get("spdx_id") or "","pushed":(r.get("pushed_at") or "")[:10],"created":(r.get("created_at") or "")[:10],"topics":(r.get("topics") or [])[:12]})
-    out=sorted(seen.values(),key=lambda r:-r["stars"])[:80]
+    out=sorted(seen.values(),key=lambda r:-r["stars"])[:top]
     def score(r):
         try: r["score"]=json.loads(L.get("https://api.securityscorecards.dev/projects/github.com/"+r["name"])).get("score")
         except Exception: r["score"]=None
@@ -119,7 +133,10 @@ def main():
     if not gh:
         try: gh=json.load(open(p,encoding="utf-8"))["repos"]
         except Exception: pass
+    try: sec=security()
+    except Exception as e: sec=[]; errs["security"]=str(e)[:160]
+    sec=sec or prev.get("security",[])
     os.makedirs(OUT,exist_ok=True)
-    json.dump({"schema":1,"updated":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"tracked":len(allm),"total30":total,"categories":cats,"publishers":[{"name":k,**v} for k,v in sorted(orgs.items(),key=lambda x:-x[1]["d30"])[:25]],"models":sorted(keep,key=lambda m:-m["d30"]),"repos":gh,"services":svc,"errors":errs},open(p,"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
+    json.dump({"schema":1,"updated":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"tracked":len(allm),"total30":total,"categories":cats,"publishers":[{"name":k,**v} for k,v in sorted(orgs.items(),key=lambda x:-x[1]["d30"])[:25]],"models":sorted(keep,key=lambda m:-m["d30"]),"repos":gh,"services":svc,"security":sec,"errors":errs},open(p,"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
     print(len(allm),"models tracked,",len(keep),"listed,",len(gh),"repos,",len(svc),"services,",sum(m["scan"]=="unknown" for m in keep),"without a scan result",errs)
 if __name__=="__main__": main()
