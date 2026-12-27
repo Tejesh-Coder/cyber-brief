@@ -20,7 +20,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/polish.css?v=20">
-<link rel="stylesheet" href="assets/vendor-attacks.css?v=2">
+<link rel="stylesheet" href="assets/vendor-attacks.css?v=3">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -35,7 +35,7 @@
 
 <main class="wrap va-main" id="va-main">
  <h1>Confirmed attacks by vendor</h1>
- <p class="va-intro">Pick a vendor to see which flaws in its products attackers have used, when that was confirmed and where to find the fix.</p>
+ <p class="va-intro">Pick a vendor to see its latest security advisories and which flaws in its products attackers have used.</p>
  <p class="va-note">This lists attacks on customers running a vendor's product. It does not mean the vendor itself was breached.</p>
  <p class="va-small" id="va-updated">Loading…</p>
  <section class="card va-controls" aria-label="Filters">
@@ -44,20 +44,20 @@
  </section>
  <div class="va-groups" id="va-groups" role="group" aria-label="Vendor type"><button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="ai" aria-pressed="false">AI products</button><button type="button" data-g="net" aria-pressed="false">Network and security</button><button type="button" data-g="big" aria-pressed="false">Major platforms</button><button type="button" data-g="other" aria-pressed="false">Others</button></div>
  <div class="va-vendors" id="va-vendors" role="group" aria-label="Vendors"></div>
- <p class="va-note" id="va-ai" hidden>AI products here means model gateways and servers, agent builders, machine learning frameworks and products sold as AI. Each flaw below was used in real attacks.</p>
- <h2 id="va-title">All vendors</h2>
+ <p class="va-note" id="va-ai" hidden>The number beside each company counts <b>confirmed attacks</b> only. A zero, as for Claude or ChatGPT, means none is on CISA's list or in our briefs, not that the product has no flaws. Open a company to read its own advisories.</p>
+ <section class="va-adv" id="va-direct" style="margin-top:0"></section>
+ <h2 id="va-title" style="margin-top:30px">All confirmed attacks</h2>
  <div class="va-nums" id="va-nums"></div>
  <div class="va-list" id="va-list"></div>
  <p class="va-small" id="va-more" style="margin-top:12px"></p>
  <section class="va-adv" id="va-ainews" hidden></section>
- <section class="va-adv" id="va-adv" hidden></section>
- <section class="card va-foot"><p><b>CISA confirmed</b> means the flaw is in CISA's Known Exploited Vulnerabilities catalog, which lists only flaws with evidence of real attacks. The date is when CISA added it, not when attacks began.</p><p><b>Reported, not on CISA list</b> comes from this site's reviewed daily briefs. Check the linked source.</p><p>A higher number does not make a vendor less secure. Widely used products are attacked, and reported on, more often.</p></section>
+ <section class="card va-foot"><p><b>CISA confirmed</b> means the flaw is in CISA's Known Exploited Vulnerabilities catalog, which lists only flaws with evidence of real attacks. The date is when CISA added it, not when attacks began.</p><p><b>Reported, not on CISA list</b> comes from this site's reviewed daily briefs. Check the linked source.</p><p><b>Vendor notices</b> come directly from the security pages of Cisco, Palo Alto Networks, Fortinet, Microsoft, Apple, Google Chrome, Ivanti, GitLab, Splunk, Sophos, Drupal, Jenkins and AWS, and from the GitHub advisories of AI projects. “Vendor: exploited” appears only when the vendor's own text says so. This check is automatic, so open the advisory before acting.</p><p>A higher number does not make a vendor less secure. Widely used products are attacked, and reported on, more often.</p></section>
 </main>
 
 <footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 
-<script src="assets/live-data.js?v=3" data-records="yes" defer></script>
-<script src="assets/vendor-attacks.js?v=2" defer></script>
+<script src="assets/live-data.js?v=4" defer></script>
+<script src="assets/vendor-attacks.js?v=3" defer></script>
 <script src="assets/polish.js?v=5" defer></script>
 </body>
 </html>

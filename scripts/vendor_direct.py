@@ -59,6 +59,7 @@ def microsoft():
             title=(v.get("Title") or {}).get("Value") or v.get("CVE",""); ai=bool(re.search(r"copilot|\bAI\b|azure openai|foundry|semantic kernel",title,re.I))
             ds=[day(r.get("Date")) for r in v.get("RevisionHistory",[]) if r.get("Date")]; d=min([x for x in ds if x],default=None)
             if not d or not START<=d<=TODAY or not CVE.fullmatch(v.get("CVE","")): continue
+            if not (ai or re.search(r"Vulnerability\s*$|^(Microsoft|Windows|Azure)\b",title)): continue  # skips open-source packages listed for Azure Linux
             s="critical" if "Critical" in sv else "important" if "Important" in sv else ""
             if e or ai or s=="critical": out.append(rec("Microsoft","Copilot and AI" if ai else "",title,"https://msrc.microsoft.com/update-guide/vulnerability/"+v["CVE"],d,exploited=e,cves=[v["CVE"]],severity=s,ai=ai))
         m=(m-dt.timedelta(days=1)).replace(day=1)
@@ -94,7 +95,7 @@ def github(repo,vendor,product):
 def openai_news():
     out=[]
     for t,l,d,x in rss("https://openai.com/news/rss.xml"):
-        if d and START<=d<=TODAY and re.search(r"malicious|threat|security|cyber|incident|misuse|vulnerab",t,re.I): out.append(rec("OpenAI","OpenAI security posts",t,l,d,ai=True,kind="post"))
+        if d and START<=d<=TODAY and re.search(r"malicious|threat (?:report|actor|intel)|misuse|incident|disrupt|coordinated response|vulnerability (?:research|disclosure)|security (?:update|advisory|issue)",t,re.I): out.append(rec("OpenAI","OpenAI security posts",t,l,d,ai=True,kind="post"))
     return out[:12]
 REPOS=[("anthropics/claude-code","Anthropic","Claude Code"),("anthropics/anthropic-sdk-python","Anthropic","Claude SDK"),("anthropics/anthropic-sdk-typescript","Anthropic","Claude SDK"),("modelcontextprotocol/servers","Model Context Protocol","MCP servers"),("modelcontextprotocol/inspector","Model Context Protocol","MCP Inspector"),("modelcontextprotocol/python-sdk","Model Context Protocol","MCP SDK"),("modelcontextprotocol/typescript-sdk","Model Context Protocol","MCP SDK"),
 ("openai/codex","OpenAI","Codex"),("openai/openai-python","OpenAI","OpenAI SDK"),("openai/openai-agents-python","OpenAI","Agents SDK"),("google-gemini/gemini-cli","Google","Gemini CLI"),("google/adk-python","Google","Agent Development Kit"),("cursor/cursor","Cursor","Cursor"),("github/copilot-cli","GitHub","Copilot CLI"),("microsoft/semantic-kernel","Microsoft","Semantic Kernel"),
