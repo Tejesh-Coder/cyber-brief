@@ -12,18 +12,20 @@ GH={"Accept":"application/vnd.github+json",**({"Authorization":"Bearer "+os.envi
 CVE=re.compile(r"CVE-\d{4}-\d{4,7}")
 YES=re.compile(r"\b(?:is|are|was|were|became|been made) aware of (?!any)(?:[^.]{0,80}?)\b(?:exploitation|exploited|attacks?|attempts? to exploit)\b|\b(?:has|have) been (?:actively )?(?:observed (?:to be )?)?exploited\b(?! by any)|\b(?:being|actively) (?:actively )?exploited in the wild\b|exploit for CVE-[\d-]+ exists in the wild|may have been exploited|observed (?:active|limited|attempted)? ?exploitation",re.I)
 NO=re.compile(r"\bnot (?:currently )?aware of any\b[^.]{0,160}\b(?:exploit|malicious|attack|public announcements)|\bno (?:known|evidence of) (?:malicious |active )?exploitation|not (?:been )?(?:observed|known) (?:to be )?exploited",re.I)
+DEBUG=[]
 def verdict(t):
     t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>"," ",t,flags=re.S|re.I)))
-    if YES.search(t): return True
-    if NO.search(t): return False
-    return None
+    y,n=YES.search(t),NO.search(t)
+    if y: DEBUG.append((bool(n),t[max(0,y.start()-90):y.end()+60]))
+    if y and n: return None  # mixed wording on one page: do not guess
+    return True if y else False if n else None
 def rec(vendor,product,title,url,d,**k):
     t=clean(title,220); return {"vendor":vendor,"product":product,"title":t,"url":url,"date":d.isoformat(),"cves":sorted(set(k.get("cves") or CVE.findall(t)))[:12],"severity":(k.get("severity") or "").lower(),"exploited":k.get("exploited"),"ai":bool(k.get("ai")),"kind":k.get("kind","advisory")}
 def rss(url): return [(clean(t,220),(l or "").strip(),day(w),x) for t,l,w,x in L.parse(get(url))]
 def pages(vendor,items,n=25,product="",**k):
     items=[i for i in items if i[2] and START<=i[2]<=TODAY and i[1].startswith("https://")][:n]
     def one(i):
-        try: b=get(i[1]).decode("utf-8","replace"); e=verdict(b)
+        try: b=get(i[1]).decode("utf-8","replace"); e=verdict(b); (print("YES" if e else "MIXED",vendor,i[0][:60],"::",next((x for m,x in reversed(DEBUG) if x),"")) if e or (e is None and YES.search(re.sub(r"<[^>]+>"," ",b))) else None)
         except Exception: b="";e=None
         s=re.search(r"\b(critical|high|medium|low)\b",i[0]+" "+clean(i[3],300),re.I)
         return rec(vendor,product,i[0],i[1],i[2],exploited=e,cves=CVE.findall(i[0]+" "+i[3]) or sorted(set(CVE.findall(b)))[:6],severity=s.group(1) if s else "",**k)
@@ -86,6 +88,7 @@ def github(repo,vendor,product):
     j=json.loads(get(f"https://api.github.com/repos/{repo}/security-advisories?state=published&per_page=30&sort=published&direction=desc",GH)); out=[]
     for a in j:
         d=day(a.get("published_at"))
+        if d and verdict(a.get("description") or ""): print("YES",repo,a["summary"][:60],"::",DEBUG[-1][1])
         if d and START<=d<=TODAY and a.get("html_url","").startswith("https://github.com/"): out.append(rec(vendor,product,a["summary"],a["html_url"],d,exploited=True if verdict(a.get("description") or "") else None,cves=[a["cve_id"]] if a.get("cve_id") else [],severity=a.get("severity"),ai=True))
     return out
 def openai_news():
