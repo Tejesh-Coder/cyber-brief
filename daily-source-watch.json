@@ -709,60 +709,60 @@
       "url": "https://x.com/Mandiant"
     },
     {
-      "id": "x-eset",
-      "name": "ESET Research on X (@ESETresearch)",
+      "id": "eset",
+      "name": "ESET Research",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/ESETresearch"
+      "kind": "vendor",
+      "url": "https://www.welivesecurity.com/en/"
     },
     {
-      "id": "x-volexity",
-      "name": "Volexity on X (@Volexity)",
+      "id": "volexity",
+      "name": "Volexity",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/Volexity"
+      "kind": "vendor",
+      "url": "https://www.volexity.com/blog/"
     },
     {
-      "id": "x-huntress",
-      "name": "Huntress on X (@HuntressLabs)",
+      "id": "huntress",
+      "name": "Huntress",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/HuntressLabs"
+      "kind": "vendor",
+      "url": "https://www.huntress.com/blog"
     },
     {
-      "id": "x-shadowserver",
-      "name": "Shadowserver on X (@Shadowserver)",
+      "id": "shadowserver",
+      "name": "Shadowserver Foundation",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/Shadowserver"
+      "kind": "vendor",
+      "url": "https://www.shadowserver.org/news-insights/"
     },
     {
-      "id": "x-abusech",
-      "name": "abuse.ch on X (@abuse_ch)",
+      "id": "abusech",
+      "name": "abuse.ch",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/abuse_ch"
+      "kind": "vendor",
+      "url": "https://abuse.ch/blog/"
     },
     {
-      "id": "x-greynoise",
-      "name": "GreyNoise on X (@GreyNoiseIO)",
+      "id": "greynoise",
+      "name": "GreyNoise",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/GreyNoiseIO"
+      "kind": "vendor",
+      "url": "https://www.greynoise.io/blog"
     },
     {
-      "id": "x-sans-isc",
-      "name": "SANS Internet Storm Center on X (@sans_isc)",
+      "id": "sans-isc",
+      "name": "SANS Internet Storm Center",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/sans_isc"
+      "kind": "vendor",
+      "url": "https://isc.sans.edu/"
     },
     {
-      "id": "x-dfirreport",
-      "name": "The DFIR Report on X (@TheDFIRReport)",
+      "id": "dfirreport",
+      "name": "The DFIR Report",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/TheDFIRReport"
+      "kind": "vendor",
+      "url": "https://thedfirreport.com/"
     },
     {
       "id": "x-malwrhunter",
@@ -772,11 +772,11 @@
       "url": "https://x.com/malwrhunterteam"
     },
     {
-      "id": "x-beaumont",
-      "name": "Kevin Beaumont on X (@GossiTheDog)",
+      "id": "beaumont",
+      "name": "Kevin Beaumont (DoublePulsar)",
       "region": "Global",
-      "kind": "social",
-      "url": "https://x.com/GossiTheDog"
+      "kind": "vendor",
+      "url": "https://doublepulsar.com/"
     },
     {
       "id": "x-bleeping",

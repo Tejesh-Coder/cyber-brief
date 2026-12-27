@@ -35,7 +35,7 @@ function load(){
 }
 function tiles(id,arr){$(id).innerHTML=arr.map(([label,n,href])=>'<a href="'+E(href)+'"><span>'+E(label)+'</span><strong>'+E(n)+'</strong></a>').join("")}
 const archiveTiles=(x={},day="")=>{const h=k=>"#"+(day?day+"/":"")+k;return [["Archive records",x.total??"—",h("advisories/all")],["CISA KEV CVEs",x.kev??"—",h("advisories/cisa")],["CERT-In documents",x.cert??"—",h("advisories/india")],["Archived news",x.news??"—",h("news/history")]]};
-const activeSources=d=>d.sources.filter(s=>s.kind!=="directory");
+const activeSources=d=>d.sources.filter(s=>s.kind!=="directory"&&s.kind!=="social");
 const checkedCount=d=>activeSources(d).filter(s=>(d.latestScan.checked||[]).includes(s.id)).length;
 function dailyTiles(d,day=""){
  const scanned=!!d&&(!day||(day>=d.latestScan.from&&day<=d.latestScan.to));
@@ -78,8 +78,8 @@ function updateOptions(){
 function directory(){
  const d=data,checked=new Set(d.latestScan.checked||[]),unavailable=new Set(d.latestScan.unavailable||[]);
  $("watch-directory-count").textContent=checkedCount(d)+"/"+activeSources(d).length+" checked";
- $("watch-directory-note").textContent="Latest review: "+d.latestScan.date+". Configured public source pages are checked on a best-effort basis; not checked and unavailable are explicit. FIRST and ITU directories guide expansion.";
- $("watch-source-grid").innerHTML=[...d.sources].sort((a,b)=>a.kind.localeCompare(b.kind)||a.region.localeCompare(b.region)||a.name.localeCompare(b.name)).map(s=>'<div><a href="'+E(safe(s.url))+'" target="_blank" rel="noopener noreferrer">'+E(s.name)+' · '+E(s.region)+'</a><span class="check-tag '+(checked.has(s.id)?"checked":unavailable.has(s.id)?"unavailable":"")+'">'+E(s.kind==="directory"?"Directory":checked.has(s.id)?"Checked":unavailable.has(s.id)?"Unavailable":"Not checked")+'</span></div>').join("");
+ $("watch-directory-note").textContent="Latest review: "+d.latestScan.date+". Unavailable means the site blocks automated readers, is offline or has no readable list. X accounts and directories are listed for reference and not counted.";
+ $("watch-source-grid").innerHTML=[...d.sources].sort((a,b)=>a.kind.localeCompare(b.kind)||a.region.localeCompare(b.region)||a.name.localeCompare(b.name)).map(s=>'<div><a href="'+E(safe(s.url))+'" target="_blank" rel="noopener noreferrer">'+E(s.name)+' · '+E(s.region)+'</a><span class="check-tag '+(checked.has(s.id)?"checked":unavailable.has(s.id)?"unavailable":"")+'">'+E(s.kind==="directory"?"Directory":s.kind==="social"?"X account, not counted":checked.has(s.id)?"Checked":unavailable.has(s.id)?"Unavailable":"Not checked")+'</span></div>').join("");
 }
 function sourceLink(r){
  const source=data.sourceMap.get(r.source);
@@ -191,7 +191,7 @@ async function syncNow(auto=false){
   if(rev.status==="rejected"){if(!old)throw Error("No data");data=old;pending=null}
   const live=(name,r)=>{if(r.status==="rejected")return name+": could not be reached";const n=addLive(r.value),last=r.value.map(x=>x.date).sort().pop();return name+": "+(n?n+" recent "+(n===1?"entry":"entries")+" added to this view":"nothing to add")+(last?", newest dated "+last:"")};
   msg.push(live("CISA KEV",kev),live("GitHub advisories",gh));
-  msg.push(rev.status==="fulfilled"?"Other sources: latest review "+data.latestScan.date+", "+checkedCount(data)+" of "+activeSources(data).length+" checked":"Other sources: could not refresh, showing the earlier review");
+  msg.push(rev.status==="fulfilled"?checkedCount(data)+" of "+activeSources(data).length+" sources checked"+(data.latestScan.autoAt?", last collected "+new Date(data.latestScan.autoAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):""):"Other sources: could not refresh, showing the earlier review");
   const keep=ids.map(id=>$(id).value);updateOptions();ids.forEach((id,i)=>{$(id).value=keep[i];if($(id).selectedIndex<0)$(id).value=""});
   directory();render();numbers(selectedDay);
   out.textContent="Synced at "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+". "+msg.join(" · ")+".";
@@ -214,6 +214,6 @@ window.sourceWatch={numbers,show(v,s,date=""){
  $("watch-title").textContent=s==="daily-india"?"India daily source watch":s==="daily-cisa"?"CISA daily KEV watch":v==="tools"?"Worldwide source coverage":v==="news"?"Daily news source watch":v==="ai"?"Daily AI security watch":v==="industry"?"Daily industry intelligence":v==="vulnerabilities"?"Daily vulnerability watch":v==="threats"?"Daily threat watch":"Worldwide daily advisories";
  $("watch-status").textContent="Loading source coverage…";
  const key=context;
- load().then(d=>{if(key!==context||$("source-watch-panel").hidden)return;$("watch-status").textContent="Latest review: "+d.latestScan.date+" · "+checkedCount(d)+"/"+activeSources(d).length+" configured publication sources checked · "+(d.latestScan.note||"");if(changed){updateOptions();reset();$("watch-date").value=selectedDay}directory();render()}).catch(()=>{$("watch-status").textContent="Source watch unavailable. Reload to retry."});
+ load().then(d=>{if(key!==context||$("source-watch-panel").hidden)return;$("watch-status").textContent="Latest review: "+d.latestScan.date+" · "+checkedCount(d)+"/"+activeSources(d).length+" sources checked · "+(d.latestScan.note||"");if(changed){updateOptions();reset();$("watch-date").value=selectedDay}directory();render()}).catch(()=>{$("watch-status").textContent="Source watch unavailable. Reload to retry."});
 }};
 })();
