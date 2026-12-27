@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "Indicators collected daily from public advisories, malware feeds and the X/Twitter intel accounts this site tracks. Verify before use; collected from reporting, not sensor telemetry.",
   "iocs": [
     {
@@ -1629,6 +1629,915 @@
       "source": "CISA KEV",
       "url": "",
       "date": "2026-08-31",
+      "x": false
+    },
+    {
+      "v": "cdnbox7258.com",
+      "type": "domain",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "syncjob4080.com",
+      "type": "domain",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "webupdate6281.net",
+      "type": "domain",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "authmail8781.net",
+      "type": "domain",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "syncservice9638.com",
+      "type": "domain",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "linktrust1611.com",
+      "type": "domain",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "glegchner.com",
+      "type": "domain",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "2e6d1fbb7b63f4f284931d61a4fe8d7ca796812d14350289e5cab82e9862b48f",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "8232e7c54717dd64532a0942a2e16d59c9713ba73ad4028922b039527515d0b1",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "182464195b349309998c3eb07ae16e5fcaa12867f16089c6d946880c9a3ea87c",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "ed3c5de5a9a9a3082b3e66d3138e866d26435b3a9eb518ebc05d4242ea77cfa0",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "cc35a8c69dec2140c8df50c95ba3b0faa2b83e794846c067265f619966086372",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "84b732858159de26ba44b079870cdea0e90583c0165e85a840108ec8039ed775",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "101415ccdb892b1d2b567fc719afc063f7844ca517a919a2452989b74f138b1e",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "0a24f3799389010ffe3dccbca13fa9d4a91c429d1e7db5f25a9293263d546dc5",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "aa0507d4629f1d74a13bc9b78d486322b9ede87c48d925bff6c4044589e8d43a",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "0fa6f0913269fa1390ec1ee288d023b336c2d87ba0b1c06cc5806ae39931ed81",
+      "type": "sha256",
+      "malware": "SUOMIRAT",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "8b2658a47e119be434d91ef43784de82426265541f871adf2d28f03a1f3418ce",
+      "type": "sha256",
+      "malware": "KongTuke",
+      "source": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "5.180.31.24",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "ftp2.zhzy999.net",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "d.zhzy999.net",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "site.jiancai008.com",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "02c28d2dc4913434607a15947b93dc7c6185f7009f190bac8fc648e2d681fd41",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "31ded54b265bfca16fcf092de87066e39c57c492a80ad967b5d4cc21998c7ac3",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "29dc8ce5c77b2aa1ddccdaa76ee17dd3f0d45e4b1aef789a699850d17e791786",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "9a58148e4e1c76300bfb963558d0c8a66bee0a7f8a724ec91b6b3b05c0081b83",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "4814ca5fafeef3d861629a2ff7cb455c111370dbc45b302b6bb3a7359f9c8420",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "ace20a3ac96a5a9c908b49aa1907e6e3db9c4e3f82f6a78b6f9054863edf29c7",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "8faf7ac5e6e60927a2e5a6e34891bfd57dcb9b09bde1c7f0cfdf1ce09e444d08",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Forescout",
+      "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+      "date": "2026-12-21",
+      "x": false
+    },
+    {
+      "v": "179.43.183.154",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "104.233.151.35",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "2.56.122.244",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "206.187.203.9",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "209.99.185.133",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "195.58.140.157",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "186.123.145.205",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "3.21.38.11",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "5.230.251.53",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "146.70.147.23",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "38.60.199.128",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "79.124.60.210",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "45.76.236.183",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "2.59.219.38",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "196.251.102.210",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "93.152.211.221",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "46.19.138.202",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "197.255.224.29",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "206.188.197.50",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "212.129.4.209",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "194.165.16.156",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "67.53.65.2",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "23.94.28.167",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "82.41.132.11",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "54.207.171.49",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "144.208.127.163",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "92.44.163.16",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "185.163.204.100",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "164.90.129.155",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "151.243.18.14",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "83.229.120.114",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "170.39.193.185",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "38.22.91.171",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "130.94.16.173",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "206.238.178.71",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "66.245.221.62",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "45.225.135.18",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "89.117.1.18",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "167.172.148.209",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "130.94.92.168",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "150.251.32.82",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "160.30.136.196",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "94.125.102.9",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "167.148.181.58",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "82.158.201.28",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "129.226.91.205",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "109.122.254.250",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "94.183.156.20",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "38.86.78.97",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "45.83.220.211",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "23.234.91.217",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "173.249.252.81",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "cloudharborr.com",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "uplservice.com",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "sendio.si",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "xuanmom.com",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "kargotakibi.org",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "assets.static-cdn-delivery.org",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "cloud.hello-guitar.com",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "vta823e5r15w085x.cfd",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "4399.sarl",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "http://cloudharborr.com:8000/form.aspx",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "http://uplservice.com/create.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "http://sendio.si/create.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "http://xuanmom.com/GodPotato_packed_nogate.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "https://cloud.hello-guitar.com/apps/richdocumentscode/dlllhost.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "https://cloud.hello-guitar.com/apps/richdocumentscode/searcher.aspx",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "https://kargotakibi.org/keyy.txt",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "https://assets.static-cdn-delivery.org/p/udl.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "http://vta823e5r15w085x.cfd:8080/sysinfo.dat",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "https://4399.sarl/XMR/ASP.NET.bat",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-105519",
+      "type": "cve",
+      "malware": "NemesIIS",
+      "source": "SentinelOne",
+      "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
+      "date": "2026-12-18",
       "x": false
     }
   ]
