@@ -45,12 +45,12 @@ def parse(b):
             elif (c.text or "").strip(): f.setdefault(k,c.text)
         out.append((f.get("title"),f.get("link") or f.get("guid") or f.get("id"),f.get("pubdate") or f.get("published") or f.get("date") or f.get("issued") or f.get("updated")," ".join(f.get(k) or "" for k in("description","summary","content"))))
     return out
-def topics(t):
+def topics(t,default=True):
     t=t.lower(); r=[k for k,p in {"ransomware":"ransom","phishing":"phish","malware":"malware|botnet|trojan|backdoor","ai":r"\bai\b|\bllm","exploitation":"actively exploit|exploited in the wild|known exploited","breach":"data breach|leak","cloud":"cloud|aws|azure","vulnerabilities":"vulnerab|cve-|patch|security update|flaw|advisor"}.items() if re.search(p,t)]
-    return r or ["vulnerabilities"]
+    return r or (["vulnerabilities"] if default else [])
 def record(sid,src,title,link,d,extra,**kw):
     c=sorted(set(re.findall(r"CVE-\d{4}-\d{4,7}",(title+" "+extra).upper())))[:12]
-    return {"id":kw.pop("id",f"auto-{sid}-{hashlib.sha256(link.encode()).hexdigest()[:12]}"),"date":d.isoformat(),"source":sid,"kind":kw.pop("kind",{"official":"advisory","news":"news"}.get(src["kind"],"vendor")),"title":title,"url":link,"topics":kw.pop("topics",topics(title)),"region":src["region"],"sector":"","severity":kw.pop("severity",""),"summary":kw.pop("summary","Collected automatically from the publisher's public feed. Not reviewed by the editor."),"cves":c,"auto":True}
+    return {"id":kw.pop("id",f"auto-{sid}-{hashlib.sha256(link.encode()).hexdigest()[:12]}"),"date":d.isoformat(),"source":sid,"kind":kw.pop("kind",{"official":"advisory","news":"news"}.get(src["kind"],"vendor")),"title":title,"url":link,"topics":kw.pop("topics",topics(title,src["kind"]!="news")),"region":src["region"],"sector":"","severity":kw.pop("severity",""),"summary":kw.pop("summary","Collected automatically from the publisher's public feed. Not reviewed by the editor."),"cves":c,"auto":True}
 def from_feed(sid,src,url):
     base={site(urllib.parse.urlsplit(url).hostname),site(urllib.parse.urlsplit(src["url"]).hostname),*FEEDS.get(sid,{}).get("hosts",[])}
     strict=FEEDS.get(sid,{}).get("filter",False); items=parse(get(url,wait=FEEDS.get(sid,{}).get("timeout",25))); out=[]
