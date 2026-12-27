@@ -157,6 +157,50 @@ function exportXLSX(){
 }
 for(const id of ["watch-date","watch-region","watch-source","watch-kind"])$(id).addEventListener("change",render);
 $("watch-q").addEventListener("input",render);$("watch-reset").addEventListener("click",reset);$("watch-export").addEventListener("click",exportCSV);$("watch-copy").addEventListener("click",copyRows);$("watch-xlsx").addEventListener("click",exportXLSX);
+/* Visitor sync: two feeds that allow browser access are read live; everything else is our latest published review. */
+const LIVE_KEV="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json";
+const LIVE_GHSA="https://api.github.com/advisories?type=reviewed&severity=critical&sort=published&direction=desc&per_page=30";
+const daysAgo=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+const liveJSON=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(u,{signal:c.signal,cache:"no-cache",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+async function liveKEV(){
+ const j=await liveJSON(LIVE_KEV);if(!Array.isArray(j.vulnerabilities))throw Error("Invalid KEV");
+ return j.vulnerabilities.filter(v=>/^CVE-\d{4}-\d+$/.test(v.cveID||"")&&v.dateAdded>=daysAgo(14)).map(v=>({id:v.cveID,date:v.dateAdded,source:"cisa-kev",kind:"kev",title:v.vulnerabilityName||v.cveID,url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+v.cveID,topics:["exploitation","vulnerabilities"],region:"United States",sector:"",severity:"known exploited",summary:v.shortDescription||"",cves:[v.cveID]}));
+}
+async function liveGHSA(){
+ const j=await liveJSON(LIVE_GHSA);if(!Array.isArray(j))throw Error("Invalid advisories");
+ return j.filter(a=>a.ghsa_id&&!a.withdrawn_at&&(a.published_at||"").slice(0,10)>=daysAgo(3)).map(a=>({id:a.ghsa_id,date:a.published_at.slice(0,10),source:"github-advisory",kind:"advisory",title:a.summary||a.ghsa_id,url:a.html_url,topics:["vulnerabilities","supply"],region:"Global",sector:"",severity:"critical",summary:"Critical open-source package advisory in the GitHub Advisory Database. Not evidence of exploitation.",cves:a.cve_id?[a.cve_id]:[]}));
+}
+function addLive(rows){
+ let n=0;
+ for(const r of rows){
+  if(!data.sourceMap.has(r.source)||!validDate(r.date)||!safe(r.url))continue;
+  if(data.records.some(x=>x.id===r.id||(r.kind==="kev"&&x.kind==="kev"&&(x.cves||[]).includes(r.id))))continue;
+  data.records.push(r);n++;
+ }
+ return n;
+}
+let syncing=false;
+async function syncNow(){
+ if(syncing)return;syncing=true;
+ const btn=$("watch-sync"),label=$("watch-sync-label"),out=$("watch-sync-result"),ids=["watch-date","watch-region","watch-source","watch-kind"];
+ btn.disabled=true;btn.classList.add("busy");label.textContent="Syncing…";out.textContent="";
+ const old=data,msg=[];
+ try{
+  data=null;pending=null;
+  const [rev,kev,gh]=await Promise.allSettled([load(),liveKEV(),liveGHSA()]);
+  if(rev.status==="rejected"){if(!old)throw Error("No data");data=old;pending=null}
+  const live=(name,r)=>{if(r.status==="rejected")return name+": could not be reached";const n=addLive(r.value);return name+": "+(n?n+" new":"nothing new")};
+  msg.push(live("CISA KEV",kev),live("GitHub advisories",gh));
+  msg.push(rev.status==="fulfilled"?"Other sources: latest review "+data.latestScan.date+", "+checkedCount(data)+" of "+activeSources(data).length+" checked":"Other sources: could not refresh, showing the earlier review");
+  const keep=ids.map(id=>$(id).value);updateOptions();ids.forEach((id,i)=>{$(id).value=keep[i];if($(id).selectedIndex<0)$(id).value=""});
+  directory();render();numbers(selectedDay);
+  out.textContent="Synced at "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+". "+msg.join(" · ")+".";
+ }catch{data=old||null;pending=null;out.textContent="Sync failed. Check your connection and try again."}
+ btn.classList.remove("busy");label.textContent="Synced ✓";
+ if(out.textContent.startsWith("Sync failed"))label.textContent="Try again";
+ setTimeout(()=>{btn.disabled=false;label.textContent="Sync now";syncing=false},out.textContent.startsWith("Sync failed")?3000:30000);
+}
+$("watch-sync").addEventListener("click",syncNow);
 window.sourceWatch={numbers,show(v,s,date=""){
  const next=v+"/"+s, changed=context!==next||selectedDay!==date;context=next;selectedDay=date;
  $("watch-title").textContent=s==="daily-india"?"India daily source watch":s==="daily-cisa"?"CISA daily KEV watch":v==="tools"?"Worldwide source coverage":v==="news"?"Daily news source watch":v==="ai"?"Daily AI security watch":v==="industry"?"Daily industry intelligence":v==="vulnerabilities"?"Daily vulnerability watch":v==="threats"?"Daily threat watch":"Worldwide daily advisories";
