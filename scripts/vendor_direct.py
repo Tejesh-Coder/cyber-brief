@@ -17,8 +17,10 @@ def verdict(t):
     """Sentence by sentence, so 'we have no evidence of ... being exploited' never counts as a yes."""
     t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>"," ",t,flags=re.S|re.I))); no=False
     for x in re.split(r"(?<=[.!?])\s+(?=[A-Z\[(])",t):
-        if NO.search(x) or (NEG.search(x) and re.search(r"exploit|malicious use",x,re.I)): no=True; continue
-        if YES.search(x): return True
+        for y in YES.finditer(x):
+            if NEG.search(x[max(0,y.start()-70):y.end()]): no=True  # negated right before the claim
+            else: return True
+        if NO.search(x): no=True
     return False if no else None
 def rec(vendor,product,title,url,d,**k):
     t=clean(title,220); return {"vendor":vendor,"product":product,"title":t,"url":url,"date":d.isoformat(),"cves":sorted(set(k.get("cves") or CVE.findall(t)))[:12],"severity":(k.get("severity") or "").lower(),"exploited":k.get("exploited"),"ai":bool(k.get("ai")),"kind":k.get("kind","advisory")}
