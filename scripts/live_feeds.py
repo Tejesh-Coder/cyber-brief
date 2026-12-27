@@ -101,7 +101,7 @@ def vendor_file(j):
 def kev(sid,src):
     j=json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"))
     vendor_file(j)
-    return [record(sid,src,clean(v["vulnerabilityName"],220),"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+v["cveID"],day(v["dateAdded"]),v["cveID"],id=v["cveID"],kind="kev",severity="known exploited",topics=["exploitation","vulnerabilities"],summary=clean(v.get("shortDescription"),500)) for v in j["vulnerabilities"] if re.fullmatch(r"CVE-\d{4}-\d{4,7}",v["cveID"]) and OLDEST<=day(v["dateAdded"])<=TODAY]
+    return [record(sid,src,clean(v["vulnerabilityName"],220),"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+v["cveID"],day(v["dateAdded"]),v["cveID"],id=v["cveID"],kind="kev",severity="known exploited",topics=["exploitation","vulnerabilities"],summary=clean(v.get("shortDescription"),500)) for v in j["vulnerabilities"] if re.fullmatch(r"CVE-\d{4}-\d{4,7}",v["cveID"]) and TODAY-dt.timedelta(days=30)<=day(v["dateAdded"])<=TODAY]
 def ghsa(sid,src):
     h={"Accept":"application/vnd.github+json"}
     if os.environ.get("GITHUB_TOKEN"): h["Authorization"]="Bearer "+os.environ["GITHUB_TOKEN"]
