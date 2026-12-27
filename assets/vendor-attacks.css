@@ -32,3 +32,4 @@
 .va-adv{margin-top:26px}.va-adv ul{list-style:none;margin:0;padding:0}.va-adv li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}.va-adv time{color:var(--mute)}.va-adv a{color:var(--ink);overflow-wrap:anywhere}
 .va-foot{margin-top:26px;padding:16px;border-radius:12px;font-size:13.5px;color:var(--mute)}.va-foot p{margin:0 0 8px}
 @media (max-width:640px){.va-vendors{grid-template-columns:1fr 1fr}.va-nums{grid-template-columns:1fr 1fr}.va-adv li{grid-template-columns:1fr;gap:2px}}
+.va-adv li p{margin:4px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
