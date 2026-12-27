@@ -58,6 +58,8 @@ const INCIDENT_TAGS=/ransom|breach|fraud|phish|theft|data|skimm|botnet|ddos|wipe
 let all=[],state={region:"",country:"",shown:40};
 
 function countriesIn(text){
+ /* A clock time given "in Riyadh" is for readers, not where the attack happened. */
+ text=String(text||"").replace(/\b\d{1,2}:\d{2}\b[^.()]{0,30}\bRiyadh(?: time)?/gi," ").replace(/\bRiyadh time\b/gi," ");
  const out=new Set();
  for(const [cn,rx] of MATCH){if(cn==="United States")continue;if(rx.test(text))out.add(cn);}
  const lower=text.toLowerCase();

@@ -33,7 +33,7 @@ function countUp(el){
  const t=el.textContent.trim();if(!/^\d{1,5}$/.test(t)||el.dataset.cu===t)return;
  el.dataset.cu=t;const end=+t;if(end<2)return;
  const t0=performance.now(),dur=Math.min(900,350+end*12);
- const step=now=>{const k=Math.min(1,(now-t0)/dur),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(step);else el.textContent=t};
+ const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/dur)),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(step);else el.textContent=t};
  el.textContent="0";requestAnimationFrame(step);
 }
 function numbers(root){(root.querySelectorAll?root.querySelectorAll(".fig b,.number-grid strong,.history-metrics strong,.watch-metrics strong,#watch-metrics strong"):[]).forEach(countUp)}
