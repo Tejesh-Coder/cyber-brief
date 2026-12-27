@@ -1,8 +1,22 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
  "families": {},
  "all": [
+  {
+   "v": "CVE-2026-125632",
+   "type": "cve",
+   "date": "2026-12-28",
+   "source": "Beazley Security",
+   "title": "Two critical Samba flaws put Linux-based domain controllers at risk"
+  },
+  {
+   "v": "CVE-2026-135113",
+   "type": "cve",
+   "date": "2026-12-28",
+   "source": "Beazley Security",
+   "title": "Two critical Samba flaws put Linux-based domain controllers at risk"
+  },
   {
    "v": "CVE-2026-139968",
    "type": "cve",
@@ -30,6 +44,20 @@
    "date": "2026-12-27",
    "source": "Cloud Security Alliance",
    "title": "Anacron backdoor: Ubuntu's fixed version can look vulnerable to scanners"
+  },
+  {
+   "v": "CVE-2026-103052",
+   "type": "cve",
+   "date": "2026-12-27",
+   "source": "RSA advisory RSA-2026-21",
+   "title": "RSA Authentication Manager flaw allows code execution without a login"
+  },
+  {
+   "v": "CVE-2026-90436",
+   "type": "cve",
+   "date": "2026-12-27",
+   "source": "RSA advisory RSA-2026-21",
+   "title": "RSA Authentication Manager flaw allows code execution without a login"
   },
   {
    "v": "CVE-2026-145693",
