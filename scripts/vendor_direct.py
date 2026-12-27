@@ -99,6 +99,25 @@ def openai_news():
     for t,l,d,x in rss("https://openai.com/news/rss.xml"):
         if d and START<=d<=TODAY and re.search(r"malicious|threat (?:report|actor|intel)|misuse|incident|disrupt|coordinated response|vulnerability (?:research|disclosure)|security (?:update|advisory|issue)",t,re.I): out.append(rec("OpenAI","OpenAI security posts",t,l,d,ai=True,kind="post"))
     return out[:12]
+AI_PKG=re.compile(r"(?:^|[-_./@])(openai|anthropic|claude|chatgpt|gpt[0-9]*|llms?|langchain|langgraph|llama|llamaindex|ollama|huggingface|copilot|mcp|agentic|agents?|ai|deepseek|mistral(?:ai)?|codex|pymilvus|milvus|vllm|litellm|genai|openclaw|pytorch|crewai)(?=$|[-_./@0-9])",re.I)
+def malware():
+    """Malicious packages in GitHub's advisory database whose names point to AI tooling."""
+    out={}
+    for eco in("npm","pip"):
+        url=f"https://api.github.com/advisories?type=malware&ecosystem={eco}&sort=published&direction=desc&per_page=100"
+        for _ in range(8):
+            r=L.urllib.request.Request(url,headers={"User-Agent":L.UA,**GH})
+            with L.urllib.request.urlopen(r,timeout=30) as x: j=json.loads(x.read()); link=x.headers.get("Link","")
+            for a in j:
+                d=day(a.get("published_at"))
+                if not d or a.get("withdrawn_at") or d<START: continue
+                for v in a.get("vulnerabilities") or []:
+                    n=(v.get("package") or {}).get("name","")
+                    if n and len(n)<120 and AI_PKG.search(n) and not re.search(r"user-?agent",n,re.I): out.setdefault((eco,n),{"name":n,"ecosystem":"npm" if eco=="npm" else "PyPI","date":d.isoformat(),"url":a["html_url"],"versions":clean(v.get("vulnerable_version_range") or "",60)})
+            m=re.search(r'<([^>]+)>;\s*rel="next"',link)
+            if not m or not m.group(1).startswith("https://api.github.com/"): break
+            url=m.group(1)
+    return sorted(out.values(),key=lambda r:(r["date"],r["name"]),reverse=True)[:60]
 REPOS=[("anthropics/claude-code","Anthropic","Claude Code"),("anthropics/anthropic-sdk-python","Anthropic","Claude SDK"),("anthropics/anthropic-sdk-typescript","Anthropic","Claude SDK"),("modelcontextprotocol/servers","Model Context Protocol","MCP servers"),("modelcontextprotocol/inspector","Model Context Protocol","MCP Inspector"),("modelcontextprotocol/python-sdk","Model Context Protocol","MCP SDK"),("modelcontextprotocol/typescript-sdk","Model Context Protocol","MCP SDK"),
 ("openai/codex","OpenAI","Codex"),("openai/openai-python","OpenAI","OpenAI SDK"),("openai/openai-agents-python","OpenAI","Agents SDK"),("google-gemini/gemini-cli","Google","Gemini CLI"),("google/adk-python","Google","Agent Development Kit"),("cursor/cursor","Cursor","Cursor"),("github/copilot-cli","GitHub","Copilot CLI"),("microsoft/semantic-kernel","Microsoft","Semantic Kernel"),
 ("huggingface/transformers","Hugging Face","Transformers"),("huggingface/text-generation-inference","Hugging Face","Text Generation Inference"),("gradio-app/gradio","Hugging Face","Gradio"),("ollama/ollama","Ollama","Ollama"),("vllm-project/vllm","vLLM","vLLM"),("sgl-project/sglang","SGLang","SGLang"),("langchain-ai/langchain","LangChain","LangChain"),("langchain-ai/langgraph","LangChain","LangGraph"),("run-llama/llama_index","LlamaIndex","LlamaIndex"),("BerriAI/litellm","BerriAI","LiteLLM"),("langflow-ai/langflow","Langflow","Langflow"),("open-webui/open-webui","Open WebUI","Open WebUI"),("FlowiseAI/Flowise","Flowise","Flowise"),("langgenius/dify","Dify","Dify"),("mlflow/mlflow","MLflow","MLflow"),("ray-project/ray","Ray-Project","Ray"),("gpustack/gpustack","GPUStack","GPUStack"),("pytorch/pytorch","PyTorch","PyTorch"),("meta-llama/llama-stack","Meta","Llama Stack"),("Comfy-Org/ComfyUI","ComfyUI","ComfyUI"),("crewAIInc/crewAI","CrewAI","CrewAI"),("mistralai/mistral-vibe","Mistral AI","Mistral Vibe")]
@@ -127,6 +146,8 @@ def main():
             st[k]["items"]=len(r); items+=r
     if not any(v["ok"] for v in st.values()): sys.exit("nothing readable; keeping the previous file")
     items.sort(key=lambda r:(r["date"],r["title"]),reverse=True)
-    json.dump({"schema":1,"updated":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"status":st,"items":items},open(p,"w",encoding="utf-8"),ensure_ascii=False,indent=0)
-    print(sum(v["ok"] for v in st.values()),"of",len(st),"vendor sources read,",len(items),"items")
+    try: mal=malware()
+    except Exception as e: mal=prev.get("malware",[]); st["malware"]={"ok":False,"error":f"{type(e).__name__}: {e}"[:160]}
+    json.dump({"schema":1,"malware":mal,"updated":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"status":st,"items":items},open(p,"w",encoding="utf-8"),ensure_ascii=False,indent=0)
+    print(sum(v["ok"] for v in st.values()),"of",len(st),"vendor sources read,",len(items),"items,",len(mal),"malicious AI packages")
 if __name__=="__main__": main()
