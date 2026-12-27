@@ -12,6 +12,7 @@
 .am-more{min-height:44px;margin-top:12px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .am-svc td:first-child{min-width:220px}
 .am-cross{display:flex;flex-wrap:wrap;gap:8px}.am-cross:not(:empty){margin:0 0 12px}
+.am-gh .am-chk{white-space:normal}
 .am-artex{padding:18px 20px;margin:0 0 18px;border-left:4px solid var(--hot-fill)}.am-artex h3{margin:0 0 8px;font-size:19px}.am-artex p,.am-artex li{line-height:1.55}.am-artex p{margin:0 0 10px}.am-artex ul{margin:0 0 12px;padding-left:20px}.am-artex li{margin-bottom:8px}
 @media (max-width:760px){
  .am-cats{grid-template-columns:1fr 1fr}
