@@ -238,7 +238,7 @@ function refreshDomainTabs(){
 }
 
 let initialized=false, filtered=[], page=1, searchTimer, imported=0, upstreamState="loading";
-const FILTER_IDS=["query-platform","query-category","query-severity","query-source"];
+const FILTER_IDS=["query-platform","query-category","query-severity","query-source","query-age"];
 const PAGE_SIZE=25, curatedCount=cases.length, sourceNotices=new Map();
 const available=c=>Object.keys(c.variants).map(Number);
 const total=()=>cases.reduce((n,c)=>n+available(c).length,0);
@@ -260,17 +260,18 @@ function variantHTML(c,p){
 }
 function caseHTML(c,ps,open){
  const refs=frameworkRefs(c);
- return '<details class="query-case" data-case="'+E(c.id)+'"'+(open?' open':'')+'><summary><span class="case-title"><span class="case-category">'+E(c.category)+(c.collection?' · '+E(c.collection):' · Curated')+'</span><strong>'+E(c.title)+'</strong></span><span class="case-right"><span class="query-sev '+E(c.severity)+'">'+E(c.severity)+'</span><span class="case-mitre">'+E(refs.slice(0,2).map(r=>r.id).join(' · ')||'Unmapped')+'</span><span class="case-count">'+ps.length+' '+(ps.length===1?'example':'examples')+'</span></span></summary><article class="case-content">'+
- '<p class="case-description">'+E(c.description)+'</p>'+(c.authoredStatus?'<div class="query-provenance">'+(c.frameworkId?'<strong>'+E(c.framework)+'</strong> · '+E(c.frameworkId)+' — '+E(c.frameworkTitle)+' · ':'')+E(c.authoredStatus)+'</div>':'')+(c.collection?'<div class="query-provenance"><strong>'+E(c.collection)+'</strong> · Author: '+E(c.author)+' · Status: '+E(c.status)+' · <a href="'+safeLink(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+E(c.license)+'</a></div>':'')+'<div class="case-metadata"><div><h3>Detection logic</h3><p>'+E(c.logic)+'</p></div><div><h3>Tuning</h3><p>'+E(c.tune)+'</p></div><div><h3>Validation scenario</h3><p>'+E(c.test)+'</p></div></div><div class="case-links">'+refs.map(r=>'<a href="'+safeLink(r.href)+'" target="_blank" rel="noopener noreferrer">'+E(r.label)+' '+E(r.id)+' ↗</a>').join('')+(refs.some(r=>r.href===c.source)?'':'<a href="'+safeLink(c.source)+'" target="_blank" rel="noopener noreferrer">Original source ↗</a>')+'</div>'+
+ return '<details class="query-case" data-case="'+E(c.id)+'"'+(open?' open':'')+'><summary><span class="case-title"><span class="case-category">'+E(c.category)+(c.collection?' · '+E(c.collection):' · Curated')+(isNew(c,30)?' <span class="case-new">New</span>':'')+'</span><strong>'+E(c.title)+'</strong></span><span class="case-right"><span class="query-sev '+E(c.severity)+'">'+E(c.severity)+'</span><span class="case-mitre">'+E(refs.slice(0,2).map(r=>r.id).join(' · ')||'Unmapped')+'</span><span class="case-count">'+ps.length+' '+(ps.length===1?'example':'examples')+'</span></span></summary><article class="case-content">'+
+ '<p class="case-description">'+E(c.description)+'</p>'+(c.authoredStatus?'<div class="query-provenance">'+(c.frameworkId?'<strong>'+E(c.framework)+'</strong> · '+E(c.frameworkId)+' — '+E(c.frameworkTitle)+' · ':'')+E(c.authoredStatus)+'</div>':'')+(c.collection?'<div class="query-provenance"><strong>'+E(c.collection)+'</strong> · Author: '+E(c.author)+' · Status: '+E(c.status)+(c.created?' · Added '+E(dayText(c.created)):'')+(c.updated?' · Updated '+E(dayText(c.updated)):'')+' · <a href="'+safeLink(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+E(c.license)+'</a></div>':'')+'<div class="case-metadata"><div><h3>Detection logic</h3><p>'+E(c.logic)+'</p></div><div><h3>Tuning</h3><p>'+E(c.tune)+'</p></div><div><h3>Validation scenario</h3><p>'+E(c.test)+'</p></div></div><div class="case-links">'+refs.map(r=>'<a href="'+safeLink(r.href)+'" target="_blank" rel="noopener noreferrer">'+E(r.label)+' '+E(r.id)+' ↗</a>').join('')+(refs.some(r=>r.href===c.source)?'':'<a href="'+safeLink(c.source)+'" target="_blank" rel="noopener noreferrer">Original source ↗</a>')+'</div>'+
  '<div class="variant-list">'+ps.map(p=>variantHTML(c,p)).join("")+'</div></article></details>';
 }
 function getFiltered(){
- const p=$("query-platform").value,cat=$("query-category").value,sev=$("query-severity").value,src=$("query-source").value,terms=$("query-search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
- return cases.flatMap(c=>{
-   if((activeDomain!=="all"&&domainOf(c)!==activeDomain)||(cat&&cat!==c.category)||(sev&&sev!==c.severity)||(src&&src!==(c.collection||"Curated")))return [];
+ const p=$("query-platform").value,cat=$("query-category").value,sev=$("query-severity").value,src=$("query-source").value,age=Number($("query-age").value)||0,terms=$("query-search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const out=cases.flatMap(c=>{
+   if((activeDomain!=="all"&&domainOf(c)!==activeDomain)||(cat&&cat!==c.category)||(sev&&sev!==c.severity)||(src&&src!==(c.collection||"Curated"))||(age&&!isNew(c,age)))return [];
    const ps=available(c).filter(i=>(p===""||p===String(i))&&terms.every(term=>[c.title,c.description,c.category,c.mitre,c.framework,c.frameworkId,c.frameworkTitle,DOMAINS[domainOf(c)].label,c.logic,c.log,c.tune,c.collection,c.author,c.status,platformName(i),c.variants[i].code,c.variants[i].fields].join(" ").toLowerCase().includes(term)));
    return ps.length?[{c,ps}]:[];
  });
+ return $("query-sort").value==="new"||age?out.sort((a,b)=>(b.c.created||"").localeCompare(a.c.created||"")):out;
 }
 function updateEmpty(resultCount){
  const active=FILTER_IDS.filter(id=>$(id).value!=="").length;
@@ -305,6 +306,7 @@ function updateToggle(){
  $("query-expand").textContent=d.length&&d.every(x=>x.open)?"Collapse page queries":"Expand page queries";
 }
 function render(reset=true){
+ syncQuick();
  if(reset)page=1;
  filtered=getFiltered();
  const n=filtered.reduce((a,x)=>a+x.ps.length,0);
@@ -336,20 +338,31 @@ function refreshOptions(){
  $("query-total").textContent=cases.length.toLocaleString()+" detection entries · "+total().toLocaleString()+" query/rule examples · "+platforms.length+" platform options";refreshDomainTabs();
 }
 const normalizedTitle=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"");
+const LIVE_LIBRARY="https://raw.githubusercontent.com/Tejesh-Coder/cyber-brief/detection-data/",LOCAL_LIBRARY="assets/detection-library/";
+async function readManifest(root,ms){
+ const m=await fetch(root+"manifest.json",{cache:"no-cache",signal:AbortSignal.timeout(ms)}).then(r=>{if(!r.ok)throw Error("manifest unavailable");return r.json()});
+ if(m.schema!==2||!Array.isArray(m.files)||!m.files.length||m.files.length>100)throw Error("Invalid manifest");
+ return m;
+}
+async function readFile(root,f){
+ if(!/^[a-z]+-\d+-[a-f0-9]{10}\.txt$/.test(f.path))throw Error("Invalid path");
+ const res=await fetch(root+f.path,{signal:AbortSignal.timeout(30000)});if(!res.ok)throw Error(f.path);
+ const bytes=Uint8Array.from(atob((await res.text()).trim()),v=>v.charCodeAt(0));
+ const data=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+ if(!Array.isArray(data)||data.length!==f.count)throw Error("Invalid source count");
+ return data;
+}
 async function loadUpstream(){
  const status=$("query-source-status");
  try{
-  const root="assets/detection-library/", manifest=await fetch(root+"manifest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("manifest unavailable");return r.json()});
-  if(manifest.schema!==1||!Array.isArray(manifest.files)||manifest.files.length>100)throw Error("Invalid manifest");
+  const [local,live]=await Promise.allSettled([readManifest(LOCAL_LIBRARY,30000),readManifest(LIVE_LIBRARY,6000)]);
+  let root=LOCAL_LIBRARY,manifest=local.status==="fulfilled"?local.value:null;
+  if(live.status==="fulfilled"&&(!manifest||String(live.value.updated)>String(manifest.updated))){root=LIVE_LIBRARY}
+  let results=root===LIVE_LIBRARY?await Promise.allSettled(live.value.files.map(f=>readFile(LIVE_LIBRARY,f))):null;
+  // Use the daily copy only when all of it arrived; otherwise use the copy stored with the site.
+  if(results&&(results.every(r=>r.status==="fulfilled")||!manifest))manifest=live.value;
+  else{if(!manifest)throw Error("no library");results=await Promise.allSettled(manifest.files.map(f=>readFile(LOCAL_LIBRARY,f)))}
   for(const src of manifest.sources||[])sourceNotices.set(src.name,[src.name,src.repo,"Revision: "+src.revision,src.license+" · "+src.licenseUrl,src.notice||""].join("\n"));
-  const results=await Promise.allSettled(manifest.files.map(async f=>{
-   if(!/^[a-z]+-\d+\.txt$/.test(f.path))throw Error("Invalid path");
-   const res=await fetch(root+f.path,{cache:"no-cache"});if(!res.ok)throw Error(f.path);
-   const bytes=Uint8Array.from(atob((await res.text()).trim()),v=>v.charCodeAt(0));
-   const data=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-   if(!Array.isArray(data)||data.length!==f.count)throw Error("Invalid source count");
-   return data;
-  }));
   const ids=new Set(cases.map(c=>c.id)),titles=new Set(cases.map(c=>normalizedTitle(c.title)));let failed=0;
   for(const result of results){
    if(result.status!=="fulfilled"){failed++;continue}
@@ -357,14 +370,25 @@ async function loadUpstream(){
     const t=normalizedTitle(c.title);
     if(typeof c.id!=="string"||!t||!c.collection||!c.variants||ids.has(c.id)||titles.has(t))continue;
     const ps=Object.keys(c.variants);if(!ps.length||ps.some(p=>!docs[p]||typeof c.variants[p].code!=="string"||!c.variants[p].code.trim()))continue;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(c.created||""))c.created="";
     ids.add(c.id);titles.add(t);cases.push(c);imported++;
    }
   }
-  upstreamState=failed?"partial":"ready";refreshOptions();render(false);
-  status.textContent=imported.toLocaleString()+" attributed upstream rules + "+curatedCount+" curated use cases · Snapshot "+(manifest.generated||"date unavailable")+(failed?" · "+failed+" source files unavailable":"");
+  upstreamState=failed?"partial":"ready";refreshOptions();updateQuick();render(false);
+  const available=(manifest.sources||[]).reduce((n,x)=>n+(Number(x.available)||0),0),stale=(manifest.stale||[]).length;
+  status.textContent=imported.toLocaleString()+" rules from "+(manifest.sources||[]).length+" open projects, chosen from "+available.toLocaleString()+", plus "+curatedCount+" of our own use cases. Rules last collected "+dayText(manifest.generated)+"."+(stale?" "+stale+" source could not be read last time, so its earlier rules are shown.":"")+(failed?" "+failed+" files did not load.":"");
   if(failed)status.classList.add("query-source-warning");
- }catch(e){upstreamState="partial";status.textContent="Upstream catalog could not load. Curated detections remain available; refresh to retry.";status.classList.add("query-source-warning");render(false)}
+ }catch(e){upstreamState="partial";status.textContent="The rule library could not load. Our own use cases are still available. Reload the page to try again.";status.classList.add("query-source-warning");render(false)}
 }
+const dayText=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"on an unknown date";
+const since=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+const isNew=(c,n)=>!!c.created&&c.created>=since(n);
+function updateQuick(){
+ const n=cases.filter(c=>isNew(c,30)).length,a=cases.filter(c=>c.category==="AI attack tools").length;
+ $("query-quick").hidden=!(n||a);$("quick-new").textContent="New in the last 30 days: "+n.toLocaleString();$("quick-ai").textContent="AI attack tools: "+a.toLocaleString();
+ syncQuick();
+}
+function syncQuick(){$("quick-new").setAttribute("aria-pressed",String($("query-age").value==="30"));$("quick-ai").setAttribute("aria-pressed",String($("query-category").value==="AI attack tools"))}
 function show(){
  if(initialized)return;initialized=true;
  refreshOptions();
@@ -375,6 +399,9 @@ function show(){
  for(const key of Object.keys(DOMAINS))$("domain-"+key).addEventListener("click",()=>selectDomain(key));
  $("query-retry").addEventListener("click",()=>location.reload());
  $("query-search").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),100)});
+ $("query-sort").addEventListener("change",()=>render());
+ $("quick-new").addEventListener("click",()=>{$("query-age").value=$("query-age").value==="30"?"":"30";render()});
+ $("quick-ai").addEventListener("click",()=>{const on=$("query-category").value==="AI attack tools";if(!on)selectDomain("all");$("query-category").value=on?"":"AI attack tools";render()});
  $("query-prev").addEventListener("click",()=>{page--;render(false)});
  $("query-next").addEventListener("click",()=>{page++;render(false)});
  $("query-reset").addEventListener("click",()=>{for(const id of [...FILTER_IDS,"query-search"])$(id).value="";clearTimeout(searchTimer);render()});
