@@ -201,6 +201,12 @@ async function syncNow(auto=false){
  setTimeout(()=>{btn.disabled=false;label.textContent="Sync now";syncing=false},auto===true||out.textContent.startsWith("Sync failed")?3000:30000);
 }
 $("watch-sync").addEventListener("click",()=>syncNow());
+/* Language switch: the choice applies to every page, so reload to rebuild all views. */
+const lang=$("watch-lang");
+try{lang.checked=localStorage.getItem("catdn-all-languages")==="1"}catch{}
+lang.addEventListener("change",()=>{try{localStorage.setItem("catdn-all-languages",lang.checked?"1":"0");location.reload()}catch{lang.checked=false;$("watch-lang-count").textContent=" (your browser blocks saved settings)"}});
+const langCount=()=>{const n=data?.otherLanguagesHidden;$("watch-lang-count").textContent=n?" ("+n+" hidden)":""};
+load().then(langCount).catch(()=>{});
 /* Update by itself on opening and every 15 minutes while the page is on screen, unless the visitor is saving data. */
 if(!navigator.connection?.saveData){setTimeout(()=>syncNow(true),4000);setInterval(()=>{if(!document.hidden)syncNow(true)},9e5)}
 window.sourceWatch={numbers,show(v,s,date=""){

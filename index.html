@@ -22,7 +22,7 @@
 
 <link rel="stylesheet" href="assets/dashboard.css?v=20261224c">
 <link rel="stylesheet" href="assets/intelligence-history.css?v=20261224c">
-<link rel="stylesheet" href="assets/source-watch.css?v=20261227a">
+<link rel="stylesheet" href="assets/source-watch.css?v=20261227b">
 <link rel="stylesheet" href="assets/dashboard-motion.css?v=20261224c">
 <link rel="stylesheet" href="assets/lifecycle.css?v=2">
 <link rel="stylesheet" href="assets/polish.css?v=20">
@@ -78,6 +78,7 @@
   <label class="search-control"><span>Type</span><select id="watch-kind"><option value="">All types</option><option value="advisory">Official advisory</option><option value="kev">CISA KEV</option><option value="vendor">Vendor research / advisory</option><option value="news">Reported news</option><option value="social">Social media (X)</option></select></label>
   <button id="watch-reset" class="btn" type="button">Reset filters</button>
  </div>
+ <label class="watch-lang"><input type="checkbox" id="watch-lang"> <span>Show other languages<span id="watch-lang-count"></span></span></label>
  <p id="watch-count" class="result-count" aria-live="polite"></p>
  <div id="watch-grid" class="history-grid"></div>
  <details class="card watch-directory"><summary>Source coverage and monitoring directory <span id="watch-directory-count"></span></summary><p id="watch-directory-note" class="note"></p><div id="watch-source-grid" class="watch-source-grid"></div></details>
@@ -155,10 +156,10 @@
 </div>
 </div>
 
-<script src="assets/live-data.js?v=1" data-records="yes" defer></script>
+<script src="assets/live-data.js?v=2" data-records="yes" defer></script>
 <script src="assets/lifecycle.js?v=2" defer></script>
 <script src="assets/intelligence-history.js?v=20261224j" defer></script>
-<script src="assets/source-watch.js?v=20261227c" defer></script>
+<script src="assets/source-watch.js?v=20261227d" defer></script>
 <script src="assets/dashboard.js?v=20261225a" defer></script>
 <script src="assets/polish.js?v=4" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>

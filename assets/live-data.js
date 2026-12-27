@@ -13,18 +13,24 @@ const live=name=>{
 const day=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||""),https=u=>{try{return new URL(u).protocol==="https:"}catch{return false}};
 const key=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,"")+x.pathname.replace(/\/$/,"")+x.search}catch{return u}};
 const KINDS=new Set(["advisory","kev","vendor"]);
+/* Sources that publish mainly in another language. Hidden unless the visitor asks for them. */
+const OTHER=new Set(["thailand","germany","france","netherlands","sweden","norway","taiwan","spain","italy","korea","china","vietnam","indonesia","turkey","brazil","argentina","chile","colombia","morocco"]);
+const foreign=r=>OTHER.has(r.source)||(r.title.match(/[\u0370-\u1fff\u3040-\ud7ff]/g)||[]).length>r.title.length*.3;
+const allLangs=()=>{try{return localStorage.getItem("catdn-all-languages")==="1"}catch{return false}};
 function mergeWatch(w,l){
  if(!w||!Array.isArray(w.records)||!Array.isArray(w.sources)||!w.latestScan||!Array.isArray(l?.records))return w;
  const src=new Map(w.sources.map(s=>[s.id,s])),ids=new Set(w.records.map(r=>r.id)),urls=new Set(w.records.filter(r=>r.kind!=="kev").map(r=>key(r.url)));
- const today=new Date(Date.now()+864e5).toISOString().slice(0,10);let newest="";
+ const today=new Date(Date.now()+864e5).toISOString().slice(0,10),all=allLangs();let newest="",hidden=0;
  for(const r of l.records.slice(0,1500)){
   const s=src.get(r.source);
   if(!s||s.kind==="news"||s.kind==="social"||!KINDS.has(r.kind)||!day(r.date)||r.date>today||!https(r.url)||typeof r.title!=="string"||typeof r.id!=="string"||ids.has(r.id))continue;
   if(r.kind!=="kev"&&urls.has(key(r.url)))continue;
+  if(!all&&foreign(r)){hidden++;continue}
   ids.add(r.id);if(r.kind!=="kev")urls.add(key(r.url));
   w.records.push({...r,title:r.title+" · Automatic, not reviewed",cves:Array.isArray(r.cves)?r.cves:[],topics:Array.isArray(r.topics)?r.topics:[]});
   if(r.date>newest)newest=r.date;
  }
+ w.otherLanguagesHidden=hidden;
  const at=new Date(l.generatedAt),fresh=Date.now()-at<26*36e5,read=(Array.isArray(l.read)?l.read:[]).filter(x=>src.has(x));
  if(fresh&&read.length){
   w.latestScan.checked=[...new Set([...(w.latestScan.checked||[]),...read])];

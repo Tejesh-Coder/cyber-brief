@@ -41,3 +41,6 @@
 @media (max-width:600px){.watch-sync{flex-direction:column;align-items:stretch}.watch-sync-btn{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.watch-sync-btn,.watch-sync-btn.busy .watch-sync-icon{animation:none}}
 @media print{.watch-sync{display:none}}
+.watch-lang{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:14px;cursor:pointer}
+.watch-lang input{width:20px;height:20px;accent-color:var(--acc)}
+@media print{.watch-lang{display:none}}
