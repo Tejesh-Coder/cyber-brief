@@ -13,7 +13,9 @@
 .am-svc td:first-child{min-width:220px}
 .am-cross{display:flex;flex-wrap:wrap;gap:8px}.am-cross:not(:empty){margin:0 0 12px}
 .am-gh .am-chk{white-space:normal}
-.am-artex{padding:18px 20px;margin:0 0 18px;border-left:4px solid var(--hot-fill)}.am-artex h3{margin:0 0 8px;font-size:19px}.am-artex p,.am-artex li{line-height:1.55}.am-artex p{margin:0 0 10px}.am-artex ul{margin:0 0 12px;padding-left:20px}.am-artex li{margin-bottom:8px}
+.am-todo,.am-tool{padding:18px 20px}.am-todo{margin:0 0 18px}.am-todo h3,.am-tool h3{margin:0 0 8px;font-size:18px}.am-todo ul,.am-tool ul{margin:0;padding-left:20px}.am-todo li,.am-tool li,.am-tool p{line-height:1.55}.am-tool li+li,.am-todo li+li{margin-top:7px}.am-tool p{margin:0 0 10px}
+.am-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;align-items:start}.am-tool{border-left:4px solid var(--warm)}.am-tool.attack{border-left-color:var(--hot-fill)}
+.am-tags{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.am-tags .va-small{margin:0}
 @media (max-width:760px){
  .am-cats{grid-template-columns:1fr 1fr}
  .am-table,.am-gh,.am-svc{min-width:0}.am-table thead,.am-gh thead,.am-svc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
