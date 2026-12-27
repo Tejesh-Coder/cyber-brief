@@ -10,6 +10,7 @@ TASKS=[("chat","text-generation"),("vision","image-text-to-text"),("vision","any
 FIELDS=["downloads","downloadsAllTime","likes","gated","tags","lastModified","createdAt","author","pipeline_tag","safetensors","disabled"]
 CODE=re.compile(r"(?:^|[-_/.])(code|coder|codestral|starcoder|codellama|devstral|codegen|codegemma)(?:$|[-_.\d])",re.I)
 SAFE=re.compile(r"guard|shield|prompt-?injection|moderation|toxic|jailbreak",re.I)
+UNF=re.compile(r"uncensored|abliterat|heretic|\bunfiltered\b|jailbroken|decensored",re.I)
 OPEN={"apache-2.0","mit","bsd-3-clause","bsd-2-clause","bsd","isc","cc0-1.0","unlicense","cc-by-4.0","cc-by-sa-4.0","mpl-2.0","artistic-2.0","postgresql","openmdw","openmdw-1.0","openmdw-1.1"}
 def lic(tags):
     l=next((t[8:] for t in tags if t.startswith("license:")),"")
@@ -26,8 +27,8 @@ def models(task):
         i=m.get("id") or m.get("modelId") or ""
         if not re.fullmatch(r"[\w.\-]+(/[\w.\-]+)?",i) or m.get("disabled"): continue
         tags=m.get("tags") or []; l,k=lic(tags); st=m.get("safetensors") or {}
-        c="code" if cat=="chat" and CODE.search(i) else "safety" if cat in("chat","classify") and SAFE.search(i) else cat
-        out.append({"id":i,"cat":c,"task":tag,"by":m.get("author") or i.split("/")[0],"d30":int(m.get("downloads") or 0),"all":int(m.get("downloadsAllTime") or 0),"likes":int(m.get("likes") or 0),"license":l,"lk":k,"gated":bool(m.get("gated")),"updated":(m.get("lastModified") or "")[:10],"created":(m.get("createdAt") or "")[:10],"params":int(st.get("total") or 0),"safe":"safetensors" in tags,"gguf":"gguf" in tags,"code":"custom_code" in tags})
+        c="rerank" if cat=="classify" and re.search(r"rerank",i,re.I) else "code" if cat=="chat" and CODE.search(i) else "safety" if cat in("chat","classify") and SAFE.search(i) else cat
+        out.append({"id":i,"cat":c,"task":tag,"by":m.get("author") or i.split("/")[0],"d30":int(m.get("downloads") or 0),"all":int(m.get("downloadsAllTime") or 0),"likes":int(m.get("likes") or 0),"license":l,"lk":k,"gated":bool(m.get("gated")),"updated":(m.get("lastModified") or "")[:10],"created":(m.get("createdAt") or "")[:10],"params":int(st.get("total") or 0),"safe":"safetensors" in tags,"gguf":"gguf" in tags,"code":"custom_code" in tags,"unfiltered":bool(UNF.search(i+" "+" ".join(tags)))})
     return tag,out
 def scan(m):
     try:
@@ -63,6 +64,10 @@ def main():
     keep=[]
     for c in cats: keep+=sorted((m for m in allm.values() if m["cat"]==c),key=lambda m:-m["d30"])[:40]
     with cf.ThreadPoolExecutor(6) as ex: list(ex.map(scan,keep))
+    try: old={m["id"]:m.get("scan") for m in json.load(open(p,encoding="utf-8"))["models"]}
+    except Exception: old={}
+    for m in keep:
+        if m["scan"]=="unknown" and old.get(m["id"]) in("clean","caution","unsafe","pending"): m["scan"]=old[m["id"]]
     try: gh=repos()
     except Exception as e: gh=[]; errs["github"]=str(e)[:160]
     if not gh:
