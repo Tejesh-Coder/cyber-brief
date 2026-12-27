@@ -63,8 +63,20 @@ def from_feed(sid,src,url):
         if strict and not CYBER.search(t+" "+clean(desc,600)): continue
         out.append(record(sid,src,t,l,d,clean(desc,3000)))
     out.sort(key=lambda r:r["date"],reverse=True); return out[:25]
+KEV_LINK_SKIP=re.compile(r"^https://(www\.)?(cisa\.gov|nvd\.nist\.gov)/",re.I)
+def vendor_file(j):
+    """Confirmed exploited flaws by vendor for the last 12 months, from the CISA KEV catalog."""
+    start=(TODAY-dt.timedelta(days=365)).isoformat(); items=[]
+    for v in j["vulnerabilities"]:
+        if not re.fullmatch(r"CVE-\d{4}-\d{4,7}",v.get("cveID","")) or not day(v.get("dateAdded")) or v["dateAdded"]<start: continue
+        links=[u for u in re.findall(r"https://[^\s;,]+",v.get("notes") or "") if not KEV_LINK_SKIP.match(u)]
+        items.append({"cve":v["cveID"],"vendor":clean(v["vendorProject"],60),"product":clean(v["product"],120),"title":clean(v["vulnerabilityName"],220),"added":v["dateAdded"],"due":v.get("dueDate") or "","ransomware":v.get("knownRansomwareCampaignUse")=="Known","desc":clean(v.get("shortDescription"),500),"link":links[0] if links else ""})
+    items.sort(key=lambda x:(x["added"],x["cve"]),reverse=True)
+    os.makedirs(OUT,exist_ok=True)
+    json.dump({"schema":1,"updated":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"catalog":str(j.get("catalogVersion","")),"vendors":sorted({clean(v["vendorProject"],60) for v in j["vulnerabilities"]}),"items":items},open(os.path.join(OUT,"vendor-attacks.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=0)
 def kev(sid,src):
     j=json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"))
+    vendor_file(j)
     return [record(sid,src,clean(v["vulnerabilityName"],220),"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+v["cveID"],day(v["dateAdded"]),v["cveID"],id=v["cveID"],kind="kev",severity="known exploited",topics=["exploitation","vulnerabilities"],summary=clean(v.get("shortDescription"),500)) for v in j["vulnerabilities"] if re.fullmatch(r"CVE-\d{4}-\d{4,7}",v["cveID"]) and OLDEST<=day(v["dateAdded"])<=TODAY]
 def ghsa(sid,src):
     h={"Accept":"application/vnd.github+json"}

@@ -48,7 +48,7 @@ window.fetch=async(input,init)=>{
   const [r,l]=await Promise.all([native(input,init),live("live-feed.json")]);if(!r.ok||!l)return r;
   const copy=r.clone();try{return json(mergeWatch(await r.json(),l))}catch{return copy}
  }
- if(name==="globe-live.json"||name==="threat-domains.json"){
+ if(name==="globe-live.json"||name==="threat-domains.json"||name==="vendor-attacks.json"){
   const list=name==="globe-live.json"?"points":"items",[r,l]=await Promise.all([native(input,init),live(name)]);
   if(!Array.isArray(l?.[list])||!l[list].length)return r;if(!r.ok)return json(l);
   const copy=r.clone();try{return String(l.updated||"")>=String((await r.json()).updated||"")?json(l):copy}catch{return copy}
