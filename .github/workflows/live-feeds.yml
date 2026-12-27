@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p live-out
           if git fetch --depth 1 origin live-data; then
-            for f in live-feed.json globe-live.json threat-domains.json; do
+            for f in live-feed.json vendor-attacks.json globe-live.json threat-domains.json; do
               git show "FETCH_HEAD:$f" > "live-out/$f" 2>/dev/null || rm -f "live-out/$f"
             done
           fi

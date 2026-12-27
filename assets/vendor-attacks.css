@@ -1,0 +1,34 @@
+/* Vendor attacks page */
+.va-main{padding:26px 0 50px;position:relative;z-index:1}
+.va-main h1{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.va-main h2{font-size:22px;margin:0 0 10px;scroll-margin-top:calc(var(--hh,80px) + 16px)}
+.va-intro{color:var(--mute);max-width:820px;margin:0 0 6px}
+.va-note{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:12px 0;max-width:820px;font-size:14px}
+.va-small,.va-hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.va-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:14px 16px;border-radius:12px;margin:14px 0}
+.va-controls label{display:grid;gap:5px;font-size:13px;font-weight:600;flex:1 1 200px}
+.va-controls select,.va-controls input{height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;width:100%}
+.va-groups{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.va-groups button,.va-vendors button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.va-groups button{min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600}
+.va-vendors{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:0 0 26px;max-height:348px;overflow:auto;padding:3px}
+.va-vendors button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:10px;text-align:left;font-size:14px;font-weight:600}
+.va-vendors button span{overflow-wrap:anywhere}.va-vendors b{font-variant-numeric:tabular-nums;color:var(--acc)}
+.va-groups button[aria-pressed=true],.va-vendors button[aria-pressed=true]{background:var(--acc);color:var(--accent-ink);border-color:var(--acc)}
+.va-vendors button[aria-pressed=true] b{color:inherit}
+.va-main button:focus-visible,.va-main a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.va-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
+.va-nums div{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px}
+.va-nums span{display:block;font-size:13px;color:var(--mute)}.va-nums b{font-size:22px;font-variant-numeric:tabular-nums}
+.va-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.va-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.va-card h3{margin:0;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere}.va-card p{margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.va-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.va-tags time{margin-left:auto;font-size:13px;color:var(--mute)}
+.va-tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.va-tag.cisa{color:var(--hot)}.va-tag.rep{color:var(--warm)}.va-tag.ran{background:var(--hot-fill);border-color:var(--hot-fill);color:#fff}
+.va-prod{color:var(--mute)}.va-cve{font-weight:700}.va-due{color:var(--mute)}
+.va-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:4px}.va-links a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:600;color:var(--acc)}
+.va-empty{color:var(--mute);padding:24px 0;grid-column:1/-1}
+.va-adv{margin-top:26px}.va-adv ul{list-style:none;margin:0;padding:0}.va-adv li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}.va-adv time{color:var(--mute)}.va-adv a{color:var(--ink);overflow-wrap:anywhere}
+.va-foot{margin-top:26px;padding:16px;border-radius:12px;font-size:13.5px;color:var(--mute)}.va-foot p{margin:0 0 8px}
+@media (max-width:640px){.va-vendors{grid-template-columns:1fr 1fr}.va-nums{grid-template-columns:1fr 1fr}.va-adv li{grid-template-columns:1fr;gap:2px}}

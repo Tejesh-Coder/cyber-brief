@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Di5qW8F+5xLjrp1bvdpQd7eI83Hrr2aGW1H0Pbc4T1Y=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendor Attacks | Cyber AI Threat Daily News</title>
+<meta name="description" content="Confirmed attacks by vendor: flaws in Cisco, Palo Alto Networks, Fortinet, Microsoft and other products that attackers are known to have used, with fixes and sources.">
+<meta name="keywords" content="Cisco vulnerability exploited, Palo Alto Networks exploited, Fortinet exploited, CISA KEV by vendor, exploited vulnerabilities">
+<meta property="og:title" content="Vendor Attacks">
+<meta property="og:description" content="Confirmed attacks by vendor: flaws in Cisco, Palo Alto Networks, Fortinet, Microsoft and other products that attackers are known to have used, with fixes and sources.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#102437">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/vendor-attacks.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/polish.css?v=20">
+<link rel="stylesheet" href="assets/vendor-attacks.css?v=1">
+<meta name="google-adsense-account" content="ca-pub-3314489662761635">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
+<script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body class="portal va-page">
+<a class="skip" href="#va-main">Skip to the vendor list</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="vendor-attacks.html" aria-label="Vendor Attacks"><img src="icon-64.png" width="44" height="44" alt=""><div><b>Vendor Attacks</b><span>Cyber AI Threat Daily News</span></div></a>
+ <div class="header-actions"><a class="control" href="./">← Cyber news</a><a class="control" href="globe.html">3D Globe</a><a class="control" href="regional-threats.html">Regions</a><a class="control" href="ioc-lookup.html">IOC Lookup</a><a class="control" href="trending-malware.html">Trending Malware</a><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+
+<main class="wrap va-main" id="va-main">
+ <h1>Confirmed attacks by vendor</h1>
+ <p class="va-intro">Pick a vendor to see which flaws in its products attackers have used, when that was confirmed and where to find the fix.</p>
+ <p class="va-note">This lists attacks on customers running a vendor's product. It does not mean the vendor itself was breached.</p>
+ <p class="va-small" id="va-updated">Loading…</p>
+ <section class="card va-controls" aria-label="Filters">
+  <label>Search<input type="search" id="va-q" placeholder="Vendor, product or CVE"></label>
+  <label>Confirmed in<select id="va-period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="183">Last 6 months</option><option value="365" selected>Last 12 months</option></select></label>
+ </section>
+ <div class="va-groups" id="va-groups" role="group" aria-label="Vendor type"><button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="net" aria-pressed="false">Network and security</button><button type="button" data-g="big" aria-pressed="false">Major platforms</button><button type="button" data-g="other" aria-pressed="false">Others</button></div>
+ <div class="va-vendors" id="va-vendors" role="group" aria-label="Vendors"></div>
+ <h2 id="va-title">All vendors</h2>
+ <div class="va-nums" id="va-nums"></div>
+ <div class="va-list" id="va-list"></div>
+ <p class="va-small" id="va-more" style="margin-top:12px"></p>
+ <section class="va-adv" id="va-adv" hidden></section>
+ <section class="card va-foot"><p><b>CISA confirmed</b> means the flaw is in CISA's Known Exploited Vulnerabilities catalog, which lists only flaws with evidence of real attacks. The date is when CISA added it, not when attacks began.</p><p><b>Reported, not on CISA list</b> comes from this site's reviewed daily briefs. Check the linked source.</p><p>A higher number does not make a vendor less secure. Widely used products are attacked, and reported on, more often.</p></section>
+</main>
+
+<footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+
+<script src="assets/live-data.js?v=3" data-records="yes" defer></script>
+<script src="assets/vendor-attacks.js?v=1" defer></script>
+<script src="assets/polish.js?v=5" defer></script>
+</body>
+</html>
