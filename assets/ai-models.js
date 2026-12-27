@@ -13,11 +13,11 @@ function check(m){
  const c=[],r=[];
  if(m.scan==="unsafe"||m.scan==="caution")c.push("Scan flagged a file");
  if(m.unfiltered)c.push("Safety limits removed");
- if(m.code)c.push("Runs its own code");
+ if(m.code)c.push("Includes custom code");
  if(m.lk==="none")r.push("No licence stated");else if(m.lk==="noncommercial")r.push("Non-commercial licence");else if(m.lk==="custom")r.push("Custom licence");
  if(m.gated)r.push("Access on request");
  if(m.scan==="pending")r.push("Scan not finished");else if(m.scan==="unknown")r.push("Scan not available");
- if(!m.safe&&!m.gguf)r.push("Older file format");
+ if(!m.safe&&!m.gguf)r.push("Not Safetensors or GGUF");
  return c.length?["caution","Caution",[...c,...r]]:r.length?["review","Review first",r]:["pass","Passed",[]];
 }
 function cats(){
