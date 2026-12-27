@@ -20,7 +20,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cyber-portal-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/polish.css?v=20">
-<link rel="stylesheet" href="assets/vendor-attacks.css?v=3">
+<link rel="stylesheet" href="assets/vendor-attacks.css?v=4">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -44,6 +44,8 @@
  </section>
  <div class="va-groups" id="va-groups" role="group" aria-label="Vendor type"><button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="ai" aria-pressed="false">AI products</button><button type="button" data-g="net" aria-pressed="false">Network and security</button><button type="button" data-g="big" aria-pressed="false">Major platforms</button><button type="button" data-g="other" aria-pressed="false">Others</button></div>
  <div class="va-vendors" id="va-vendors" role="group" aria-label="Vendors"></div>
+ <div class="va-groups va-views" id="va-views" role="group" aria-label="AI section" hidden><button type="button" data-w="attacks" aria-pressed="true">Companies and attacks</button><button type="button" data-w="supply" aria-pressed="false">Supply chain attacks</button><button type="button" data-w="owasp" aria-pressed="false">OWASP Top 10</button></div>
+ <section class="va-extra" id="va-extra" hidden></section>
  <p class="va-note" id="va-ai" hidden>The number beside each company counts <b>confirmed attacks</b> only. A zero, as for Claude or ChatGPT, means none is on CISA's list or in our briefs, not that the product has no flaws. Open a company to read its own advisories.</p>
  <section class="va-adv" id="va-direct" style="margin-top:0"></section>
  <h2 id="va-title" style="margin-top:30px">All confirmed attacks</h2>
@@ -57,7 +59,8 @@
 <footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 
 <script src="assets/live-data.js?v=4" defer></script>
-<script src="assets/vendor-attacks.js?v=5" defer></script>
+<script src="assets/ai-risks.js?v=1" defer></script>
+<script src="assets/vendor-attacks.js?v=6" defer></script>
 <script src="assets/polish.js?v=5" defer></script>
 </body>
 </html>

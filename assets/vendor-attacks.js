@@ -16,7 +16,7 @@ const ALWAYS=["Cisco","Palo Alto Networks","Fortinet","Microsoft","Check Point",
 const AI_MAIN=["Anthropic","OpenAI","Google","Microsoft","GitHub","Cursor","Meta","Hugging Face"];
 const AI_NAME={"Anthropic":"Anthropic (Claude)","OpenAI":"OpenAI (ChatGPT, Codex)","Google":"Google (Gemini)","Microsoft":"Microsoft (Copilot)","GitHub":"GitHub (Copilot CLI)","BerriAI":"BerriAI (LiteLLM)","Ray-Project":"Ray"};
 const ALIAS=[[/^six apart|^movable type/i,"Six Apart"],[/^vmware/i,"Broadcom"],[/^(ios|ipados|macos)\b/i,"Apple"],[/^(windows|exchange|sharepoint)\b/i,"Microsoft"],[/^(chrome|android)\b/i,"Google"],[/^pan-os|^palo alto/i,"Palo Alto Networks"]];
-let items=[],direct=[],news=[],directAt="",sources=new Set(),group="all",sel="",meta={};
+let items=[],direct=[],news=[],directAt="",sources=new Set(),malware=[],cases=[],view="attacks",list="llm",group="all",sel="",meta={};
 function vendorOf(p,known){
  for(const [rx,v] of ALIAS)if(rx.test(p))return v;
  const l=p.toLowerCase(),hit=known.filter(v=>l===v.toLowerCase()||l.startsWith(v.toLowerCase()+" ")).sort((a,b)=>b.length-a.length)[0];
@@ -52,6 +52,34 @@ function renderDirect(from,q){
  if(!rows.length){box.innerHTML=sel?'<h2>Straight from '+E(who)+'</h2><p class="va-hint">'+(sources.has(sel)?"This site reads public security advisories from "+E(who)+" and found none in this period.":"This site does not read advisories from "+E(who)+" directly yet. Use the vendor links on each flaw.")+'</p>':"";return}
  box.innerHTML='<h2>'+(sel?"Straight from "+E(who):"Latest from "+who)+'</h2><p class="va-hint">Read from the vendors\' own security pages'+(directAt?" on "+E(directAt):"")+'. An advisory is a flaw the vendor disclosed. It is <b>not</b> an attack unless marked “Vendor: exploited” or “On CISA exploited list”.'+(sel&&total>rows.length?" Newest "+rows.length+" of "+total+".":"")+'</p><ul>'+rows.map(r=>'<li><time>'+E(fmt(r.date))+'</time><div><a target="_blank" rel="noopener noreferrer" href="'+E(r.url)+'">'+E(r.title)+' ↗</a><div class="va-meta">'+(sel?"":'<b>'+E(label(r.vendor))+'</b>')+(r.product?'<span>'+E(r.product)+'</span>':"")+verdictTag(r)+(r.severity?'<span>'+E(r.severity[0].toUpperCase()+r.severity.slice(1))+'</span>':"")+(r.cves.length?'<span>'+E(r.cves.slice(0,2).join(", ")+(r.cves.length>2?" +"+(r.cves.length-2):""))+'</span>':"")+'</div></div></li>').join("")+'</ul>';
 }
+const linkTo=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+E(safe(u))+'">'+E(t)+' ↗</a>';
+const RISK=window.AI_RISKS;
+/* Real items whose own wording matches a risk. Confirmed flaws first, then news, then vendor advisories. */
+function examples(rx){
+ if(!rx)return [];
+ const seen=new Set(),out=[];
+ const add=(t,u,d,k,x)=>{if(rx.test(x)&&safe(u)&&!seen.has(u)){seen.add(u);out.push({t,u,d,k})}};
+ items.filter(x=>isAI(x)).forEach(x=>add(x.title,x.reported?x.link:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+x.cve,x.added,x.reported?"Reported":"CISA confirmed",x.title+" "+x.desc));
+ news.forEach(n=>add(n.title,n.url,n.date,"News",n.title+" "+n.summary));
+ direct.filter(r=>r.ai&&r.kind!=="post").forEach(r=>add(r.vendor+": "+r.title,r.url,r.date,"Advisory",r.title));
+ return out;
+}
+function owaspHTML(q){
+ const L=RISK[list];
+ return '<h2>'+E(L.title)+'</h2><p class="va-hint">'+E(L.when)+' by the OWASP GenAI Security Project. '+linkTo("https://genai.owasp.org/","Read the official lists")+'. Explanations are in our own words. Examples are matched automatically by wording, not by OWASP.</p><div class="va-groups" role="group" aria-label="OWASP list"><button type="button" data-l="llm" aria-pressed="'+(list==="llm")+'">LLM apps</button><button type="button" data-l="agent" aria-pressed="'+(list==="agent")+'">AI agents</button></div><ol class="va-risks">'+L.items.map(([id,name,what,fix,rx])=>{
+  const ex=examples(rx),hit=!q||(id+" "+name+" "+what).toLowerCase().includes(q);if(!hit)return "";
+  return '<li class="va-card'+(/04$/.test(id)?" hot":"")+'"><div class="va-tags"><span class="va-tag plain">'+id+'</span>'+(/04$/.test(id)?'<button type="button" class="va-inline" data-w="supply">See supply chain attacks</button>':"")+'</div><h3>'+E(name)+'</h3><p>'+E(what)+'</p><p><b>What to do:</b> '+E(fix)+'</p>'+(ex.length?'<details><summary>'+ex.length+' related '+(ex.length===1?"item":"items")+' on this site</summary><ul>'+ex.slice(0,6).map(e=>'<li>'+linkTo(e.u,e.t)+'<span>'+E(e.k)+" · "+E(fmt(e.d))+'</span></li>').join("")+'</ul></details>':'<p class="va-small">No matching items on this site yet.</p>')+'</li>'}).join("")+'</ol>';
+}
+function supplyHTML(from,q){
+ const m=t=>!q||t.toLowerCase().includes(q),S=RISK.supply,cs=cases.filter(c=>c.date>=from&&m(c.title+" "+c.summary)),ml=malware.filter(p=>p.date>=from&&m(p.name));
+ return '<h2>AI supply chain attacks</h2><p class="va-intro">Attackers do not always target your AI system. They tamper with something it depends on: a package, a model, a plugin or an agent skill. OWASP lists this as <b>LLM04:2026 Supply Chain</b> and <b>ASI04 Agentic Supply Chain Vulnerabilities</b>.</p><h3>How it happens</h3><div class="va-ways">'+S.ways.map(([t,d])=>'<div><b>'+E(t)+'</b><p>'+E(d)+'</p></div>').join("")+'</div><h3>Reported cases</h3>'+(cs.length?'<ul class="va-plain">'+cs.slice(0,20).map(c=>'<li><time>'+E(fmt(c.date))+'</time><div>'+linkTo(c.url,c.title)+(c.summary?'<p>'+E(c.summary)+'</p>':"")+'</div></li>').join("")+'</ul>':'<p class="va-empty">No reported cases in this period.</p>')+'<h3>Malicious packages with AI names</h3><p class="va-hint">From GitHub\'s malware advisories'+(directAt?", read "+E(directAt):"")+'. Do not install these. Chosen by name, so a few may have nothing to do with AI. Check the affected versions, because some are real projects that were hijacked.</p>'+(ml.length?'<div class="va-tablewrap" tabindex="0" role="region" aria-label="Malicious packages"><table class="va-table"><thead><tr><th>Package</th><th>Registry</th><th>Affected versions</th><th>Published</th></tr></thead><tbody>'+ml.slice(0,40).map(p=>'<tr><td>'+linkTo(p.url,p.name)+'</td><td>'+E(p.ecosystem)+'</td><td>'+E(p.versions==="> 0"||p.versions===">= 0"?"All":p.versions||"See advisory")+'</td><td>'+E(fmt(p.date))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="va-empty">None found in this period.</p>')+'<h3>How to reduce the risk</h3><ul class="va-checks">'+S.checks.map(c=>'<li>'+E(c)+'</li>').join("")+'</ul>';
+}
+function renderView(from,q){
+ const ai=group==="ai",extra=ai&&view!=="attacks";
+ $("va-views").hidden=!ai;$("va-views").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===view));
+ $("va-extra").hidden=!extra;$("va-extra").innerHTML=extra?(view==="owasp"?owaspHTML(q):supplyHTML(from,q)):"";
+ for(const id of ["va-vendors","va-ai","va-direct","va-title","va-nums","va-list","va-more","va-ainews"])$(id).classList.toggle("va-off",extra);
+}
 function render(){
  const from=since(),q=$("va-q").value.toLowerCase().trim(),rows=items.filter(x=>x.added>=from&&inGroup(x));
  const count=new Map();rows.forEach(x=>count.set(x.vendor,(count.get(x.vendor)||0)+1));
@@ -67,26 +95,31 @@ function render(){
  const ai=group==="ai",stories=ai?news.filter(n=>n.date>=from&&(!q||(n.title+" "+n.summary).toLowerCase().includes(q))).slice(0,15):[];
  $("va-ai").hidden=!ai;$("va-ainews").hidden=!stories.length;
  if(stories.length)$("va-ainews").innerHTML='<h2>AI security in the news</h2><p class="va-hint">From this site\'s daily briefs. These are reported stories, <b>not</b> confirmed attacks on a vendor\'s product.</p><ul>'+stories.map(n=>'<li><time>'+E(fmt(n.date))+'</time><div><a target="_blank" rel="noopener noreferrer" href="'+E(n.url)+'">'+E(n.title)+' ↗</a><p>'+E(n.summary)+'</p></div></li>').join("")+'</ul>';
- renderDirect(from,q);
+ renderDirect(from,q);renderView(from,q);
 }
-const setGroup=g=>{group=g;sel="";$("va-groups").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.g===g))};
-const base=()=>group==="ai"?"#ai":location.pathname;
+const HASH={attacks:"#ai",supply:"#ai-supply-chain",owasp:"#ai-owasp"};
+const setGroup=g=>{group=g;sel="";view="attacks";$("va-groups").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.g===g))};
+const base=()=>group==="ai"?HASH[view]:location.pathname;
+const setView=w=>{view=w;sel="";history.replaceState(null,"",base());render();$("va-views").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+$("va-views").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)setView(b.dataset.w)});
+$("va-extra").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.w)setView(b.dataset.w);else if(b.dataset.l){list=b.dataset.l;render();$("va-extra").querySelector('[data-l="'+list+'"]').focus()}});
 function pick(v,push){sel=v;if(push)history.replaceState(null,"",v&&group!=="ai"?"#"+slug(v):base());render()}
 $("va-vendors").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pick(b.dataset.v,true);$("va-title").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 $("va-groups").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setGroup(b.dataset.g);history.replaceState(null,"",base());render()});
 $("va-period").addEventListener("change",render);$("va-q").addEventListener("input",render);
 const root=document.documentElement,paint=()=>{const d=root.dataset.theme==="dark";$("theme").querySelector(".theme-glyph").textContent=d?"☀":"☾";$("theme").querySelector(".theme-label").textContent=d?"Light":"Dark"};paint();
 $("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("cyber-portal-theme",root.dataset.theme)}catch{}paint()});
-const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;if(h==="ai"){if(group!=="ai"){setGroup("ai");render()}return}const v=[...new Set([...ALWAYS,...items.map(x=>x.vendor)])].find(x=>slug(x)===h);if(v){if(group!=="all")setGroup("all");pick(v,false)}};
+const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const w=Object.keys(HASH).find(k=>HASH[k]==="#"+h);if(w){if(group!=="ai"||view!==w){setGroup("ai");view=w;render()}return}const v=[...new Set([...ALWAYS,...items.map(x=>x.vendor)])].find(x=>slug(x)===h);if(v){if(group!=="all")setGroup("all");pick(v,false)}};
 addEventListener("hashchange",fromHash);
 async function load(){
- const [k,b,w]=await Promise.allSettled([get("assets/vendor-attacks.json"),get("briefs.json"),get("assets/vendor-direct.json")]);
+ const [k,b,w,h]=await Promise.allSettled([get("assets/vendor-attacks.json"),get("briefs.json"),get("assets/vendor-direct.json"),get("intelligence-history.json")]);
  if(k.status==="rejected"||!Array.isArray(k.value.items))throw Error("No data");
  meta=k.value;const listed=new Set(meta.items.map(x=>x.cve));
  items=[...meta.items.filter(x=>x.vendor&&iso(x.added)),...(b.status==="fulfilled"&&Array.isArray(b.value)?fromBriefs(b.value,meta.vendors||[],listed):[])];
  news=b.status==="fulfilled"&&Array.isArray(b.value)?b.value.flatMap(d=>(d.items||[]).filter(i=>i.cat==="ai"&&iso(d.date)&&safe(i.url)&&!/^(industry|defence)$/i.test(i.tag||"")).map(i=>({date:d.date,title:i.title,summary:i.summary||"",url:safe(i.url)}))).sort((a,b)=>b.date.localeCompare(a.date)):[];
  if(w.status==="fulfilled"&&Array.isArray(w.value.items)){
   direct=w.value.items.filter(r=>r&&r.vendor&&typeof r.title==="string"&&iso(r.date)&&safe(r.url)&&!/[\u0370-\u1fff\u3040-\ud7ff]/.test(r.title)&&!(r.kind==="post"&&/^(how|introducing)\b/i.test(r.title))).map(r=>({...r,url:safe(r.url),cves:Array.isArray(r.cves)?r.cves:[],product:r.product||"",severity:String(r.severity||"")}));
+  malware=(Array.isArray(w.value.malware)?w.value.malware:[]).filter(p=>p&&typeof p.name==="string"&&iso(p.date)&&safe(p.url));
   directAt=new Date(w.value.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   sources=new Set([...direct.map(r=>r.vendor),"OpenAI","Google"]);
   direct.forEach(r=>{const c=r.cves.find(c=>listed.has(c));if(c)r.onCisa=c});
@@ -95,6 +128,9 @@ async function load(){
   /* The vendor says it was exploited but CISA has not listed it: keep it, clearly labelled. Single-flaw advisories only. */
   for(const r of direct)if(r.exploited===true&&r.cves.length===1&&!listed.has(r.cves[0])&&!items.some(x=>x.cve.includes(r.cves[0])))items.push({cve:r.cves[0],vendor:r.vendor,product:r.product||r.vendor,title:r.title,added:r.date,due:"",ransomware:false,desc:"",link:r.url,reported:true,byVendor:true});
  }
+ /* Supply chain cases: reviewed brief stories and archive records that mention both AI and the supply chain. */
+ const SC=/supply[- ]chain|malicious (package|version|skill|model|repositor)|poisoned (package|version)|fake .{0,20}skills?|rotsquat|updater|pull requests? opened|repositories built to probe/i,AIW=/\bAI\b|LLM|\bagent|\bmodels?\b|MCP|Milvus|Hugging Face|\bskills?\b/i,seen=new Set();
+ cases=[...(b.status==="fulfilled"&&Array.isArray(b.value)?b.value.flatMap(d=>(d.items||[]).map(i=>({date:d.date,title:i.title,summary:i.summary||"",url:i.url,tag:i.tag||""}))):[]),...(h.status==="fulfilled"&&Array.isArray(h.value.records)?h.value.records.map(r=>({date:r.date,title:r.title,summary:r.summary||"",url:r.url,tag:(r.topics||[]).includes("supply")?"Supply chain":""})):[])].filter(c=>{const t=c.title+" "+c.summary;if(!iso(c.date)||!safe(c.url)||!AIW.test(t)||!(SC.test(t)||/supply chain/i.test(c.tag))||seen.has(c.title))return false;seen.add(c.title);return true}).sort((x,y)=>y.date.localeCompare(x.date));
  $("va-updated").textContent="CISA list read "+new Date(meta.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(meta.catalog?" · catalog version "+meta.catalog:"")+" · refreshes about every hour";
  render();fromHash();
 }
