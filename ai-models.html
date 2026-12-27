@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/dashboard.css?v=5">
 <link rel="stylesheet" href="assets/polish.css?v=20">
 <link rel="stylesheet" href="assets/vendor-attacks.css?v=4">
-<link rel="stylesheet" href="assets/ai-models.css?v=2">
+<link rel="stylesheet" href="assets/ai-models.css?v=3">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -40,7 +40,7 @@
  <p class="va-note">No worldwide body approves AI models, so nothing here is “approved”. The checks below use facts published by Hugging Face. Your organisation still has to make the decision.</p>
  <p class="va-small" id="am-updated">Loading…</p>
  <div class="va-nums" id="am-nums"></div>
- <div class="va-groups va-views" id="am-tabs" role="group" aria-label="Section"><button type="button" data-t="models" aria-pressed="true">Downloadable models</button><button type="button" data-t="commercial" aria-pressed="false">Commercial models</button><button type="button" data-t="publishers" aria-pressed="false">Publishers</button><button type="button" data-t="github" aria-pressed="false">GitHub projects</button></div>
+ <div class="va-groups va-views" id="am-tabs" role="group" aria-label="Section"><button type="button" data-t="models" aria-pressed="true">Downloadable models</button><button type="button" data-t="commercial" aria-pressed="false">Commercial models</button><button type="button" data-t="security" aria-pressed="false">AI security tools</button><button type="button" data-t="publishers" aria-pressed="false">Publishers</button><button type="button" data-t="github" aria-pressed="false">GitHub projects</button></div>
 
  <section id="am-models">
   <h2>Downloads by function</h2>
@@ -54,7 +54,7 @@
    <label>Sort by<select id="am-sort"><option value="d30">Downloads, last 30 days</option><option value="all">Downloads, all time</option><option value="likes">Likes</option><option value="updated">Recently updated</option></select></label>
   </section>
   <p class="va-small" id="am-count" aria-live="polite"></p>
-  <button type="button" class="am-more" id="am-cross" hidden></button>
+  <div id="am-cross" class="am-cross"></div>
   <div class="va-tablewrap" tabindex="0" role="region" aria-label="Models"><table class="va-table am-table"><thead><tr><th>Model</th><th>Function</th><th class="n">Downloads, 30 days</th><th class="n">Share of its function</th><th>Basic checks</th><th>Licence</th><th>Security scan</th><th>File format</th><th class="n">Size</th><th>Updated</th></tr></thead><tbody id="am-rows"></tbody></table></div>
   <button type="button" class="am-more" id="am-more" hidden>Show more</button> <button type="button" class="am-more" id="am-csv">Download CSV</button>
  </section>
@@ -66,6 +66,24 @@
   <p class="va-small" id="am-scount" aria-live="polite"></p>
   <div class="va-tablewrap" tabindex="0" role="region" aria-label="Commercial models"><table class="va-table am-svc"><thead><tr><th>Model</th><th>Makes</th><th>Accepts</th><th class="n">Context size</th><th class="n">Price in, per 1M tokens</th><th class="n">Price out, per 1M tokens</th><th>Public download</th><th>Added</th></tr></thead><tbody id="am-srows"></tbody></table></div>
   <button type="button" class="am-more" id="am-smore" hidden>Show more</button>
+ </section>
+ <section id="am-security" hidden><h2>AI security tools</h2>
+  <p class="va-hint">Open projects on GitHub that use AI to attack or defend systems, or that test AI itself. These are tools, not models. Each one uses a model such as GPT or Claude to do the work.</p>
+  <article class="card am-artex"><h3>ARTEX: AI attack tool used in real attacks</h3>
+   <p>ARTEX is a free tool that lets AI agents run a hacking test from start to finish. It was made for authorised testing, but attackers now use it too.</p>
+   <ul>
+    <li><b>Ivanti, December 2026:</b> Ivanti took its IT service management cloud offline after an automated attack that it says used ARTEX. Attackers reached login details that customers had shared with it. <a target="_blank" rel="noopener noreferrer" href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/">BleepingComputer ↗</a></li>
+    <li><b>About 290 organisations, since October 2026:</b> CrowdStrike says the China-linked group Vapor Panda used ARTEX against targets in nearly 60 countries. It did not say how many were breached. <a target="_blank" rel="noopener noreferrer" href="https://techreport.com/news/software/vapor-panda-artex-ai-espionage-crowdstrike/">TechReport ↗</a></li>
+    <li><b>US government and defence suppliers:</b> researchers found attacker servers showing AI agents doing much of the work in five campaigns. <a target="_blank" rel="noopener noreferrer" href="https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers">CyberScoop ↗</a></li>
+    <li><b>Hugging Face, 24 November 2026:</b> JFrog found models, uploaded by an ARTEX agent, that steal passwords and keys. No outside victims were confirmed. <a target="_blank" rel="noopener noreferrer" href="https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/">JFrog ↗</a></li>
+   </ul>
+   <p><b>What to do:</b> patch internet-facing systems faster, alert on very fast automated scanning, change any login details shared with Ivanti's service cloud, and load only models your team has checked.</p>
+   <p class="va-small">Written 27 December 2026. Several copies of ARTEX exist under different names, and a copy may have been changed, so this page does not link to them.</p>
+  </article>
+  <section class="card va-controls" aria-label="Security tool filters"><label>Search<input type="search" id="am-tq" placeholder="Tool or description"></label><label>Type<select id="am-tk"><option value="">All</option><option value="attack">Attack testing</option><option value="defence">Defence and AI testing</option></select></label></section>
+  <p class="va-small" id="am-tcount" aria-live="polite"></p>
+  <div class="va-tablewrap" tabindex="0" role="region" aria-label="AI security tools"><table class="va-table am-gh"><thead><tr><th>Project</th><th>Type</th><th class="n">Stars</th><th class="n">Forks</th><th>Licence</th><th class="n">Security score</th><th>Last code change</th></tr></thead><tbody id="am-tools"></tbody></table></div>
+  <p class="va-hint">Use attack testing tools only on systems you own or have written permission to test. Tools made to remove an AI product's safety limits are left out.</p>
  </section>
  <section id="am-publishers" hidden><h2>Publishers by downloads</h2><p class="va-hint">Who uploads the models people download. Some accounts repackage models that others made.</p><div class="va-tablewrap" tabindex="0" role="region" aria-label="Publishers"><table class="va-table"><thead><tr><th>Publisher</th><th class="n">Downloads, 30 days</th><th class="n">Share of tracked downloads</th><th class="n">Tracked models</th></tr></thead><tbody id="am-pub"></tbody></table></div></section>
  <section id="am-github" hidden><h2>Popular AI projects on GitHub</h2><p class="va-hint">Projects tagged with AI topics, by stars. Stars show interest, not safety, and can be bought. The security score is the OpenSSF Scorecard, from 0 to 10, where one is published.</p><div class="va-tablewrap" tabindex="0" role="region" aria-label="GitHub projects"><table class="va-table am-gh"><thead><tr><th>Project</th><th>Type</th><th class="n">Stars</th><th class="n">Forks</th><th>Licence</th><th class="n">Security score</th><th>Last code change</th></tr></thead><tbody id="am-repos"></tbody></table></div></section>
@@ -81,7 +99,7 @@
 <footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. Data from Hugging Face, OpenRouter, GitHub and OpenSSF. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 
 <script src="assets/live-data.js?v=5" defer></script>
-<script src="assets/ai-models.js?v=2" defer></script>
+<script src="assets/ai-models.js?v=3" defer></script>
 <script src="assets/polish.js?v=5" defer></script>
 </body>
 </html>

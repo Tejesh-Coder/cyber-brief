@@ -67,7 +67,8 @@ def services():
 GENERAL=[q+" stars:>5000" for q in ("topic:llm","topic:ai-agents","topic:mcp","topic:rag","topic:generative-ai","topic:llmops")]
 SECURITY=["topic:ai-security stars:>1000","topic:llm-security stars:>1000","topic:ai-pentesting stars:>1000","topic:pentesting topic:llm stars:>1000","topic:pentesting topic:ai-agents stars:>1000","topic:red-team topic:llm stars:>1000","topic:prompt-injection stars:>1000","artex in:name stars:>1000"]
 # Kits whose stated purpose is removing an AI product's safety limits are left out, as are general lists.
-SKIP=re.compile(r"\u7834\u7532|bypass|jailbreak|dsh-pojia|dsh-purge|cheat|awesome|ultimate-guide|AI-Engineer|h4cker|Scanners-Box",re.I)
+SKIP=re.compile(r"\u7834\u7532|bypass|jailbreak|dsh-pojia|dsh-purge|cheat|awesome|ultimate-guide|AI-Engineer|h4cker|Scanners-Box|CVE-\d{4}|lean-ctx|secure-code-game|keypaste|jadx",re.I)
+KIND={"microsoft/PyRIT":"defence","microsoft/AI-Red-Teaming-Playground-Labs":"defence","ThreatDefence/agentic-attack-detections":"defence","j3ssie/osmedeus":"attack","Kritt-ai/open-kritt":"attack"}
 ATTACK=re.compile(r"pen-?test|penetration|offensive|red[- ]?team|hack|bug[- ]?(bounty|hunt)|exploit|artex",re.I)
 GUARD=re.compile(r"guardrail|scanner for|evaluation & testing|protects your|vulnerability scanner|test your prompts|toolkit for llm|observability|honeypot|securing (ai|agents|skills)|agent runtime|security operations center|finding, validating, and fixing",re.I)
 def security():
@@ -75,7 +76,7 @@ def security():
     for r in repos(SECURITY,60):
         t=r["name"]+" "+r["desc"]
         if SKIP.search(t) or not r["desc"] and "artex" not in t.lower(): continue
-        r["kind"]="attack" if not GUARD.search(t) and ATTACK.search(t) else "defence"; out.append(r)
+        r["kind"]=KIND.get(r["name"]) or ("attack" if not GUARD.search(t) and ATTACK.search(t) else "defence"); out.append(r)
     return out
 def repos(queries=GENERAL,top=80):
     seen={}
