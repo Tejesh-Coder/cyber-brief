@@ -88,6 +88,10 @@
   "urls": [
    "https://knvd.krcert.or.kr/rss/securityNotice.do",
    "https://knvd.krcert.or.kr/rss/securityInfo.do"
+  ],
+  "pages": [
+   "https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133",
+   "https://www.krcert.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133"
   ]
  },
  "taiwan": {
@@ -99,13 +103,21 @@
   "urls": [
    "https://www.cirt.gov.bd/feed/"
   ],
-  "filter": true
+  "filter": true,
+  "pages": [
+   "https://www.cirt.gov.bd/",
+   "https://www.cirt.gov.bd/category/security-advisories/"
+  ]
  },
  "srilanka": {
   "urls": [
    "https://www.cert.gov.lk/feed/"
   ],
-  "filter": true
+  "filter": true,
+  "pages": [
+   "https://www.cert.gov.lk/alerts/",
+   "https://www.cert.gov.lk/"
+  ]
  },
  "brazil": {
   "urls": [
@@ -223,5 +235,329 @@
   "urls": [
    "https://research.jfrog.com/rss.xml"
   ]
+ },
+ "thn": {
+  "urls": [
+   "https://feeds.feedburner.com/TheHackersNews"
+  ],
+  "hosts": [
+   "thehackernews.com"
+  ]
+ },
+ "bleeping": {
+  "urls": [
+   "https://www.bleepingcomputer.com/feed/"
+  ]
+ },
+ "securityweek": {
+  "urls": [
+   "https://www.securityweek.com/feed/"
+  ]
+ },
+ "darkreading": {
+  "urls": [
+   "https://www.darkreading.com/rss.xml"
+  ]
+ },
+ "record": {
+  "urls": [
+   "https://therecord.media/feed",
+   "https://therecord.media/feed/"
+  ]
+ },
+ "krebsonsecurity": {
+  "urls": [
+   "https://krebsonsecurity.com/feed/"
+  ]
+ },
+ "infosecurity": {
+  "urls": [
+   "https://www.infosecurity-magazine.com/rss/news/"
+  ]
+ },
+ "helpnet": {
+  "urls": [
+   "https://www.helpnetsecurity.com/feed/"
+  ]
+ },
+ "cybernews": {
+  "urls": [
+   "https://cybernews.com/feed/",
+   "https://cybernews.com/security/feed/"
+  ],
+  "pages": [
+   "https://cybernews.com/security/"
+  ]
+ },
+ "securityaffairs": {
+  "urls": [
+   "https://securityaffairs.com/feed"
+  ]
+ },
+ "cyberscoop": {
+  "urls": [
+   "https://cyberscoop.com/feed/"
+  ]
+ },
+ "theregister": {
+  "urls": [
+   "https://www.theregister.com/security/headlines.atom",
+   "https://www.theregister.com/headlines.atom"
+  ]
+ },
+ "eset": {
+  "urls": [
+   "https://www.welivesecurity.com/en/rss/feed/"
+  ]
+ },
+ "volexity": {
+  "urls": [
+   "https://www.volexity.com/blog/feed/",
+   "https://www.volexity.com/feed/"
+  ]
+ },
+ "huntress": {
+  "urls": [
+   "https://www.huntress.com/blog/rss.xml",
+   "https://www.huntress.com/blog-rss.xml"
+  ],
+  "pages": [
+   "https://www.huntress.com/blog"
+  ]
+ },
+ "shadowserver": {
+  "urls": [
+   "https://www.shadowserver.org/feed/"
+  ]
+ },
+ "greynoise": {
+  "urls": [
+   "https://www.greynoise.io/blog/rss.xml"
+  ],
+  "pages": [
+   "https://www.greynoise.io/blog"
+  ]
+ },
+ "sans-isc": {
+  "urls": [
+   "https://isc.sans.edu/rssfeed_full.xml",
+   "https://isc.sans.edu/rssfeed.xml"
+  ]
+ },
+ "dfirreport": {
+  "urls": [
+   "https://thedfirreport.com/feed/"
+  ]
+ },
+ "beaumont": {
+  "urls": [
+   "https://doublepulsar.com/feed"
+  ]
+ },
+ "enisa": {
+  "urls": [
+   "https://www.enisa.europa.eu/rss.xml",
+   "https://www.enisa.europa.eu/news/rss.xml"
+  ],
+  "pages": [
+   "https://www.enisa.europa.eu/news",
+   "https://www.enisa.europa.eu/publications"
+  ]
+ },
+ "italy": {
+  "urls": [
+   "https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192"
+  ]
+ },
+ "belgium": {
+  "urls": [
+   "https://ccb.belgium.be/rss.xml",
+   "https://ccb.belgium.be/en/rss.xml"
+  ],
+  "pages": [
+   "https://ccb.belgium.be/advisories",
+   "https://ccb.belgium.be/news"
+  ]
+ },
+ "newzealand": {
+  "urls": [
+   "https://www.ncsc.govt.nz/rss",
+   "https://www.cert.govt.nz/rss"
+  ],
+  "pages": [
+   "https://www.ncsc.govt.nz/alerts/",
+   "https://www.ncsc.govt.nz/news/",
+   "https://www.ncsc.govt.nz/"
+  ]
+ },
+ "turkey": {
+  "urls": [
+   "https://www.usom.gov.tr/rss/tehdit.rss",
+   "https://www.usom.gov.tr/rss/duyuru.rss"
+  ],
+  "pages": [
+   "https://www.usom.gov.tr/bildirim",
+   "https://www.usom.gov.tr/"
+  ]
+ },
+ "pakistan": {
+  "urls": [
+   "https://pkcert.gov.pk/feed/"
+  ],
+  "pages": [
+   "https://pkcert.gov.pk/advisories/",
+   "https://pkcert.gov.pk/"
+  ]
+ },
+ "oman": {
+  "urls": [
+   "https://cert.gov.om/feed/"
+  ],
+  "pages": [
+   "https://cert.gov.om/",
+   "https://cert.gov.om/alerts.aspx"
+  ]
+ },
+ "saudi": {
+  "urls": [
+   "https://cert.gov.sa/en/rss/"
+  ],
+  "pages": [
+   "https://cert.gov.sa/en/security-warnings/",
+   "https://cert.gov.sa/en/",
+   "https://cert.gov.sa/"
+  ]
+ },
+ "indianexpress": {
+  "urls": [
+   "https://indianexpress.com/section/technology/feed/",
+   "https://indianexpress.com/section/technology/tech-news-technology/feed/"
+  ],
+  "filter": true
+ },
+ "economictimes": {
+  "urls": [
+   "https://ciso.economictimes.indiatimes.com/rss/topstories",
+   "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"
+  ],
+  "filter": true
+ },
+ "deccanchronicle": {
+  "urls": [
+   "https://www.deccanchronicle.com/google_feeds.xml",
+   "https://www.deccanchronicle.com/feed"
+  ],
+  "filter": true
+ },
+ "financialexpress": {
+  "urls": [
+   "https://www.financialexpress.com/life/technology/feed/",
+   "https://www.financialexpress.com/feed/"
+  ],
+  "filter": true
+ },
+ "toi": {
+  "urls": [
+   "https://timesofindia.indiatimes.com/rssfeeds/66949542.cms"
+  ],
+  "filter": true
+ },
+ "certin": {
+  "urls": [],
+  "pages": [
+   "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02&year=2026",
+   "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02"
+  ]
+ },
+ "certin-advisories": {
+  "urls": [],
+  "pages": [
+   "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02"
+  ]
+ },
+ "switzerland": {
+  "urls": [],
+  "pages": [
+   "https://www.ncsc.admin.ch/ncsc/en/home/aktuell/im-fokus.html",
+   "https://www.ncsc.admin.ch/ncsc/en/home.html"
+  ]
+ },
+ "china": {
+  "urls": [],
+  "pages": [
+   "https://www.cert.org.cn/publish/main/9/index.html",
+   "https://www.cert.org.cn/"
+  ]
+ },
+ "vietnam": {
+  "urls": [],
+  "pages": [
+   "https://vncert.vn/",
+   "https://vncert.vn/canh-bao"
+  ]
+ },
+ "qatar": {
+  "urls": [],
+  "pages": [
+   "https://www.ncsa.gov.qa/en/media-center/news",
+   "https://www.ncsa.gov.qa/en",
+   "https://www.ncsa.gov.qa/"
+  ]
+ },
+ "bahrain": {
+  "urls": [],
+  "pages": [
+   "https://www.ncsc.gov.bh/en/",
+   "https://www.ncsc.gov.bh/en/alerts.html"
+  ]
+ },
+ "israel": {
+  "urls": [],
+  "pages": [
+   "https://www.gov.il/en/departments/israel_national_cyber_directorate"
+  ]
+ },
+ "argentina": {
+  "urls": [],
+  "pages": [
+   "https://www.argentina.gob.ar/jefatura/innovacion-publica/ssetic/direccion-nacional-ciberseguridad/cert-ar/alertas",
+   "https://www.argentina.gob.ar/jefatura/innovacion-publica/ssetic/direccion-nacional-ciberseguridad/cert-ar"
+  ]
+ },
+ "colombia": {
+  "urls": [],
+  "pages": [
+   "https://www.colcert.gov.co/800/w3-propertyvalue-412698.html",
+   "https://www.colcert.gov.co/"
+  ]
+ },
+ "sama": {
+  "urls": [],
+  "pages": [
+   "https://www.sama.gov.sa/en-US/News/Pages/AllNews.aspx",
+   "https://www.sama.gov.sa/en-US/Pages/default.aspx",
+   "https://www.sama.gov.sa/"
+  ]
+ },
+ "abusech": {
+  "urls": [],
+  "pages": [
+   "https://abuse.ch/blog/",
+   "https://abuse.ch/"
+  ]
+ },
+ "morocco": {
+  "urls": [],
+  "pages": [
+   "https://www.dgssi.gov.ma/fr/bulletins-securite",
+   "https://www.dgssi.gov.ma/fr/bulletins"
+  ]
+ },
+ "apple": {
+  "urls": [],
+  "pages": [
+   "https://support.apple.com/en-us/100100"
+  ],
+  "match": "^(iOS|iPadOS|macOS|watchOS|tvOS|visionOS|Safari|Xcode|Background Security)\\b.*\\d"
  }
 }
