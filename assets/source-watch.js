@@ -180,7 +180,7 @@ function addLive(rows){
  return n;
 }
 let syncing=false;
-async function syncNow(){
+async function syncNow(auto=false){
  if(syncing)return;syncing=true;
  const btn=$("watch-sync"),label=$("watch-sync-label"),out=$("watch-sync-result"),ids=["watch-date","watch-region","watch-source","watch-kind"];
  btn.disabled=true;btn.classList.add("busy");label.textContent="Syncing…";out.textContent="";
@@ -198,9 +198,11 @@ async function syncNow(){
  }catch{data=old||null;pending=null;out.textContent="Sync failed. Check your connection and try again."}
  btn.classList.remove("busy");label.textContent="Synced ✓";
  if(out.textContent.startsWith("Sync failed"))label.textContent="Try again";
- setTimeout(()=>{btn.disabled=false;label.textContent="Sync now";syncing=false},out.textContent.startsWith("Sync failed")?3000:30000);
+ setTimeout(()=>{btn.disabled=false;label.textContent="Sync now";syncing=false},auto===true||out.textContent.startsWith("Sync failed")?3000:30000);
 }
-$("watch-sync").addEventListener("click",syncNow);
+$("watch-sync").addEventListener("click",()=>syncNow());
+/* Update by itself on opening and every 15 minutes while the page is on screen, unless the visitor is saving data. */
+if(!navigator.connection?.saveData){setTimeout(()=>syncNow(true),4000);setInterval(()=>{if(!document.hidden)syncNow(true)},9e5)}
 window.sourceWatch={numbers,show(v,s,date=""){
  const next=v+"/"+s, changed=context!==next||selectedDay!==date;context=next;selectedDay=date;
  $("watch-title").textContent=s==="daily-india"?"India daily source watch":s==="daily-cisa"?"CISA daily KEV watch":v==="tools"?"Worldwide source coverage":v==="news"?"Daily news source watch":v==="ai"?"Daily AI security watch":v==="industry"?"Daily industry intelligence":v==="vulnerabilities"?"Daily vulnerability watch":v==="threats"?"Daily threat watch":"Worldwide daily advisories";

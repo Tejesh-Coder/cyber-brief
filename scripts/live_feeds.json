@@ -180,7 +180,8 @@
  "unit42": {
   "urls": [
    "https://unit42.paloaltonetworks.com/feed/"
-  ]
+  ],
+  "filter": true
  },
  "crowdstrike": {
   "urls": [
@@ -191,7 +192,8 @@
  "talos": {
   "urls": [
    "https://blog.talosintelligence.com/rss/"
-  ]
+  ],
+  "filter": true
  },
  "gitlab": {
   "urls": [
@@ -199,6 +201,27 @@
   ],
   "hosts": [
    "gitlab.com"
+  ]
+ },
+ "norway": {
+  "urls": [
+   "https://nsm.no/rss/nyheter-fra-nsm/"
+  ],
+  "filter": true
+ },
+ "singapore": {
+  "urls": [
+   "https://www.csa.gov.sg/alerts-and-advisories/rss.xml"
+  ]
+ },
+ "thailand": {
+  "urls": [
+   "https://www.thaicert.or.th/feed/"
+  ]
+ },
+ "jfrog": {
+  "urls": [
+   "https://research.jfrog.com/rss.xml"
   ]
  }
 }
