@@ -1,8 +1,29 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
  "families": {},
  "all": [
+  {
+   "v": "CVE-2026-152654",
+   "type": "cve",
+   "date": "2026-12-29",
+   "source": "IPCrime (CISA KEV data)",
+   "title": "SonicWall SMA1000 login bypass joins the CISA exploited list"
+  },
+  {
+   "v": "CVE-2026-155261",
+   "type": "cve",
+   "date": "2026-12-29",
+   "source": "ForeThreat",
+   "title": "Exploited Rocket terminal emulator flaw opens a path to mainframe networks"
+  },
+  {
+   "v": "CVE-2026-149118",
+   "type": "cve",
+   "date": "2026-12-29",
+   "source": "CVE Brief (Apache CVE record)",
+   "title": "Apache ActiveMQ flaw allows code execution without a login when WebSockets are on"
+  },
   {
    "v": "CVE-2026-125632",
    "type": "cve",
@@ -16,6 +37,34 @@
    "date": "2026-12-28",
    "source": "Beazley Security",
    "title": "Two critical Samba flaws put Linux-based domain controllers at risk"
+  },
+  {
+   "v": "CVE-2026-160591",
+   "type": "cve",
+   "date": "2026-12-28",
+   "source": "The Hacker News",
+   "title": "Vim flaw can run commands when a text file is opened"
+  },
+  {
+   "v": "CVE-2026-149663",
+   "type": "cve",
+   "date": "2026-12-28",
+   "source": "CERT Polska",
+   "title": "CERT Polska reports a flaw in Wing FTP Server"
+  },
+  {
+   "v": "CVE-2026-160657",
+   "type": "cve",
+   "date": "2026-12-28",
+   "source": "CSIRT Italia",
+   "title": "Exploit code available for Papercut SMTP"
+  },
+  {
+   "v": "mott.adb",
+   "type": "domain",
+   "date": "2026-12-28",
+   "source": "ThaiCERT",
+   "title": "MOTT.ADB botnet targets Android phones and TV boxes"
   },
   {
    "v": "CVE-2026-139968",

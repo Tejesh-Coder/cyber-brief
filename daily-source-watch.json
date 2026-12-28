@@ -805,11 +805,11 @@
     }
   ],
   "latestScan": {
-    "date": "2026-12-28",
-    "from": "2026-12-27",
-    "to": "2026-12-28",
+    "date": "2026-12-29",
+    "from": "2026-12-28",
+    "to": "2026-12-29",
     "status": "partial",
-    "note": "30 of 111 sources checked, most only through domain-restricted search because source pages could not be opened in this run; CISA's KEV catalog could not be read directly, so an absence of new records does not mean nothing was published.",
+    "note": "70 of 111 sources checked, nearly all through a copy of their own feeds and pages collected on 28 December at 11:52 UTC because most pages could not be opened directly in this run; later publications may be missing.",
     "checked": [
       "certin-advisories",
       "canada",
@@ -827,8 +827,6 @@
       "cyberscoop",
       "infosecurity",
       "cisa",
-      "qatar",
-      "x-msti",
       "certin",
       "cert-eu",
       "uk",
@@ -840,38 +838,75 @@
       "greynoise",
       "sans-isc",
       "eset",
-      "x-thn"
-    ],
-    "unavailable": [
-      "theregister",
-      "indianexpress",
-      "economictimes",
-      "toi",
-      "deccanchronicle",
-      "financialexpress",
       "cisa-kev",
       "enisa",
-      "australia",
+      "italy",
+      "spain",
+      "switzerland",
+      "finland",
+      "poland",
+      "norway",
+      "sweden",
+      "newzealand",
       "korea",
-      "sama",
-      "uae",
-      "bahrain",
-      "oman",
-      "israel",
-      "nciipc",
-      "google",
-      "saudi",
+      "taiwan",
+      "thailand",
+      "pakistan",
+      "bangladesh",
+      "srilanka",
+      "brazil",
       "rbi",
       "sebi",
+      "microsoft",
+      "ms-threat",
+      "cisco",
+      "paloalto",
+      "fortinet",
+      "google",
+      "apple",
+      "aws",
+      "cloudflare",
+      "nvd",
+      "github-advisory",
+      "jfrog",
+      "gitlab",
       "darkreading",
       "record",
       "krebsonsecurity",
-      "ms-threat",
-      "beaumont",
+      "theregister",
+      "economictimes",
+      "toi",
+      "volexity",
+      "shadowserver",
+      "abusech",
+      "dfirreport",
+      "beaumont"
+    ],
+    "unavailable": [
+      "belgium",
+      "australia",
+      "china",
+      "vietnam",
+      "saudi",
+      "uae",
+      "qatar",
+      "oman",
+      "bahrain",
+      "israel",
+      "turkey",
+      "argentina",
+      "colombia",
+      "morocco",
+      "nciipc",
+      "i4c",
+      "sama",
+      "oracle",
+      "indianexpress",
+      "deccanchronicle",
+      "financialexpress",
       "x-cisa",
-      "x-ncsc-uk",
-      "x-bleeping",
-      "x-malwrhunter"
+      "x-malwrhunter",
+      "x-thn"
     ]
   },
   "records": [
@@ -1720,6 +1755,579 @@
       "sector": "transport",
       "severity": "",
       "summary": "SkAI Data Services figures show about 1,500 of the incidents near the Russian border; Russian responsibility is suspected, not proven.",
+      "cves": []
+    },
+    {
+      "id": "CVE-2026-152654",
+      "date": "2026-12-28",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "SonicWall SMA1000 management API authentication bypass",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "CISA added this exploited flaw on 28 December 2026 with a US federal deadline of 31 December; SonicWall lists 12.4.3-04052 as the fix.",
+      "cves": [
+        "CVE-2026-152654"
+      ]
+    },
+    {
+      "id": "CVE-2026-139968",
+      "date": "2026-12-28",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Six Apart Movable Type code injection",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139968",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "CISA added this flaw, which allows Perl execution without a login, on 28 December 2026 with a US federal deadline of 31 December.",
+      "cves": [
+        "CVE-2026-139968"
+      ]
+    },
+    {
+      "id": "CVE-2026-155261",
+      "date": "2026-12-28",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Rocket TE Web missing authentication",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "CISA added this flaw, usable as a proxy into internal networks, on 28 December 2026 with a US federal deadline of 31 December; fixed in 10.3.1.5.",
+      "cves": [
+        "CVE-2026-155261"
+      ]
+    },
+    {
+      "id": "cybernews-2026-12-28-maybank-singapore",
+      "date": "2026-12-28",
+      "source": "cybernews",
+      "kind": "news",
+      "title": "Maybank Singapore attack leads to unauthorised transfers",
+      "url": "https://cybernews.com/security/maybank-cyberattack-unauthorized-customer-transfers/",
+      "topics": [
+        "breach",
+        "fraud"
+      ],
+      "region": "Singapore",
+      "sector": "finance",
+      "severity": "high",
+      "summary": "Unauthorised transfers totalling S$227,000 left 138 customer accounts; about 1,160 customers were affected and the cause is not established.",
+      "cves": []
+    },
+    {
+      "id": "cybernews-2026-12-28-bank-of-cyprus",
+      "date": "2026-12-28",
+      "source": "cybernews",
+      "kind": "news",
+      "title": "Bank of Cyprus suspends online services over suspected attack",
+      "url": "https://cybernews.com/security/bank-of-cyprus-suspects-cyberattack-suspends-services/",
+      "topics": [
+        "breach"
+      ],
+      "region": "Cyprus",
+      "sector": "finance",
+      "severity": "high",
+      "summary": "The bank suspended web banking, its app and some insurance services after suspicious activity on 27 December, and reports no evidence of data loss or unauthorised transactions.",
+      "cves": []
+    },
+    {
+      "id": "cybernews-2026-12-28-samsung-supplier",
+      "date": "2026-12-28",
+      "source": "cybernews",
+      "kind": "news",
+      "title": "Samsung staff data reported stolen through a supplier",
+      "url": "https://cybernews.com/security/samsung-supplier-breach-stolen-certificate-staff-data/",
+      "topics": [
+        "breach",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "",
+      "summary": "Cybernews reports that attackers broke into a supplier and took Samsung staff data.",
+      "cves": []
+    },
+    {
+      "id": "cybernews-2026-12-28-zurich-life-japan",
+      "date": "2026-12-28",
+      "source": "cybernews",
+      "kind": "news",
+      "title": "Zurich Life Japan data leak reported",
+      "url": "https://cybernews.com/security/zurich-life-japan-data-leak/",
+      "topics": [
+        "breach"
+      ],
+      "region": "Japan",
+      "sector": "finance",
+      "severity": "",
+      "summary": "Cybernews reports a leak affecting about 1.5 million records at the insurer.",
+      "cves": []
+    },
+    {
+      "id": "cybernews-2026-12-28-claude-desktop-module",
+      "date": "2026-12-28",
+      "source": "cybernews",
+      "kind": "news",
+      "title": "Hidden device-scanning module reported in Claude Desktop",
+      "url": "https://cybernews.com/security/anthropic-claude-desktop-umber-finch-tracking/",
+      "topics": [
+        "ai"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "",
+      "summary": "Cybernews reports criticism of Anthropic over an undisclosed device-scanning module that researchers say they found in Claude Desktop; the report has not been independently confirmed here.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-28-mistral-vibe-sandboxes",
+      "date": "2026-12-28",
+      "source": "thn",
+      "kind": "news",
+      "title": "Intruder breached Mistral AI Vibe sandboxes",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "topics": [
+        "breach",
+        "ai"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "",
+      "summary": "Whether customer code and secrets were exposed is reported as unresolved.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-28-halopsa-halo2shell",
+      "date": "2026-12-28",
+      "source": "thn",
+      "kind": "news",
+      "title": "Halo takes hosted HaloPSA offline after public exploit",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "topics": [
+        "vulnerabilities",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "critical",
+      "summary": "Halo took its hosted platform offline after a no-login exploit for HaloPSA was published.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-28-activemq-websocket",
+      "date": "2026-12-28",
+      "source": "thn",
+      "kind": "news",
+      "title": "Critical Apache ActiveMQ flaw allows code execution without a login",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "CVE-2026-149118 affects brokers with WebSocket connectors enabled; fixed in 5.19.13 and 6.4.1.",
+      "cves": [
+        "CVE-2026-149118"
+      ]
+    },
+    {
+      "id": "thn-2026-12-28-cacti-nginx-admin",
+      "date": "2026-12-28",
+      "source": "thn",
+      "kind": "news",
+      "title": "Critical Cacti flaw lets attackers create admin accounts",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "topics": [
+        "vulnerabilities",
+        "identity"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "The flaw needs no login and affects some setups that run Cacti behind Nginx.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-28-vim-text-file-commands",
+      "date": "2026-12-28",
+      "source": "thn",
+      "kind": "news",
+      "title": "Vim flaw can run commands when a text file is opened",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "CVE-2026-160591 can run commands despite strict modeline checks.",
+      "cves": [
+        "CVE-2026-160591"
+      ]
+    },
+    {
+      "id": "securityweek-2026-12-28-vodafone-digital-business",
+      "date": "2026-12-28",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "Vodafone says its digital business was hit by a cyberattack",
+      "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+      "topics": [
+        "breach"
+      ],
+      "region": "United Kingdom",
+      "sector": "telecommunications",
+      "severity": "",
+      "summary": "Related reports say about 25,000 UK customers are being contacted and some had banking details exposed.",
+      "cves": []
+    },
+    {
+      "id": "securityweek-2026-12-28-rogers-second-breach",
+      "date": "2026-12-28",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "Rogers discloses its second data breach of 2026",
+      "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+      "topics": [
+        "breach"
+      ],
+      "region": "Canada",
+      "sector": "telecommunications",
+      "severity": "",
+      "summary": "The Canadian telecom company warned of a breach affecting internet and TV customers.",
+      "cves": []
+    },
+    {
+      "id": "securityweek-2026-12-28-blackboard-outage",
+      "date": "2026-12-28",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "Blackboard breach triggers global learning platform outage",
+      "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+      "topics": [
+        "breach"
+      ],
+      "region": "Global",
+      "sector": "education",
+      "severity": "",
+      "summary": "A breach at the learning platform provider led to a worldwide outage.",
+      "cves": []
+    },
+    {
+      "id": "securityweek-2026-12-28-papercut-zero-days",
+      "date": "2026-12-28",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "PaperCut NG and MF zero-days used in AI-assisted attacks",
+      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "topics": [
+        "exploitation",
+        "ai"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "SecurityWeek reports that PaperCut zero-days are being exploited in AI-assisted attacks.",
+      "cves": []
+    },
+    {
+      "id": "securityaffairs-2026-12-28-banks-on-alert-ai",
+      "date": "2026-12-28",
+      "source": "securityaffairs",
+      "kind": "news",
+      "title": "Banks on alert as AI speeds up attacks on the financial sector",
+      "url": "https://securityaffairs.com/206713/cyber-crime/cyberattacks-put-banks-on-alert-as-ai-accelerates-threats-against-financial-institutions.html",
+      "topics": [
+        "ai",
+        "fraud"
+      ],
+      "region": "Global",
+      "sector": "finance",
+      "severity": "",
+      "summary": "Security Affairs reports that cyberattacks have put banks on alert as AI accelerates threats.",
+      "cves": []
+    },
+    {
+      "id": "securityaffairs-2026-12-28-eztv-malware-downloads",
+      "date": "2026-12-28",
+      "source": "securityaffairs",
+      "kind": "news",
+      "title": "EZTV hacked and TV downloads swapped for Windows malware",
+      "url": "https://securityaffairs.com/206695/hacking/eztv-hacked-hundreds-of-tv-downloads-swapped-for-windows-malware.html",
+      "topics": [
+        "malware"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Hundreds of downloads on the torrent site were replaced with malware for Windows.",
+      "cves": []
+    },
+    {
+      "id": "securityaffairs-2026-12-28-interpol-haechi-vii",
+      "date": "2026-12-28",
+      "source": "securityaffairs",
+      "kind": "news",
+      "title": "INTERPOL operation HAECHI VII seizes USD 142 million",
+      "url": "https://securityaffairs.com/206725/security/interpol-operation-haechi-vii-seizes-usd-142-million-identifies-5760-suspects.html",
+      "topics": [
+        "fraud",
+        "policy"
+      ],
+      "region": "Global",
+      "sector": "finance",
+      "severity": "",
+      "summary": "The operation identified 5,760 suspects.",
+      "cves": []
+    },
+    {
+      "id": "huntress-2026-12-28-halo2shell-analysis",
+      "date": "2026-12-28",
+      "source": "huntress",
+      "kind": "vendor",
+      "title": "Huntress analysis of the Halo2Shell exploit for HaloPSA",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "topics": [
+        "vulnerabilities",
+        "research"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "critical",
+      "summary": "The public exploit gives SYSTEM access on HaloPSA servers without a login.",
+      "cves": []
+    },
+    {
+      "id": "helpnet-2026-12-28-ai-agent-access-controls",
+      "date": "2026-12-28",
+      "source": "helpnet",
+      "kind": "news",
+      "title": "Report: firms give AI agents human-level access",
+      "url": "https://www.helpnetsecurity.com/2026/12/28/ory-report-firms-ai-agent-permissions/",
+      "topics": [
+        "ai",
+        "identity"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "An Ory report says companies often grant this access without a key security control.",
+      "cves": []
+    },
+    {
+      "id": "helpnet-2026-12-28-aws-privilege-scanner",
+      "date": "2026-12-28",
+      "source": "helpnet",
+      "kind": "news",
+      "title": "Open-source scanner finds AWS roles that can make themselves admin",
+      "url": "https://www.helpnetsecurity.com/2026/12/28/pathbreak-audit-aws-privilege-escalation/",
+      "topics": [
+        "cloud",
+        "identity"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "The free tool looks for privilege escalation paths in AWS roles.",
+      "cves": []
+    },
+    {
+      "id": "CVE-2026-149663",
+      "date": "2026-12-28",
+      "source": "poland",
+      "kind": "advisory",
+      "title": "CERT Polska reports a flaw in Wing FTP Server",
+      "url": "https://cert.pl/en/posts/2026/12/CVE-2026-149663/",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Poland / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "CERT Polska published details of CVE-2026-149663 in Wing FTP Server.",
+      "cves": [
+        "CVE-2026-149663"
+      ]
+    },
+    {
+      "id": "JVN95360045",
+      "date": "2026-12-28",
+      "source": "japan",
+      "kind": "advisory",
+      "title": "Multiple vulnerabilities in Tera Term and bundled plugins",
+      "url": "https://jvn.jp/en/jp/JVN95360045/",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Japan / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "JVN published a notice on flaws in Tera Term and its bundled plugins.",
+      "cves": []
+    },
+    {
+      "id": "JVNVU91629745",
+      "date": "2026-12-28",
+      "source": "japan",
+      "kind": "advisory",
+      "title": "GROWI vulnerable to missing authorization",
+      "url": "https://jvn.jp/en/vu/JVNVU91629745/",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Japan / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "JVN published a notice on a missing authorization flaw in GROWI.",
+      "cves": []
+    },
+    {
+      "id": "italy-2026-12-28-postgresql",
+      "date": "2026-12-28",
+      "source": "italy",
+      "kind": "advisory",
+      "title": "Vulnerabilities found in PostgreSQL",
+      "url": "https://www.acn.gov.it/portale/w/rilevate-vulnerabilita-in-postgresql-1",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Italy / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Italy's cybersecurity agency published an alert on PostgreSQL flaws.",
+      "cves": []
+    },
+    {
+      "id": "italy-2026-12-28-mongodb",
+      "date": "2026-12-28",
+      "source": "italy",
+      "kind": "advisory",
+      "title": "Security updates for MongoDB products",
+      "url": "https://www.acn.gov.it/portale/w/aggiornamenti-di-sicurezza-per-prodotti-mongodb-10",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Italy / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Italy's cybersecurity agency published an alert on MongoDB updates.",
+      "cves": []
+    },
+    {
+      "id": "italy-2026-12-28-strongswan",
+      "date": "2026-12-28",
+      "source": "italy",
+      "kind": "advisory",
+      "title": "Vulnerabilities fixed in strongSwan",
+      "url": "https://www.acn.gov.it/portale/w/risolte-vulnerabilita-in-strongswan",
+      "topics": [
+        "vulnerabilities",
+        "network"
+      ],
+      "region": "Italy / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Italy's cybersecurity agency published an alert on strongSwan fixes.",
+      "cves": []
+    },
+    {
+      "id": "italy-2026-12-28-papercut-smtp-poc",
+      "date": "2026-12-28",
+      "source": "italy",
+      "kind": "advisory",
+      "title": "Exploit code available for Papercut SMTP",
+      "url": "https://www.acn.gov.it/portale/w/papercut-smtp-disponibile-poc-per-lo-sfruttamento-della-cve-2026-160657",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Italy / Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "Public exploit code exists for CVE-2026-160657 in Papercut SMTP, a separate product from PaperCut NG and MF.",
+      "cves": [
+        "CVE-2026-160657"
+      ]
+    },
+    {
+      "id": "thailand-2026-12-28-mott-adb-botnet",
+      "date": "2026-12-28",
+      "source": "thailand",
+      "kind": "advisory",
+      "title": "MOTT.ADB botnet targets Android phones and TV boxes",
+      "url": "https://www.thaicert.or.th/2026/12/28/%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99%e0%b8%a0%e0%b8%b1%e0%b8%a2%e0%b8%9a%e0%b8%ad%e0%b8%95%e0%b9%80%e0%b8%99%e0%b9%87%e0%b8%95-mott-adb-%e0%b9%82%e0%b8%88%e0%b8%a1%e0%b8%95%e0%b8%b5%e0%b8%a1/",
+      "topics": [
+        "malware"
+      ],
+      "region": "Thailand / Global",
+      "sector": "",
+      "severity": "",
+      "summary": "ThaiCERT warned of a botnet attacking Android phones and TV boxes worldwide.",
+      "cves": []
+    },
+    {
+      "id": "thailand-2026-12-28-adminer-pre-auth-rce",
+      "date": "2026-12-28",
+      "source": "thailand",
+      "kind": "advisory",
+      "title": "Adminer flaw allows code execution without a login",
+      "url": "https://www.thaicert.or.th/2026/12/28/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%9e%e0%b8%9a%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%82%e0%b8%ab%e0%b8%a7%e0%b9%88-pre-authentication-rce/",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Thailand / Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "ThaiCERT warned of a flaw in Adminer and its Docker image that can run commands before authentication.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5549",
+      "date": "2026-12-28",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "Multiple vulnerabilities in Apache Airflow Providers",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5549",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany / Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "CERT-Bund rates the flaws as high.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5542",
+      "date": "2026-12-28",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "Cross-site scripting flaws in BlueSpice",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5542",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany / Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "CERT-Bund rates the flaws as high.",
       "cves": []
     }
   ]
