@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "Indicators collected daily from public advisories, malware feeds and the X/Twitter intel accounts this site tracks. Verify before use; collected from reporting, not sensor telemetry.",
   "iocs": [
     {
@@ -3015,6 +3015,564 @@
       "source": "CISA KEV",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "pan.gangibar.online",
+      "type": "domain",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "gangibar.online",
+      "type": "domain",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "167.17.33.55",
+      "type": "ipv4",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "https://pan.gangibar.online/api/beacon",
+      "type": "url",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "https://pan.gangibar.online/api/result",
+      "type": "url",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "650b6eaca7b7ac2e70afe0e952218b8964c3d108fff35bccab6699e605b03cb7",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "82df81a431784a4b72b577778c139b40e1df1e2f9c72ba2c970693a9102dc16a",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "00857e491f8d1ab814dc11023feb94251a2274d0158102a52d4ce90c08a56e49",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "7c05979870802975992a9554e09b2e3e5f47bb96f392f8624020fa4e79f45e8c",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "a341c3fd2263db1d6987bf7dd65177175c18ea1f3de6b5685737c9edb3a32ce5",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "e7a328daad633f31ac3951f7d9d1ace009ac9e2d81f6ed509a77f0a993c53165",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "02f8709105f2f74cb32355620cd94f1fce7d6687d74267961be82f1cfedf0109",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "28804c42f8aab6f2408a7f5214be0c0487c2e869425e5fc43021099ea162bd29",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "2a64b9f966123100b963a23b9eec38ed7f37bcf46952248f46d253aa49fd0115",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "599dd75ac4f429ddd5e4826330934f168be6520ff1e5dcc2802216c3a742b12c",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "83b75da677818bb30ecb566a949f8796ee3001bb34d4a7e622528fa81a06400a",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "b546b5aeee251a0616a0c97f9458adc3c4568ca88920b92fc4d27f7d4dd39521",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "021441bc1bce9e13d08f6a360a8e841b89da6e8a243cb5976f4b995d3f887544",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "eb41f063b7d22d35d6b7d9dc7a23dacff113916819e8d4c0e4fab5c71b665bfd",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "31ac11bccfca353f6b9fc9dc4575eb8b5e6b32249eab539e4540ef6bacedf8cf",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "9f787fd6e099c588526bfe8a518da2bc95992b6604c40495c7a236b7f91728ce",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "e6dfc03043c442d475e9eec264315475b2bce9741d9dd8a90716da4def66e94e",
+      "type": "sha256",
+      "malware": "gangibar",
+      "source": "ViriBack",
+      "url": "https://viriback.com/a-c2-panel-and-a-windows-backdoor-hidden-in-fake-pdf-invoices/",
+      "date": "2026-12-27",
+      "x": false
+    },
+    {
+      "v": "146.19.173.74",
+      "type": "ipv4",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "45.141.58.166",
+      "type": "ipv4",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "45.141.56.96",
+      "type": "ipv4",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "45.141.56.67",
+      "type": "ipv4",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "85.203.26.18",
+      "type": "ipv4",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "getnewdomains.site",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "getnewdomains.store",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "getnewdomains.space",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "getnewdomains.shop",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "modbdwindtgt.website",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "modbdwindtgt.shop",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "storesfilesonline.site",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "socialeng.social",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "filesdownload.social",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "starfishtech.social",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "mail.mod.gov.bd.ministryofdefence.link",
+      "type": "domain",
+      "malware": "DeskRAT",
+      "source": "BGD e-GOV CIRT",
+      "url": "https://cirt.gov.bd/media?id=.pdf%2FADV-2026-12-23_160802-0.pdf",
+      "date": "2026-12-23",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-152654",
+      "type": "cve",
+      "malware": "SonicWall SMA1000",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-139968",
+      "type": "cve",
+      "malware": "Movable Type",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139968",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-155261",
+      "type": "cve",
+      "malware": "Rocket TE Web",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-159651",
+      "type": "cve",
+      "malware": "anacron backdoor",
+      "source": "Security Affairs",
+      "url": "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html",
+      "date": "2026-12-26",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-149118",
+      "type": "cve",
+      "malware": "Apache ActiveMQ",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-160591",
+      "type": "cve",
+      "malware": "Vim",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-149663",
+      "type": "cve",
+      "malware": "Wing FTP Server",
+      "source": "CERT Polska",
+      "url": "https://cert.pl/en/posts/2026/12/CVE-2026-149663/",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-160657",
+      "type": "cve",
+      "malware": "Papercut SMTP",
+      "source": "CSIRT Italia",
+      "url": "https://www.acn.gov.it/portale/w/papercut-smtp-disponibile-poc-per-lo-sfruttamento-della-cve-2026-160657",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-133518",
+      "type": "cve",
+      "malware": "ServiceNow AI Platform",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0633&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-129922",
+      "type": "cve",
+      "malware": "ServiceNow AI Platform",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0633&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-114015",
+      "type": "cve",
+      "malware": "Apple",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0632&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-145443",
+      "type": "cve",
+      "malware": "Apple",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0632&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-140028",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-137918",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-137115",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-136989",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-135329",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-135281",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-135103",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-133868",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-133325",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-132614",
+      "type": "cve",
+      "malware": "Apache Tomcat",
+      "source": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-42208",
+      "type": "cve",
+      "malware": "LiteLLM",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "date": "2026-12-28",
+      "x": false
+    },
+    {
+      "v": "CVE-2025-55182",
+      "type": "cve",
+      "malware": "LiteLLM",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "date": "2026-12-28",
       "x": false
     }
   ]
