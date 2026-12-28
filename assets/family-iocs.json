@@ -60,13 +60,6 @@
    "title": "Exploit code available for Papercut SMTP"
   },
   {
-   "v": "mott.adb",
-   "type": "domain",
-   "date": "2026-12-28",
-   "source": "ThaiCERT",
-   "title": "MOTT.ADB botnet targets Android phones and TV boxes"
-  },
-  {
    "v": "CVE-2026-139968",
    "type": "cve",
    "date": "2026-12-27",
