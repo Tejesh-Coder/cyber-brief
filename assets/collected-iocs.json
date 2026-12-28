@@ -2539,6 +2539,483 @@
       "url": "https://www.sentinelone.com/blog/nemesiis-from-one-http-request-to-stolen-machine-keys/",
       "date": "2026-12-18",
       "x": false
+    },
+    {
+      "v": "104.223.123.137",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "132.243.166.7",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "149.71.98.81",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "177.72.161.228",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "38.33.137.145",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "38.33.137.163",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "87.118.88.159",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://104.223.123.137:30004/file.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://132.243.166.7/VMware.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://179.43.175.22.nip.io/dl/avkiller_2d.zip",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://212.83.162.37/band.png",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.129.162:14571/Jzoxe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.129.162:49052/Swagger/Activate/ver2/servlets-examples/cloud/WV4D6Q",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.135.99:17296/RMSpQ",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.135.99:31638/Swagger/Demonstrate/ver2/v2.04/cloud/S1NC35BJ",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.145:30585/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.145:30858/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.163:3083/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.163:8083/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.165:21053/Swagger/Define/ver2/v4.01/cloud/XLNZ7",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.165:21053/Swagger/Display/ver2/v9.26/cloud/2A8GE",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.165:3083/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.165:30838/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.165:3085/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://38.33.137.165:30853/Wmdrb",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://87.118.88.159:8000/ssr/Chrome-1.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "http://87.118.88.159:8000/ssr/lake",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "https://exoticamart.oss-ap-southeast-1.aliyuncs.com/9AQXNxD9Cn1WMU9.bin",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "https://exoticamart.oss-ap-southeast-1.aliyuncs.com/fiz8WmvaGt4RoQie.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "https://filebin.net/nemesiis2026",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "https://neme.excellentboy.xyz/msedge_http.dll",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "https://neme.excellentboy.xyz/nemesiis.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "178c9d3bdf63878f4408f5a648e4126d",
+      "type": "md5",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "7c245595bc97373754cc5b453b3fed2b",
+      "type": "md5",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "1124fd548bb00538ffc65f1f4c90bbf61adee6f029abb3190b52a507576fb943",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "bfb26c32a47b6ddd438b9073067353a3b7dc8083402e7cb5b2330ff89fde023d",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "d245e274640e14121fed06ae492cae09832a07cf156deb44690796f75e37ba08",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "neme.excellentboy.xyz",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "exoticamart.oss-ap-southeast-1.aliyuncs.com",
+      "type": "domain",
+      "malware": "NemesIIS",
+      "source": "Bitdefender",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+      "date": "2026-12-09",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-152070",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-152079",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-146888",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-146879",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-146868",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-146859",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-146857",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-155117",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-155111",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-155112",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-18",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-140097",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-11",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-136858",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-147577",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "CVE-2026-0342",
+      "type": "cve",
+      "malware": "",
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-10",
+      "x": false
     }
   ]
 }
