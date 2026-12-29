@@ -6,7 +6,7 @@ const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}cat
 const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||""),fmt=d=>iso(d)?new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
 const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const get=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-const NET=new Set(["Cisco","Palo Alto Networks","Fortinet","Check Point","SonicWall","Ivanti","F5","Citrix","Juniper","Sophos","Trend Micro","Barracuda Networks","Trellix","WatchGuard","Zyxel","Arista","CrowdStrike","SentinelOne","Zscaler","RSA","Pulse Secure","Array Networks","Aruba","D-Link","TP-Link","NETGEAR","MikroTik","Ubiquiti","Symantec","McAfee","BeyondTrust","CyberArk","Ping Identity","Okta"]);
+const NET=new Set(["Cisco","Palo Alto Networks","Fortinet","Check Point","SonicWall","Ivanti","F5","Citrix","Juniper","Sophos","Trend Micro","Barracuda Networks","Trellix","WatchGuard","Zyxel","Arista","CrowdStrike","SentinelOne","Zscaler","RSA","Pulse Secure","Array Networks","Aruba","D-Link","TP-Link","NETGEAR","MikroTik","Ubiquiti","Symantec","McAfee","BeyondTrust","CyberArk","Ping Identity","Okta","NetScaler","Forcepoint","Bitdefender","ESET","Kaspersky","Norton and Avast (Gen)","F-Secure","Netskope","Cloudflare","Cato Networks","Illumio","Proofpoint","Hillstone Networks","SailPoint","Delinea","Thales","HashiCorp","Tenable","Rapid7","Qualys","Tanium","Wiz","Snyk","Checkmarx","Elastic","Splunk","Jamf","Nozomi Networks","Dragos","Armis","Secomea","Fortra","Extreme Networks","Sangfor","Stormshield","pfSense (Netgate)","OPNsense","OpenVPN","Wazuh","Imperva","Radware","A10 Networks","Versa","Mimecast","Malwarebytes","One Identity","WALLIX","Akamai","Bitwarden"]);
 const BIG=new Set(["Microsoft","Apple","Google","Oracle","Adobe","SAP","IBM","Broadcom","VMware","Linux","Red Hat","Apache","Android","Amazon"]);
 /* AI products only: model gateways and servers, agent builders, ML frameworks and products named as AI. */
 const AI_RX=/\b(AI|LLM|MCP|GenAI|Copilot|ChatGPT|LiteLLM|Langflow|LangChain|LangGraph|LlamaIndex|Flowise|Dify|Ollama|vLLM|GPUStack|MLflow|Ray|Gradio|Hugging ?Face|PyTorch|TensorFlow|Triton|Open ?WebUI|ComfyUI|AutoGPT|CrewAI|MONAI|SGLang|Kubeflow|OpenAI|Anthropic)\b/i;
@@ -16,7 +16,7 @@ const ALWAYS=["Cisco","Palo Alto Networks","Fortinet","Microsoft","Check Point",
 const AI_MAIN=["Anthropic","OpenAI","Google","Microsoft","GitHub","Cursor","Meta","Hugging Face"];
 const AI_NAME={"Anthropic":"Anthropic (Claude)","OpenAI":"OpenAI (ChatGPT, Codex)","Google":"Google (Gemini)","Microsoft":"Microsoft (Copilot)","GitHub":"GitHub (Copilot CLI)","BerriAI":"BerriAI (LiteLLM)","Ray-Project":"Ray"};
 const ALIAS=[[/^six apart|^movable type/i,"Six Apart"],[/^vmware/i,"Broadcom"],[/^(ios|ipados|macos)\b/i,"Apple"],[/^(windows|exchange|sharepoint)\b/i,"Microsoft"],[/^(chrome|android)\b/i,"Google"],[/^pan-os|^palo alto/i,"Palo Alto Networks"]];
-let items=[],briefVulns=[],direct=[],news=[],directAt="",sources=new Set(),malware=[],cases=[],view="attacks",list="llm",group="all",sel="",meta={};
+let items=[],briefVulns=[],direct=[],news=[],directAt="",sources=new Set(),aiOnly=new Set(),malware=[],cases=[],view="attacks",list="llm",group="all",sel="",meta={};
 function vendorOf(p,known){
  for(const [rx,v] of ALIAS)if(rx.test(p))return v;
  const l=p.toLowerCase(),hit=known.filter(v=>l===v.toLowerCase()||l.startsWith(v.toLowerCase()+" ")).sort((a,b)=>b.length-a.length)[0];
@@ -46,24 +46,26 @@ const directRows=from=>direct.filter(r=>r.date>=from&&((group==="all"?(!r.ai||r.
 const STATUS={"zero-day":["cisa","Reported as exploited"],"exploited":["cisa","Reported as exploited"],"suspected":["plain","Exploitation suspected"],"poc":["plain","Public exploit, no confirmed attacks"],"not-exploited":["ok","No known exploitation"]};
 /* New flaws from vendors whose own pages this site does not read: CISA list entries, then this site's briefs. */
 function extraRows(from){
- const own=new Set(direct.flatMap(r=>r.cves)),kev=new Map(),out=[],seen=new Set();
- for(const x of items)if(!x.reported){kev.set(x.cve,x.added);if(x.added>=from&&inGroup(x)&&!own.has(x.cve))out.push({vendor:x.vendor,product:x.product,title:x.title,url:safe(x.link)||"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+encodeURIComponent(x.cve),date:x.added,cves:[x.cve],severity:"",exploited:null,onCisa:x.cve,via:"CISA list"})}
+ const own=new Map(),kev=new Map(),out=[],seen=new Set();
+ for(const r of direct)for(const c of r.cves)if(!(own.get(c)>r.date))own.set(c,r.date);
+ for(const x of items)if(!x.reported){kev.set(x.cve,x.added);if(x.added>=from&&inGroup(x)&&!(own.get(x.cve)>=x.added))out.push({vendor:x.vendor,product:x.product,title:x.title,url:safe(x.link)||"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+encodeURIComponent(x.cve),date:x.added,cves:[x.cve],severity:"",exploited:null,onCisa:x.cve,via:"CISA list"})}
  for(const v of briefVulns){
   const cves=String(v.cve||"").match(/CVE-\d{4}-\d{4,7}/g)||[],vendor=vendorOf(v.product,meta.vendors||[]),k=v.product.toLowerCase();
-  if(!iso(v.seen)||v.seen<from||!safe(v.url)||seen.has(k)||!inGroup({vendor,product:v.product})||cves.some(c=>own.has(c)||kev.get(c)>=v.seen))continue;
+  if(!iso(v.seen)||v.seen<from||!safe(v.url)||seen.has(k)||!inGroup({vendor,product:v.product})||cves.some(c=>own.get(c)>=v.seen||kev.get(c)>=v.seen))continue;
   seen.add(k);const c=cves.find(c=>kev.has(c));
   out.push({vendor,product:"",title:v.product+": "+v.flaw,url:safe(v.url),date:v.seen,cves,severity:"",exploited:null,onCisa:c,status:v.status,via:"This site's brief"});
  }
  return out;
 }
 function renderDirect(from,q){
- let rows=[...directRows(from),...(sel?[]:extraRows(from))].sort((a,b)=>b.date.localeCompare(a.date)).filter(r=>(!sel||r.vendor===sel)&&(!q||(r.vendor+" "+r.product+" "+r.title+" "+r.cves.join(" ")).toLowerCase().includes(q)));
+ const extra=sel?[]:extraRows(from),shown=new Set(extra.flatMap(r=>r.cves));
+ let rows=[...directRows(from).filter(r=>!(r.cves.length===1&&shown.has(r.cves[0]))),...extra].sort((a,b)=>b.date.localeCompare(a.date)).filter(r=>(!sel||r.vendor===sel)&&(!q||(r.vendor+" "+r.product+" "+r.title+" "+r.cves.join(" ")).toLowerCase().includes(q)));
  const total=rows.length;
  if(!sel){const n=new Map();rows=rows.filter(r=>{const c=(n.get(r.vendor)||0)+1;n.set(r.vendor,c);return c<=2})}
- rows=rows.slice(0,sel?20:14);
+ rows=rows.slice(0,sel?20:24);
  const box=$("va-direct"),who=sel?label(sel):group==="ai"?"AI companies":"vendors";
  if(!rows.length){box.innerHTML=sel?'<h2>Straight from '+E(who)+'</h2><p class="va-hint">'+(sources.has(sel)?"This site reads public security advisories from "+E(who)+" and found none in this period.":"This site does not read advisories from "+E(who)+" directly yet. Use the vendor links on each flaw.")+'</p>':"";return}
- box.innerHTML='<h2>'+(sel?"Straight from "+E(who):"Latest from "+who)+'</h2><p class="va-hint">Read from the vendors\' own security pages'+(directAt?" on "+E(directAt):"")+'.'+(sel?"":" Entries marked “From” come from CISA's exploited list or this site's briefs instead.")+' An advisory is a flaw the vendor disclosed. It is <b>not</b> an attack unless marked “Vendor: exploited”, “Reported as exploited” or “On CISA exploited list”.'+(sel&&total>rows.length?" Newest "+rows.length+" of "+total+".":"")+'</p><ul>'+rows.map(r=>'<li><time>'+E(fmt(r.date))+'</time><div><a target="_blank" rel="noopener noreferrer" href="'+E(r.url)+'">'+E(r.title)+' ↗</a><div class="va-meta">'+(sel?"":'<b>'+E(label(r.vendor))+'</b>')+(r.product?'<span>'+E(r.product)+'</span>':"")+verdictTag(r)+(r.via?'<span>From: '+E(r.via)+'</span>':"")+(r.severity&&!/^none$/i.test(r.severity)?'<span>'+E(r.severity[0].toUpperCase()+r.severity.slice(1))+'</span>':"")+(r.cves.length?'<span>'+E(r.cves.slice(0,2).join(", ")+(r.cves.length>2?" +"+(r.cves.length-2):""))+'</span>':"")+'</div></div></li>').join("")+'</ul>';
+ box.innerHTML='<h2>'+(sel?"Straight from "+E(who):"Latest from "+who)+'</h2><p class="va-hint">Read from the vendors\' own security pages'+(directAt?" on "+E(directAt):"")+'.'+(rows.some(r=>r.via)?" Entries marked “From” come from public CVE records"+(sel?"":", CISA's exploited list or this site's briefs")+" instead.":"")+' An advisory is a flaw the vendor disclosed. It is <b>not</b> an attack unless marked “Vendor: exploited”, “Reported as exploited” or “On CISA exploited list”.'+(sel&&total>rows.length?" Newest "+rows.length+" of "+total+".":"")+'</p><ul>'+rows.map(r=>'<li><time>'+E(fmt(r.date))+'</time><div><a target="_blank" rel="noopener noreferrer" href="'+E(r.url)+'">'+E(r.title)+' ↗</a><div class="va-meta">'+(sel?"":'<b>'+E(label(r.vendor))+'</b>')+(r.product?'<span>'+E(r.product)+'</span>':"")+verdictTag(r)+(r.via?'<span>From: '+E(r.via)+'</span>':"")+(r.severity&&!/^none$/i.test(r.severity)?'<span>'+E(r.severity[0].toUpperCase()+r.severity.slice(1))+'</span>':"")+(r.cves.length?'<span>'+E(r.cves.slice(0,2).join(", ")+(r.cves.length>2?" +"+(r.cves.length-2):""))+'</span>':"")+'</div></div></li>').join("")+'</ul>';
 }
 const linkTo=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+E(safe(u))+'">'+E(t)+' ↗</a>';
 const RISK=window.AI_RISKS;
@@ -99,7 +101,7 @@ function renderView(from,q){
 function render(){
  const from=since(),q=$("va-q").value.toLowerCase().trim(),rows=items.filter(x=>x.added>=from&&inGroup(x));
  const count=new Map();rows.forEach(x=>count.set(x.vendor,(count.get(x.vendor)||0)+1));
- (group==="ai"?[...AI_MAIN,...direct.filter(r=>r.ai).map(r=>r.vendor)]:ALWAYS.filter(v=>group==="all"||kindOf(v)===group)).forEach(v=>{if(!count.has(v))count.set(v,0)});if(sel&&!count.has(sel))count.set(sel,0);
+ (group==="ai"?[...AI_MAIN,...direct.filter(r=>r.ai).map(r=>r.vendor)]:[...ALWAYS,...sources].filter(v=>!aiOnly.has(v)&&(group==="all"||kindOf(v)===group))).forEach(v=>{if(!count.has(v))count.set(v,0)});if(sel&&!count.has(sel))count.set(sel,0);
  const rank=v=>group==="ai"&&AI_MAIN.includes(v)?AI_MAIN.indexOf(v):99,hits=directRows(from);
  const vendors=[...count].filter(([v])=>v===sel||(!q||label(v).toLowerCase().includes(q)||hits.some(r=>r.vendor===v&&(r.title+r.product+r.cves.join()).toLowerCase().includes(q))||rows.some(x=>x.vendor===v&&(x.title+x.product+x.cve).toLowerCase().includes(q)))).sort((a,b)=>rank(a[0])-rank(b[0])||b[1]-a[1]||a[0].localeCompare(b[0]));
  $("va-vendors").innerHTML='<button type="button" data-v="" aria-pressed="'+!sel+'"><span>'+(group==="ai"?"All AI products":"All vendors")+'</span><b>'+rows.length+'</b></button>'+vendors.map(([v,n])=>'<button type="button" data-v="'+E(v)+'" aria-pressed="'+(sel===v)+'"><span>'+E(label(v))+'</span><b>'+n+'</b></button>').join("");
@@ -138,7 +140,9 @@ async function load(){
   direct=w.value.items.filter(r=>r&&r.vendor&&typeof r.title==="string"&&iso(r.date)&&safe(r.url)&&!/[\u0370-\u1fff\u3040-\ud7ff]/.test(r.title)&&!(r.kind==="post"&&/^(how|introducing)\b/i.test(r.title))).map(r=>({...r,url:safe(r.url),cves:Array.isArray(r.cves)?r.cves:[],product:r.product||"",severity:String(r.severity||"")}));
   malware=(Array.isArray(w.value.malware)?w.value.malware:[]).filter(p=>p&&typeof p.name==="string"&&iso(p.date)&&safe(p.url));
   directAt=new Date(w.value.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-  sources=new Set([...direct.map(r=>r.vendor),"OpenAI","Google"]);
+  const SHOWN={"NetScaler":"Citrix","ManageEngine (Zoho)":"Zoho"},secure=new Set(direct.filter(r=>!r.ai).map(r=>r.vendor));
+  sources=new Set([...direct.map(r=>r.vendor),"OpenAI","Google",...Object.entries(w.value.nvd||{}).filter(([,s])=>s.read).map(([v])=>SHOWN[v]||v)]);
+  aiOnly=new Set(direct.filter(r=>r.ai&&!secure.has(r.vendor)).map(r=>r.vendor).concat("OpenAI"));
   direct.forEach(r=>{const c=r.cves.find(c=>listed.has(c));if(c)r.onCisa=c});
   const said=new Set(direct.filter(r=>r.exploited===true).flatMap(r=>r.cves));
   items.forEach(x=>{if(!x.reported&&said.has(x.cve))x.vendorSays=true});
