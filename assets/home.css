@@ -34,6 +34,13 @@ main.w{padding-top:8px;padding-bottom:64px}
 .past{margin-top:32px}.past h2{font-size:22px;font-weight:800;margin-bottom:8px}.past li{position:relative;padding:8px 0 12px 32px}.past li::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:6px;background:var(--line)}.past li::after{content:"";position:absolute;left:0;top:12px;width:20px;height:20px;border:5px solid var(--ink);border-radius:50%;background:var(--stop)}.past time{display:block;font-size:15px;color:var(--mute)}.past a{color:var(--ink);text-decoration:none}.past a:hover{color:var(--link);text-decoration:underline}
 .inter{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.inter a{display:block;height:100%;border:2px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--mute);font-size:16px;line-height:1.4;text-decoration:none}.inter a:hover{border-color:var(--ink)}.inter b{display:block;color:var(--ink);font-size:18px}
 footer{border-top:8px solid var(--ink);padding:28px 0 44px;color:var(--mute);font-size:16px}footer p{max-width:78ch}footer nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}footer a{padding:4px 0}
-@media(prefers-reduced-motion:no-preference){.tracks path{stroke-dasharray:1;animation:draw 1s ease-out both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media(prefers-reduced-motion:no-preference){.tracks.first path{stroke-dasharray:1;animation:draw 1s ease-out both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
 @media(max-width:1100px){.tracks{display:none}.lines{grid-auto-flow:row;grid-template-columns:1fr 1fr;margin-top:32px}.two,.main-stop{grid-template-columns:1fr}}
 @media(max-width:700px){.w{padding:0 16px}.lines{grid-template-columns:1fr}.main-stop{border-width:6px;border-radius:30px}.brand{font-size:17px}.hd nav{min-width:0;flex-basis:0;min-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.patch{padding:22px 20px}.arr li{grid-template-columns:1fr}.box{margin-top:44px}}
+/* white panels over the sky */
+:root{--panel:#fff}:root[data-theme=dark]{--panel:#10161f}
+.hd,footer{background:var(--panel)}.hd{margin-bottom:20px}.main-stop{background:var(--panel)}
+.ln{background:var(--panel);border-radius:8px 8px 20px 20px;padding-bottom:22px;box-shadow:0 14px 34px -18px rgba(9,58,105,.45)}.ln ol{padding-right:14px}
+.patch{background:var(--panel)}.box{margin-top:32px}.two{gap:0 24px}#arr,.two>div>section{background:var(--panel);border-radius:24px;padding:28px 32px}.past{margin-top:24px}
+.inter a{background:var(--panel);border-color:var(--panel);transition:transform .2s}.inter a:hover{transform:translateY(-3px)}.inter~*,.box>.n{color:var(--ink)}
+@media(max-width:700px){#arr,.two>div>section{padding:22px 20px}.box{margin-top:24px}}

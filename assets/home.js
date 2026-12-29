@@ -14,6 +14,7 @@ const LINES=[["exploited","red","Exploited line","Attacked flaws and urgent fixe
 const lineOf=i=>i.cat==="exploited"?"exploited":i.cat==="ai"?"ai":i.cat==="policy"||i.cat==="research"?"rules":BANK.test((i.tag||"")+" "+(i.title||""))?"bank":"breach";
 const rank=i=>/exploited|zero-day|kev/i.test(i.tag||"")&&!/not/i.test(i.tag)?0:i.sev==="critical"?1:i.sev==="high"?2:3,MAX=3;
 
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function draw(){
  const s=$("tracks"),hs=[...document.querySelectorAll("#lines .ln")];if(!hs.length||getComputedStyle(s).display==="none")return;
  const r=s.getBoundingClientRect(),W=r.width,H=r.height,n=hs.length,mid=W/2;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -22,7 +23,7 @@ function draw(){
   const x0=mid+(i-(n-1)/2)*12,x=xs[i],c=getComputedStyle(h).getPropertyValue("--c"),dir=x<x0?-1:1;
   const y=30+12*(x<x0?i:n-1-i),q=Math.min(22,Math.abs(x-x0)/2);
   const d=Math.abs(x-x0)<3?`M${x0} 0V${H}`:`M${x0} 0V${y-q}Q${x0} ${y} ${x0+dir*q} ${y}H${x-dir*q}Q${x} ${y} ${x} ${y+q}V${H}`;
-  return `<path pathLength="1" d="${d}" stroke="${c}"/>`}).join("");
+  return `<path pathLength="1" d="${d}" stroke="${c}"/>`+(still?"":`<g><rect x="-15" y="-7" width="30" height="14" rx="7" fill="#fff" stroke="#16202e" stroke-width="3"/><animateMotion dur="${5+i*.8}s" begin="${i*.7}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="${d}"/></g>`)}).join("");
 }
 function show(B){
  const b=B[0],L=b.lead||{},page=`/briefs/${b.date}.html`,u=safe(L.url);
@@ -41,7 +42,8 @@ function show(B){
 }
 fetch("briefs.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
  const B=a.filter(b=>/^\d{4}-\d\d-\d\d$/.test(b?.date)&&b.lead?.title);if(!B.length)throw 0;show(B)}).catch(()=>{$("title").textContent="Today’s brief could not be loaded";$("why").innerHTML='Reload the page, or open <a href="/briefs/">all daily briefs</a>.'});
-let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(draw,120)});document.fonts?.ready.then(draw);
+let t,W0=innerWidth;$("tracks").classList.add("first");setTimeout(()=>$("tracks").classList.remove("first"),4000);
+addEventListener("resize",()=>{if(innerWidth===W0)return;W0=innerWidth;clearTimeout(t);t=setTimeout(draw,120)});document.fonts?.ready.then(draw);
 
 /* Newest automatic headlines. The section stays hidden when the feed cannot be read. */
 const cut=s=>s.length>150?s.slice(0,149).replace(/\s+\S*$/,"")+"…":s;

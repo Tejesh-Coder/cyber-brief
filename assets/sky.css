@@ -1,0 +1,14 @@
+/* Sky background: clouds and faint metro lines with moving trains, behind every page. */
+html{--sky1:#8bd0ff;--sky2:#c4e8ff;--cloud:#fff;--rail:#fff}
+html[data-theme=dark]{--sky1:#0b2747;--sky2:#123a63;--cloud:#2a5a8c;--rail:#3f78b3}
+html:root:root:root body{background:linear-gradient(180deg,var(--sky1),var(--sky2) 900px) var(--sky2)}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;left:0;width:var(--w);height:calc(var(--w)*.3);border-radius:999px;background:var(--cloud);opacity:.5;transform:translateX(-120%);animation:cloud var(--t) linear var(--d) infinite;will-change:transform}
+.sky i::before,.sky i::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.sky i::before{width:42%;aspect-ratio:1;left:17%;bottom:28%}.sky i::after{width:32%;aspect-ratio:1;right:18%;bottom:34%}
+@keyframes cloud{from{transform:translateX(-120%)}to{transform:translateX(calc(100vw + 40%))}}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}.sky .rail{fill:none;stroke:var(--rail);stroke-width:7;opacity:.42}
+.sky .st{fill:var(--sky2);stroke:var(--rail);stroke-width:5;opacity:.75}.sky .car{opacity:.9}.sky .win{fill:#fff}
+@media(max-width:700px){.sky i:nth-of-type(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){.sky i{animation:none;transform:translateX(var(--x))}}
+@media print{.sky{display:none}html:root:root:root body{background:#fff}}
