@@ -8,7 +8,10 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tmp/probe.py
+      - run: mkdir live-out && python3 scripts/vendor_direct.py live-out && python3 scripts/vendor_nvd.py live-out && python3 tmp/t.py
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
+      - uses: actions/upload-artifact@v4
+        with: {name: out, path: live-out}
