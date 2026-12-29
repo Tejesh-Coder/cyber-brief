@@ -80,6 +80,8 @@ def vendor(name,registered):
         if must and not re.search(must,t if cna else t[:140],re.I if cna else 0): continue
         first=re.split(r"(?<=[a-z0-9)\]])[.!?]\s+(?=[A-Z])",re.sub(r"^summary:?\s*","",t,flags=re.I))[0]
         r=V.rec(*SHOW.get(name,(name,"")),first if len(first)>=90 else t,link(name,c) if cna else "https://nvd.nist.gov/vuln/detail/"+c["id"],d,cves=[c["id"]],severity=severity(c),exploited=True if cna and V.verdict(t) else None)
+        w=sorted({d["value"] for x in c.get("weaknesses",[]) for d in x.get("description",[]) if re.fullmatch(r"CWE-\d+",d.get("value",""))})
+        if w: r["cwe"]=w[:3]
         r["via"]="Vendor's CVE record" if cna else "NVD record"; out.append(r)
     out.sort(key=lambda r:(r["date"],r["cves"][0]),reverse=True); return out[:KEEP]
 def main():

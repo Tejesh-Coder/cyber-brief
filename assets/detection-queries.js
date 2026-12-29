@@ -18,9 +18,12 @@ const docs={
 11:["YARA-L 2.0","https://docs.cloud.google.com/chronicle/docs/yara-l/yara-l-2-0-examples","yaral"],
 12:["Wazuh rule XML","https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html","xml"],
 13:["LEQL","https://docs.rapid7.com/insightidr/components-for-building-a-query/","leql"],
-14:["Implementation specification","https://sigmahq.io/docs/basics/rules.html","txt"]
+14:["Implementation specification","https://sigmahq.io/docs/basics/rules.html","txt"],
+15:["YARA rule","https://yara.readthedocs.io/en/stable/writingrules.html","yar"],
+16:["Suricata rule","https://docs.suricata.io/en/latest/rules/index.html","rules"],
+17:["Falco rule","https://falco.org/docs/concepts/rules/","yaml"]
 };
-const platforms=["Sigma (vendor-neutral)","Splunk Enterprise Security","Microsoft Sentinel","Elastic Security","IBM QRadar","OpenSearch Security Analytics","CrowdStrike Falcon LogScale","Grafana Loki","Cortex XSIAM / XDR","LogRhythm SIEM","FortiSIEM","Google Security Operations","Wazuh","Rapid7 InsightIDR","Other SIEM / SOAR"];
+const platforms=["Sigma (vendor-neutral)","Splunk Enterprise Security","Microsoft Sentinel","Elastic Security","IBM QRadar","OpenSearch Security Analytics","CrowdStrike Falcon LogScale","Grafana Loki","Cortex XSIAM / XDR","LogRhythm SIEM","FortiSIEM","Google Security Operations","Wazuh","Rapid7 InsightIDR","Other SIEM / SOAR","YARA (files)","Suricata (network)","Falco (containers)"];
 const windows=[
 ["win-failed","Repeated Windows logon failures","Identity / AD","high","T1110.001",[4625],"Repeated bad credentials can indicate guessing; identify repeated failures on the same account and host.","At least 10 failures per account and host within 5 minutes.","Exclude approved authentication tests; review expired service-account passwords, lockout policy and source IP.","Verify ten matching failed logons in five minutes, then nine and an unrelated account. Confirm alert grouping and investigate source and subsequent successful logon.","Windows Security / Sysmon",true],
 ["win-account","New Windows user account","Identity / AD","medium","T1136",[4720],"Identify account creation that does not match an approved provisioning workflow.","One account creation; check against IAM/PAM tickets.","Approved provisioning and lab accounts; enrich with creator, target account, domain and approval.","Replay event 4720 and unrelated 4722; confirm the target and creator are available.","Windows Security / Sysmon"],

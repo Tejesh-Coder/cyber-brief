@@ -13,7 +13,8 @@ import build_detection_catalog as B
 
 TODAY=dt.datetime.now(dt.timezone.utc).date()
 B.SOURCES['aiattack']=('ThreatDefence AI Attack Detections','ThreatDefence/agentic-attack-detections','MIT','https://github.com/ThreatDefence/agentic-attack-detections/blob/main/LICENSE',0,600)
-LIMIT={'aiattack':600,'sigma':1000,'splunk':450,'sentinel':450,'elastic':450}
+import detection_extra as X
+LIMIT={'aiattack':600,'sigma':1000,'splunk':450,'sentinel':450,'elastic':450,**X.LIMIT}
 ZIP={'sigma':('SigmaHQ/sigma','master',['LICENSE']),'splunk':('splunk/security_content','develop',['LICENSE']),'elastic':('elastic/detection-rules','main',['LICENSE.txt','NOTICE.txt']),'aiattack':('ThreatDefence/agentic-attack-detections','main',['LICENSE'])}
 Loader=getattr(yaml,'CSafeLoader',yaml.SafeLoader)
 
@@ -60,6 +61,8 @@ def dates(source,d):
  return day(d.get('date')),day(d.get('modified'))
 short=lambda i:hashlib.sha256(i.encode()).hexdigest()[:10]
 def gather(source,inp):
+ if source in X.GET:
+  rev,notice,rows=X.GET[source]();one={r['id']:r for r in rows};print(f'{source}: {len(one)} usable rules, revision {rev[:10]}',flush=True);return rev,notice,list(one.values())
  rev,notice,files=read(source,inp);rows=[];bad=0;ids=set()
  for path,raw in files:
   try:
@@ -126,7 +129,8 @@ def main():
    for i in range(0,len(picked),100):
     g=picked[i:i+100];data=base64.b64encode(gzip.compress(json.dumps(g,ensure_ascii=False,separators=(',',':')).encode(),mtime=0)).decode()+'\n'
     name=f"{source}-{i//100+1:02}-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(v.out/name).write_text(data);m['files'].append({'path':name,'count':len(g),'source':source})
-   m['sources'].append({'id':source,'name':info[0],'repo':'https://github.com/'+info[1],'revision':rev,'license':info[2],'licenseUrl':info[3],'count':len(picked),'available':len(rows),'checked':TODAY.isoformat(),'notice':notice});fresh+=1
+   info=B.SOURCES[source]
+   m['sources'].append({'id':source,'name':info[0],'repo':info[1] if info[1].startswith('https://') else 'https://github.com/'+info[1],'revision':rev,'license':info[2],'licenseUrl':info[3],'count':len(picked),'available':len(rows),'checked':TODAY.isoformat(),'notice':notice});fresh+=1
   except Exception as e:
    print(f'{source}: not refreshed ({type(e).__name__}: {e}); previous files kept',flush=True)
    if source not in oldsrc or not prev: continue

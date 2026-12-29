@@ -24,7 +24,7 @@ def attack():
         if not i: continue
         if o["type"]=="intrusion-set": A[o["id"]]={"id":i,"name":L.clean(o["name"],80),"aliases":[L.clean(a,60) for a in o.get("aliases",[]) if a!=o["name"]],"desc":text(o.get("description")),"url":https(r.get("url")),"from":"attack","tools":[],"tech":[],"changed":o.get("modified","")[:10]}
         elif o["type"] in("malware","tool"): S[i]={"n":L.clean(o["name"],60),"t":o["type"]}
-        elif o["type"]=="attack-pattern": T[i]={"n":L.clean(o["name"],90),"p":[k["phase_name"] for k in o.get("kill_chain_phases",[]) if k.get("kill_chain_name")=="mitre-attack"]}
+        elif o["type"]=="attack-pattern": T[i]={"n":L.clean(o["name"],90),**({"c":cap} if (cap:=[x["external_id"] for x in o.get("external_references",[]) if x.get("source_name")=="capec"][:3]) else {}),"p":[k["phase_name"] for k in o.get("kill_chain_phases",[]) if k.get("kill_chain_name")=="mitre-attack"]}
     camp={}
     for o in O:
         if o["type"]=="relationship" and live(o) and o.get("relationship_type")=="attributed-to": camp.setdefault(o["source_ref"],[]).append(o["target_ref"])
