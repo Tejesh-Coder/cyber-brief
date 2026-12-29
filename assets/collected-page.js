@@ -14,6 +14,11 @@ async function init(){
   data=(d.iocs||[]);if(d.updated)$("ci-updated").textContent="Updated "+d.updated;}
  catch{body.innerHTML='<tr><td colspan="7" style="padding:16px;color:var(--mute)">Could not load the collected indicators.</td></tr>';return}
  const have=new Set(data.map(e=>String(e.v).toLowerCase()));
+ // indicators researchers posted on X (TweetFeed), refreshed by the live collector
+ try{const r=await fetch("assets/x-iocs.json",{cache:"no-store"});const g=await r.json();
+  for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:it.type,malware:it.malware||"",source:(it.source||"")+" · unverified",url:/^https:\/\/x\.com\//.test(it.url||"")?it.url:"",date:it.date||"",x:true})}}
+  if(g.updated&&$("ci-xinfo"))$("ci-xinfo").textContent=" X posts last read "+new Date(g.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".";
+ }catch{}
  // merge the globe's daily malicious-IP feed (IPsum) so those IPs are checkable here too
  try{const r=await fetch("assets/globe-live.json",{cache:"no-store"});const g=await r.json();
   for(const p of (g.points||[])){const v=String(p.ip).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:p.ip,type:"ipv4",malware:"",source:"IPsum blocklists ("+p.score+" lists)",url:"https://github.com/stamparm/ipsum",date:g.updated||"",x:false})}}
@@ -51,7 +56,7 @@ function draw(){
   <td>${e.x?'<span class="tm-x">𝕏 </span>':""}${e.url?`<a href="${E(e.url)}" target="_blank" rel="noopener noreferrer">${E(e.source||"source")}</a>`:E(e.source||"—")}</td>
   <td>${E(e.date||"")}</td>
   <td class="ci-piv">${window.IOCVerdict?window.IOCVerdict.pivots(e.v,e.type):""}</td></tr>`).join("")
-  ||`<tr><td colspan="7" style="padding:16px;color:var(--mute)">No indicators match. The daily IOC task adds more each day.</td></tr>`;
+  ||`<tr><td colspan="7" style="padding:16px;color:var(--mute)">No indicators match. Try a longer window or clear the filters.</td></tr>`;
 }
 const body=()=>$("ci-rows");
 function check(){const rows=shown();if(!rows.length)return;

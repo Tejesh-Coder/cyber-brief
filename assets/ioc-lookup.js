@@ -357,6 +357,10 @@ window.iocLoadFeed=loadFeed;
  try{const r=await fetch("assets/collected-iocs.json",{cache:"no-store"});const d=await r.json();data=d.iocs||[]}
  catch{try{const r=await fetch("assets/family-iocs.json",{cache:"no-store"});const d=await r.json();data=(d.all||[]).map(e=>({v:e.v,type:e.type,malware:"",source:e.source||"",url:"",date:e.date||"",x:!!e.x}))}catch{}}
  const have=new Set(data.map(e=>String(e.v).toLowerCase()));
+ // indicators researchers posted on X (TweetFeed), refreshed by the live collector
+ try{const r=await fetch("assets/x-iocs.json",{cache:"no-store"});const g=await r.json();
+  for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:it.type,malware:it.malware||"",source:(it.source||"")+" · unverified",url:/^https:\/\/x\.com\//.test(it.url||"")?it.url:"",date:it.date||"",x:true})}}
+ }catch{}
  try{const r=await fetch("assets/globe-live.json",{cache:"no-store"});const g=await r.json();
   for(const p of (g.points||[])){const v=String(p.ip).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:p.ip,type:"ipv4",malware:"",source:"IPsum blocklists ("+p.score+" lists)",url:"https://github.com/stamparm/ipsum",date:g.updated||"",x:false})}}
  }catch{}
