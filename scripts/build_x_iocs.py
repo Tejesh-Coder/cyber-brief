@@ -45,7 +45,10 @@ def hostile(h,tags,known,back):
     if NEVER.search(h): return False
     if HOSTS.search(h): return True
     if base(h) in known: return False
-    return h in back or base(h) in back or bool(ABUSED.search(h)) or bool(HOSTILE_TAG.search(tags))
+    if h in back or base(h) in back or ABUSED.search(h): return True
+    # a tag alone is not enough for country or .org names: small hacked businesses are often tagged too
+    if re.search(r"\.org$|\.(?!cc$|co$|io$|me$|tv$|ws$|is$|to$)[a-z]{2}$",h): return False
+    return bool(HOSTILE_TAG.search(tags))
 def get(name):
     with urllib.request.urlopen(urllib.request.Request(BASE+name,headers={"User-Agent":UA}),timeout=60) as r: b=r.read(MAX+1)
     if len(b)>MAX: raise ValueError("too large")
