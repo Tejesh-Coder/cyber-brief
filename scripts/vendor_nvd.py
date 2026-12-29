@@ -110,7 +110,12 @@ def main():
         for x in r: x["src"]="nvd:"+n
         items=[x for x in items if x.get("src")!="nvd:"+n]+r; s.update(ok=True,read=now,items=len(r)); s.pop("error",None); done+=1
         print("read",n,len(r),r[0]["date"] if r else "-",flush=True)
-    items.sort(key=lambda r:(r["date"],r["title"]),reverse=True); data["items"]=items
+    items.sort(key=lambda r:(r["date"],r["title"]),reverse=True); one={}
+    for r in items:  # the same advisory with the same text for several CVEs is one entry
+        k=(r["vendor"],r["url"],r["title"]) if "nvd.nist.gov" not in r["url"] else (r["vendor"],r["title"])
+        if k in one: one[k]["cves"]=sorted({*one[k]["cves"],*r["cves"]})[:12]
+        else: one[k]=r
+    items=list(one.values()); data["items"]=items
     tmp=p+".tmp"; json.dump(data,open(tmp,"w",encoding="utf-8"),ensure_ascii=False,indent=0); os.replace(tmp,p)
     print(done,"security vendors read from NVD,",fail,"failed,",len(names)-done-fail,"left for the next run")
 if __name__=="__main__": main()

@@ -48,8 +48,8 @@ addEventListener("resize",()=>{if(innerWidth===W0)return;W0=innerWidth;clearTime
 /* Newest automatic headlines. The section stays hidden when the feed cannot be read. */
 const cut=s=>s.length>150?s.slice(0,149).replace(/\s+\S*$/,"")+"…":s;
 fetch("https://raw.githubusercontent.com/Tejesh-Coder/cyber-brief/live-data/live-feed.json",{credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>r.ok?r.json():null).then(d=>{
- const seen={},R=(d?.records||[]).filter(r=>(r.kind==="news"||r.kind==="kev")&&safe(r.url)&&typeof r.title==="string"&&!/[\u0370-\u1fff\u3040-\ud7ff]/.test(r.title)&&/^\d{4}-\d\d-\d\d$/.test(r.date))
-  .sort((a,b)=>b.date.localeCompare(a.date)).filter(r=>(seen[r.source]=(seen[r.source]||0)+1)<=2).slice(0,7);
+ const seen={},R0=(d?.records||[]).filter(r=>(r.kind==="news"||r.kind==="kev")&&safe(r.url)&&typeof r.title==="string"&&!/[\u0370-\u1fff\u3040-\ud7ff]/.test(r.title)&&/^\d{4}-\d\d-\d\d$/.test(r.date))
+  .sort((a,b)=>b.date.localeCompare(a.date)),R=(window.groupStories?window.groupStories(R0,r=>({title:r.title,date:r.date,source:r.source,news:r.kind==="news"})):R0).filter(r=>(seen[r.source]=(seen[r.source]||0)+1)<=2).slice(0,7);
  if(!R.length)return;
  $("arrlist").innerHTML=R.map(r=>`<li><time datetime="${r.date}">${new Date(r.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}</time><div><a href="${E(safe(r.url))}" rel="noopener">${E(cut(r.title))}</a><small>${E(new URL(r.url).hostname.replace(/^www\./,""))}</small></div></li>`).join("");
  const at=new Date(d.generatedAt);$("arrnote").textContent="Automatic, not reviewed."+(isNaN(at)?"":" Updated "+at.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" your time.");$("arr").hidden=false;
