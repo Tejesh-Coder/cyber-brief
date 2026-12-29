@@ -14,7 +14,7 @@ CNA={
 "SonicWall":("PSIRT@sonicwall.com",""),"Citrix":("secure@citrix.com",""),"NetScaler":("=NetScaler",""),"Forcepoint":("psirt@forcepoint.com",""),"Aruba":("security-alert@hpe.com",r"aruba|clearpass|edgeconnect|\bAOS\b"),
 "Trellix":("trellixpsirt@trellix.com",""),"Trend Micro":("security@trendmicro.com",""),"Symantec":("secure@symantec.com",""),"Bitdefender":("cve-requests@bitdefender.com",""),"ESET":("security@eset.com",r"\bESET\b"),
 "Kaspersky":("vulnerability@kaspersky.com",r"\bKaspersky\b"),"Norton and Avast (Gen)":("security@nortonlifelock.com",""),"F-Secure":("cve-notifications-us@f-secure.com",""),"Zscaler":("cve@zscaler.com",""),"Netskope":("psirt@netskope.com",""),
-"Cloudflare":("cna@cloudflare.com",r"cloudflare|\bWARP\b|quiche|workerd|wrangler"),"Cato Networks":("=Cato",""),"Illumio":("security@illumio.com",""),"Proofpoint":("security@proofpoint.com",""),"Hillstone Networks":("sec@hillstonenet.com",""),
+"Cloudflare":("cna@cloudflare.com",r"cloudflare|\bWARP\b|quiche|workerd|wrangler|pingora"),"Cato Networks":("=Cato",""),"Illumio":("security@illumio.com",""),"Proofpoint":("security@proofpoint.com",""),"Hillstone Networks":("sec@hillstonenet.com",""),
 "Okta":("psirt@okta.com",""),"Ping Identity":("responsible-disclosure@pingidentity.com",""),"SailPoint":("psirt@sailpoint.com",""),"Delinea":("=Delinea",""),"Thales":("psirt@thalesgroup.com",r"\bThales\b|SafeNet|CipherTrust|Luna|Sentinel"),
 "Rapid7":("cve@rapid7.com",r"rapid7|velociraptor|VQL|insightvm|nexpose|metasploit|insight ?(?:agent|idr|connect)"),"Qualys":("bugreport@qualys.com",""),
 "Tanium":("=Tanium",""),"Wiz":("=Wiz",r"\bWiz\b"),"Snyk":("report@snyk.io",r"\bSnyk\b"),"Checkmarx":("=Checkmarx",r"checkmarx|\bKICS\b"),"Jamf":("=JAMF",""),
@@ -24,6 +24,9 @@ CNA={
 NAME={"WatchGuard":"WatchGuard","CrowdStrike":"CrowdStrike","SentinelOne":"SentinelOne","BeyondTrust":"BeyondTrust","CyberArk":"CyberArk","Barracuda Networks":"Barracuda","Veeam":"Veeam","MikroTik":"MikroTik","RSA":"RSA Authentication Manager",
 "ManageEngine (Zoho)":"ManageEngine","Fortra":"Fortra","Extreme Networks":"Extreme Networks","Sangfor":"Sangfor","Stormshield":"Stormshield","pfSense (Netgate)":"pfSense","OPNsense":"OPNsense","OpenVPN":"OpenVPN","Wazuh":"Wazuh","Imperva":"Imperva","Radware":"Radware","A10 Networks":"A10 Networks",
 "Versa":"Versa","Array Networks":"Array Networks","Mimecast":"Mimecast","Malwarebytes":"Malwarebytes","One Identity":"One Identity","WALLIX":"WALLIX","Rubrik":"Rubrik","Cohesity":"Cohesity","Akamai":"Akamai","D-Link":"D-Link","TP-Link":"TP-Link","NETGEAR":"NETGEAR","Bitwarden":"Bitwarden"}
+# shown on the page under another vendor name, with a product label
+SHOW={"NetScaler":("Citrix","NetScaler"),"ManageEngine (Zoho)":("Zoho","ManageEngine"),"Broadcom":("Broadcom","VMware"),"Aruba":("Aruba","HPE Aruba Networking")}
+STRICT={"CrowdStrike":r"^CrowdStrike|CrowdStrike (?:Falcon|released)|Falcon sensor"}  # other products often mention these names
 _last=[0.0]
 def nvd(path,q):
     w=_last[0]+GAP-time.monotonic()
@@ -50,14 +53,14 @@ def vendor(name,registered):
             sid=registered.get(sid[1:].lower(),"")
             if not sid: raise ValueError("not registered in NVD")
         q["sourceIdentifier"]=sid
-    else: q["keywordSearch"]=NAME[name]; must=r"\b"+re.escape(NAME[name])+r"\b"
+    else: q["keywordSearch"]=NAME[name]; must=STRICT.get(name,r"\b"+re.escape(NAME[name])+r"\b")
     j=nvd("cves/2.0",urllib.parse.urlencode(q)+"&noRejected"); out=[]
     for x in j.get("vulnerabilities",[]):
         c=x["cve"]; d=V.day(c.get("published")); t=V.clean(next((s["value"] for s in c.get("descriptions",[]) if s.get("lang")=="en"),""),900)
         if not d or not t or d>V.TODAY or not V.CVE.fullmatch(c["id"]) or c.get("vulnStatus")=="Rejected": continue
         if must and not re.search(must,t if cna else t[:140],re.I if cna else 0): continue
         first=re.split(r"(?<=[a-z0-9)\]])[.!?]\s+(?=[A-Z])",re.sub(r"^summary:?\s*","",t,flags=re.I))[0]
-        r=V.rec(name,"",first if len(first)>25 else t,link(name,c) if cna else "https://nvd.nist.gov/vuln/detail/"+c["id"],d,cves=[c["id"]],severity=severity(c),exploited=True if cna and V.verdict(t) else None)
+        r=V.rec(*SHOW.get(name,(name,"")),first if len(first)>=90 else t,link(name,c) if cna else "https://nvd.nist.gov/vuln/detail/"+c["id"],d,cves=[c["id"]],severity=severity(c),exploited=True if cna and V.verdict(t) else None)
         r["via"]="Vendor's CVE record" if cna else "NVD record"; out.append(r)
     out.sort(key=lambda r:(r["date"],r["cves"][0]),reverse=True); return out[:KEEP]
 def main():
