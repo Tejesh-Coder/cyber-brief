@@ -16,7 +16,7 @@ const ALWAYS=["Cisco","Palo Alto Networks","Fortinet","Microsoft","Check Point",
 const AI_MAIN=["Anthropic","OpenAI","Google","Microsoft","GitHub","Cursor","Meta","Hugging Face"];
 const AI_NAME={"Anthropic":"Anthropic (Claude)","OpenAI":"OpenAI (ChatGPT, Codex)","Google":"Google (Gemini)","Microsoft":"Microsoft (Copilot)","GitHub":"GitHub (Copilot CLI)","BerriAI":"BerriAI (LiteLLM)","Ray-Project":"Ray"};
 const ALIAS=[[/^six apart|^movable type/i,"Six Apart"],[/^vmware/i,"Broadcom"],[/^(ios|ipados|macos)\b/i,"Apple"],[/^(windows|exchange|sharepoint)\b/i,"Microsoft"],[/^(chrome|android)\b/i,"Google"],[/^pan-os|^palo alto/i,"Palo Alto Networks"]];
-let items=[],briefVulns=[],direct=[],news=[],directAt="",sources=new Set(),aiOnly=new Set(),malware=[],cases=[],view="attacks",list="llm",group="all",sel="",meta={};
+let items=[],briefVulns=[],direct=[],news=[],directAt="",sources=new Set(),aiOnly=new Set(),nvdOnly=new Set(),malware=[],cases=[],view="attacks",list="llm",group="all",sel="",meta={};
 function vendorOf(p,known){
  for(const [rx,v] of ALIAS)if(rx.test(p))return v;
  const l=p.toLowerCase(),hit=known.filter(v=>l===v.toLowerCase()||l.startsWith(v.toLowerCase()+" ")).sort((a,b)=>b.length-a.length)[0];
@@ -64,7 +64,7 @@ function renderDirect(from,q){
  if(!sel){const n=new Map();rows=rows.filter(r=>{const c=(n.get(r.vendor)||0)+1;n.set(r.vendor,c);return c<=2})}
  rows=rows.slice(0,sel?20:24);
  const box=$("va-direct"),who=sel?label(sel):group==="ai"?"AI companies":"vendors";
- if(!rows.length){box.innerHTML=sel?'<h2>Straight from '+E(who)+'</h2><p class="va-hint">'+(sources.has(sel)?"This site reads public security advisories from "+E(who)+" and found none in this period.":"This site does not read advisories from "+E(who)+" directly yet. Use the vendor links on each flaw.")+'</p>':"";return}
+ if(!rows.length){box.innerHTML=sel?'<h2>Straight from '+E(who)+'</h2><p class="va-hint">'+(nvdOnly.has(sel)?"This site checks public CVE records for "+E(who)+", covering about the last four months, and has none to show for this period. Cloud services often get no CVE, so also check the vendor's own site.":sources.has(sel)?"This site reads public security advisories from "+E(who)+" and found none in this period.":"This site does not read advisories from "+E(who)+" directly yet. Use the vendor links on each flaw.")+'</p>':"";return}
  box.innerHTML='<h2>'+(sel?"Straight from "+E(who):"Latest from "+who)+'</h2><p class="va-hint">Read from the vendors\' own security pages'+(directAt?" on "+E(directAt):"")+'.'+(rows.some(r=>r.via)?" Entries marked “From” come from public CVE records"+(sel?"":", CISA's exploited list or this site's briefs")+" instead.":"")+' An advisory is a flaw the vendor disclosed. It is <b>not</b> an attack unless marked “Vendor: exploited”, “Reported as exploited” or “On CISA exploited list”.'+(sel&&total>rows.length?" Newest "+rows.length+" of "+total+".":"")+'</p><ul>'+rows.map(r=>'<li><time>'+E(fmt(r.date))+'</time><div><a target="_blank" rel="noopener noreferrer" href="'+E(r.url)+'">'+E(r.title)+' ↗</a><div class="va-meta">'+(sel?"":'<b>'+E(label(r.vendor))+'</b>')+(r.product?'<span>'+E(r.product)+'</span>':"")+verdictTag(r)+(r.via?'<span>From: '+E(r.via)+'</span>':"")+(r.severity&&!/^none$/i.test(r.severity)?'<span>'+E(r.severity[0].toUpperCase()+r.severity.slice(1))+'</span>':"")+(r.cves.length?'<span>'+E(r.cves.slice(0,2).join(", ")+(r.cves.length>2?" +"+(r.cves.length-2):""))+'</span>':"")+'</div></div></li>').join("")+'</ul>';
 }
 const linkTo=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+E(safe(u))+'">'+E(t)+' ↗</a>';
@@ -142,6 +142,7 @@ async function load(){
   directAt=new Date(w.value.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   const SHOWN={"NetScaler":"Citrix","ManageEngine (Zoho)":"Zoho"},secure=new Set(direct.filter(r=>!r.ai).map(r=>r.vendor));
   sources=new Set([...direct.map(r=>r.vendor),"OpenAI","Google",...Object.entries(w.value.nvd||{}).filter(([,s])=>s.read).map(([v])=>SHOWN[v]||v)]);
+  nvdOnly=new Set(Object.keys(w.value.nvd||{}).map(v=>SHOWN[v]||v).filter(v=>!direct.some(r=>r.vendor===v&&!r.via)));
   aiOnly=new Set(direct.filter(r=>r.ai&&!secure.has(r.vendor)).map(r=>r.vendor).concat("OpenAI"));
   direct.forEach(r=>{const c=r.cves.find(c=>listed.has(c));if(c)r.onCisa=c});
   const said=new Set(direct.filter(r=>r.exploited===true).flatMap(r=>r.cves));
