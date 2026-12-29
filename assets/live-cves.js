@@ -14,7 +14,7 @@ window.liveCVEs=async()=>{
  for(const x of kev?.items||[])if(day(x.added)&&x.added>=since)for(const id of String(x.cve||"").match(RX)||[])put(id,{malware:(x.vendor+" "+x.product).slice(0,90)+" (exploited)",source:"CISA KEV",url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+id,date:x.added,kev:true});
  for(const x of eu?.items||[])if(day(x.date)&&x.date>=since)for(const id of (x.cves||[]).join(" ").match(RX)||[]){put(id,{malware:(x.product||x.title||"").slice(0,90)+" (exploited)",source:"EUVD (ENISA)",url:https(x.url),date:x.date});out.get(id).eu=true}
  const scores=epss?.scores||{};
- window.epssChip=id=>{const s=scores[String(id).toUpperCase()];if(!Array.isArray(s))return"";const p=s[0]*100;return '<span title="EPSS by FIRST: estimated chance of exploitation in the next 30 days. Higher than '+Math.floor(s[1]*100)+'% of all CVEs.">EPSS '+(p<1?"under 1":Math.round(p))+'%</span>'};
+ window.epssChip=id=>{const s=scores[String(id).toUpperCase()];if(!Array.isArray(s))return"";const p=s[0]*100;return '<span title="EPSS by FIRST: estimated chance of exploitation in the next 30 days. Higher than '+Math.floor(s[1]*100)+'% of all CVEs.">EPSS '+(p<1?"under 1":p>99?"over 99":Math.round(p))+'%</span>'};
  const names=new Map((watch?.sources||[]).map(s=>[s.id,s.name]));
  for(const r of watch?.records||[])if(day(r.date)&&r.date>=since)for(const id of new Set((r.cves||[]).join(" ").match(RX)||[]))put(id,{malware:String(r.title||"").replace(/ · Automatic, not reviewed$/,"").replace(/^CVE-\d{4}-\d+:?\s*/,"").slice(0,90),source:names.get(r.source)||r.source,url:https(r.url),date:r.date,kev:r.kind==="kev"});
  const month=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
