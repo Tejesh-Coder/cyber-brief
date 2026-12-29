@@ -1,5 +1,5 @@
 /* Collected IOCs page: loads assets/collected-iocs.json, computes an offline verdict per
-   indicator with IOCVerdict, and shows a filterable table. No network enrichment. */
+   indicator with IOCVerdict, and shows a filterable table. It also adds current CVEs (live-cves.js) and indicators posted on X. */
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
 const E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -14,6 +14,10 @@ async function init(){
   data=(d.iocs||[]);if(d.updated)$("ci-updated").textContent="Updated "+d.updated;}
  catch{body.innerHTML='<tr><td colspan="7" style="padding:16px;color:var(--mute)">Could not load the collected indicators.</td></tr>';return}
  const have=new Set(data.map(e=>String(e.v).toLowerCase()));
+ // current CVEs from the brief, CISA and the live feed; newer details replace the older stored entry
+ try{const at=new Map(data.map((e,i)=>[String(e.v).toUpperCase(),i]));
+  for(const c of (await window.liveCVEs?.())||[]){const i=at.get(c.v);if(i===undefined){have.add(c.v.toLowerCase());data.push(c)}else if(c.date>=(data[i].date||""))data[i]={...data[i],...c};else if(c.kev)data[i].kev=true}
+ }catch{}
  // indicators researchers posted on X (TweetFeed), refreshed by the live collector
  try{const r=await fetch("assets/x-iocs.json",{cache:"no-store"});const g=await r.json();
   for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:it.type,malware:it.malware||"",source:(it.source||"")+" · unverified",url:/^https:\/\/x\.com\//.test(it.url||"")?it.url:"",date:it.date||"",x:true})}}
@@ -28,7 +32,7 @@ async function init(){
   for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:"domain",malware:it.cat||"",source:it.source||"blocklist",url:it.url||"",date:it.date||g.updated||"",x:false})}}
  }catch{}
  // precompute verdicts
- for(const e of data){const a=window.IOCVerdict?window.IOCVerdict.assess(e.v,e.type):{verdict:["",""],tags:[]};e._v=a.verdict;e._cls=a.verdict[1];}
+ for(const e of data){const a=window.IOCVerdict?window.IOCVerdict.assess(e.v,e.type):{verdict:["",""],tags:[]};e._v=e.kev?["Known exploited (KEV)","bad"]:a.verdict;e._cls=e._v[1];}
  for(const id of ["ci-range","ci-type","ci-verdict","ci-x","ci-q"])$(id)?.addEventListener("input",draw);
  $("ci-check")?.addEventListener("click",check);
  $("ci-csv")?.addEventListener("click",csv);
@@ -49,12 +53,12 @@ function draw(){
  $("ci-summary").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f==="x"){$("ci-x").checked=!$("ci-x").checked}else{$("ci-verdict").value=$("ci-verdict").value===f?"all":f}draw()});
  const V={bad:"v-bad",warn:"v-warn",ok:"v-ok",info:"v-ok",muted:"v-muted"};
  body().innerHTML=rows.slice(0,600).map(e=>`<tr>
-  <td><code>${E(e.v)}</code></td>
+  <td><code${e.type==="cve"?' style="white-space:nowrap"':""}>${E(e.v)}</code></td>
   <td>${E(TYPE[e.type]||e.type)}</td>
   <td><span class="ci-vd ${V[e._cls]||"v-muted"}">${E(e._v[0])}</span></td>
   <td>${E(e.malware||"—")}</td>
   <td>${e.x?'<span class="tm-x">𝕏 </span>':""}${e.url?`<a href="${E(e.url)}" target="_blank" rel="noopener noreferrer">${E(e.source||"source")}</a>`:E(e.source||"—")}</td>
-  <td>${E(e.date||"")}</td>
+  <td style="white-space:nowrap">${E(e.date||"")}</td>
   <td class="ci-piv">${window.IOCVerdict?window.IOCVerdict.pivots(e.v,e.type):""}</td></tr>`).join("")
   ||`<tr><td colspan="7" style="padding:16px;color:var(--mute)">No indicators match. Try a longer window or clear the filters.</td></tr>`;
 }

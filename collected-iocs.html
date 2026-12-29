@@ -37,7 +37,7 @@
 <main class="wrap ioc-main" id="ci-main">
  <header class="ioc-head">
   <h1>Collected indicators of compromise</h1>
-  <p>Indicators gathered automatically from public advisories, malware feeds and posts by security researchers on 𝕏, each with a quick static verdict, the malware family and its source. Entries from 𝕏 cover the last 7 days, come through <a href="https://tweetfeed.live/" target="_blank" rel="noopener noreferrer">TweetFeed</a>, link to the original post and are <b>not verified</b>, so do not block on them alone. Known sites and likely victims are left out.<span id="ci-xinfo"></span> A verdict here is a fast triage hint, not a final reputation score &mdash; open the full <a href="ioc-lookup.html">IOC Lookup</a> for live geo, ports and C2 checks.</p>
+  <p>Indicators gathered automatically from public advisories, malware feeds and posts by security researchers on 𝕏, each with a quick static verdict, the malware family and its source. Entries from 𝕏 cover the last 7 days, come through <a href="https://tweetfeed.live/" target="_blank" rel="noopener noreferrer">TweetFeed</a>, link to the original post and are <b>not verified</b>, so do not block on them alone. Known sites and likely victims are left out.<span id="ci-xinfo"></span> CVEs come from the daily brief, CISA’s exploited list and official advisories; open <b>𝕏 posts</b> beside one to read what people on X are saying about it now. A verdict here is a fast triage hint, not a final reputation score &mdash; open the full <a href="ioc-lookup.html">IOC Lookup</a> for live geo, ports and C2 checks.</p>
   <p class="ci-updatedline"><span id="ci-updated"></span></p>
  </header>
 
@@ -51,14 +51,15 @@
   <span class="ci-exp"><button class="btn" id="ci-check" type="button">Check shown in lookup</button><button class="btn" id="ci-csv" type="button">CSV</button></span>
  </section>
  <div class="ci-summary" id="ci-summary"></div>
- <div class="ci-wrap"><table class="ioc-table ci-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Malware</th><th>Source</th><th>Date</th><th>Pivot</th></tr></thead><tbody id="ci-rows"></tbody></table></div>
+ <div class="ci-wrap"><table class="ioc-table ci-table"><thead><tr><th>Indicator</th><th>Type</th><th>Verdict</th><th>Malware or product</th><th>Source</th><th>Date</th><th>Pivot</th></tr></thead><tbody id="ci-rows"></tbody></table></div>
 </main>
 
 <footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News · collected for defenders, verify before use. <a href="./">Home</a> · <a href="ioc-lookup.html">IOC Lookup</a></p></div></footer>
 
-<script src="assets/live-data.js?v=7" defer></script>
-<script src="assets/ioc-verdict.js?v=1" defer></script>
-<script src="assets/collected-page.js?v=4" defer></script>
+<script src="assets/live-data.js?v=7" data-records="yes" defer></script>
+<script src="assets/ioc-verdict.js?v=2" defer></script>
+<script src="assets/live-cves.js?v=1" defer></script>
+<script src="assets/collected-page.js?v=5" defer></script>
 <script src="assets/polish.js?v=5" defer></script>
 <script src="assets/ai-fx.js?v=6" defer></script>
 </body>

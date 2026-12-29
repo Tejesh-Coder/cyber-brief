@@ -165,7 +165,7 @@ function pivots(r){
  if(r.type==="domain")return [L(`https://www.virustotal.com/gui/domain/${v}`,"VT"),L(`https://urlscan.io/search/#domain:${v}`,"urlscan"),L(`https://otx.alienvault.com/indicator/domain/${v}`,"OTX"),L(`https://talosintelligence.com/reputation_center/lookup?search=${v}`,"Talos")].join(" ");
  if(r.type==="url")return [L(`https://www.virustotal.com/gui/search/${encodeURIComponent(v)}`,"VT"),L(`https://urlhaus.abuse.ch/browse.php?search=${v}`,"URLhaus"),L(`https://urlscan.io/search/#${v}`,"urlscan")].join(" ");
  if(["md5","sha1","sha256"].includes(r.type))return [L(`https://www.virustotal.com/gui/file/${v}`,"VT"),L(`https://bazaar.abuse.ch/browse.php?search=${r.type}%3A${v}`,"MalwareBazaar"),L(`https://www.hybrid-analysis.com/search?query=${v}`,"Hybrid Analysis"),L(`https://app.any.run/submissions/#filehash:${v}`,"ANY.RUN"),L(`https://www.joesandbox.com/search?q=${v}`,"Joe Sandbox"),L(`https://otx.alienvault.com/indicator/file/${v}`,"OTX")].join(" ");
- if(r.type==="cve")return [L(`https://nvd.nist.gov/vuln/detail/${v}`,"NVD"),L(`https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${v}`,"CISA KEV")].join(" ");
+ if(r.type==="cve")return [L(`https://nvd.nist.gov/vuln/detail/${v}`,"NVD"),L(`https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${v}`,"CISA KEV"),L(`https://x.com/search?q=%22${v}%22&f=live`,"𝕏 posts")].join(" ");
  if(r.type==="email")return L(`https://haveibeenpwned.com/`,"HIBP");
  return "";
 }
@@ -357,6 +357,10 @@ window.iocLoadFeed=loadFeed;
  try{const r=await fetch("assets/collected-iocs.json",{cache:"no-store"});const d=await r.json();data=d.iocs||[]}
  catch{try{const r=await fetch("assets/family-iocs.json",{cache:"no-store"});const d=await r.json();data=(d.all||[]).map(e=>({v:e.v,type:e.type,malware:"",source:e.source||"",url:"",date:e.date||"",x:!!e.x}))}catch{}}
  const have=new Set(data.map(e=>String(e.v).toLowerCase()));
+ // current CVEs from the brief, CISA and the live feed; newer details replace the older stored entry
+ try{const at=new Map(data.map((e,i)=>[String(e.v).toUpperCase(),i]));
+  for(const c of (await window.liveCVEs?.())||[]){const i=at.get(c.v);if(i===undefined){have.add(c.v.toLowerCase());data.push(c)}else if(c.date>=(data[i].date||""))data[i]={...data[i],...c};else if(c.kev)data[i].kev=true}
+ }catch{}
  // indicators researchers posted on X (TweetFeed), refreshed by the live collector
  try{const r=await fetch("assets/x-iocs.json",{cache:"no-store"});const g=await r.json();
   for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:it.type,malware:it.malware||"",source:(it.source||"")+" · unverified",url:/^https:\/\/x\.com\//.test(it.url||"")?it.url:"",date:it.date||"",x:true})}}
@@ -373,7 +377,7 @@ window.iocLoadFeed=loadFeed;
   const rows=data.filter(e=>(ty==="all"||grp(e.type)===ty)&&(!xo||e.x)&&(!q||(e.v+" "+(e.malware||"")+" "+(e.source||"")).toLowerCase().includes(q)))
    .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   $("col-meta").textContent=`${rows.length} indicator${rows.length===1?"":"s"}${data.some(e=>e.x)?` · ${data.filter(e=>e.x).length} from 𝕏`:""}`;
-  body.innerHTML=rows.slice(0,300).map(e=>`<tr><td><code>${E(e.v)}</code></td><td>${E(TYPE[e.type]||e.type)}</td><td>${E(e.malware||"—")}</td><td>${e.x?'<span class="tm-x">𝕏 </span>':""}${E(e.source||"—")}</td><td>${E(e.date||"")}</td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mute);padding:14px">No collected indicators yet. The daily IOC task adds them here.</td></tr>`;
+  body.innerHTML=rows.slice(0,300).map(e=>`<tr><td><code>${E(e.v)}</code></td><td>${E(TYPE[e.type]||e.type)}</td><td>${E(e.malware||"—")}</td><td>${e.x?'<span class="tm-x">𝕏 </span>':""}${E(e.source||"—")}${e.type==="cve"&&window.xPosts?" · "+window.xPosts(E(e.v)):""}</td><td>${E(e.date||"")}</td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mute);padding:14px">No collected indicators yet. The daily IOC task adds them here.</td></tr>`;
   window._colShown=rows;
  };
  for(const id of ["col-type","col-x","col-q"])$(id)?.addEventListener("input",draw);

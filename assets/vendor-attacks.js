@@ -153,7 +153,7 @@ async function load(){
  /* Supply chain cases: reviewed brief stories and archive records that mention both AI and the supply chain. */
  const SC=/supply[- ]chain|malicious (package|version|skill|model|repositor)|poisoned (package|version)|fake .{0,20}skills?|rotsquat|updater|pull requests? opened|repositories built to probe/i,AIW=/\bAI\b|LLM|\bagent|\bmodels?\b|MCP|Milvus|Hugging Face|\bskills?\b/i,seen=new Set();
  cases=[...(b.status==="fulfilled"&&Array.isArray(b.value)?b.value.flatMap(d=>(d.items||[]).map(i=>({date:d.date,title:i.title,summary:i.summary||"",url:i.url,tag:i.tag||"",brief:true}))):[]),...(h.status==="fulfilled"&&Array.isArray(h.value.records)?h.value.records.map(r=>({date:r.date,title:r.title,summary:r.summary||"",url:r.url,tag:(r.topics||[]).includes("supply")?"Supply chain":""})):[])].filter(c=>{const t=c.title+" "+c.summary;if(!iso(c.date)||!safe(c.url)||!AIW.test(t)||!(SC.test(t)||(c.brief&&/supply chain/i.test(c.tag)))||seen.has(c.title))return false;seen.add(c.title);return true}).sort((x,y)=>y.date.localeCompare(x.date));
- $("va-updated").textContent="CISA list read "+new Date(meta.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(meta.catalog?" · catalog version "+meta.catalog:"")+" · refreshes about every hour";
+ $("va-updated").textContent="CISA list read "+new Date(meta.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(meta.catalog?" · catalog version "+meta.catalog:"")+" · refreshes automatically, usually within a few hours";
  render();fromHash();
 }
 load().catch(()=>{$("va-list").innerHTML='<p class="va-empty">The data could not be loaded. Reload the page to try again.</p>'});

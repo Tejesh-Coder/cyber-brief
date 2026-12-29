@@ -54,7 +54,7 @@ function pivots(v,type){
  if(g==="domain")return [L(`https://www.virustotal.com/gui/domain/${e}`,"VT"),L(`https://urlscan.io/search/#domain:${e}`,"urlscan"),L(`https://otx.alienvault.com/indicator/domain/${e}`,"OTX")].join(" ");
  if(g==="url")return [L(`https://www.virustotal.com/gui/search/${e}`,"VT"),L(`https://urlhaus.abuse.ch/browse.php?search=${e}`,"URLhaus")].join(" ");
  if(g==="hash")return [L(`https://www.virustotal.com/gui/file/${e}`,"VT"),L(`https://bazaar.abuse.ch/browse.php?search=${type}%3A${e}`,"MalwareBazaar"),L(`https://www.hybrid-analysis.com/search?query=${e}`,"Hybrid")].join(" ");
- if(g==="cve")return [L(`https://nvd.nist.gov/vuln/detail/${e}`,"NVD"),L(`https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${e}`,"KEV")].join(" ");
+ if(g==="cve")return [L(`https://nvd.nist.gov/vuln/detail/${e}`,"NVD"),L(`https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${e}`,"KEV"),L(`https://x.com/search?q=%22${e}%22&f=live`,"𝕏 posts")].join(" ");
  return "";
 }
 window.IOCVerdict={ready,assess,pivots};
