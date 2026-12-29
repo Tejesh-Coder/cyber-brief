@@ -15,3 +15,4 @@
 .vs-x{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.ov .vs-x button{min-height:40px;padding:0 14px;font-weight:600;border-color:var(--line)}
 .ov-row label{display:inline-flex;gap:8px;align-items:center}.ov-row input[type=checkbox]{width:20px;height:20px}#vs-count{font-size:20px;font-weight:700;margin:0}.vs-a{display:flex;flex-wrap:wrap;gap:4px 20px}#vs-out{margin-bottom:20px}#vs-out .ov-l>li{margin-bottom:12px}
 .vf{padding:0;margin-top:34px;font-size:16px}.vf .ov-l>li{border-radius:0 12px 12px 0;padding:16px 20px}.vf .ov-l h3{font-size:18px}
+.ov li,.ov p{overflow-wrap:anywhere}.ov-p>.vs-f:first-child{margin-top:0}.ov-row select{max-width:100%;min-width:0}

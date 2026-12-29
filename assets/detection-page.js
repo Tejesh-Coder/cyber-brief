@@ -12,6 +12,8 @@ function setTheme(t){
 setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 el.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 window.detectionQueryLibrary?.show();
+const q=new URLSearchParams(location.search).get("q"),box=document.getElementById("query-search");
+if(q&&box){box.value=q.slice(0,120);const f=document.getElementById("query-search-form"),go=()=>f.requestSubmit();go();const st=document.getElementById("query-source-status");if(st)new MutationObserver(go).observe(st,{childList:true,characterData:true,subtree:true})}
 if(["#open-models","#prompt-builder","#platform-support"].includes(location.hash)){
  history.replaceState(null,"","#detection-query-library");
 }

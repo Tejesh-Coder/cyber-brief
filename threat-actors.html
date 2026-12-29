@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wLY/sYWlmKK39HwlikYcgEo4x+bkgByxzyBOtYkBbVY=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threat actors and OpenCTI feed | Cyber AI Threat Daily News</title>
+<meta name="description" content="Threat groups with their other names, targets, malware and techniques from MITRE ATT&amp;CK and MISP, linked to detection rules. Free STIX 2.1 file for OpenCTI.">
+<meta property="og:title" content="Threat actors and OpenCTI feed"><meta property="og:description" content="Threat groups with their other names, targets, malware and techniques from MITRE ATT&amp;CK and MISP, linked to detection rules. Free STIX 2.1 file for OpenCTI."><meta property="og:type" content="website"><meta property="og:image" content="https://cyberaithreatdailynews.news/assets/share/site.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7cc8fb">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/threat-actors.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("site-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/metro.css?v=2"><link rel="stylesheet" href="assets/sky.css?v=1"><link rel="stylesheet" href="assets/openvas.css?v=4">
+<meta name="google-adsense-account" content="ca-pub-3314489662761635">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
+<script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="mt-violet portal">
+<a class="skip" href="#ta-main">Skip to the threat actors</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="./" aria-label="Cyber AI Threat Daily News home"><img src="icon-64.png" width="44" height="44" alt=""><div><b>Threat actors</b><span>Cyber AI Threat Daily News</span></div></a>
+ <nav class="mt-nav" aria-label="Site"><a href="./">Today</a><a href="dashboard.html">Dashboard</a><a href="vendor-attacks.html">Vendor attacks</a><a href="ioc-lookup.html">IOC lookup</a><a href="collected-iocs.html">IOC feed</a><a href="openvas.html">OpenVAS</a><a href="trending-malware.html">Malware</a><a href="threat-actors.html" aria-current="page">Threat actors</a><a href="detection-engineering.html">Detection Studio</a><a href="ai-models.html">AI models</a><a href="osint-intelligence.html">OSINT</a><a href="regional-threats.html">Regions</a><a href="globe.html">Globe</a></nav><div class="header-actions"><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+<main class="wrap ov" id="ta-main">
+<h1>Threat actors</h1>
+<p class="lead">Who is behind the attacks: the groups, their other names, the malware they use and how they work. The data comes from MITRE ATT&amp;CK and MISP, the open sources many OpenCTI platforms use.</p>
+<section class="ov-p" role="search"><div class="vs-f"><input type="search" id="ta-q" maxlength="80" placeholder="Group, other name, malware or technique" aria-label="Group, other name, malware or technique" autocomplete="off" spellcheck="false"></div>
+<div class="ov-row"><label>Targets <select id="ta-sector"><option value="">Any sector</option></select></label><label>Suspected country <select id="ta-country"><option value="">Any</option></select></label><label><input type="checkbox" id="ta-news"> In our reporting</label><label><input type="checkbox" id="ta-mitre"> In MITRE ATT&amp;CK</label></div>
+<p class="ov-n" id="ta-count" role="status" style="margin-top:14px">Loading…</p></section>
+<ul class="ov-l" id="ta-list"></ul><p><button type="button" id="ta-more" hidden>Show more</button></p>
+<section class="ov-p" id="opencti"><h2>Use our data in OpenCTI</h2><p>We publish our briefs, the vulnerabilities they track and indicators from cited reports as a free STIX 2.1 file. It is rebuilt about every hour. Posts from X that nobody has checked are left out.</p>
+<div class="ov-row"><button type="button" class="go" id="ta-stix">Download STIX file</button><span class="ov-n" id="ta-stixn" role="status"></span></div>
+<ol style="margin-top:16px"><li>In OpenCTI, open <b>Data</b>, then <b>Import</b>, and upload the file. The ImportFileStix connector must be running.</li><li>Check the content in the draft or workbench, then validate it.</li><li>For new briefs automatically, add <b>https://cyberaithreatdailynews.news/feed.xml</b> as an RSS feed under <b>Data</b>, <b>Ingestion</b>.</li></ol><p class="ov-n" style="margin-top:12px">Menu names can differ between OpenCTI versions. Check indicators before you block them. OpenCTI is made by Filigran, which does not endorse this site.</p></section>
+<section class="ov-p"><h2>About this data</h2><p>“Suspected country” is what MISP contributors recorded, not proof and not our own finding. Groups overlap, and vendors disagree on names. “In our reporting” means the name appears in our briefs or archive, which is an automatic match.</p>
+<p class="ov-n">© The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/" rel="noopener">ATT&amp;CK terms of use</a>. Extra aliases, targets and groups come from the <a href="https://github.com/MISP/misp-galaxy" rel="noopener">MISP galaxy</a>. <span id="ta-ver"></span></p></section>
+</main>
+<footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+<script src="assets/sky.js?v=1" defer></script><script src="assets/detection-page.js?v=20261229y" defer></script><script src="assets/threat-actors.js?v=1" defer></script>
+</body>
+</html>

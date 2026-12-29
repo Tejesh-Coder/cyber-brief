@@ -173,13 +173,6 @@
    "title": "Node.js 26 JSON.parse flaw allows remote code execution"
   },
   {
-   "v": "json.parse",
-   "type": "domain",
-   "date": "2026-12-24",
-   "source": "Socket",
-   "title": "Node.js 26 JSON.parse flaw allows remote code execution"
-  },
-  {
    "v": "CVE-2026-155101",
    "type": "cve",
    "date": "2026-12-24",
@@ -201,27 +194,6 @@
    "source": "SecurityWeek",
    "title": "CISA orders urgent patching of ServiceNow zero-day",
    "last": "2026-12-28"
-  },
-  {
-   "v": "hunt.io",
-   "type": "domain",
-   "date": "2026-12-23",
-   "source": "SecurityWeek",
-   "title": "AI-assisted campaign targets US and European aerospace organizations"
-  },
-  {
-   "v": "mt-wizard.cgi",
-   "type": "domain",
-   "date": "2026-12-23",
-   "source": "CISA KEV",
-   "title": "Six Apart Movable Type OS Command Injection Vulnerability"
-  },
-  {
-   "v": "skills.sh",
-   "type": "domain",
-   "date": "2026-12-21",
-   "source": "CSA Frontier Ready Digest",
-   "title": "Thousands of fake AI agent skills hit the rankings"
   },
   {
    "v": "CVE-2026-127227",
@@ -294,13 +266,6 @@
    "title": "NemesIIS: patched is not the same as clean"
   },
   {
-   "v": "asp.net",
-   "type": "domain",
-   "date": "2026-12-10",
-   "source": "CISA KEV",
-   "title": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability"
-  },
-  {
    "v": "CVE-2026-129244",
    "type": "cve",
    "date": "2026-11-27",
@@ -355,13 +320,6 @@
    "date": "2026-11-10",
    "source": "CISA KEV",
    "title": "Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability"
-  },
-  {
-   "v": "ira.ev",
-   "type": "domain",
-   "date": "2026-11-04",
-   "source": "CERT-In",
-   "title": "Multiple Vulnerabilities in Tata Motors iRA and iRA.ev Application"
   },
   {
    "v": "CVE-2026-104935",
@@ -441,13 +399,6 @@
    "title": "Ahsay AhsayCBS Command Injection Vulnerability"
   },
   {
-   "v": "updatereceivers.do",
-   "type": "domain",
-   "date": "2026-10-14",
-   "source": "CISA KEV",
-   "title": "Ahsay AhsayCBS Command Injection Vulnerability"
-  },
-  {
    "v": "CVE-2023-22621",
    "type": "cve",
    "date": "2026-10-08",
@@ -495,13 +446,6 @@
    "date": "2026-08-31",
    "source": "CISA KEV",
    "title": "PaperCut NG/MF Unsafe Reflection Vulnerability"
-  },
-  {
-   "v": "ajax.net",
-   "type": "domain",
-   "date": "2026-08-26",
-   "source": "CISA KEV",
-   "title": "Ajax.NET Professional Deserialization of Untrusted Data Vulnerability"
   },
   {
    "v": "CVE-2026-18556",
