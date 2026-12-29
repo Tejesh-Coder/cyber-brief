@@ -802,6 +802,146 @@
       "kind": "social",
       "url": "https://x.com/TheHackersNews",
       "feed": "https://feeds.feedburner.com/TheHackersNews"
+    },
+    {
+      "id": "certcc",
+      "name": "CERT/CC Vulnerability Notes",
+      "region": "United States",
+      "kind": "official",
+      "url": "https://www.kb.cert.org/vuls/"
+    },
+    {
+      "id": "nsa",
+      "name": "NSA Cybersecurity",
+      "region": "United States",
+      "kind": "official",
+      "url": "https://www.nsa.gov/Press-Room/Cybersecurity-Advisories-Guidance/"
+    },
+    {
+      "id": "ic3",
+      "name": "FBI Internet Crime Complaint Center",
+      "region": "United States",
+      "kind": "official",
+      "url": "https://www.ic3.gov/"
+    },
+    {
+      "id": "circl",
+      "name": "CIRCL Luxembourg",
+      "region": "Luxembourg",
+      "kind": "official",
+      "url": "https://www.circl.lu/"
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu Security Notices",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://ubuntu.com/security/notices"
+    },
+    {
+      "id": "debian",
+      "name": "Debian Security Advisories",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.debian.org/security/"
+    },
+    {
+      "id": "rustsec",
+      "name": "RustSec Advisory Database",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://rustsec.org/"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes CVE feed",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/"
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud Security Bulletins",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://cloud.google.com/support/bulletins"
+    },
+    {
+      "id": "fortiguard",
+      "name": "FortiGuard Labs",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.fortiguard.com/"
+    },
+    {
+      "id": "securelist",
+      "name": "Kaspersky Securelist",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://securelist.com/"
+    },
+    {
+      "id": "sophos",
+      "name": "Sophos X-Ops",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://news.sophos.com/en-us/category/threat-research/"
+    },
+    {
+      "id": "proofpoint",
+      "name": "Proofpoint Threat Insight",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.proofpoint.com/us/blog/threat-insight"
+    },
+    {
+      "id": "akamai",
+      "name": "Akamai Security Research",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.akamai.com/blog/security-research"
+    },
+    {
+      "id": "trailofbits",
+      "name": "Trail of Bits",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://blog.trailofbits.com/"
+    },
+    {
+      "id": "projectzero",
+      "name": "Google Project Zero",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://projectzero.google/"
+    },
+    {
+      "id": "openssf",
+      "name": "OpenSSF",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://openssf.org/blog/"
+    },
+    {
+      "id": "vulncheck",
+      "name": "VulnCheck research",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://www.vulncheck.com/blog"
+    },
+    {
+      "id": "schneier",
+      "name": "Schneier on Security",
+      "region": "Global",
+      "kind": "news",
+      "url": "https://www.schneier.com/"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv Cryptography and Security",
+      "region": "Global",
+      "kind": "vendor",
+      "url": "https://arxiv.org/list/cs.CR/recent"
     }
   ],
   "latestScan": {

@@ -61,8 +61,11 @@ def from_feed(sid,src,url):
         p=urllib.parse.urlsplit(l)
         if not t or not d or not(OLDEST<=d<=TODAY) or p.scheme!="https" or site(p.hostname) not in base: continue
         if strict and not CYBER.search(t+" "+clean(desc,600)): continue
+        if len(t)<8: continue  # section pages, not items
+        if FEEDS.get(sid,{}).get("describe") and clean(desc,300):  # the title is only a number
+            t=clean(t+": "+re.split(r"(?<=[a-z0-9)])\. ",re.sub(r"^(?:(?:Published|Last updated|Description|Severity|Notes)\b:?\s*(?:\d{4}-\d\d-\d\d)?\s*)+","",clean(desc,300)))[0],200)
         out.append(record(sid,src,t,l,d,clean(desc,3000)))
-    out.sort(key=lambda r:r["date"],reverse=True); return out[:12 if src["kind"]=="news" else 25]
+    out.sort(key=lambda r:r["date"],reverse=True); return out[:FEEDS.get(sid,{}).get("max",12 if src["kind"]=="news" else 25)]
 # Words the editor keeps out of automatic headlines, stored as short hashes.
 SKIP_WORDS={"3e808ece8227f5d4"}
 kept_out=lambda t:any(hashlib.sha256(w.encode()).hexdigest()[:16] in SKIP_WORDS for w in re.findall(r"[a-z0-9]+",t.lower()))

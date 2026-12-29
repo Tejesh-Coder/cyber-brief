@@ -18,6 +18,8 @@ const tabs = {
  regional:['India & GCC','Public intelligence relevant to India and GCC countries.'],
  sources:['Sources','Review status and access requirements, not a live feed connectivity test.']
 };
+/* sources that publish one notice per flaw: those belong in the vulnerability search */
+const FLAWS=new Set(['nvd','ubuntu','debian','rustsec','kubernetes','gcp']);
 let snapshot=null, watch=null, reportData=[], sourceMap=new Map(), active='overview', page=1, filtered=[];
 const size=18;
 const dateSort=(a,b)=>String(b.date||'').localeCompare(String(a.date||''));
@@ -91,7 +93,7 @@ function combine(){
  const wnames=new Map(list(watch?.sources).map(s=>[s.id,s.name]));
  const known=new Set(curated.map(r=>canonical(r.url))),context=[];
  for(const r of list(watch?.records)){const key=canonical(r.url);if(!https(r.url)||known.has(key))continue;known.add(key);context.push({...r,sourceName:wnames.get(r.source)||r.source,origin:'Daily source watch'});}
- const all=[...curated,...context.filter(r=>r.kind!=='kev'&&r.source!=='nvd')].sort(dateSort);reportData=window.groupStories?window.groupStories(all,r=>({title:r.title,date:r.date,source:r.source,news:r.kind==='news'})):all;
+ const all=[...curated,...context.filter(r=>r.kind!=='kev'&&!FLAWS.has(r.source))].sort(dateSort);reportData=window.groupStories?window.groupStories(all,r=>({title:r.title,date:r.date,source:r.source,news:r.kind==='news'})):all;
  $('metric-iocs').textContent=snapshot?list(snapshot.indicators).length:'—';$('metric-reports').textContent=snapshot?curated.length:'—';$('metric-sources').textContent=snapshot?list(snapshot.sources).length:'—';$('metric-watch').textContent=watch?context.length:'—';
  (()=>{const d=snapshot?.latestScan?.date;let out='Unavailable';if(d){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);if(m){const M=['January','February','March','April','May','June','July','August','September','October','November','December'];out=(+m[3])+' '+M[+m[2]-1]+' '+m[1];}else out=d;}$('scan-date').textContent=out;})();$('scan-status').textContent=snapshot?.latestScan?.status==='complete'?'Review complete':snapshot?'Partial review':'Snapshot unavailable';
  $('scan-note').textContent=(snapshot?.latestScan?.note||'The OSINT snapshot could not be read.')+(watch?'':' Daily source-watch context could not be loaded.');
