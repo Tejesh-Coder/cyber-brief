@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "latestScan": {
-    "date": "2026-12-28",
-    "from": "2026-12-26",
-    "to": "2026-12-28",
+    "date": "2026-12-30",
+    "from": "2026-12-28",
+    "to": "2026-12-30",
     "status": "partial",
-    "note": "26–28 Dec 2026 (Asia/Riyadh; early 28 Dec; 26 Dec overlap): all 17 registered sources attempted; 16 reviewed (6 curated publication sources, 10 provider documentation/index reviews, including OTX alternate official terms and historical API-key guidance). X/Twitter unavailable after alternate URL retry; OTX registered API loading-only. Four providers credential-required, six link/index-only; no live feeds, queries or enrichment enabled. 1 new curated report(s), 0 indicators added; historical items retained. Supplementary CERT-In dated vulnerability/advisory indexes, CISA official KEV mirror (23 Dec release) and 22 Dec GovDelivery bulletin, Saudi NCA index (23 Dec latest visible), SEBI, Oman and SAMA pages attempted; RBI, NCIIPC, I4C, CISA direct, UAE and Bahrain blocked; Qatar empty; dated SAMA/SEBI/Oman threat evidence unavailable. No distinct new regional threat report established. Reviewed latest source-watch, briefs and history for duplication. Partial coverage is not evidence of no incidents."
+    "note": "Only the oss-security December index could be reviewed; CyberAlberta, FBI IC3, Gen, JFrog and Cloudflare pages could not be opened. 0 reports and 0 indicators added."
   },
   "sources": [
     {
@@ -126,7 +126,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-28",
-      "note": "Dated official Threat Reports listing reviewed; latest visible 15 Dec 2026, already in OSINT.",
+      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
       "terms": ""
     },
     {
@@ -137,7 +137,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-28",
-      "note": "Official IC3 PSA list reviewed; latest visible 17 Dec 2026; no qualifying new publication in review window.",
+      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
       "terms": ""
     },
     {
@@ -148,7 +148,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-28",
-      "note": "Official research index reviewed; latest listed 23 Dec 2026, already in OSINT.",
+      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
       "terms": ""
     },
     {
@@ -159,7 +159,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-28",
-      "note": "Official security research listing reviewed; latest dated publication 23 Dec 2026, already in OSINT.",
+      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
       "terms": ""
     },
     {
@@ -170,7 +170,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-28",
-      "note": "Official blog index reviewed; latest security incident-response article 22 Dec 2026, already in OSINT.",
+      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
       "terms": ""
     },
     {
@@ -191,8 +191,8 @@
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-28",
-      "note": "Dated December index, 26 Dec daily archive and original Email::MIME disclosure reviewed. 27 Dec anacron follow-up relates to existing report; no duplicate. No feed ingestion.",
+      "lastChecked": "2026-12-30",
+      "note": "December index reviewed (copy from early 29 Dec); newest messages dated 28 Dec 2026. Individual disclosures could not be opened, so none were added.",
       "terms": ""
     }
   ],

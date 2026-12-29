@@ -4,6 +4,41 @@
  "families": {},
  "all": [
   {
+   "v": "CVE-2026-161211",
+   "type": "cve",
+   "date": "2026-12-30",
+   "source": "IPCrime",
+   "title": "CISA adds an exploited Nu Html Checker flaw that needs no login"
+  },
+  {
+   "v": "CVE-2026-52728",
+   "type": "cve",
+   "date": "2026-12-30",
+   "source": "ForeThreat",
+   "title": "Two GLPI flaws, one from 2020, join the CISA exploited list"
+  },
+  {
+   "v": "CVE-2020-15175",
+   "type": "cve",
+   "date": "2026-12-30",
+   "source": "ForeThreat",
+   "title": "Two GLPI flaws, one from 2020, join the CISA exploited list"
+  },
+  {
+   "v": "CVE-2026-81735",
+   "type": "cve",
+   "date": "2026-12-30",
+   "source": "BleepingComputer",
+   "title": "Attackers target ByteDance AI agent servers; the npm package still has no fix"
+  },
+  {
+   "v": "CVE-2026-149358",
+   "type": "cve",
+   "date": "2026-12-30",
+   "source": "MLQ.ai",
+   "title": "CAREL building and refrigeration controllers exploited through predictable credentials"
+  },
+  {
    "v": "CVE-2026-152654",
    "type": "cve",
    "date": "2026-12-29",
