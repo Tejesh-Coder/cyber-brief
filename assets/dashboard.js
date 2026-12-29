@@ -197,7 +197,7 @@ function route(){
   let d=validDate(p[0])?p.shift():'',v=p[0],s=p[1];
   if(old[raw]&&!d){[v,s]=old[raw]}
   if(v==='tools'&&({daily:'coverage',export:'export',history:'histexport'})[s]){s=({daily:'coverage',export:'export',history:'histexport'})[s];v='analytics'}
-  if(!TAB_LOOKUP[v])v='analytics';
+  if(!TAB_LOOKUP[v]){v='overview';s='dashboard'}
   if(!TAB_LOOKUP[v].subs.some(([k])=>k===s))s=TAB_LOOKUP[v].subs[0][0];
   return {d,v,s};
 }

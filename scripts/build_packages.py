@@ -16,7 +16,7 @@ def one(eco,i):
     v=[x for x in a.get("versions") or [] if isinstance(x,str)]; every=any(e.get("introduced")=="0" for g in a.get("ranges") or [] for e in g.get("events") or [])
     o=[x.get("source","") for x in (r.get("database_specific") or {}).get("malicious-packages-origins") or []]
     t=re.sub(r"_-= .*?=-_"," ",re.sub(r"(?m)^-{3,}$|^#+ .*$"," ",r.get("details") or "")); t=re.sub(r"^\s*## Source:.*?\n","",t)
-    return {"id":i,"n":L.clean(a["package"]["name"],120),"e":eco,"d":d.isoformat(),"v":"all versions" if every and not v else ", ".join(v[:4])+(f" and {len(v)-4} more" if len(v)>4 else ""),"t":L.clean(t,230),"by":sorted({L.clean(x,40) for x in o if x})[:4]}
+    return {"id":i,"n":L.clean(a["package"]["name"],120),"e":eco,"d":d.isoformat(),"v":"all versions" if every and not v else ", ".join(v[:4])+(f" and {len(v)-4} more" if len(v)>4 else ""),"t":"" if t.strip().startswith("Any computer that has this package") else L.clean(t,230),"by":sorted({L.clean(x,40) for x in o if x})[:4]}
 def main():
     old=json.load(open(P,encoding="utf-8")) if os.path.exists(P) else {}; items=[]; total=dict(old.get("total") or {}); bad=[]
     for eco,(n,keep) in ECO.items():
