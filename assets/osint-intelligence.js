@@ -33,7 +33,7 @@ function reportCard(r){
 function timeline(rows){
  const days=new Map();for(const r of rows){const d=r.date||'';if(!days.has(d))days.set(d,[]);days.get(d).push(r);}
  return [...days].map(([d,L])=>{const box=el('div',undefined,'day'),m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d),h=el('h3',m?(+m[3])+' '+MON[+m[2]-1].slice(0,3):'No date');if(m)h.append(el('small',new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})));
-  const ol=el('ol');for(const r of L){const li=el('li'),t=el('h4');t.append(link(r.url,r.title));li.append(t);if(r.summary)li.append(el('p',r.summary));const by=el('p',undefined,'by');by.append(el('b',r.sourceName||r.source));const x=[r.origin==='Curated OSINT'?'picked by hand':'',r.actor,r.region&&r.region!=='Global'?r.region:'',...list(r.cves).slice(0,3)].filter(Boolean);if(x.length)by.append(document.createTextNode(', '+x.join(', ')));li.append(by);ol.append(li);}
+  const ol=el('ol');for(const r of L){const li=el('li'),t=el('h4');t.append(link(r.url,r.title));li.append(t);if(r.summary)li.append(el('p',r.summary));const by=el('p',undefined,'by');by.append(el('b',r.sourceName||r.source));const x=[r.origin==='Curated OSINT'?'picked by hand':'',r.actor,r.region&&r.region!=='Global'?r.region:'',...list(r.cves).slice(0,3)].filter(Boolean);if(x.length)by.append(document.createTextNode(', '+x.join(', ')));li.append(by);if(r.also?.length){const p=el('p','Also reported by ','by also');r.also.forEach((a,i)=>{if(i)p.append(document.createTextNode(', '));p.append(link(a.url,a.sourceName||a.source));});li.append(p);}ol.append(li);}
   box.append(h,ol);return box;});
 }
 function sourceCard(s){
@@ -91,7 +91,7 @@ function combine(){
  const wnames=new Map(list(watch?.sources).map(s=>[s.id,s.name]));
  const known=new Set(curated.map(r=>canonical(r.url))),context=[];
  for(const r of list(watch?.records)){const key=canonical(r.url);if(!https(r.url)||known.has(key))continue;known.add(key);context.push({...r,sourceName:wnames.get(r.source)||r.source,origin:'Daily source watch'});}
- reportData=[...curated,...context].sort(dateSort);
+ const all=[...curated,...context.filter(r=>r.kind!=='kev'&&r.source!=='nvd')].sort(dateSort);reportData=window.groupStories?window.groupStories(all,r=>({title:r.title,date:r.date,source:r.source,news:r.kind==='news'})):all;
  $('metric-iocs').textContent=snapshot?list(snapshot.indicators).length:'—';$('metric-reports').textContent=snapshot?curated.length:'—';$('metric-sources').textContent=snapshot?list(snapshot.sources).length:'—';$('metric-watch').textContent=watch?context.length:'—';
  (()=>{const d=snapshot?.latestScan?.date;let out='Unavailable';if(d){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);if(m){const M=['January','February','March','April','May','June','July','August','September','October','November','December'];out=(+m[3])+' '+M[+m[2]-1]+' '+m[1];}else out=d;}$('scan-date').textContent=out;})();$('scan-status').textContent=snapshot?.latestScan?.status==='complete'?'Review complete':snapshot?'Partial review':'Snapshot unavailable';
  $('scan-note').textContent=(snapshot?.latestScan?.note||'The OSINT snapshot could not be read.')+(watch?'':' Daily source-watch context could not be loaded.');

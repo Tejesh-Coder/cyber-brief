@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [draft]
-    paths: ["scripts/live_feeds.py", "scripts/vendor_direct.py", "scripts/vendor_nvd.py", "scripts/build_x_iocs.py", "scripts/build_exploitdb.py", "scripts/build_open_scores.py", "scripts/build_cti.py", "scripts/build_stix.py", "scripts/ai_models.py", "scripts/live_feeds.json", "briefs.json", ".github/workflows/live-feeds.yml"]
+    paths: ["scripts/live_feeds.py", "scripts/vendor_direct.py", "scripts/vendor_nvd.py", "scripts/build_x_iocs.py", "scripts/build_exploitdb.py", "scripts/build_open_scores.py", "scripts/build_cti.py", "scripts/build_packages.py", "scripts/build_stix.py", "scripts/ai_models.py", "scripts/live_feeds.json", "briefs.json", ".github/workflows/live-feeds.yml"]
 permissions:
   contents: write
 concurrency:
@@ -43,7 +43,7 @@ jobs:
         run: |
           mkdir -p live-out
           if git fetch --depth 1 origin live-data; then
-            for f in live-feed.json vendor-attacks.json vendor-direct.json ai-models.json globe-live.json threat-domains.json x-iocs.json exploit-db.json epss.json euvd.json cti.json stix-bundle.json; do
+            for f in live-feed.json vendor-attacks.json vendor-direct.json ai-models.json globe-live.json threat-domains.json x-iocs.json exploit-db.json epss.json euvd.json cti.json stix-bundle.json packages.json; do
               git show "FETCH_HEAD:$f" > "live-out/$f" 2>/dev/null || rm -f "live-out/$f"
             done
           fi
@@ -77,6 +77,9 @@ jobs:
         run: |
           if [ "$EVENT" = "push" ]; then D=--discover; fi
           timeout 300 python3 scripts/build_cti.py live-out $D || echo "Threat groups not refreshed; previous data kept"
+      - name: Read malicious open source packages from OpenSSF through OSV.dev
+        if: always()
+        run: timeout 300 python3 scripts/build_packages.py live-out || echo "Malicious packages not refreshed; previous data kept"
       - name: Build the STIX file for OpenCTI from this site's own data
         if: always()
         run: timeout 60 python3 scripts/build_stix.py live-out || echo "STIX file not rebuilt; previous file kept"
