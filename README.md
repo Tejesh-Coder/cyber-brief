@@ -2,7 +2,7 @@
 
 Live at https://cyberaithreatdailynews.news
 
-A daily cybersecurity news briefing: lead story, threat radar, vulnerabilities and zero-days tracker, news by topic, and LinkedIn post ideas.
+A daily cybersecurity news briefing: lead story, threat radar, vulnerabilities and zero-days tracker, and news by topic.
 
 - `index.html` is the metro map homepage; it draws itself from `briefs.json`.
 - `dashboard.html` is the full dashboard.
