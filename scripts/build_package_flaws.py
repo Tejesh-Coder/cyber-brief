@@ -15,6 +15,7 @@ def one(eco,i):
     return {"id":r["id"],"n":L.clean(A[0]["package"]["name"],120),"e":eco,"d":d.isoformat(),"t":L.clean(r.get("summary") or r.get("details") or "",220),"c":sorted({x for x in al if re.fullmatch(r"CVE-\d{4}-\d{4,7}",x)})[:4],"g":next((x for x in al if x.startswith("GHSA-")),""),"s":str(db.get("severity") or "").lower().replace("moderate","medium"),"f":L.clean(fix,40),"w":[x for x in db.get("cwe_ids") or [] if re.fullmatch(r"CWE-\d+",x)][:3]}
 def main():
     old=json.load(open(P,encoding="utf-8")) if os.path.exists(P) else {}; items=[]; bad=[]
+    if old.get("items") and (L.NOW-dt.datetime.fromisoformat(old["updated"].replace("Z","+00:00"))).total_seconds()<18000: print("package flaws are less than five hours old"); return
     for eco,(n,keep) in ECO.items():
         try:
             R=sorted(((a,b.rsplit("/",1)[-1]) for a,b in (x[:2] for x in csv.reader(io.StringIO(L.get(f"{B}{eco}/modified_id.csv",wait=90).decode())) if len(x)>1) if not b.rsplit("/",1)[-1].startswith("MAL-")),reverse=True)

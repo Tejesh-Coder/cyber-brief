@@ -16,6 +16,7 @@ def sslbl():
 def feodo():
     return [{"v":i,"type":"ipv4","malware":L.clean(r.get("malware"),60),"source":"Feodo Tracker","url":"https://feodotracker.abuse.ch/browse/host/"+i+"/","date":str(r.get("last_online") or r.get("first_seen") or "")[:10]} for r in json.loads(L.get("https://feodotracker.abuse.ch/downloads/ipblocklist.json",wait=60) or b"[]") if (i:=ip(r.get("ip_address","")))][:200]
 def botvrij():
+    old=json.load(open(P,encoding="utf-8")) if os.path.exists(P) else {}; first={x["v"]:x["date"] for x in old.get("items",[])}  # the list has no dates: use the day we first saw it
     known=X.known_sites(); out=[]
     for name,t in(("ioclist.ip-dst","ipv4"),("ioclist.domain","domain"),("ioclist.sha256","sha256")):
         try: lines=L.get("https://www.botvrij.eu/data/"+name,wait=60).decode("utf-8","replace").splitlines()
@@ -25,11 +26,10 @@ def botvrij():
             v,_,note=l.partition("#"); v=v.strip().lower()
             if not v: continue
             if t=="ipv4": v=ip(v)
-            elif t=="domain" and (not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}",v) or X.base(v) in known): continue
+            elif t=="domain" and (not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}",v) or X.base(v) in known or X.NEVER.search(v)): continue
             elif t=="sha256" and not re.fullmatch(r"[0-9a-f]{64}",v): continue
-            d=(DATE.findall(note) or [""])[-1]
-            if not v or not d or d<SINCE: continue
-            m=re.sub(r"^\s*\S+\s*-\s*","",note); m=re.sub(r"\(?"+DATE.pattern+r"\)?","",m)
+            if not v: continue
+            d=first.get(v,L.TODAY.isoformat()); m=re.sub(r"\s*\(\d+\)\s*$","",re.sub(r"^\s*\S+\s*-\s*","",note))
             out.append({"v":v,"type":t,"malware":L.clean(m,70).strip(" -"),"source":"Botvrij.eu","url":"https://www.botvrij.eu/","date":d}); n+=1
             if n>=250: break
     return out

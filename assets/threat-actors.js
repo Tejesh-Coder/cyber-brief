@@ -18,13 +18,21 @@ function mentions(stories){
 }
 const TAC=["reconnaissance","resource-development","initial-access","execution","persistence","privilege-escalation","stealth","defense-evasion","defense-impairment","credential-access","discovery","lateral-movement","collection","command-and-control","exfiltration","impact"],cap=t=>{t=t.replace(/-/g," ");return t[0].toUpperCase()+t.slice(1)};
 let cur="";
+/* tests and attack patterns for one technique */
+const extra=i=>{const n=F.atomic[i],c=D.tech[i].c||[];return n||c.length?`<small>${[n&&`<a href="https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/${i}/${i}.md" target="_blank" rel="noopener">${n} ${n===1?"test":"tests"}</a>`,...c.slice(0,1).map(x=>`<a href="https://capec.mitre.org/data/definitions/${x.replace(/\D/g,"")}.html" target="_blank" rel="noopener">${E(x)}</a>`)].filter(Boolean).join(", ")}</small>`:""};
+/* D3FEND countermeasures that apply to the most of this group's techniques */
+function defend(a){
+ const n=new Map();for(const i of a.tech)for(const d of new Set([...(F.map[i]||[]),...(i.includes(".")?F.map[i.split(".")[0]]||[]:[])]))n.set(d,(n.get(d)||0)+1);
+ const T=[...n].filter(([d])=>F.def[d]).sort((x,y)=>y[1]-x[1]||F.def[x[0]].n.localeCompare(F.def[y[0]].n)).slice(0,8);
+ return T.length?`<div class="dfn"><h4>Defences that counter the most of these techniques</h4><ol>${T.map(([d,c])=>`<li><a href="https://d3fend.mitre.org/technique/d3f:${E(d)}/" target="_blank" rel="noopener">${E(F.def[d].n)}</a> <span>${c} of ${a.tech.length}</span></li>`).join("")}</ol></div>`:"";
+}
 function profile(a,move){
  cur=a.id;const f=[["Suspected country",a.country&&land(a.country)],["Targets",a.sectors?.join(", ")],["Seen in",a.victims?.slice(0,8).join(", ")],["Activity",a.kind],["Listed in",a.from==="attack"?"MITRE ATT&CK, "+a.id:"MISP"]].filter(x=>x[1]);
  const by=new Map();for(const i of a.tech)for(const t of (D.tech[i].p||[]).slice(0,1)){if(!by.has(t))by.set(t,[]);by.get(t).push(i)}
  $("ta-pro").innerHTML=`<h2 id="ta-name" tabindex="-1">${E(a.name)}</h2>${a.aliases?.length?`<p class="aka">Also called ${E(a.aliases.join(", "))}</p>`:""}<dl>${f.map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join("")}</dl><p>${E(a.desc)}</p>${safe(a.url)?`<p><a href="${E(safe(a.url))}" rel="noopener" target="_blank">${a.from==="attack"?"Full MITRE ATT&amp;CK entry":"Read the source"}</a></p>`:""}`
  +(a.seen.length?`<h3>In our stories</h3><ul class="st">${a.seen.slice(0,6).map(s=>`<li><time>${day(s.d)}</time>${s.u?`<a href="${E(s.u)}" rel="noopener" target="_blank">${E(s.t)}</a>`:E(s.t)}</li>`).join("")}</ul>`:"")
  +(a.tools.length?`<h3>Tools and malware (${a.tools.length})</h3><p class="tl">${a.tools.map(i=>`<a href="https://attack.mitre.org/software/${i}/" rel="noopener" target="_blank">${E(D.tools[i].n)}</a>`).join(", ")}</p>`:"")
- +(a.tech.length?`<h3>How they work (${a.tech.length} techniques)</h3><p class="aka">Select a technique to find detection rules for it.</p><div class="mx">${[...by].sort((x,y)=>TAC.indexOf(x[0])-TAC.indexOf(y[0])).map(([t,L])=>`<section><h4>${E(cap(t))}</h4><ul>${L.map(i=>`<li><a href="detection-engineering.html?q=${i}">${E(D.tech[i].n)}</a></li>`).join("")}</ul></section>`).join("")}</div>`:"");
+ +(a.tech.length?`<h3>How they work (${a.tech.length} techniques)</h3><p class="aka">Select a technique to find detection rules for it.</p>${defend(a)}<div class="mx">${[...by].sort((x,y)=>TAC.indexOf(x[0])-TAC.indexOf(y[0])).map(([t,L])=>`<section><h4>${E(cap(t))}</h4><ul>${L.map(i=>`<li><a href="detection-engineering.html?q=${i}">${E(D.tech[i].n)}</a>${extra(i)}</li>`).join("")}</ul></section>`).join("")}</div>`:"");
  document.querySelectorAll("#ta-list button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.i===a.id));
  if(move){try{history.replaceState(null,"","#"+a.id)}catch{}if(matchMedia("(max-width:860px)").matches)$("ta-name").scrollIntoView();$("ta-name").focus({preventScroll:true})}
 }
@@ -37,7 +45,9 @@ function draw(){
  $("ta-list").innerHTML=K.map(([k,A])=>`<h2>${E(k)} (${A.length})</h2>`+A.sort((x,y)=>y.tech.length-x.tech.length||x.name.localeCompare(y.name)).map(a=>`<button type="button" data-i="${E(a.id)}">${E(a.name)}<span>${a.tech.length?a.tech.length+" techniques":""}</span></button>`).join("")).join("");
  const f=L.find(a=>a.id===cur)||K[0]?.[1][0];if(f)profile(f);else $("ta-pro").innerHTML="<p>No group to show. Try another name, tool or technique.</p>";
 }
-Promise.all([get(LIVE+"cti.json"),get("briefs.json").catch(()=>[]),get("intelligence-history.json").catch(()=>({}))]).then(([d,b,h])=>{
+let F={map:{},def:{},atomic:{}};
+Promise.all([get(LIVE+"cti.json"),get("briefs.json").catch(()=>[]),get("intelligence-history.json").catch(()=>({})),get(LIVE+"defences.json").catch(()=>null)]).then(([d,b,h,f])=>{
+ if(f?.map)F={map:f.map,def:f.def||{},atomic:f.atomic||{}};
  D=d;const S=[];for(const e of b){for(const i of [e.lead,...(e.items||[])])if(i?.title)S.push({d:e.date,t:i.title,x:i.summary||"",u:safe(i.url)})}
  for(const r of h.records||[])if(r.title&&/^\d{4}-\d\d-\d\d$/.test(r.date))S.push({d:r.date,t:r.title,x:r.summary||"",u:safe(r.url)});
  mentions(S);

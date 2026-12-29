@@ -37,3 +37,5 @@ body.osint-page main.ip{padding-top:28px}
 @media(max-width:700px){.pk{padding:22px 16px}.pk thead{display:none}.pk tr{display:grid;grid-template-columns:auto auto 1fr;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.pk td{padding:0;border:0}.pk td:first-child,.pk td:nth-child(4){grid-column:1/-1}}
 .day .also a{color:var(--mute)}
 .pk td:last-child{white-space:nowrap;padding-right:0}.pk th{font-size:16px;background:none}
+.mx small{display:block;font-size:14px;color:var(--mute)}.mx small a{color:var(--mute)}
+.dfn{background:var(--panel);border-radius:14px;padding:16px 20px;margin:0 0 20px}.dfn h4{margin:0 0 8px;font-size:17px}.dfn ol{margin:0;padding-left:22px;columns:2;column-gap:36px}.dfn li{padding:3px 0;break-inside:avoid}.dfn span{color:var(--mute);font-size:15px}@media(max-width:640px){.dfn ol{columns:1}}

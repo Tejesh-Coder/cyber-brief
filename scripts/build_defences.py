@@ -5,7 +5,23 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import live_feeds as L
 L.MAX=200_000_000; P=os.path.join(L.OUT,"defences.json")
 def d3fend():
-    B=json.loads(L.get("https://d3fend.mitre.org/api/ontology/inference/d3fend-full-mappings.json",wait=180))["results"]["bindings"]; T=collections.defaultdict(set); N={}
+    B=None
+    for u in("https://d3fend.mitre.org/ontologies/d3fend-full-mappings.json","https://d3fend.mitre.org/api/ontology/inference/d3fend-full-mappings","https://d3fend.mitre.org/resources/d3fend-full-mappings.json"):
+        try: B=json.loads(L.get(u,wait=180))["results"]["bindings"]; print("D3FEND file:",u); break
+        except Exception as e: print("not at",u,type(e).__name__,str(e)[:80])
+    if B is None:  # one question per technique, about 500 small files once a day
+        import concurrent.futures as cf
+        ids=sorted(json.load(open(os.path.join(L.OUT,"cti.json"),encoding="utf-8"))["tech"]); B=[]
+        def ask(t):
+            for u in(f"https://d3fend.mitre.org/api/offensive-technique/attack/{t}.json",):
+                try: return json.loads(L.get(u,wait=30)).get("off_to_def",{}).get("results",{}).get("bindings",[])
+                except Exception as e: return e
+        first=ask("T1059"); print("D3FEND by technique, T1059:",type(first).__name__,(list(first[0]) if isinstance(first,list) and first else str(first)[:120]))
+        if not isinstance(first,list): raise first
+        with cf.ThreadPoolExecutor(4) as ex:
+            for t,r in zip(ids,ex.map(ask,ids)):
+                for b in r if isinstance(r,list) else []: b.setdefault("off_tech_id",{"value":t}); B.append(b)
+    T=collections.defaultdict(set); N={}
     v=lambda b,k:(b.get(k) or {}).get("value","")
     for b in B:
         t=v(b,"off_tech_id"); u=v(b,"def_tech"); n=v(b,"def_tech_label"); s=u.rsplit("#",1)[-1]
@@ -21,7 +37,9 @@ def atomic():
     if len(n)<100: raise ValueError("index too small")
     return dict(n)
 def main():
-    old=json.load(open(P,encoding="utf-8")) if os.path.exists(P) else {}; out={"schema":1,"updated":L.NOW.isoformat(timespec="seconds").replace("+00:00","Z")}
+    old=json.load(open(P,encoding="utf-8")) if os.path.exists(P) else {}
+    if old.get("map") and old.get("atomic") and (L.NOW-L.dt.datetime.fromisoformat(old["updated"].replace("Z","+00:00"))).total_seconds()<72000: print("defences are less than a day old"); return
+    out={"schema":1,"updated":L.NOW.isoformat(timespec="seconds").replace("+00:00","Z")}
     try: out["map"],out["def"]=d3fend(); print("D3FEND:",len(out["map"]),"techniques,",len(out["def"]),"defences")
     except Exception as e: print("skip D3FEND",type(e).__name__,str(e)[:200]); out["map"],out["def"]=old.get("map",{}),old.get("def",{})
     try: out["atomic"]=atomic(); print("Atomic Red Team:",len(out["atomic"]),"techniques,",sum(out["atomic"].values()),"tests")

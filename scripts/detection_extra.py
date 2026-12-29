@@ -72,14 +72,19 @@ def yara():
  return hashlib.sha256(raw).hexdigest()[:40],'\n\n==========\n\n'.join(notes),[r for r in out if r]
 def sekoia():
  z,rev,root=repo('SEKOIA-IO/Community','main'); t=z.read(next(n for n in z.namelist() if re.fullmatch(re.escape(root)+r'LICENSE(\.\w+)?',n))).decode(); print('sekoia licence:',re.sub(r'\s+',' ',t[:260]))
- name,want=next(((a,b) for a,b in(('MIT',r'MIT License|Permission is hereby granted, free of charge'),('Apache-2.0',r'Apache License'),('DRL-1.1',r'Detection Rule License'),('BSD',r'Redistribution and use in source and binary')) if re.search(b,t,re.I)),('',r'$^'))
+ name,want=next(((a,b) for a,b in(('DRL-1.1',r'Detection Rule License'),('Apache-2.0',r'Apache License'),('MIT',r'MIT License|Permission is hereby granted, free of charge'),('BSD',r'Redistribution and use in source and binary')) if re.search(b,t,re.I)),('',r'$^'))
  licence('sekoia',t,want); B.SOURCES['sekoia']=(*B.SOURCES['sekoia'][:2],name,*B.SOURCES['sekoia'][3:]); out=[];kinds={}
  for n in z.namelist():
   if not n.endswith(('.yml','.yaml')) or z.getinfo(n).file_size>200_000: continue
   rel=n[len(root):]; kinds[rel.split('/')[0]]=kinds.get(rel.split('/')[0],0)+1
   try: raw=z.read(n).decode('utf-8-sig','replace');d=yaml.load(raw,Loader=Loader)
-  except Exception: continue
-  if not isinstance(d,dict) or not isinstance(d.get('detection'),dict): continue
+  except Exception: d=None
+  docs=[]
+  try: docs=[x for x in yaml.load_all(raw,Loader=Loader) if isinstance(x,dict)]
+  except Exception: pass
+  if not isinstance(d,dict): d={}
+  if not isinstance(d.get('detection'),dict): d=next((x for x in docs if isinstance(x.get('detection'),dict)),d); d={**(docs[0] if docs else {}),**d}
+  if not isinstance(d.get('detection'),dict): print('sekoia skipped',rel,list(d)[:12]); continue
   title=B.text(d.get('title') or d.get('name'))
   out.append(row('sekoia',B.text(d.get('id') or d.get('uuid')) or hashlib.sha256(rel.encode()).hexdigest()[:12],title,raw.strip(),0,'Sigma YAML rule','https://github.com/SEKOIA-IO/Community/blob/'+rev+'/'+quote(rel),sev=B.text(d.get('level')).lower(),mitre=re.findall(r'(?i)\bt\d{4}(?:\.\d{3})?\b',B.text(d.get('tags'))),desc=B.text(d.get('description')),log=B.text(d.get('logsource')),author=B.text(d.get('author')) or 'Sekoia.io',fields='See the logsource in the rule',notes='Convert with a Sigma backend and test in your environment.',tune=B.text(d.get('falsepositives')),created=B.text(d.get('date')).replace('/','-')[:10] if re.match(r'\d{4}[-/]\d\d[-/]\d\d',B.text(d.get('date'))) else ''))
  print('sekoia folders:',kinds); return rev,t,[r for r in out if r]
