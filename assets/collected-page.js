@@ -33,14 +33,14 @@ async function init(){
  }catch{}
  // precompute verdicts
  for(const e of data){const a=window.IOCVerdict?window.IOCVerdict.assess(e.v,e.type):{verdict:["",""],tags:[]};e._v=e.kev?["Known exploited (KEV)","bad"]:a.verdict;e._cls=e._v[1];}
- for(const id of ["ci-range","ci-type","ci-verdict","ci-x","ci-q"])$(id)?.addEventListener("input",draw);
+ for(const id of ["ci-range","ci-type","ci-verdict","ci-x","ci-ex","ci-q"])$(id)?.addEventListener("input",draw);
  $("ci-check")?.addEventListener("click",check);
  $("ci-csv")?.addEventListener("click",csv);
  draw();
 }
 function shown(){
  const since=days($("ci-range").value),ty=$("ci-type").value,vd=$("ci-verdict").value,xo=$("ci-x").checked,q=($("ci-q").value||"").trim().toLowerCase();
- return data.filter(e=>(e.date||"")>=since&&(ty==="all"||grp(e.type)===ty)&&(vd==="all"||e._cls===vd)&&(!xo||e.x)
+ return data.filter(e=>(e.date||"")>=since&&(ty==="all"||grp(e.type)===ty)&&(vd==="all"||e._cls===vd)&&(!xo||e.x)&&(!$("ci-ex")?.checked||(e.type==="cve"&&window.exploitFor?.(e.v)))
    &&(!q||(e.v+" "+(e.malware||"")+" "+(e.source||"")).toLowerCase().includes(q)))
   .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 }
@@ -56,7 +56,7 @@ function draw(){
   <td><code${e.type==="cve"?' style="white-space:nowrap"':""}>${E(e.v)}</code></td>
   <td>${E(TYPE[e.type]||e.type)}</td>
   <td><span class="ci-vd ${V[e._cls]||"v-muted"}">${E(e._v[0])}</span></td>
-  <td>${E(e.malware||"—")}</td>
+  <td>${E(e.malware||"—")}${e.type==="cve"&&window.exploitLink?.(e.v)?"<br>"+window.exploitLink(e.v):""}</td>
   <td>${e.x?'<span class="tm-x">𝕏 </span>':""}${e.url?`<a href="${E(e.url)}" target="_blank" rel="noopener noreferrer">${E(e.source||"source")}</a>`:E(e.source||"—")}</td>
   <td style="white-space:nowrap">${E(e.date||"")}</td>
   <td class="ci-piv">${window.IOCVerdict?window.IOCVerdict.pivots(e.v,e.type):""}</td></tr>`).join("")
@@ -69,7 +69,7 @@ function check(){const rows=shown();if(!rows.length)return;
  location.href="ioc-lookup.html?prefill=1";
 }
 function csv(){const rows=shown(),cell=x=>'"'+String(x??"").replace(/"/g,'""')+'"';
- const out=["Indicator,Type,Verdict,Malware,Source,URL,Date,FromX",...rows.map(e=>[e.v,e.type,e._v[0],e.malware,e.source,e.url,e.date,e.x?"yes":""].map(cell).join(","))].join("\r\n");
+ const out=["Indicator,Type,Verdict,Malware,Source,URL,Date,FromX,PublicExploit",...rows.map(e=>[e.v,e.type,e._v[0],e.malware,e.source,e.url,e.date,e.x?"yes":"",e.type==="cve"?window.exploitFor?.(e.v)||"":""].map(cell).join(","))].join("\r\n");
  const a=document.createElement("a"),u=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));a.href=u;a.download="collected-iocs.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
 init();
 })();
