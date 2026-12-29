@@ -85,7 +85,9 @@ def sekoia():
   if not isinstance(d,dict): d={}
   if not isinstance(d.get('detection'),dict): d=next((x for x in docs if isinstance(x.get('detection'),dict)),d); d={**(docs[0] if docs else {}),**d}
   if not isinstance(d.get('detection'),dict): print('sekoia skipped',rel,list(d)[:12]); continue
-  title=B.text(d.get('title') or d.get('name'))
+  title=B.text(d.get('title') or d.get('name') or d.get('rule')) if not isinstance(d.get('rule'),(dict,list)) else B.text(d.get('title') or d.get('name'))
+  if not title: title=re.sub(r'[-_]+',' ',rel.rsplit('/',1)[-1].rsplit('.',1)[0]).capitalize()
+  if len(out)<3: print('sekoia file',rel,list(d)[:14],title[:80],B.text(d.get('id') or d.get('uuid'))[:40])
   out.append(row('sekoia',B.text(d.get('id') or d.get('uuid')) or hashlib.sha256(rel.encode()).hexdigest()[:12],title,raw.strip(),0,'Sigma YAML rule','https://github.com/SEKOIA-IO/Community/blob/'+rev+'/'+quote(rel),sev=B.text(d.get('level')).lower(),mitre=re.findall(r'(?i)\bt\d{4}(?:\.\d{3})?\b',B.text(d.get('tags'))),desc=B.text(d.get('description')),log=B.text(d.get('logsource')),author=B.text(d.get('author')) or 'Sekoia.io',fields='See the logsource in the rule',notes='Convert with a Sigma backend and test in your environment.',tune=B.text(d.get('falsepositives')),created=B.text(d.get('date')).replace('/','-')[:10] if re.match(r'\d{4}[-/]\d\d[-/]\d\d',B.text(d.get('date'))) else ''))
  print('sekoia folders:',kinds); return rev,t,[r for r in out if r]
 GET={'falco':falco,'etopen':etopen,'yara':yara,'sekoia':sekoia}

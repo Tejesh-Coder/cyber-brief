@@ -23,8 +23,8 @@ const extra=i=>{const n=F.atomic[i],c=D.tech[i].c||[];return n||c.length?`<small
 /* D3FEND countermeasures that apply to the most of this group's techniques */
 function defend(a){
  const n=new Map();for(const i of a.tech)for(const d of new Set([...(F.map[i]||[]),...(i.includes(".")?F.map[i.split(".")[0]]||[]:[])]))n.set(d,(n.get(d)||0)+1);
- const T=[...n].filter(([d])=>F.def[d]).sort((x,y)=>y[1]-x[1]||F.def[x[0]].n.localeCompare(F.def[y[0]].n)).slice(0,8);
- return T.length?`<div class="dfn"><h4>Defences that counter the most of these techniques</h4><ol>${T.map(([d,c])=>`<li><a href="https://d3fend.mitre.org/technique/d3f:${E(d)}/" target="_blank" rel="noopener">${E(F.def[d].n)}</a> <span>${c} of ${a.tech.length}</span></li>`).join("")}</ol></div>`:"";
+ const G=[["Harden","Make it harder"],["Detect","Spot it"],["Isolate","Contain it"],["Evict","Remove it"],["Restore","Recover"]].map(([t,h])=>[h,[...n].filter(([d])=>F.def[d]?.t===t).sort((x,y)=>y[1]-x[1]||F.def[x[0]].n.localeCompare(F.def[y[0]].n)).slice(0,3)]).filter(g=>g[1].length);
+ return G.length?`<div class="dfn"><h4>Defences to consider</h4><dl>${G.map(([h,T])=>`<div><dt>${h}</dt><dd>${T.map(([d,c])=>`<a href="https://d3fend.mitre.org/technique/d3f:${E(d)}/" target="_blank" rel="noopener">${E(F.def[d].n)}</a> <span>(${c} of ${a.tech.length} techniques)</span>`).join("<br>")}</dd></div>`).join("")}</dl></div>`:"";
 }
 function profile(a,move){
  cur=a.id;const f=[["Suspected country",a.country&&land(a.country)],["Targets",a.sectors?.join(", ")],["Seen in",a.victims?.slice(0,8).join(", ")],["Activity",a.kind],["Listed in",a.from==="attack"?"MITRE ATT&CK, "+a.id:"MISP"]].filter(x=>x[1]);
