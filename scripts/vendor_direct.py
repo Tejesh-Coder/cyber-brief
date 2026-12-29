@@ -126,6 +126,9 @@ JOBS={"cisco":cisco,"paloalto":paloalto,"fortinet":fortinet,"microsoft":microsof
 "gitlab":lambda:feed("GitLab",["https://about.gitlab.com/security-releases.xml"]),
 "splunk":lambda:feed("Splunk",["https://advisory.splunk.com/feed.xml"]),
 "sophos":lambda:[{**r,"exploited":None} for r in feed("Sophos",["https://www.sophos.com/en-us/security-advisories/feed","https://www.sophos.com/en-us/security-advisories.rss"])],
+"tenable":lambda:feed("Tenable",["https://www.tenable.com/security/feed"]),
+"elastic":lambda:feed("Elastic",["https://discuss.elastic.co/c/announcements/security-announcements/31.rss"]),
+"hashicorp":lambda:feed("HashiCorp",["https://discuss.hashicorp.com/c/security/52.rss"]),
 "drupal":lambda:feed("Drupal",["https://www.drupal.org/security/rss.xml"]),
 "jenkins":lambda:feed("Jenkins",["https://www.jenkins.io/security/advisories/rss.xml"]),
 "aws":lambda:feed("Amazon",["https://aws.amazon.com/security/security-bulletins/rss/feed/"]),
@@ -145,9 +148,10 @@ def main():
             for x in r: x["src"]=k
             st[k]["items"]=len(r); items+=r
     if not any(v["ok"] for v in st.values()): sys.exit("nothing readable; keeping the previous file")
+    items+=[x for x in prev.get("items",[]) if str(x.get("src","")).startswith("nvd:") and x["date"]>=START.isoformat()]  # kept for vendor_nvd.py, which refreshes them
     items.sort(key=lambda r:(r["date"],r["title"]),reverse=True)
     try: mal=malware()
     except Exception as e: mal=prev.get("malware",[]); st["malware"]={"ok":False,"error":f"{type(e).__name__}: {e}"[:160]}
-    json.dump({"schema":1,"malware":mal,"updated":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"status":st,"items":items},open(p,"w",encoding="utf-8"),ensure_ascii=False,indent=0)
+    json.dump({"schema":1,"malware":mal,"updated":NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"status":st,"nvd":prev.get("nvd",{}),"items":items},open(p,"w",encoding="utf-8"),ensure_ascii=False,indent=0)
     print(sum(v["ok"] for v in st.values()),"of",len(st),"vendor sources read,",len(items),"items,",len(mal),"malicious AI packages")
 if __name__=="__main__": main()
