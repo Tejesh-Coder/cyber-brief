@@ -27,7 +27,7 @@ NAME={"WatchGuard":"WatchGuard","CrowdStrike":"CrowdStrike","SentinelOne":"Senti
 # shown on the page under another vendor name, with a product label
 # widely used software and devices that vulnerability scanners such as OpenVAS check
 CNA.update({
-"Mozilla":("security@mozilla.org",""),"nginx":("f5sirt@f5.com",r"\bnginx\b"),"Node.js":("support@hackerone.com",r"^(?:[^.]{0,90}\b)?Node\.js"),"Docker":("security@docker.com",""),"LibreOffice":("security@documentfoundation.org",""),"Xen":("security@xen.org",""),"ISC":("security-officer@isc.org",""),"Joomla!":("security@joomla.org",r"^(?!.*\bextension\b)"),
+"Mozilla":("security@mozilla.org",""),"nginx":("f5sirt@f5.com",r"\bnginx\b"),"Node.js":("support@hackerone.com",r"\b(?:in|affects) (?:the )?Node\.js\b(?! web service)|^Node\.js (?:v?\d|before|versions?|allows|does)"),"Docker":("security@docker.com",""),"LibreOffice":("security@documentfoundation.org",""),"Xen":("security@xen.org",""),"ISC":("security-officer@isc.org",""),"Joomla!":("security@joomla.org",r"^(?!.*\bextension\b)"),
 "QNAP":("security@qnapsecurity.com.tw",""),"Synology":("security@synology.com",""),"Debian":("security@debian.org",""),"Ubuntu (Canonical)":("security@ubuntu.com",""),"SUSE":("meissner@suse.de",""),"Red Hat":("secalert@redhat.com",""),
 "Apache":("security@apache.org",""),"OpenSSL":("openssl-security@openssl.org",""),"FreeBSD":("secteam@freebsd.org",""),"Python":("cna@python.org",""),"PostgreSQL":("=PostgreSQL",""),"curl":("=curl",""),"Kubernetes":("=Kubernetes",""),"MongoDB":("cna@mongodb.com",""),
 "Zabbix":("security@zabbix.com",""),"Grafana":("security@grafana.com",""),"Atlassian":("security@atlassian.com",""),"ServiceNow":("psirt@servicenow.com",""),"Zoom":("security@zoom.us",""),"Autodesk":("psirt@autodesk.com",""),
