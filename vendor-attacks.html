@@ -29,6 +29,7 @@
 <link rel="alternate" type="application/rss+xml" title="Cyber AI Threat Daily News" href="/feed.xml">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/metro.css?v=2">
+<link rel="stylesheet" href="assets/openvas.css?v=3">
 <link rel="stylesheet" href="/assets/sky.css?v=1">
 <script src="/assets/sky.js?v=1" defer></script>
 </head>
@@ -59,6 +60,10 @@
  <div class="va-nums" id="va-nums"></div>
  <div class="va-list" id="va-list"></div>
  <p class="va-small" id="va-more" style="margin-top:12px"></p>
+ <section class="ov vf" id="vf" hidden><h2 id="vf-h"></h2><p id="vf-n" role="status"></p>
+  <div class="ov-row" id="vf-bar" hidden><label><input type="checkbox" id="vf-only"> Used in attacks only</label><label>Sort <select id="vf-sort"><option value="best">Most urgent first</option><option value="new">Newest first</option></select></label><a id="vf-open" href="openvas.html">Open in vulnerability search</a></div>
+  <ul class="ov-l" id="vf-list"></ul><p><button type="button" id="vf-more" hidden>Show more</button></p></section>
+ <p class="va-small">Do you use OpenVAS? <a href="openvas.html">Check your scan report</a> to see which of your own flaws attackers are using.</p>
  <section class="va-adv" id="va-ainews" hidden></section>
  <section class="card va-foot"><p><b>CISA confirmed</b> means the flaw is in CISA's Known Exploited Vulnerabilities catalog, which lists only flaws with evidence of real attacks. The date is when CISA added it, not when attacks began.</p><p><b>Reported, not on CISA list</b> comes from this site's reviewed daily briefs. Check the linked source.</p><p><b>Vendor notices</b> come directly from the security pages of Cisco, Palo Alto Networks, Fortinet, Microsoft, Apple, Google Chrome, Ivanti, GitLab, Splunk, Sophos, Drupal, Jenkins and AWS, and from the GitHub advisories of AI projects. “Vendor: exploited” appears only when the vendor's own text says so. “On CISA exploited list” means CISA has confirmed attacks using that CVE. For shared components such as PHP or Brotli, those attacks may have been on another product. This check is automatic, so open the advisory before acting.</p><p>A higher number does not make a vendor less secure. Widely used products are attacked, and reported on, more often.</p></section>
 </main>
@@ -67,7 +72,9 @@
 
 <script src="assets/live-data.js?v=6" defer></script>
 <script src="assets/ai-risks.js?v=1" defer></script>
-<script src="assets/vendor-attacks.js?v=20261229t" defer></script>
+<script src="assets/vuln-search.js?v=2" defer></script>
+<script src="assets/vendor-flaws.js?v=1" defer></script>
+<script src="assets/vendor-attacks.js?v=20261229w" defer></script>
 <script src="assets/polish.js?v=5" defer></script>
 </body>
 </html>

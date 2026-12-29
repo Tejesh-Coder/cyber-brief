@@ -114,6 +114,7 @@ function render(){
  $("va-ai").hidden=!ai;$("va-ainews").hidden=!stories.length;
  if(stories.length)$("va-ainews").innerHTML='<h2>AI security in the news</h2><p class="va-hint">From this site\'s daily briefs. These are reported stories, <b>not</b> confirmed attacks on a vendor\'s product.</p><ul>'+stories.map(n=>'<li><time>'+E(fmt(n.date))+'</time><div><a target="_blank" rel="noopener noreferrer" href="'+E(n.url)+'">'+E(n.title)+' ↗</a><p>'+E(n.summary)+'</p></div></li>').join("")+'</ul>';
  renderDirect(from,q);renderView(from,q);
+ dispatchEvent(new CustomEvent("va-pick",{detail:{vendor:sel,name:sel?label(sel):"",q:$("va-q").value.trim(),hidden:group==="ai"&&view!=="attacks"}}));
 }
 const HASH={attacks:"#ai",supply:"#ai-supply-chain",owasp:"#ai-owasp"};
 const setGroup=g=>{group=g;sel="";view="attacks";$("va-groups").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.g===g))};
@@ -127,7 +128,7 @@ $("va-groups").addEventListener("click",e=>{const b=e.target.closest("button");i
 $("va-period").addEventListener("change",render);$("va-q").addEventListener("input",render);
 const root=document.documentElement,paint=()=>{const d=root.dataset.theme==="dark";$("theme").querySelector(".theme-glyph").textContent=d?"☀":"☾";$("theme").querySelector(".theme-label").textContent=d?"Light":"Dark"};paint();
 $("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("site-theme",root.dataset.theme)}catch{}paint()});
-const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const w=Object.keys(HASH).find(k=>HASH[k]==="#"+h);if(w){if(group!=="ai"||view!==w){setGroup("ai");view=w;render()}return}const v=[...new Set([...ALWAYS,...items.map(x=>x.vendor)])].find(x=>slug(x)===h);if(v){if(group!=="all")setGroup("all");pick(v,false)}};
+const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const w=Object.keys(HASH).find(k=>HASH[k]==="#"+h);if(w){if(group!=="ai"||view!==w){setGroup("ai");view=w;render()}return}const v=[...new Set([...ALWAYS,...items.map(x=>x.vendor),...direct.map(x=>x.vendor)])].find(x=>slug(x)===h);if(v){if(group!=="all")setGroup("all");pick(v,false)}};
 addEventListener("hashchange",fromHash);
 async function load(){
  const [k,b,w,h]=await Promise.allSettled([get("assets/vendor-attacks.json"),get("briefs.json"),get("assets/vendor-direct.json"),get("intelligence-history.json")]);

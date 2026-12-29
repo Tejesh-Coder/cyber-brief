@@ -12,7 +12,7 @@ const get=(u,ms=15000)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(
 function load(){return data||=Promise.all([get(KEV),get(LIVE+"euvd.json"),get(LIVE+"exploit-db.json"),get(LIVE+"epss.json"),get("briefs.json"),get("intelligence-history.json")]).then(([k,u,x,p,b,h])=>{
  const D={kev:new Map(),eu:new Set(),edb:new Map(),epss:p?.scores||{},brief:new Map(),got:[],miss:[]};
  for(const r of h?.records||[])if(r.kind==="kev")for(const c of r.cves||[])D.kev.set(c,{});
- for(const v of k?.vulnerabilities||[])D.kev.set(v.cveID,{due:v.dueDate,ransom:v.knownRansomwareCampaignUse==="Known"});
+ for(const v of k?.vulnerabilities||[])D.kev.set(v.cveID,{due:v.dueDate,ransom:v.knownRansomwareCampaignUse==="Known",vendor:v.dateAdded>=new Date(Date.now()-364*864e5).toISOString().slice(0,10)?v.vendorProject:""});
  for(const i of u?.items||[])for(const c of i.cves||[])D.eu.add(c);
  for(const i of x?.items||[])for(const c of i.cves||[])if(!D.edb.has(c))D.edb.set(c,i.url);
  for(const e of Array.isArray(b)?b:[])for(const v of e.vulns||[])for(const c of cves(v.cve))if(!D.brief.has(c))D.brief.set(c,v);
@@ -61,7 +61,7 @@ function rank(R,D){
   if(pe.length){t=Math.min(t,2);why.push("Public exploit in Exploit-DB: "+short(pe))}
   if(ps.length){t=Math.min(t,2);why.push("Our brief reports a public exploit or suspected attacks: "+short(ps))}
   const top=Math.max(0,...C.map(c=>num(D.epss[c]?.[0]??D.epss[c])));if(hi.length)t=Math.min(t,2);if(top>=.01)why.push(`${top>=.995?"Over 99":Math.round(top*100)}% estimated chance of attack in the next 30 days (EPSS)`);
-  return {...g,cves:C,t,why,top,ransom:kv.some(c=>D.kev.get(c).ransom)}});
+  return {...g,cves:C,t,why,top,vendor:kv.map(c=>D.kev.get(c).vendor).find(Boolean)||"",ransom:kv.some(c=>D.kev.get(c).ransom)}});
  L.sort((a,b)=>a.t-b.t||b.ransom-a.ransom||b.sev-a.sev||b.top-a.top||b.hosts.size-a.hosts.size);
  return {L,info,hosts:new Set(R.map(r=>r.host)).size};
 }
@@ -72,7 +72,7 @@ const match=()=>{const q=$("ov-q").value.trim().toLowerCase();return res.L.filte
 function list(){
  const M=match();$("ov-count").textContent=`${M.length} of ${res.L.length} findings`;
  $("ov-list").innerHTML=M.slice(0,shown).map(g=>{const H=[...g.hosts];return `<li class="t${g.t}"><h3>${E(g.title)}</h3><p class="m">${T[g.t][0]} · severity ${g.sev.toFixed(1)} · ${H.length} ${H.length===1?"host":"hosts"}</p>`+(g.why.length?`<p class="w">${g.why.map(w=>`<span>${E(w)}</span>`).join("")}</p>`:"")+(g.qod&&g.qod<70?`<p class="m">Check this by hand first: the scanner is only ${g.qod}% sure.</p>`:"")+(g.fix?`<p><b>Fix:</b> ${E(g.fix.length>420?g.fix.slice(0,420)+"…":g.fix)}</p>`:"")
-  +`<details><summary>Affected hosts${g.cves.length?" and CVEs":""}</summary><ul>${H.slice(0,200).map(([h,v])=>`<li>${E(h)}${v.name?` (${E(v.name)})`:""}${v.ports.size?`, ${E([...v.ports].join(", "))}`:""}</li>`).join("")}${H.length>200?`<li>and ${H.length-200} more, all in the CSV</li>`:""}</ul>${g.cves.length?`<ul>${g.cves.slice(0,60).map(c=>`<li><a href="https://nvd.nist.gov/vuln/detail/${E(c)}" rel="noopener noreferrer" target="_blank">${E(c)}</a></li>`).join("")}${g.cves.length>60?`<li>and ${g.cves.length-60} more, all in the CSV</li>`:""}</ul>`:""}</details></li>`}).join("");
+  +(g.vendor?`<p><a href="vendor-attacks.html#${g.vendor.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}">More attacks on ${E(g.vendor)}</a></p>`:"")+`<details><summary>Affected hosts${g.cves.length?" and CVEs":""}</summary><ul>${H.slice(0,200).map(([h,v])=>`<li>${E(h)}${v.name?` (${E(v.name)})`:""}${v.ports.size?`, ${E([...v.ports].join(", "))}`:""}</li>`).join("")}${H.length>200?`<li>and ${H.length-200} more, all in the CSV</li>`:""}</ul>${g.cves.length?`<ul>${g.cves.slice(0,60).map(c=>`<li><a href="https://nvd.nist.gov/vuln/detail/${E(c)}" rel="noopener noreferrer" target="_blank">${E(c)}</a></li>`).join("")}${g.cves.length>60?`<li>and ${g.cves.length-60} more, all in the CSV</li>`:""}</ul>`:""}</details></li>`}).join("");
  $("ov-more").hidden=M.length<=shown;
  document.querySelectorAll("#ov-tiles button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===tier)));
 }
