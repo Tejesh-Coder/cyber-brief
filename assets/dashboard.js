@@ -136,8 +136,8 @@ $('#export').addEventListener('click',()=>{
   const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='cyber-threats-'+cur.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 });
 const themeBtn=$('#theme');
-function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.querySelector('.theme-label').textContent=t==='light'?'Dark':'Light';themeBtn.querySelector('.theme-glyph').textContent=t==='light'?'☾':'☀';themeBtn.setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' theme');try{localStorage.setItem('cyber-portal-theme',t)}catch{}}
-let saved='light';try{saved=localStorage.getItem('cyber-portal-theme')||'light'}catch{}
+function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.querySelector('.theme-label').textContent=t==='light'?'Dark':'Light';themeBtn.querySelector('.theme-glyph').textContent=t==='light'?'☾':'☀';themeBtn.setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' theme');try{localStorage.setItem('site-theme',t)}catch{}}
+let saved='light';try{saved=localStorage.getItem('site-theme')||'light'}catch{}
 setTheme(saved==='light'?'light':'dark');themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 $('#share').disabled=true;
 $('#share').addEventListener('click',async()=>{

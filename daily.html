@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P368nmPDbsdIkzf4wNYPsgnqowe8S7HXC6sL55LNfhI=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QgxwlFBN41JqkSnOJ92ATjZPt8IqZIblTrDIeZ8n+Iw=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber AI Threat Daily News · today's cyber threats in 3 minutes</title>
@@ -26,7 +26,7 @@
  --acc:light-dark(#0b5fbf,#8cbcff);--acc2:light-dark(#0b5fbf,#8cbcff);--accbg:light-dark(#e6effa,#22344d);
  --hot:light-dark(#c0263a,#ff6b7a);--hotbg:light-dark(#fdecee,#3a1620);--warm:light-dark(#a35a00,#f5b04c);--warmbg:light-dark(#fff4e2,#33260f);
  --ok:light-dark(#1f7a3d,#5fd38a);--head:#0d1424}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",Arial,-apple-system,"Segoe UI",sans-serif}
@@ -215,8 +215,8 @@ const RANK={"zero-day":0,exploited:1,suspected:2,poc:3,"not-exploited":4};
 let briefs=[],history=null,watch=null,days=[],day="",storyCat="all",vulnF="all";
 
 /* theme */
-try{const t=localStorage.getItem("cyber-portal-theme");if(t)document.documentElement.dataset.theme=t}catch{}
-$("#theme").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("cyber-portal-theme",n)}catch{}};
+try{const t=localStorage.getItem("site-theme");if(t)document.documentElement.dataset.theme=t}catch{}
+$("#theme").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||"light",n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("site-theme",n)}catch{}};
 
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
 const get=u=>fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});

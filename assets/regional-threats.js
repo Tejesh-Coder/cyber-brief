@@ -8,7 +8,7 @@ const safe=u=>/^https:\/\//i.test(u||"")?u:"#";
 /* theme toggle (shared key with the rest of the site) */
 const setThemeBtn=()=>{const d=document.documentElement.dataset.theme==="dark";$("theme").querySelector(".theme-glyph").textContent=d?"☀":"☾";$("theme").querySelector(".theme-label").textContent=d?"Light":"Dark"};
 setThemeBtn();
-$("theme").onclick=()=>{const r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("cyber-portal-theme",n)}catch{}setThemeBtn()};
+$("theme").onclick=()=>{const r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("site-theme",n)}catch{}setThemeBtn()};
 
 /* region -> countries, with names, demonyms and well-known local institutions */
 const REGIONS=[

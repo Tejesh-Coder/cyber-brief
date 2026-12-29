@@ -126,7 +126,7 @@ $("va-vendors").addEventListener("click",e=>{const b=e.target.closest("button");
 $("va-groups").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setGroup(b.dataset.g);history.replaceState(null,"",base());render()});
 $("va-period").addEventListener("change",render);$("va-q").addEventListener("input",render);
 const root=document.documentElement,paint=()=>{const d=root.dataset.theme==="dark";$("theme").querySelector(".theme-glyph").textContent=d?"☀":"☾";$("theme").querySelector(".theme-label").textContent=d?"Light":"Dark"};paint();
-$("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("cyber-portal-theme",root.dataset.theme)}catch{}paint()});
+$("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("site-theme",root.dataset.theme)}catch{}paint()});
 const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const w=Object.keys(HASH).find(k=>HASH[k]==="#"+h);if(w){if(group!=="ai"||view!==w){setGroup("ai");view=w;render()}return}const v=[...new Set([...ALWAYS,...items.map(x=>x.vendor)])].find(x=>slug(x)===h);if(v){if(group!=="all")setGroup("all");pick(v,false)}};
 addEventListener("hashchange",fromHash);
 async function load(){
