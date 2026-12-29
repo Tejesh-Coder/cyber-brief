@@ -82,7 +82,7 @@ $("am-aq").addEventListener("input",attacks);for(const id of["am-ag","am-al"])$(
 $("am-tq").addEventListener("input",()=>{if(D)tools()});$("am-tk").addEventListener("change",()=>{if(D)tools()});
 $("am-more").addEventListener("click",()=>{shown+=60;render()});$("am-csv").addEventListener("click",()=>{if(D)csv()});
 const root=document.documentElement,paint=()=>{const d=root.dataset.theme==="dark";$("theme").querySelector(".theme-glyph").textContent=d?"☀":"☾";$("theme").querySelector(".theme-label").textContent=d?"Light":"Dark"};paint();
-$("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("cyber-portal-theme",root.dataset.theme)}catch{}paint()});
+$("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("site-theme",root.dataset.theme)}catch{}paint()});
 function fromHash(){const h=location.hash.slice(1);if(["commercial","attacks","security","publishers","github"].includes(h))tab(h);else if(CAT[h]&&D.categories[h]){cat=h;tab("models")}}
 addEventListener("hashchange",()=>{if(D){fromHash();render()}});
 fetch("assets/ai-models.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{

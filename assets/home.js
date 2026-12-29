@@ -5,7 +5,7 @@ const E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch{return ""}};
 const long=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 const paint=()=>{$("theme").textContent=root.dataset.theme==="dark"?"Light":"Dark"};paint();
-$("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("cyber-portal-theme",root.dataset.theme)}catch{}paint()};
+$("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("site-theme",root.dataset.theme)}catch{}paint()};
 $("chk").onsubmit=e=>{e.preventDefault();const v=$("ioc").value.trim();let q="";if(v)try{sessionStorage.setItem("ioc-prefill",v);q="?prefill=1"}catch{}location.href="ioc-lookup.html"+q};
 
 /* A story goes to a line by its category; breaches at banks and payment firms get the bank line. */
