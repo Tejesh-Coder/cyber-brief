@@ -7,7 +7,9 @@ const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||""),fmt=d=>iso(d)?new Date(d+"T00:00:
 const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const get=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 const NET=new Set(["Cisco","Palo Alto Networks","Fortinet","Check Point","SonicWall","Ivanti","F5","Citrix","Juniper","Sophos","Trend Micro","Barracuda Networks","Trellix","WatchGuard","Zyxel","Arista","CrowdStrike","SentinelOne","Zscaler","RSA","Pulse Secure","Array Networks","Aruba","D-Link","TP-Link","NETGEAR","MikroTik","Ubiquiti","Symantec","McAfee","BeyondTrust","CyberArk","Ping Identity","Okta","NetScaler","Forcepoint","Bitdefender","ESET","Kaspersky","Norton and Avast (Gen)","F-Secure","Netskope","Cloudflare","Cato Networks","Illumio","Proofpoint","Hillstone Networks","SailPoint","Delinea","Thales","HashiCorp","Tenable","Rapid7","Qualys","Tanium","Wiz","Snyk","Checkmarx","Elastic","Splunk","Jamf","Nozomi Networks","Dragos","Armis","Secomea","Fortra","Extreme Networks","Sangfor","Stormshield","pfSense (Netgate)","OPNsense","OpenVPN","Wazuh","Imperva","Radware","A10 Networks","Versa","Mimecast","Malwarebytes","One Identity","WALLIX","Akamai","Bitwarden"]);
-const BIG=new Set(["Microsoft","Apple","Google","Oracle","Adobe","SAP","IBM","Broadcom","VMware","Linux","Red Hat","Apache","Android","Amazon"]);
+const canon=window.VulnSearch?.canon||(v=>v),listedVendors=()=>(meta.vendors||[]).map(canon).filter(v=>!window.VulnSearch?.SKIP.has(v));
+for(const v of ["DrayTek","Tenda","TRENDnet","Edimax","Huawei","Moxa","Ruckus Wireless","Netis","Grandstream","Yealink","OpenSSL","nginx","HAProxy","Squid","Nagios","Zabbix","ISC","Aviatrix","FatPipe","Pi-hole","Synology","QNAP","ForgeRock","Sangoma"])NET.add(v);
+const BIG=new Set(["Mozilla","Intel","AMD","NVIDIA","Debian","Ubuntu (Canonical)","SUSE","FreeBSD","HP","Dell","Lenovo","Samsung","Hewlett Packard Enterprise (HPE)","Kubernetes","Docker","PostgreSQL","MariaDB","Microsoft","Apple","Google","Oracle","Adobe","SAP","IBM","Broadcom","VMware","Linux","Red Hat","Apache","Android","Amazon"]);
 /* AI products only: model gateways and servers, agent builders, ML frameworks and products named as AI. */
 const AI_RX=/\b(AI|LLM|MCP|GenAI|Copilot|ChatGPT|LiteLLM|Langflow|LangChain|LangGraph|LlamaIndex|Flowise|Dify|Ollama|vLLM|GPUStack|MLflow|Ray|Gradio|Hugging ?Face|PyTorch|TensorFlow|Triton|Open ?WebUI|ComfyUI|AutoGPT|CrewAI|MONAI|SGLang|Kubeflow|OpenAI|Anthropic)\b/i;
 const isAI=x=>AI_RX.test(x.product)||AI_RX.test(x.vendor);
@@ -101,14 +103,14 @@ function renderView(from,q){
 function render(){
  const from=since(),q=$("va-q").value.toLowerCase().trim(),rows=items.filter(x=>x.added>=from&&inGroup(x));
  const count=new Map();rows.forEach(x=>count.set(x.vendor,(count.get(x.vendor)||0)+1));
- (group==="ai"?[...AI_MAIN,...direct.filter(r=>r.ai).map(r=>r.vendor)]:[...ALWAYS,...sources].filter(v=>!aiOnly.has(v)&&(group==="all"||kindOf(v)===group))).forEach(v=>{if(!count.has(v))count.set(v,0)});if(sel&&!count.has(sel))count.set(sel,0);
+ (group==="ai"?[...AI_MAIN,...direct.filter(r=>r.ai).map(r=>r.vendor)]:[...ALWAYS,...sources,...listedVendors()].filter(v=>!aiOnly.has(v)&&(group==="all"||kindOf(v)===group))).forEach(v=>{if(!count.has(v))count.set(v,0)});if(sel&&!count.has(sel))count.set(sel,0);
  const rank=v=>group==="ai"&&AI_MAIN.includes(v)?AI_MAIN.indexOf(v):99,hits=directRows(from);
  const vendors=[...count].filter(([v])=>v===sel||(!q||label(v).toLowerCase().includes(q)||hits.some(r=>r.vendor===v&&(r.title+r.product+r.cves.join()).toLowerCase().includes(q))||rows.some(x=>x.vendor===v&&(x.title+x.product+x.cve).toLowerCase().includes(q)))).sort((a,b)=>rank(a[0])-rank(b[0])||b[1]-a[1]||a[0].localeCompare(b[0]));
  $("va-vendors").innerHTML='<button type="button" data-v="" aria-pressed="'+!sel+'"><span>'+(group==="ai"?"All AI products":"All vendors")+'</span><b>'+rows.length+'</b></button>'+vendors.map(([v,n])=>'<button type="button" data-v="'+E(v)+'" aria-pressed="'+(sel===v)+'"><span>'+E(label(v))+'</span><b>'+n+'</b></button>').join("");
  const list=rows.filter(x=>(!sel||x.vendor===sel)&&(!q||(x.vendor+" "+x.title+" "+x.product+" "+x.cve+" "+x.desc).toLowerCase().includes(q))).sort((a,b)=>b.added.localeCompare(a.added));
  $("va-title").textContent=group==="ai"?(sel?label(sel)+": confirmed attacks":"Confirmed attacks on AI products"):sel?sel+": confirmed attacks":"All confirmed attacks";
  $("va-nums").innerHTML=[["Exploited flaws",list.length],["CISA confirmed",list.filter(x=>!x.reported).length],["Used in ransomware",list.filter(x=>x.ransomware).length],["Newest",list[0]?fmt(list[0].added):"None"]].map(([l,n])=>'<div><span>'+l+'</span><b>'+E(n)+'</b></div>').join("");
- const max=60;$("va-list").innerHTML=list.length?list.slice(0,max).map(card).join(""):'<p class="va-empty">'+(q?"Nothing matches your search":"No confirmed attacks on "+E(sel?label(sel):"these vendors")+" are recorded")+' in this period. That does not prove there were none. Try a longer period.</p>';
+ const max=60;$("va-list").innerHTML=list.length?list.slice(0,max).map(card).join(""):'<p class="va-empty">'+(q?"Nothing matches your search":"No confirmed attacks on "+E(sel?label(sel):"these vendors")+" are recorded")+' in this period. That does not prove there were none. Try a longer period'+(sel?", or see all known flaws from every year below":"")+'.</p>';
  $("va-more").textContent=list.length>max?"Showing the newest "+max+" of "+list.length+". Pick a vendor to narrow the list.":"";
  const ai=group==="ai",stories=ai?news.filter(n=>n.date>=from&&(!q||(n.title+" "+n.summary).toLowerCase().includes(q))).slice(0,15):[];
  $("va-ai").hidden=!ai;$("va-ainews").hidden=!stories.length;
@@ -128,17 +130,17 @@ $("va-groups").addEventListener("click",e=>{const b=e.target.closest("button");i
 $("va-period").addEventListener("change",render);$("va-q").addEventListener("input",render);
 const root=document.documentElement,paint=()=>{const d=root.dataset.theme==="dark";$("theme").querySelector(".theme-glyph").textContent=d?"☀":"☾";$("theme").querySelector(".theme-label").textContent=d?"Light":"Dark"};paint();
 $("theme").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("site-theme",root.dataset.theme)}catch{}paint()});
-const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const w=Object.keys(HASH).find(k=>HASH[k]==="#"+h);if(w){if(group!=="ai"||view!==w){setGroup("ai");view=w;render()}return}const v=[...new Set([...ALWAYS,...items.map(x=>x.vendor),...direct.map(x=>x.vendor)])].find(x=>slug(x)===h);if(v){if(group!=="all")setGroup("all");pick(v,false)}};
+const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const w=Object.keys(HASH).find(k=>HASH[k]==="#"+h);if(w){if(group!=="ai"||view!==w){setGroup("ai");view=w;render()}return}const v=[...new Set([...ALWAYS,...items.map(x=>x.vendor),...direct.map(x=>x.vendor),...sources,...listedVendors()])].find(x=>slug(x)===h);if(v){if(group!=="all")setGroup("all");pick(v,false)}};
 addEventListener("hashchange",fromHash);
 async function load(){
  const [k,b,w,h]=await Promise.allSettled([get("assets/vendor-attacks.json"),get("briefs.json"),get("assets/vendor-direct.json"),get("intelligence-history.json")]);
  if(k.status==="rejected"||!Array.isArray(k.value.items))throw Error("No data");
- meta=k.value;const listed=new Set(meta.items.map(x=>x.cve));
+ meta=k.value;meta.items.forEach(x=>{x.vendor=canon(x.vendor)});const listed=new Set(meta.items.map(x=>x.cve));
  items=[...meta.items.filter(x=>x.vendor&&iso(x.added)),...(b.status==="fulfilled"&&Array.isArray(b.value)?fromBriefs(b.value,meta.vendors||[],listed):[])];
  briefVulns=b.status==="fulfilled"&&Array.isArray(b.value)&&b.value[0]?(b.value.find(d=>Array.isArray(d.vulns)&&d.vulns.length)?.vulns||[]).filter(v=>v&&typeof v.product==="string"&&typeof v.flaw==="string"):[];
  news=b.status==="fulfilled"&&Array.isArray(b.value)?b.value.flatMap(d=>(d.items||[]).filter(i=>i.cat==="ai"&&iso(d.date)&&safe(i.url)&&!/^(industry|defence)$/i.test(i.tag||"")).map(i=>({date:d.date,title:i.title,summary:i.summary||"",url:safe(i.url)}))).sort((a,b)=>b.date.localeCompare(a.date)):[];
  if(w.status==="fulfilled"&&Array.isArray(w.value.items)){
-  direct=w.value.items.filter(r=>r&&r.vendor&&typeof r.title==="string"&&iso(r.date)&&safe(r.url)&&!/[\u0370-\u1fff\u3040-\ud7ff]/.test(r.title)&&!(r.kind==="post"&&/^(how|introducing)\b/i.test(r.title))).map(r=>({...r,url:safe(r.url),cves:Array.isArray(r.cves)?r.cves:[],product:r.product||"",severity:String(r.severity||"")}));
+  direct=w.value.items.filter(r=>r&&r.vendor&&typeof r.title==="string"&&iso(r.date)&&safe(r.url)&&!/[\u0370-\u1fff\u3040-\ud7ff]/.test(r.title)&&!(r.kind==="post"&&/^(how|introducing)\b/i.test(r.title))).map(r=>({...r,vendor:canon(r.vendor),url:safe(r.url),cves:Array.isArray(r.cves)?r.cves:[],product:r.product||"",severity:String(r.severity||"")}));
   malware=(Array.isArray(w.value.malware)?w.value.malware:[]).filter(p=>p&&typeof p.name==="string"&&iso(p.date)&&safe(p.url));
   directAt=new Date(w.value.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   const SHOWN={"NetScaler":"Citrix","ManageEngine (Zoho)":"Zoho"},secure=new Set(direct.filter(r=>!r.ai).map(r=>r.vendor));

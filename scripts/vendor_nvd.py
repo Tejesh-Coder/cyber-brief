@@ -25,8 +25,26 @@ NAME={"WatchGuard":"WatchGuard","CrowdStrike":"CrowdStrike","SentinelOne":"Senti
 "ManageEngine (Zoho)":"ManageEngine","Fortra":"Fortra","Extreme Networks":"Extreme Networks","Sangfor":"Sangfor","Stormshield":"Stormshield","pfSense (Netgate)":"pfSense","OPNsense":"OPNsense","OpenVPN":"OpenVPN","Wazuh":"Wazuh","Imperva":"Imperva","Radware":"Radware","A10 Networks":"A10 Networks",
 "Versa":"Versa","Array Networks":"Array Networks","Mimecast":"Mimecast","Malwarebytes":"Malwarebytes","One Identity":"One Identity","WALLIX":"WALLIX","Rubrik":"Rubrik","Cohesity":"Cohesity","Akamai":"Akamai","D-Link":"D-Link","TP-Link":"TP-Link","NETGEAR":"NETGEAR","Bitwarden":"Bitwarden"}
 # shown on the page under another vendor name, with a product label
-SHOW={"NetScaler":("Citrix","NetScaler"),"ManageEngine (Zoho)":("Zoho","ManageEngine"),"Broadcom":("Broadcom","VMware"),"Aruba":("Aruba","HPE Aruba Networking")}
+# widely used software and devices that vulnerability scanners such as OpenVAS check
+CNA.update({
+"Mozilla":("security@mozilla.org",""),"nginx":("f5sirt@f5.com",r"\bnginx\b"),"Node.js":("support@hackerone.com",r"\b(?:in|affects) (?:the )?Node\.js\b(?! web service)|^Node\.js (?:v?\d|before|versions?|allows|does)"),"Docker":("security@docker.com",""),"LibreOffice":("security@documentfoundation.org",""),"Xen":("security@xen.org",""),"ISC":("security-officer@isc.org",""),"Joomla!":("security@joomla.org",r"^(?!.*\bextension\b)"),
+"QNAP":("security@qnapsecurity.com.tw",""),"Synology":("security@synology.com",""),"Debian":("security@debian.org",""),"Ubuntu (Canonical)":("security@ubuntu.com",""),"SUSE":("meissner@suse.de",""),"Red Hat":("secalert@redhat.com",""),
+"Apache":("security@apache.org",""),"OpenSSL":("openssl-security@openssl.org",""),"FreeBSD":("secteam@freebsd.org",""),"Python":("cna@python.org",""),"PostgreSQL":("=PostgreSQL",""),"curl":("=curl",""),"Kubernetes":("=Kubernetes",""),"MongoDB":("cna@mongodb.com",""),
+"Zabbix":("security@zabbix.com",""),"Grafana":("security@grafana.com",""),"Atlassian":("security@atlassian.com",""),"ServiceNow":("psirt@servicenow.com",""),"Zoom":("security@zoom.us",""),"Autodesk":("psirt@autodesk.com",""),
+"Oracle":("secalert_us@oracle.com",""),"SAP":("cna@sap.com",""),"IBM":("psirt@us.ibm.com",""),"Adobe":("psirt@adobe.com",""),"Dell":("security_alert@emc.com",""),"HP":("hp-security-alert@hp.com",""),"Hewlett Packard Enterprise (HPE)":("security-alert@hpe.com",""),"Lenovo":("psirt@lenovo.com",""),
+"Intel":("secure@intel.com",""),"AMD":("psirt@amd.com",""),"NVIDIA":("psirt@nvidia.com",""),"Qualcomm":("product-security@qualcomm.com",""),"Samsung":("mobile.security@samsung.com",""),"Huawei":("psirt@huawei.com",""),"NetApp":("security-alert@netapp.com",""),"ASUS":("=ASUS",""),
+"Siemens":("productcert@siemens.com",""),"Schneider Electric":("cybersecurity@se.com",""),"ABB":("cybersecurity@ch.abb.com",""),"Rockwell":("PSIRT@rockwellautomation.com",""),"Moxa":("psirt@moxa.com",""),"Axis Communications":("product-security@axis.com",""),"Dahua":("cybersecurity@dahuatech.com",""),"Hikvision":("hsrc@hikvision.com",""),"Mitsubishi Electric":("Mitsubishielectric.Psirt@yd.MitsubishiElectric.co.jp",""),
+})
+NAME.update({"MariaDB":"MariaDB","OpenBSD":"OpenSSH","Samba":"Samba","Redis":"Redis","Git":"Git","Squid":"Squid","HAProxy":"HAProxy","Exim":"Exim","Postfix":"Postfix","Dovecot":"Dovecot","QEMU":"QEMU","Wireshark":"Wireshark","VideoLAN":"VLC",
+"Foxit":"Foxit","Nextcloud":"Nextcloud","ownCloud":"ownCloud","Moodle":"Moodle","MediaWiki":"MediaWiki","phpMyAdmin":"phpMyAdmin","Roundcube":"Roundcube","Webmin":"Webmin","Cacti":"Cacti","Nagios":"Nagios","GLPI (Teclib)":"GLPI","Ruby on Rails":"Rails",
+"DrayTek":"DrayTek","Tenda":"Tenda","TRENDnet":"TRENDnet","Edimax":"Edimax","Advantech":"Advantech","Kaseya":"Kaseya","Veritas":"Veritas","CrushFTP":"CrushFTP","SysAid":"SysAid","Sitecore":"Sitecore"})
+SHOW={"OpenBSD":("OpenBSD","OpenSSH"),"ISC":("ISC","BIND 9"),"Ruby on Rails":("Rails",""),"GLPI (Teclib)":("Teclib","GLPI"),"NetScaler":("Citrix","NetScaler"),"ManageEngine (Zoho)":("Zoho","ManageEngine"),"Broadcom":("Broadcom","VMware"),"Aruba":("Aruba","HPE Aruba Networking")}
 STRICT={"CrowdStrike":r"^CrowdStrike|CrowdStrike (?:Falcon|released)|Falcon sensor"}  # other products often mention these names
+# common words: keep only records where the product itself has the flaw, not tools or add-ons that mention it
+for _n in("MariaDB","Samba","Redis","Git","Squid","Postfix","Dovecot","Wireshark","Nextcloud","ownCloud","phpMyAdmin","Roundcube","GLPI (Teclib)","Ruby on Rails","MediaWiki"):
+    _w=re.escape(NAME[_n])+r"(?: Server| Desktop| Client| Webmail| Android app| Infinite Scale)?"
+    STRICT[_n]=rf"^(?:In |The )?{_w} (?:\(|v?\d|before|through|prior|versions?|up to|is an?\b|contains|allows|does|passes|for (?:Windows|Android|iOS))|\b(?:in|affects|Foundation) {_w}(?:'s|\.(?:\s|$)|,| v?\d| before| up to| through| versions?| Active Directory| - (?!\w+ Extension))"
+REREAD={"nginx","Node.js","Docker","LibreOffice","Xen","ISC","Joomla!","MariaDB","Samba","Redis","Git","Squid","Postfix","Dovecot","Wireshark","Nextcloud","ownCloud","phpMyAdmin","Roundcube","GLPI (Teclib)","Ruby on Rails","MediaWiki"}  # rules changed on 29 Dec 2026, before rules were recorded
 _last=[0.0]
 def nvd(path,q):
     w=_last[0]+GAP-time.monotonic()
@@ -49,6 +67,7 @@ def vendor(name,registered):
     q={"pubStartDate":a,"pubEndDate":b,"resultsPerPage":"2000"}
     if cna:
         sid,must=CNA[name]
+        if registered and not sid.startswith("=") and sid.lower() not in registered["ids"]: raise ValueError(sid+" is not registered in NVD")
         if sid.startswith("="):
             sid=registered.get(sid[1:].lower(),"")
             if not sid: raise ValueError("not registered in NVD")
@@ -68,15 +87,26 @@ def main():
     names=[*CNA,*NAME]; items=[r for r in data["items"] if not str(r.get("src","")).startswith("nvd:") or r["src"][4:] in names]
     for k in list(st):
         if k not in names: del st[k]
-    end=time.monotonic()+(600 if any(n not in st for n in names) else 200)
-    try: registered={x.get("name","").lower():next(iter(x.get("sourceIdentifiers") or []),"") for x in nvd("source/2.0","resultsPerPage=1000").get("sources",[])}
+    for n in names:
+        rule=repr((CNA.get(n) or NAME.get(n),STRICT.get(n)))
+        if st.get(n,{}).get("rule",rule if n in st and n not in REREAD else None)!=rule: st[n]={}
+        st.setdefault(n,{})["rule"]=rule
+    end=time.monotonic()+(600 if any(not st[n].get("tried") for n in names) else 200)
+    try:
+        src=nvd("source/2.0","resultsPerPage=1000").get("sources",[]); registered={x.get("name","").lower():next(iter(x.get("sourceIdentifiers") or []),"") for x in src}
+        registered["ids"]={i.lower() for x in src for i in x.get("sourceIdentifiers") or []}
+        for n,(i,_) in CNA.items():
+            if (i[1:].lower() not in registered) if i.startswith("=") else i.lower() not in registered["ids"]:
+                w=n.split()[0].lower(); print("not registered:",n,i,"| similar:",[(x["name"],(x.get("sourceIdentifiers") or [""])[0]) for x in src if w in x.get("name","").lower()][:4])
     except Exception as e: registered={}; print("source list",type(e).__name__,e)
     done=fail=0
     for n in sorted(names,key=lambda n:st.get(n,{}).get("tried","")):
         if time.monotonic()>end: break
         s=st.setdefault(n,{}); s["tried"]=now
         try: r=vendor(n,registered)
-        except Exception as e: s.update(ok=False,error=f"{type(e).__name__}: {e}"[:140]); fail+=1; print("skip",n,s["error"]); continue
+        except Exception as e:
+            if "not registered" in str(e): items=[x for x in items if x.get("src")!="nvd:"+n]
+            s.update(ok=False,error=f"{type(e).__name__}: {e}"[:140]); fail+=1; print("skip",n,s["error"]); continue
         for x in r: x["src"]="nvd:"+n
         items=[x for x in items if x.get("src")!="nvd:"+n]+r; s.update(ok=True,read=now,items=len(r)); s.pop("error",None); done+=1
         print("read",n,len(r),r[0]["date"] if r else "-",flush=True)
