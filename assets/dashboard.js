@@ -29,7 +29,6 @@ function pickers(){
   for(const id of ['#py','#pm','#pd'])$(id).disabled=false;
 }
 const months=()=>{const g=new Map();briefs.forEach(b=>{const d=dt(b.date),k=isNaN(d)?'Undated':d.toLocaleDateString(undefined,{month:'long',year:'numeric'});if(!g.has(k))g.set(k,[]);g.get(k).push(b)});return [...g]};
-const posts=()=>{const p=cur?.posts;if(Array.isArray(p)&&p.length)return p;return cur?.post?.hook?[cur.post]:[]};
 const vulns=()=>{const v=cur?.vulns;if(Array.isArray(v)&&v.length)return v;return (cur?.patch||[]).map(p=>({cve:p.cve,product:p.product,flaw:'',cvss:'',status:/not known/i.test(p.status||'')?'not-exploited':/exploit/i.test(p.status||'')?'exploited':'poc',kev:'',fix:p.fix,seen:cur.date}))};
 
 function chips(){$('#chips').innerHTML=[['all','All topics'],...CATS].map(([k,l])=>`<button data-c="${k}" aria-pressed="${cat===k}">${esc(l)}</button>`).join('')}
@@ -57,7 +56,7 @@ function render(){
   chips();
   const i=briefs.indexOf(cur);
   pickers();
-  if(!cur){$('#issue').textContent='Daily threat intelligence';$('#dd').textContent=selectedDate?fmt(selectedDate):'No briefings';$('#share').disabled=!selectedDate;$('#lead').innerHTML='<h2>No daily briefing for this date</h2><p class="sum">Source-attributed historical records are available in the archive where collected.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#post','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
+  if(!cur){$('#issue').textContent='Daily threat intelligence';$('#dd').textContent=selectedDate?fmt(selectedDate):'No briefings';$('#share').disabled=!selectedDate;$('#lead').innerHTML='<h2>No daily briefing for this date</h2><p class="sum">Source-attributed historical records are available in the archive where collected.</p>';$('#trend').innerHTML='';$('#vstat').innerHTML='';['#feed','#vtable','#arch','#stats','#top'].forEach(s=>$(s).innerHTML='');radar([]);renderWorkspace();return}
   const x=dt(cur.date);
   $('#issue').textContent='Daily threat intelligence';
   $('#dd').textContent=isNaN(x)?String(cur.date):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -78,8 +77,6 @@ function render(){
   const rk=x=>(VST[x.status]||['',9])[1];
   const top=V.slice().sort((a,b)=>(rk(a)-rk(b))||String(b.seen||'').localeCompare(String(a.seen||''))).slice(0,4);
   $('#top').innerHTML=top.length?'<h3>Priority patch queue</h3>'+top.map(x=>`<a href="#${esc(cur.date)}/vulnerabilities/all"><b>${esc(x.product)}</b><span class="pill ${esc(x.status||'')}">${esc((VST[x.status]||[x.status])[0])}</span><small>${esc(x.cve)} · ${esc(x.fix)}</small></a>`).join(''):'';
-  const PS=posts();
-  $('#post').innerHTML=PS.map((p,k)=>`<article class="pc">${p.format?`<span class="fmt">${esc(p.format)}</span>`:''}<h3 class="hook">${esc(p.hook)}</h3><p>${esc(p.angle)}</p>${p.story?`<p class="from">Based on: ${esc(p.story)}</p>`:''}${p.tags?`<div class="tags">${esc(p.tags)}</div>`:''}<button class="copy" data-k="${k}">Copy idea</button></article>`).join('')||'<p class="empty">No post ideas for this day.</p>';
   const t=q.toLowerCase();
   const show=items.map((y,j)=>[y,j]).filter(([y])=>(cat==='all'||y.cat===cat)&&(!t||[y.title,y.summary,y.action,y.source].join(' ').toLowerCase().includes(t)));
   $('#ncount').textContent=show.length+' of '+items.length+' stories';
@@ -150,7 +147,6 @@ $('#trend').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if
 $('#latest').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jump(+b.dataset.j)});
 $('#radar').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)jump(+c.dataset.i)});
 $('#radar').addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();jump(+c.dataset.i)}});
-$('#post').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const P=posts()[+b.dataset.k];if(!P)return;try{await navigator.clipboard.writeText([P.hook,P.angle,P.tags].filter(Boolean).join('\n\n'));b.textContent='Copied'}catch{b.textContent='Copy blocked: select the text instead'}});
 addEventListener('hashchange',()=>{
   const {v,s}=route(),previous=selectedDate;pick();
   const focused=document.activeElement?.id||'';switchView(v,s,{dateChanged:previous!==selectedDate});
@@ -167,7 +163,7 @@ const TABS=[
   ['advisories','Advisories',[['all','All advisories'],['europe','CERT-EU'],['daily','Worldwide daily watch'],['daily-india','Daily India'],['daily-cisa','Daily CISA KEV'],['india','India / CERT-In'],['cisa','CISA KEV'],['bfsi','India BFSI'],['network','Network & cloud'],['ai','AI security'],['ransomware','Ransomware']]],
   ['ai','AI security',[['all','All AI security'],['attacks','AI-enabled attacks'],['defence','AI defence & research'],['industry','Industry & governance'],['daily','Daily source watch'],['history','Six-month AI']]],
   ['industry','Industry watch',[['all','All sectors'],['finance','Banking & fintech'],['government','Government & public services'],['health','Healthcare'],['technology','Technology & cloud'],['energy','Energy & utilities'],['telecom','Telecom & communications'],['supply','Retail & third-party services'],['daily','Daily source watch'],['history','Six-month sectors']]],
-  ['tools','Resources',[['posts','LinkedIn post ideas'],['sources','Source directory']]],
+  ['tools','Resources',[['sources','Source directory']]],
   ['archive','Archives',[['editions','Daily library'],['search','Search the archive'],['history','Six-month archive']]]
 ];
 const TAB_LOOKUP=Object.fromEntries(TABS.map(([id,title,subs])=>[id,{title,subs}]));
@@ -193,7 +189,7 @@ const routeDate=()=>selectedDate||briefs[0]?.date||'';
 const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 function route(){
   const raw=location.hash.slice(1),p=raw.split('/');
-  const old={overview:['overview','dashboard'],analytics:['analytics','all'],vulns:['vulnerabilities','all'],news:['news','all'],posts:['tools','posts'],archive:['archive','editions']};
+  const old={overview:['overview','dashboard'],analytics:['analytics','all'],vulns:['vulnerabilities','all'],news:['news','all'],posts:['tools','sources'],archive:['archive','editions']};
   let d=validDate(p[0])?p.shift():'',v=p[0],s=p[1];
   if(old[raw]&&!d){[v,s]=old[raw]}
   if(v==='tools'&&({daily:'coverage',export:'export',history:'histexport'})[s]){s=({daily:'coverage',export:'export',history:'histexport'})[s];v='analytics'}
@@ -270,7 +266,7 @@ function renderWorkspaceInner(){
   visible('#dm',!independent&&!!cur);
   if(independent){
     $('#workspace').setAttribute('aria-labelledby','tab-'+view);
-    for(const id of ['.hero','#analytics','#insights','#vulns','#news','.feed','#catalog','#posts','#resource-panel','#brief-export','#archive','#archive-search'])visible(id,false);
+    for(const id of ['.hero','#analytics','#insights','#vulns','#news','.feed','#catalog','#resource-panel','#brief-export','#archive','#archive-search'])visible(id,false);
     if(watch){$('#workspace-title').textContent='Daily source watch';$('#dd').textContent=dateScoped?fmt(selectedDate):'Worldwide public cybersecurity sources';window.sourceWatch?.show(view,subview,dateScoped?selectedDate:'');return;}
     $('#workspace-title').textContent=view==='advisories'?'Security advisories':view==='overview'?({dashboard:'Historical daily briefing',executive:'Executive analysis',patch:'Patch priorities',history:'Six-month pulse'}[subview]||'Intelligence'):TAB_LOOKUP[view].title;
     const sixMonth=subview==='history',dayScope=dateScoped&&!sixMonth;
@@ -294,7 +290,6 @@ function renderWorkspaceInner(){
   $('#vulns').classList.toggle('focused-ledger',isVuln);
   visible('#news',false);visible('.feed',false);
   visible('#catalog',isCatalog);
-  visible('#posts',tools&&subview==='posts');
   visible('#resource-panel',tools&&subview==='sources');
   visible('#brief-export',tools&&subview==='export');
   visible('#archive',archive&&subview==='editions');
