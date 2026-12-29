@@ -18,6 +18,7 @@
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="assets/intel-pages.css?v=1">
 </head>
 <body class="mt-violet portal">
 <a class="skip" href="#ta-main">Skip to the threat actors</a>
@@ -25,20 +26,18 @@
  <a class="brand" href="./" aria-label="Cyber AI Threat Daily News home"><img src="icon-64.png" width="44" height="44" alt=""><div><b>Threat actors</b><span>Cyber AI Threat Daily News</span></div></a>
  <nav class="mt-nav" aria-label="Site"><a href="./">Today</a><a href="dashboard.html">Dashboard</a><a href="vendor-attacks.html">Vendor attacks</a><a href="ioc-lookup.html">IOC lookup</a><a href="collected-iocs.html">IOC feed</a><a href="openvas.html">OpenVAS</a><a href="trending-malware.html">Malware</a><a href="threat-actors.html" aria-current="page">Threat actors</a><a href="detection-engineering.html">Detection Studio</a><a href="ai-models.html">AI models</a><a href="osint-intelligence.html">OSINT</a><a href="regional-threats.html">Regions</a><a href="globe.html">Globe</a></nav><div class="header-actions"><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
 </div></header>
-<main class="wrap ov" id="ta-main">
-<h1>Threat actors</h1>
-<p class="lead">Who is behind the attacks: the groups, their other names, the malware they use and how they work. The data comes from MITRE ATT&amp;CK and MISP, the open sources many OpenCTI platforms use.</p>
-<section class="ov-p" role="search"><div class="vs-f"><input type="search" id="ta-q" maxlength="80" placeholder="Group, other name, malware or technique" aria-label="Group, other name, malware or technique" autocomplete="off" spellcheck="false"></div>
-<div class="ov-row"><label>Targets <select id="ta-sector"><option value="">Any sector</option></select></label><label>Suspected country <select id="ta-country"><option value="">Any</option></select></label><label><input type="checkbox" id="ta-news"> In our reporting</label><label><input type="checkbox" id="ta-mitre"> In MITRE ATT&amp;CK</label></div>
-<p class="ov-n" id="ta-count" role="status" style="margin-top:14px">Loading…</p></section>
-<ul class="ov-l" id="ta-list"></ul><p><button type="button" id="ta-more" hidden>Show more</button></p>
-<section class="ov-p" id="opencti"><h2>Use our data in OpenCTI</h2><p>We publish our briefs, the vulnerabilities they track and indicators from cited reports as a free STIX 2.1 file. It is rebuilt about every hour. Posts from X that nobody has checked are left out.</p>
+<main class="wrap ov ip" id="ta-main">
+<h1>Threat actors</h1><p class="lead">Pick a group to see its other names, targets, tools and methods.</p>
+<nav class="trio" aria-label="Threat intelligence pages"><a href="threat-actors.html" aria-current="page"><b>Who</b>The groups behind attacks</a><a href="trending-malware.html"><b>What</b>The malware they use</a><a href="osint-intelligence.html"><b>Latest</b>New reports, day by day</a></nav>
+<div class="dir"><div class="dir-l"><div class="dir-f"><input type="search" id="ta-q" maxlength="80" placeholder="Name, tool or technique" aria-label="Name, tool or technique" autocomplete="off" spellcheck="false"><select id="ta-sector" aria-label="Sector targeted"><option value="">Any target sector</option></select><label><input type="checkbox" id="ta-mitre" checked> Only groups in MITRE ATT&amp;CK</label><p id="ta-count" role="status">Loading…</p></div><div class="dir-s" id="ta-list"></div></div>
+<article class="pro" id="ta-pro" aria-live="polite"></article></div>
+<section class="ov-p" id="opencti" style="margin-top:24px"><h2>Use our data in OpenCTI</h2><p>We publish our briefs, the vulnerabilities they track and indicators from cited reports as a free STIX 2.1 file. It is rebuilt about every hour. Posts from X that nobody has checked are left out.</p>
 <div class="ov-row"><button type="button" class="go" id="ta-stix">Download STIX file</button><span class="ov-n" id="ta-stixn" role="status"></span></div>
 <ol style="margin-top:16px"><li>In OpenCTI, open <b>Data</b>, then <b>Import</b>, and upload the file. The ImportFileStix connector must be running.</li><li>Check the content in the draft or workbench, then validate it.</li><li>For new briefs automatically, add <b>https://cyberaithreatdailynews.news/feed.xml</b> as an RSS feed under <b>Data</b>, <b>Ingestion</b>.</li></ol><p class="ov-n" style="margin-top:12px">Menu names can differ between OpenCTI versions. Check indicators before you block them. OpenCTI is made by Filigran, which does not endorse this site.</p></section>
-<section class="ov-p"><h2>About this data</h2><p>“Suspected country” is what MISP contributors recorded, not proof and not our own finding. Groups overlap, and vendors disagree on names. “In our reporting” means the name appears in our briefs or archive, which is an automatic match.</p>
+<section class="ov-p"><h2>About this data</h2><p>“Suspected country” is what MISP contributors recorded, not proof and not our own finding. Groups overlap, and vendors disagree on names. “In our stories” means the name appears in our briefs or archive, which is an automatic match.</p>
 <p class="ov-n">© The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. <a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/" rel="noopener">ATT&amp;CK terms of use</a>. Extra aliases, targets and groups come from the <a href="https://github.com/MISP/misp-galaxy" rel="noopener">MISP galaxy</a>. <span id="ta-ver"></span></p></section>
 </main>
 <footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
-<script src="assets/sky.js?v=1" defer></script><script src="assets/detection-page.js?v=20261229y" defer></script><script src="assets/threat-actors.js?v=1" defer></script>
+<script src="assets/sky.js?v=1" defer></script><script src="assets/detection-page.js?v=20261229y" defer></script><script src="assets/threat-actors.js?v=2" defer></script>
 </body>
 </html>
