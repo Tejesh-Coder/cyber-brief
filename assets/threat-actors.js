@@ -7,7 +7,9 @@ const names=new Intl.DisplayNames(["en"],{type:"region"}),land=c=>{try{return na
 let D,shown=20;
 /* names that are also everyday words would match unrelated stories */
 const COMMON=new Set(["Play","Silence","Inception","Equation","Strider","Leviathan","Carbon","Sphinx","Orange","Phantom","Shadow","Domino","Cobalt","Mercury","Titanium","Bronze","Hydra","Nemesis","Lead","Barium","Platinum","Hafnium Group","Group","Snake","Dust","Storm","Ghost","Volatile","Honeybee","Whisper","Medusa","Akira","Handala","Predator"]);
-const usable=n=>!COMMON.has(n)&&/^[A-Z0-9]/.test(n)&&(n.length>=6||/[A-Za-z]+-?\d/.test(n)&&n.length>=4);
+/* agencies appear in the news as the ones reporting an attack */
+const AGENCY=/directorate|agency|ministry|bureau|headquarters|command\b|\bNSA\b|GCHQ/i;
+const usable=n=>!COMMON.has(n)&&!AGENCY.test(n)&&/^[A-Z0-9]/.test(n)&&(n.length>=6||/[A-Za-z]+-?\d/.test(n)&&n.length>=4);
 function mentions(stories){
  const byName=new Map();for(const a of D.items){a.seen=[];for(const n of new Set([a.name,...(a.aliases||[])]))if(usable(n)){if(!byName.has(n))byName.set(n,[]);byName.get(n).push(a)}}
  const rx=new RegExp("(?<![\\w-])("+[...byName.keys()].sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\w-])","g");

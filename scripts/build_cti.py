@@ -12,7 +12,7 @@ https=lambda u:u if isinstance(u,str) and re.match(r"https://[^\s\"'<>]+$",u) an
 def text(s,n=420):
     s=re.sub(r"\(Citation:[^)]*\)","",s or ""); s=re.sub(r"\[([^\]]+)\]\([^)]*\)",r"\1",s); s=L.clean(s,5000)
     if len(s)<=n: return s
-    c=s[:n]; e=max(c.rfind(". "),c.rfind("? ")); return c[:e+1] if e>120 else c.rsplit(" ",1)[0]+"…"
+    c=s[:n]; e=max([m.end() for m in re.finditer(r"(?<!\bU\.S)(?<!\bU\.K)(?<!\be\.g)(?<!\bvs)[.?!](?= [A-Z])",c)] or [0]); return c[:e] if e>120 else c.rsplit(" ",1)[0]+"…"
 def many(v): return [L.clean(x,60) for x in (v if isinstance(v,list) else [v] if v else []) if str(x).strip()]
 def attack():
     O=json.loads(L.get(ATTACK,wait=120))["objects"]; by={o["id"]:o for o in O}; live=lambda o:not(o.get("revoked") or o.get("x_mitre_deprecated"))
@@ -66,9 +66,9 @@ def main():
             continue
         d=text(v.get("description"))
         refs=[https(r) for r in m.get("refs",[]) if https(r)]
-        if not d or not refs: continue
+        if not d or not refs or v["value"].startswith("["): continue
         extra+=1; A.append({"id":"misp-"+v["uuid"][:8],"name":L.clean(v["value"],80),"aliases":al[:20],"desc":d,"url":refs[0],"from":"misp","tools":[],"tech":[],**{k:z for k,z in info.items() if z}})
-    for a in A: a["aliases"]=a["aliases"][:24]
+    for a in A: a["aliases"]=[x for x in a["aliases"] if x!=a["id"]][:24]
     A.sort(key=lambda a:a["name"].lower())
     if len(A)<150: raise SystemExit("too few groups, previous data kept")
     out={"schema":1,"updated":L.NOW.isoformat(timespec="seconds").replace("+00:00","Z"),"attack":ver,"items":A,"tools":S,"tech":T}
