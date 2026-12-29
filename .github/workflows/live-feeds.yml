@@ -1,9 +1,11 @@
 name: Live feeds
-# Reads public feeds from official and vendor sources every hour and publishes them to the
+# Reads public feeds from official and vendor sources about every hour and publishes them to the
 # live-data branch only. Never writes to main or draft, and never touches the written brief.
 on:
   schedule:
-    - cron: "23 * * * *"
+    # GitHub skips many scheduled runs, so there are several start times an hour.
+    # The "gate" job stops a run early when the data is less than 50 minutes old.
+    - cron: "7,23,38,53 * * * *"
   workflow_dispatch:
   push:
     branches: [draft]
@@ -14,7 +16,25 @@ concurrency:
   group: live-feeds
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.age.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: age
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          go=yes
+          if [ "$EVENT" = "schedule" ] && git fetch --depth 1 origin live-data; then
+            if [ $(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) )) -lt 3000 ]; then go=no; fi
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
   collect:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -50,12 +70,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
         run: |
-          if [ "$EVENT" != "schedule" ] || [ ! -f live-out/ai-models.json ] || [ $((10#$(date -u +%H) % 6)) -eq 0 ]; then
+          if [ "$EVENT" != "schedule" ] || [ ! -f live-out/ai-models.json ] || python3 -c "import json,datetime as d,sys;t=d.datetime.fromisoformat(json.load(open('live-out/ai-models.json'))['updated'].replace('Z','+00:00'));sys.exit((d.datetime.now(d.timezone.utc)-t).total_seconds()<21000)"; then
             timeout 420 python3 scripts/ai_models.py live-out || echo "AI model data not refreshed; previous data kept"
           fi
       - name: Refresh malicious IPs and domains every six hours
         run: |
-          if [ ! -f live-out/globe-live.json ] || [ ! -f live-out/threat-domains.json ] || [ $((10#$(date -u +%H) % 6)) -eq 0 ]; then
+          if [ ! -f live-out/globe-live.json ] || [ ! -f live-out/threat-domains.json ] || ! grep -q "\"updated\": *\"$(date -u +%F)\"" live-out/globe-live.json; then
             if python3 scripts/build_live_c2.py; then cp assets/globe-live.json live-out/; fi
             if python3 scripts/build_live_domains.py; then cp assets/threat-domains.json live-out/; fi
           fi
