@@ -39,8 +39,12 @@ SKIP_DOM = re.compile(r"(abuse\.ch|virustotal|bleepingcomputer|thehackernews|the
  r"\.gov$|\.gov\.|example\.|cyberaithreatdailynews)", re.I)
 PRIV = re.compile(r"^(?:10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|22[4-9]\.|23\d\.|25[0-5]\.)")
 
+DEFANG = re.compile(r"\b[a-z0-9-]+(?:(?:\[\.\]|\(\.\)|\[dot\]|\.)[a-z0-9-]+)+\b", re.I)
+HOSTILE = re.compile(r"\b(?:C2|C&C|command[- ]and[- ]control|(?:malicious|phishing|attacker|fake|lookalike|rogue|payload|exfiltration)[^.]{0,25}(?:domains?|sites?|hosts?|servers?)|domains? (?:named|called|is|are|was|were|such as|including))\b[^.]{0,30}$", re.I)
+
 def extract(text):
     t = refang(text or "")
+    defanged = {refang(m).lower() for m in DEFANG.findall(text or "") if re.search(r"\[\.\]|\(\.\)|\[dot\]", m)}
     out = {}
     for m in RE["cve"].findall(t): out[m.upper()] = "cve"
     rest = t
@@ -57,7 +61,10 @@ def extract(text):
         d = m.lower().rstrip(".")
         if "." in d and not SKIP_DOM.search(d) and not re.match(r"^\d+\.\d+", d) \
            and not d.endswith((".exe",".dll",".sys",".js",".bin",".dat",".txt",".py",".php",".html",".json",".xml",".zip",".docx",".pdf",".lua")):
-            out.setdefault(d, "domain")
+            # a name in ordinary text (asp.net, hunt.io, a script file) is not an indicator: keep it only when the
+            # source wrote it defanged or calls it a hostile address right before naming it
+            if d in defanged or any(HOSTILE.search(t[max(0, i.start()-60):i.start()]) for i in re.finditer(re.escape(m), t)):
+                out.setdefault(d, "domain")
     return out
 
 def records():
