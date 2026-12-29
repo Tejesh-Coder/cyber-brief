@@ -15740,6 +15740,258 @@
       "summary": "CERT-Bund rates the flaws as high.",
       "action": "",
       "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5542"
+    },
+    {
+      "id": "CIVN-2026-0633",
+      "date": "2026-12-28",
+      "source": "certin",
+      "kind": "advisory",
+      "region": "India / Global",
+      "title": "CERT-In: ServiceNow AI Platform vulnerabilities",
+      "severity": "critical",
+      "cves": [
+        "CVE-2026-138442",
+        "CVE-2026-133518",
+        "CVE-2026-129922"
+      ],
+      "topics": [
+        "vulnerabilities",
+        "ai",
+        "exploitation"
+      ],
+      "sectors": [],
+      "summary": "CERT-In lists three ServiceNow AI Platform weaknesses and recommends immediate vendor updates, highlighting CVE-2026-138442 as exploited. The KEV entry is already recorded.",
+      "action": "",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0633&pageid=PUBVLNOTES01"
+    },
+    {
+      "id": "CIVN-2026-0632",
+      "date": "2026-12-28",
+      "source": "certin",
+      "kind": "advisory",
+      "region": "India / Global",
+      "title": "CERT-In: Apple product security updates",
+      "severity": "high",
+      "cves": [
+        "CVE-2026-114015",
+        "CVE-2026-145443",
+        "CVE-2026-145459"
+      ],
+      "topics": [
+        "vulnerabilities",
+        "exploitation",
+        "endpoint"
+      ],
+      "sectors": [],
+      "summary": "CERT-In recommends updating affected Apple devices and software for three flaws involving certificate validation, database processing and WebKit. CVE-2026-145459 is already recorded in KEV.",
+      "action": "",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0632&pageid=PUBVLNOTES01"
+    },
+    {
+      "id": "CIVN-2026-0631",
+      "date": "2026-12-28",
+      "source": "certin",
+      "kind": "advisory",
+      "region": "India / Global",
+      "title": "CERT-In: Apache Tomcat vulnerabilities",
+      "severity": "critical",
+      "cves": [
+        "CVE-2026-140028",
+        "CVE-2026-137918",
+        "CVE-2026-137115",
+        "CVE-2026-136989",
+        "CVE-2026-135329",
+        "CVE-2026-135281",
+        "CVE-2026-135103",
+        "CVE-2026-133868",
+        "CVE-2026-133325",
+        "CVE-2026-132614"
+      ],
+      "topics": [
+        "vulnerabilities",
+        "web"
+      ],
+      "sectors": [],
+      "summary": "CERT-In warns of multiple Tomcat issues affecting authentication, cluster communications, HTTP request handling and service availability. Upgrade supported releases and migrate end-of-life deployments.",
+      "action": "",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0631&pageid=PUBVLNOTES01"
+    },
+    {
+      "id": "saudi-2026-8160",
+      "date": "2026-12-28",
+      "source": "saudi",
+      "kind": "advisory",
+      "region": "Saudi Arabia / Global",
+      "title": "Saudi NCA alert 2026-8160: F5 products",
+      "severity": "high",
+      "cves": [],
+      "topics": [
+        "vulnerabilities"
+      ],
+      "sectors": [],
+      "summary": "أصدر المركز الوطني الإرشادي تنبيهاً بشأن ثغرة في منتجات F5، ويوصي بتطبيق تحديثات الشركة على المنتجات المتأثرة.",
+      "action": "",
+      "url": "https://nca.gov.sa/ar/cert/8316/"
+    },
+    {
+      "id": "saudi-2026-8159",
+      "date": "2026-12-28",
+      "source": "saudi",
+      "kind": "advisory",
+      "region": "Saudi Arabia / Global",
+      "title": "Saudi NCA alert 2026-8159: Citrix products",
+      "severity": "very high",
+      "cves": [],
+      "topics": [
+        "vulnerabilities"
+      ],
+      "sectors": [],
+      "summary": "نبّه المركز الوطني الإرشادي إلى ثغرة أمنية في منتجات Citrix وأوصى بتحديث المنتجات المتأثرة وفق إرشادات الشركة.",
+      "action": "",
+      "url": "https://nca.gov.sa/ar/cert/8315/"
+    },
+    {
+      "id": "saudi-2026-8158",
+      "date": "2026-12-28",
+      "source": "saudi",
+      "kind": "advisory",
+      "region": "Saudi Arabia / Global",
+      "title": "Saudi NCA alert 2026-8158: Cacti products",
+      "severity": "very high",
+      "cves": [],
+      "topics": [
+        "vulnerabilities"
+      ],
+      "sectors": [],
+      "summary": "أصدر المركز الوطني الإرشادي تنبيهاً أمنياً بشأن ثغرة في منتجات Cacti، ويوصي بتحديث المنتجات المتأثرة.",
+      "action": "",
+      "url": "https://nca.gov.sa/ar/cert/8314/"
+    },
+    {
+      "id": "thn-2026-12-28-litellm-cloud-credentials",
+      "date": "2026-12-28",
+      "source": "thn",
+      "kind": "news",
+      "region": "Global",
+      "title": "Researchers report attacks against AI gateway credentials",
+      "severity": "",
+      "cves": [
+        "CVE-2025-55182",
+        "CVE-2026-42208",
+        "CVE-2026-42271"
+      ],
+      "topics": [
+        "ai",
+        "cloud",
+        "credential-theft",
+        "exploitation"
+      ],
+      "sectors": [],
+      "summary": "The Hacker News reports researchers observed attempts to compromise AI gateway infrastructure and steal cloud or AI provider credentials, including a case involving Kubernetes and LiteLLM. Review exposed gateway services, access-key creation and secret rotation.",
+      "action": "",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+    },
+    {
+      "id": "thn-2026-12-28-adalflow-supply-chain",
+      "date": "2026-12-28",
+      "source": "thn",
+      "kind": "news",
+      "region": "Global",
+      "title": "AdalFlow PyPI package credential theft incident",
+      "severity": "",
+      "cves": [],
+      "topics": [
+        "supply-chain",
+        "malware",
+        "credential-theft",
+        "ai"
+      ],
+      "sectors": [],
+      "summary": "Researchers identified nine compromised AdalFlow releases, 1.1.5–1.1.13, published on 24 December. PyPI quarantined the package. Review dependency inventories, investigate affected installations and rotate potentially exposed credentials.",
+      "action": "",
+      "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+    },
+    {
+      "id": "record-2026-12-28-arizona-university",
+      "date": "2026-12-28",
+      "source": "record",
+      "kind": "news",
+      "region": "United States",
+      "title": "University of Arizona delays classes following cyberattack",
+      "severity": "",
+      "cves": [],
+      "topics": [
+        "incidents",
+        "disruption"
+      ],
+      "sectors": [
+        "Education"
+      ],
+      "summary": "The university restricted systems requiring campus credentials after detecting an incident on 24 December; winter classes were delayed and network access remained disrupted during recovery. The attack method was not disclosed.",
+      "action": "",
+      "url": "https://therecord.media/arizona-cyberattack-university-ai"
+    },
+    {
+      "id": "record-2026-12-28-springer-nature",
+      "date": "2026-12-28",
+      "source": "record",
+      "kind": "news",
+      "region": "Global",
+      "title": "Springer Nature cyber incident interrupts access to journals",
+      "severity": "",
+      "cves": [],
+      "topics": [
+        "incidents",
+        "disruption"
+      ],
+      "sectors": [
+        "Publishing / research"
+      ],
+      "summary": "Springer Nature shut down affected platforms after a cyber incident on 24 December, disrupting publication and submission services. It reported no evidence of damage to the research record and planned gradual restoration.",
+      "action": "",
+      "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals"
+    },
+    {
+      "id": "economictimes-2026-12-28-rbi-cyber-supervision",
+      "date": "2026-12-28",
+      "source": "economictimes",
+      "kind": "news",
+      "region": "India",
+      "title": "RBI examines continuous cyber-risk supervision of financial institutions",
+      "severity": "",
+      "cves": [],
+      "topics": [
+        "banking",
+        "governance",
+        "ai",
+        "fraud"
+      ],
+      "sectors": [
+        "BFSI"
+      ],
+      "summary": "The Economic Times reports that RBI is examining technology-enabled continuous monitoring of cyber-risk indicators and controls, alongside measures for financial-sector business model assessment and payment fraud prevention. This is a proposed supervisory approach, not a new mandatory control.",
+      "action": "",
+      "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-eyes-continuous-cyber-risk-supervision-closer-scrutiny-of-lenders-business-models/articleshow/137110413.cms"
+    },
+    {
+      "id": "financialexpress-2026-12-28-india-financial-cyber-preparedness",
+      "date": "2026-12-28",
+      "source": "financialexpress",
+      "kind": "news",
+      "region": "India",
+      "title": "India IT secretary emphasizes financial-sector cyber readiness",
+      "severity": "",
+      "cves": [],
+      "topics": [
+        "banking",
+        "governance"
+      ],
+      "sectors": [
+        "BFSI"
+      ],
+      "summary": "The Financial Express reports that the IT secretary emphasized coordinated cybersecurity preparedness, resources and engagement with regulators, following recent banking-sector security incidents.",
+      "action": "",
+      "url": "https://www.financialexpress.com/business/news/cybersecurity-top-priority-amid-risks-to-financial-sector-it-secretary/4421004/"
     }
   ],
   "updatedAt": "2026-12-29"
