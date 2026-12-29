@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
  "families": {},
  "all": [
@@ -23,6 +23,20 @@
    "date": "2026-12-29",
    "source": "CVE Brief (Apache CVE record)",
    "title": "Apache ActiveMQ flaw allows code execution without a login when WebSockets are on"
+  },
+  {
+   "v": "CVE-2026-160619",
+   "type": "cve",
+   "date": "2026-12-29",
+   "source": "The Hacker News",
+   "title": "PaperCut releases fixes for flaws already used in attacks"
+  },
+  {
+   "v": "CVE-2026-160620",
+   "type": "cve",
+   "date": "2026-12-29",
+   "source": "The Hacker News",
+   "title": "PaperCut releases fixes for flaws already used in attacks"
   },
   {
    "v": "CVE-2026-125632",
@@ -176,14 +190,16 @@
    "type": "cve",
    "date": "2026-12-23",
    "source": "SOCRadar",
-   "title": "Apple patches iPhone zero-day used in targeted attacks"
+   "title": "Apple patches iPhone zero-day used in targeted attacks",
+   "last": "2026-12-28"
   },
   {
    "v": "CVE-2026-138442",
    "type": "cve",
    "date": "2026-12-23",
    "source": "SecurityWeek",
-   "title": "CISA orders urgent patching of ServiceNow zero-day"
+   "title": "CISA orders urgent patching of ServiceNow zero-day",
+   "last": "2026-12-28"
   },
   {
    "v": "hunt.io",
