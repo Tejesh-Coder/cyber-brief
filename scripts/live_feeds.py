@@ -62,7 +62,7 @@ def from_feed(sid,src,url):
         if not t or not d or not(OLDEST<=d<=TODAY) or p.scheme!="https" or site(p.hostname) not in base: continue
         if strict and not CYBER.search(t+" "+clean(desc,600)): continue
         out.append(record(sid,src,t,l,d,clean(desc,3000)))
-    out.sort(key=lambda r:r["date"],reverse=True); return out[:12 if src["kind"]=="news" else 25]
+    out.sort(key=lambda r:r["date"],reverse=True); return out[:FEEDS.get(sid,{}).get("max",12 if src["kind"]=="news" else 25)]
 # Words the editor keeps out of automatic headlines, stored as short hashes.
 SKIP_WORDS={"3e808ece8227f5d4"}
 kept_out=lambda t:any(hashlib.sha256(w.encode()).hexdigest()[:16] in SKIP_WORDS for w in re.findall(r"[a-z0-9]+",t.lower()))

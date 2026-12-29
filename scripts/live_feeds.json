@@ -569,5 +569,155 @@
    "https://support.apple.com/en-us/100100"
   ],
   "match": "^(iOS|iPadOS|macOS|watchOS|tvOS|visionOS|Safari|Xcode|Background Security)\\b.*\\d"
+ },
+ "certcc": {
+  "urls": [
+   "https://www.kb.cert.org/vulfeed",
+   "https://www.kb.cert.org/vuls/atomfeed/"
+  ]
+ },
+ "nsa": {
+  "urls": [
+   "https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=920&max=20"
+  ],
+  "filter": true
+ },
+ "ic3": {
+  "urls": [
+   "https://www.ic3.gov/PSA/RSS",
+   "https://www.ic3.gov/CSA/RSS"
+  ]
+ },
+ "circl": {
+  "urls": [
+   "https://www.circl.lu/rss.xml"
+  ]
+ },
+ "ubuntu": {
+  "urls": [
+   "https://ubuntu.com/security/notices/rss.xml"
+  ],
+  "max": 10
+ },
+ "debian": {
+  "urls": [
+   "https://www.debian.org/security/dsa-long",
+   "https://www.debian.org/security/dsa"
+  ],
+  "hosts": [
+   "debian.org"
+  ],
+  "max": 10
+ },
+ "rustsec": {
+  "urls": [
+   "https://rustsec.org/feed.xml"
+  ],
+  "max": 8
+ },
+ "kubernetes": {
+  "urls": [
+   "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/feed.xml"
+  ],
+  "hosts": [
+   "github.com",
+   "cve.org"
+  ]
+ },
+ "gcp": {
+  "urls": [
+   "https://cloud.google.com/feeds/google-cloud-security-bulletins.xml",
+   "https://docs.cloud.google.com/feeds/google-cloud-security-bulletins.xml"
+  ],
+  "hosts": [
+   "google.com"
+  ]
+ },
+ "fortiguard": {
+  "urls": [
+   "https://feeds.fortinet.com/fortinet/blog/threat-research",
+   "https://filestore.fortinet.com/fortiguard/rss/threatsignal.xml"
+  ],
+  "hosts": [
+   "fortinet.com",
+   "fortiguard.com"
+  ]
+ },
+ "securelist": {
+  "urls": [
+   "https://securelist.com/feed/"
+  ]
+ },
+ "sophos": {
+  "urls": [
+   "https://news.sophos.com/en-us/category/threat-research/feed/",
+   "https://www.sophos.com/en-us/blog/feed",
+   "https://news.sophos.com/en-us/feed/"
+  ],
+  "hosts": [
+   "sophos.com"
+  ],
+  "filter": true
+ },
+ "proofpoint": {
+  "urls": [
+   "https://www.proofpoint.com/us/threat-insight-blog.xml",
+   "https://www.proofpoint.com/us/rss.xml"
+  ],
+  "filter": true
+ },
+ "akamai": {
+  "urls": [
+   "https://feeds.feedburner.com/akamai/blog"
+  ],
+  "hosts": [
+   "akamai.com"
+  ],
+  "filter": true
+ },
+ "trailofbits": {
+  "urls": [
+   "https://blog.trailofbits.com/index.xml",
+   "https://blog.trailofbits.com/feed/"
+  ]
+ },
+ "projectzero": {
+  "urls": [
+   "https://projectzero.google/feed.xml",
+   "https://googleprojectzero.blogspot.com/feeds/posts/default"
+  ],
+  "hosts": [
+   "blogspot.com",
+   "projectzero.google"
+  ]
+ },
+ "openssf": {
+  "urls": [
+   "https://openssf.org/feed/"
+  ],
+  "filter": true
+ },
+ "vulncheck": {
+  "urls": [
+   "https://www.vulncheck.com/feed/blog/atom.xml",
+   "https://vulncheck.com/feed/blog/atom.xml"
+  ]
+ },
+ "schneier": {
+  "urls": [
+   "https://www.schneier.com/feed/atom/",
+   "https://www.schneier.com/feed/"
+  ],
+  "filter": true
+ },
+ "arxiv": {
+  "urls": [
+   "https://rss.arxiv.org/rss/cs.CR",
+   "https://export.arxiv.org/rss/cs.CR"
+  ],
+  "hosts": [
+   "arxiv.org"
+  ],
+  "max": 5
  }
 }
