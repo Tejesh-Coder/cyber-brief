@@ -622,7 +622,9 @@
   "hosts": [
    "github.com",
    "cve.org"
-  ]
+  ],
+  "describe": true,
+  "max": 8
  },
  "gcp": {
   "urls": [
@@ -631,7 +633,9 @@
   ],
   "hosts": [
    "google.com"
-  ]
+  ],
+  "describe": true,
+  "max": 8
  },
  "fortiguard": {
   "urls": [
