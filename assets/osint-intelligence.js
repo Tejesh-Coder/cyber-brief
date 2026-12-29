@@ -10,15 +10,13 @@ const defang = (v,t) => ['domain','url','ipv4','cidr'].includes(t) ? String(v).r
 const labels = {ipv4:'IPv4',ipv6:'IPv6',cidr:'CIDR',domain:'Domain',url:'URL',sha256:'SHA-256',sha1:'SHA-1',md5:'MD5'};
 const states = {'auth-required':'Credentials required','link-only':'Provider link only','index-reviewed':'Public index reviewed','publication-reviewed':'Publication reviewed','unavailable':'Unavailable','unverified':'Not reviewed'};
 const tabs = {
- overview:['Latest intelligence','Curated OSINT and linked daily source-watch context.'],
- iocs:['IOC Intelligence','Historical public observations, with original sources and context. Search raw or defanged indicators.'],
+ overview:['All reports','Newest first. Select a headline to read the original.'],
+ iocs:['Indicators','Historical public observations, with original sources and context. Search raw or defanged indicators.'],
  banking:['Banking threats','Banking, financial services and payment-related intelligence.'],
  phishing:['Phishing & fraud','Phishing, credential theft, scams and social engineering.'],
- malware:['Malware & ransomware','Malware, exploitation and ransomware intelligence.'],
  cloud:['Cloud & AI','Cloud security, APIs, AI and model supply-chain threats.'],
- actors:['Threat actors','Reports with explicitly sourced actor attribution.'],
  regional:['India & GCC','Public intelligence relevant to India and GCC countries.'],
- sources:['Feed health','Review status and access requirements, not a live feed connectivity test.']
+ sources:['Sources','Review status and access requirements, not a live feed connectivity test.']
 };
 let snapshot=null, watch=null, reportData=[], sourceMap=new Map(), active='overview', page=1, filtered=[];
 const size=18;
@@ -30,6 +28,13 @@ function reportCard(r){
  const tags=el('div',undefined,'tags'); for(const v of [...new Set([...list(r.topics),...list(r.cves),r.region,r.sector,r.actor].filter(Boolean))])tags.append(el('span',v,'tag'));if(tags.childNodes.length)card.append(tags);
  if(r.summary)card.append(el('p',r.summary));else if(r.archiveId)card.append(el('p','Archived reference — see original source.'));
  card.append(link(r.url,'Original publication ↗'));return card;
+}
+/* reports read as a timeline: one block per day */
+function timeline(rows){
+ const days=new Map();for(const r of rows){const d=r.date||'';if(!days.has(d))days.set(d,[]);days.get(d).push(r);}
+ return [...days].map(([d,L])=>{const box=el('div',undefined,'day'),m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d),h=el('h3',m?(+m[3])+' '+MON[+m[2]-1].slice(0,3):'No date');if(m)h.append(el('small',new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})));
+  const ol=el('ol');for(const r of L){const li=el('li'),t=el('h4');t.append(link(r.url,r.title));li.append(t);if(r.summary)li.append(el('p',r.summary));const by=el('p',undefined,'by');by.append(el('b',r.sourceName||r.source));const x=[r.origin==='Curated OSINT'?'picked by hand':'',r.actor,r.region&&r.region!=='Global'?r.region:'',...list(r.cves).slice(0,3)].filter(Boolean);if(x.length)by.append(document.createTextNode(', '+x.join(', ')));li.append(by);ol.append(li);}
+  box.append(h,ol);return box;});
 }
 function sourceCard(s){
  const card=el('article',undefined,'source-card');card.append(el('span',states[s.status]||'Not reviewed','state'),el('h3',s.name),el('div',s.category+' · '+s.mode,'meta'),el('p','Last review: '+(s.lastChecked||'Not recorded')),el('p',s.note||''),link(s.url,'Provider / documentation ↗'));if(s.terms)card.append(link(s.terms,'Access / usage terms ↗','terms'));return card;
@@ -77,9 +82,9 @@ function render(){
  $('export').disabled=!filtered.length;$('pagination').hidden=pages<=1;$('page-label').textContent='Page '+page+' of '+pages;$('prev').disabled=page<=1;$('next').disabled=page>=pages;
  const rows=filtered.slice((page-1)*size,page*size),result=$('results');result.replaceChildren();
  if(!rows.length){result.append(el('div',snapshot===null&&(isIOC||isSource)?'OSINT snapshot unavailable. Try again later.':q||type?'No matching results. Try another search.':'No verified entries in this category yet.','empty'));return;}
- if(isIOC)result.append(table(rows));else{const grid=el('div',undefined,isSource?'source-grid':'report-grid');for(const row of rows)grid.append(isSource?sourceCard(row):reportCard(row));result.append(grid);}
+ if(isIOC)result.append(table(rows));else if(!isSource)result.append(...timeline(rows));else{const grid=el('div',undefined,isSource?'source-grid':'report-grid');for(const row of rows)grid.append(isSource?sourceCard(row):reportCard(row));result.append(grid);}
 }
-function selectTab(t,clear=true){active=Object.hasOwn(tabs,t)?t:'overview';page=1;if(clear){$('search').value='';$('type-filter').value='';$('date-filter').value='';}for(const btn of $('tabs').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.tab===active));render();}
+function selectTab(t,clear=true){if(t==='malware'||t==='actors'){location.replace(t==='malware'?'trending-malware.html':'threat-actors.html');return;}active=Object.hasOwn(tabs,t)?t:'overview';page=1;if(clear){$('search').value='';$('type-filter').value='';$('date-filter').value='';}for(const btn of $('tabs').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.tab===active));render();}
 function combine(){
  sourceMap=new Map(list(snapshot?.sources).map(s=>[s.id,s.name]));
  const curated=list(snapshot?.reports).map(r=>({...r,sourceName:sourceMap.get(r.source)||r.source,origin:'Curated OSINT'}));
