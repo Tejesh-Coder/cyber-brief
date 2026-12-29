@@ -12,7 +12,7 @@ const get=(u,ms=15000)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(
 function load(){return data||=Promise.all([get(KEV),get(LIVE+"euvd.json"),get(LIVE+"exploit-db.json"),get(LIVE+"epss.json"),get("briefs.json"),get("intelligence-history.json")]).then(([k,u,x,p,b,h])=>{
  const D={kev:new Map(),eu:new Set(),edb:new Map(),epss:p?.scores||{},brief:new Map(),got:[],miss:[]};
  for(const r of h?.records||[])if(r.kind==="kev")for(const c of r.cves||[])D.kev.set(c,{});
- for(const v of k?.vulnerabilities||[])D.kev.set(v.cveID,{due:v.dueDate,ransom:v.knownRansomwareCampaignUse==="Known",vendor:v.dateAdded>=new Date(Date.now()-364*864e5).toISOString().slice(0,10)?v.vendorProject:""});
+ for(const v of k?.vulnerabilities||[])D.kev.set(v.cveID,{due:v.dueDate,ransom:v.knownRansomwareCampaignUse==="Known",vendor:window.VulnSearch.SKIP.has(v.vendorProject)?"":window.VulnSearch.canon(v.vendorProject)});
  for(const i of u?.items||[])for(const c of i.cves||[])D.eu.add(c);
  for(const i of x?.items||[])for(const c of i.cves||[])if(!D.edb.has(c))D.edb.set(c,i.url);
  for(const e of Array.isArray(b)?b:[])for(const v of e.vulns||[])for(const c of cves(v.cve))if(!D.brief.has(c))D.brief.set(c,v);
