@@ -2563,6 +2563,76 @@
       "severity": "",
       "summary": "The Financial Express reports that the IT secretary emphasized coordinated cybersecurity preparedness, resources and engagement with regulators, following recent banking-sector security incidents.",
       "cves": []
+    },
+    {
+      "id": "thn-2026-12-29-citrix-endpoint-management",
+      "date": "2026-12-29",
+      "source": "thn",
+      "kind": "news",
+      "title": "Citrix says customer data was copied from Endpoint Management cloud",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "topics": [
+        "breach",
+        "cloud",
+        "exploitation"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "critical",
+      "summary": "Citrix advises all customers of the service to change stored credentials after an attack through CVE-2026-90436.",
+      "cves": [
+        "CVE-2026-90436"
+      ]
+    },
+    {
+      "id": "thn-2026-12-29-ansible-galaxy",
+      "date": "2026-12-29",
+      "source": "thn",
+      "kind": "news",
+      "title": "Ansible Galaxy breached and code planted to target GitHub tokens",
+      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "topics": [
+        "breach",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "high",
+      "summary": "Malicious collections uploaded on 7 December targeted GitHub tokens; no theft has been established and the service is offline.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-29-mailcow-sogo",
+      "date": "2026-12-29",
+      "source": "thn",
+      "kind": "news",
+      "title": "Attackers exploit a mailcow SOGo flaw that can expose every mailbox",
+      "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "topics": [
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "mailcow 2026-12b fixes a file read flaw that needs no login and can expose the master mailbox credential.",
+      "cves": []
+    },
+    {
+      "id": "economictimes-2026-12-29-bandhan-bank",
+      "date": "2026-12-29",
+      "source": "economictimes",
+      "kind": "news",
+      "title": "Bandhan Bank reports a cybersecurity incident",
+      "url": "https://ciso.economictimes.indiatimes.com/news/corporate/bandhan-bank-reports-cybersecurity-incident-says-operations-remain-unaffected/137126185",
+      "topics": [
+        "breach"
+      ],
+      "region": "India",
+      "sector": "finance",
+      "severity": "high",
+      "summary": "The bank says operations are unaffected, based on a preliminary assessment.",
+      "cves": []
     }
   ]
 }
