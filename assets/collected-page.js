@@ -16,7 +16,7 @@ async function init(){
  const have=new Set(data.map(e=>String(e.v).toLowerCase()));
  // current CVEs from the brief, CISA and the live feed; newer details replace the older stored entry
  try{const at=new Map(data.map((e,i)=>[String(e.v).toUpperCase(),i]));
-  for(const c of (await window.liveCVEs?.())||[]){const i=at.get(c.v);if(i===undefined){have.add(c.v.toLowerCase());data.push(c)}else if(c.date>=(data[i].date||""))data[i]={...data[i],...c};else if(c.kev)data[i].kev=true}
+  for(const c of (await window.liveCVEs?.())||[]){const i=at.get(c.v);if(i===undefined){have.add(c.v.toLowerCase());data.push(c)}else if(c.date>=(data[i].date||""))data[i]={...data[i],...c};else{if(c.kev)data[i].kev=true;if(c.eu)data[i].eu=true}}
  }catch{}
  // indicators researchers posted on X (TweetFeed), refreshed by the live collector
  try{const r=await fetch("assets/x-iocs.json",{cache:"no-store"});const g=await r.json();
@@ -32,7 +32,7 @@ async function init(){
   for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:"domain",malware:it.cat||"",source:it.source||"blocklist",url:it.url||"",date:it.date||g.updated||"",x:false})}}
  }catch{}
  // precompute verdicts
- for(const e of data){const a=window.IOCVerdict?window.IOCVerdict.assess(e.v,e.type):{verdict:["",""],tags:[]};e._v=e.kev?["Known exploited (KEV)","bad"]:a.verdict;e._cls=e._v[1];}
+ for(const e of data){const a=window.IOCVerdict?window.IOCVerdict.assess(e.v,e.type):{verdict:["",""],tags:[]};e._v=e.kev?["Known exploited (KEV)","bad"]:e.eu?["Exploited (EUVD)","bad"]:a.verdict;e._cls=e._v[1];}
  for(const id of ["ci-range","ci-type","ci-verdict","ci-x","ci-ex","ci-q"])$(id)?.addEventListener("input",draw);
  $("ci-check")?.addEventListener("click",check);
  $("ci-csv")?.addEventListener("click",csv);
@@ -56,7 +56,7 @@ function draw(){
   <td><code${e.type==="cve"?' style="white-space:nowrap"':""}>${E(e.v)}</code></td>
   <td>${E(TYPE[e.type]||e.type)}</td>
   <td><span class="ci-vd ${V[e._cls]||"v-muted"}">${E(e._v[0])}</span></td>
-  <td>${E(e.malware||"—")}${e.type==="cve"&&window.exploitLink?.(e.v)?"<br>"+window.exploitLink(e.v):""}</td>
+  <td>${E(e.malware||"—")}${e.type==="cve"&&window.exploitLink?.(e.v)?"<br>"+window.exploitLink(e.v):""}${e.type==="cve"&&window.epssChip?.(e.v)?"<br><small>"+window.epssChip(e.v)+"</small>":""}</td>
   <td>${e.x?'<span class="tm-x">𝕏 </span>':""}${e.url?`<a href="${E(e.url)}" target="_blank" rel="noopener noreferrer">${E(e.source||"source")}</a>`:E(e.source||"—")}</td>
   <td style="white-space:nowrap">${E(e.date||"")}</td>
   <td class="ci-piv">${window.IOCVerdict?window.IOCVerdict.pivots(e.v,e.type):""}</td></tr>`).join("")

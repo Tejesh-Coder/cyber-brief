@@ -6,12 +6,15 @@ const RX=/CVE-\d{4}-\d{4,7}/g,day=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||""),https=u=>
 const get=async p=>{try{const r=await fetch(p,{cache:"no-store"});return r.ok?await r.json():null}catch{return null}};
 const STATUS={"zero-day":"exploited, zero-day","exploited":"exploited","suspected":"exploitation suspected","poc":"public exploit","not-exploited":"no known exploitation"};
 window.liveCVEs=async()=>{
- const [briefs,kev,watch,edb,vend]=await Promise.all([get("briefs.json"),get("assets/vendor-attacks.json"),get("daily-source-watch.json"),get("assets/exploit-db.json"),get("assets/vendor-direct.json")]);
+ const [briefs,kev,watch,edb,vend,eu,epss]=await Promise.all([get("briefs.json"),get("assets/vendor-attacks.json"),get("daily-source-watch.json"),get("assets/exploit-db.json"),get("assets/vendor-direct.json"),get("assets/euvd.json"),get("assets/epss.json")]);
  const out=new Map(),since=new Date(Date.now()-90*864e5).toISOString().slice(0,10);
  const put=(id,e)=>{const k=id.toUpperCase(),o=out.get(k);if(!o)out.set(k,{v:k,type:"cve",x:false,...e});else{if(e.date>o.date)o.date=e.date;if(e.kev)o.kev=true}};
  const latest=(Array.isArray(briefs)?briefs:[]).find(b=>Array.isArray(b.vulns)&&b.vulns.length);
  for(const v of latest?.vulns||[])for(const id of String(v.cve||"").match(RX)||[])if(day(v.seen))put(id,{malware:String(v.product||"").slice(0,90)+(STATUS[v.status]?" ("+STATUS[v.status]+")":""),source:"Daily brief",url:https(v.url),date:v.seen,kev:/KEV/i.test(v.kev||"")});
  for(const x of kev?.items||[])if(day(x.added)&&x.added>=since)for(const id of String(x.cve||"").match(RX)||[])put(id,{malware:(x.vendor+" "+x.product).slice(0,90)+" (exploited)",source:"CISA KEV",url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve="+id,date:x.added,kev:true});
+ for(const x of eu?.items||[])if(day(x.date)&&x.date>=since)for(const id of (x.cves||[]).join(" ").match(RX)||[]){put(id,{malware:(x.product||x.title||"").slice(0,90)+" (exploited)",source:"EUVD (ENISA)",url:https(x.url),date:x.date});out.get(id).eu=true}
+ const scores=epss?.scores||{};
+ window.epssChip=id=>{const s=scores[String(id).toUpperCase()];if(!Array.isArray(s))return"";const p=s[0]*100;return '<span title="EPSS by FIRST: estimated chance of exploitation in the next 30 days. Higher than '+Math.floor(s[1]*100)+'% of all CVEs.">EPSS '+(p<1?"under 1":p>99?"over 99":Math.round(p))+'%</span>'};
  const names=new Map((watch?.sources||[]).map(s=>[s.id,s.name]));
  for(const r of watch?.records||[])if(day(r.date)&&r.date>=since)for(const id of new Set((r.cves||[]).join(" ").match(RX)||[]))put(id,{malware:String(r.title||"").replace(/ · Automatic, not reviewed$/,"").replace(/^CVE-\d{4}-\d+:?\s*/,"").slice(0,90),source:names.get(r.source)||r.source,url:https(r.url),date:r.date,kev:r.kind==="kev"});
  const month=new Date(Date.now()-30*864e5).toISOString().slice(0,10);

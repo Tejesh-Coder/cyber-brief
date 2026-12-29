@@ -359,7 +359,7 @@ window.iocLoadFeed=loadFeed;
  const have=new Set(data.map(e=>String(e.v).toLowerCase()));
  // current CVEs from the brief, CISA and the live feed; newer details replace the older stored entry
  try{const at=new Map(data.map((e,i)=>[String(e.v).toUpperCase(),i]));
-  for(const c of (await window.liveCVEs?.())||[]){const i=at.get(c.v);if(i===undefined){have.add(c.v.toLowerCase());data.push(c)}else if(c.date>=(data[i].date||""))data[i]={...data[i],...c};else if(c.kev)data[i].kev=true}
+  for(const c of (await window.liveCVEs?.())||[]){const i=at.get(c.v);if(i===undefined){have.add(c.v.toLowerCase());data.push(c)}else if(c.date>=(data[i].date||""))data[i]={...data[i],...c};else{if(c.kev)data[i].kev=true;if(c.eu)data[i].eu=true}}
  }catch{}
  // indicators researchers posted on X (TweetFeed), refreshed by the live collector
  try{const r=await fetch("assets/x-iocs.json",{cache:"no-store"});const g=await r.json();
@@ -377,7 +377,7 @@ window.iocLoadFeed=loadFeed;
   const rows=data.filter(e=>(ty==="all"||grp(e.type)===ty)&&(!xo||e.x)&&(!q||(e.v+" "+(e.malware||"")+" "+(e.source||"")).toLowerCase().includes(q)))
    .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   $("col-meta").textContent=`${rows.length} indicator${rows.length===1?"":"s"}${data.some(e=>e.x)?` · ${data.filter(e=>e.x).length} from 𝕏`:""}`;
-  body.innerHTML=rows.slice(0,300).map(e=>`<tr><td><code>${E(e.v)}</code></td><td>${E(TYPE[e.type]||e.type)}</td><td>${E(e.malware||"—")}</td><td>${e.x?'<span class="tm-x">𝕏 </span>':""}${E(e.source||"—")}${e.type==="cve"&&window.xPosts?" · "+window.xPosts(E(e.v))+(window.exploitLink?.(e.v)?" · "+window.exploitLink(e.v):""):""}</td><td>${E(e.date||"")}</td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mute);padding:14px">No collected indicators yet. The daily IOC task adds them here.</td></tr>`;
+  body.innerHTML=rows.slice(0,300).map(e=>`<tr><td><code>${E(e.v)}</code></td><td>${E(TYPE[e.type]||e.type)}</td><td>${E(e.malware||"—")}</td><td>${e.x?'<span class="tm-x">𝕏 </span>':""}${E(e.source||"—")}${e.type==="cve"&&window.xPosts?" · "+window.xPosts(E(e.v))+(window.exploitLink?.(e.v)?" · "+window.exploitLink(e.v):"")+(window.epssChip?.(e.v)?" · "+window.epssChip(e.v):""):""}</td><td>${E(e.date||"")}</td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mute);padding:14px">No collected indicators yet. The daily IOC task adds them here.</td></tr>`;
   window._colShown=rows;
  };
  for(const id of ["col-type","col-x","col-q"])$(id)?.addEventListener("input",draw);
