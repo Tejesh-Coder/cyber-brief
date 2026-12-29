@@ -113,7 +113,8 @@
    "type": "cve",
    "date": "2026-12-27",
    "source": "RSA advisory RSA-2026-21",
-   "title": "RSA Authentication Manager flaw allows code execution without a login"
+   "title": "RSA Authentication Manager flaw allows code execution without a login",
+   "last": "2026-12-29"
   },
   {
    "v": "CVE-2026-145693",
