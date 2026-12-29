@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wLY/sYWlmKK39HwlikYcgEo4x+bkgByxzyBOtYkBbVY='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenVAS report prioritiser | Cyber AI Threat Daily News</title>
+<meta name="description" content="Drop in an OpenVAS or Greenbone scan report and see which flaws attackers are using, so you know what to fix first. The report stays in your browser.">
+<meta property="og:title" content="What should you fix first in your OpenVAS report?"><meta property="og:description" content="Drop in an OpenVAS or Greenbone scan report and see which flaws attackers are using, so you know what to fix first. The report stays in your browser."><meta property="og:type" content="website"><meta property="og:image" content="https://cyberaithreatdailynews.news/assets/share/site.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7cc8fb">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/openvas.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("site-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<!-- No ads or visitor counting on this page: scan reports are sensitive. -->
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/metro.css?v=2"><link rel="stylesheet" href="assets/sky.css?v=1"><link rel="stylesheet" href="assets/openvas.css?v=1">
+</head>
+<body class="mt-red portal">
+<a class="skip" href="#ov-main">Skip to the report reader</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="./" aria-label="Cyber AI Threat Daily News home"><img src="icon-64.png" width="44" height="44" alt=""><div><b>OpenVAS reports</b><span>Cyber AI Threat Daily News</span></div></a>
+ <nav class="mt-nav" aria-label="Site"><a href="./">Today</a><a href="dashboard.html">Dashboard</a><a href="vendor-attacks.html">Vendor attacks</a><a href="ioc-lookup.html">IOC lookup</a><a href="collected-iocs.html">IOC feed</a><a href="openvas.html" aria-current="page">OpenVAS</a><a href="trending-malware.html">Malware</a><a href="detection-engineering.html">Detection Studio</a><a href="ai-models.html">AI models</a><a href="osint-intelligence.html">OSINT</a><a href="regional-threats.html">Regions</a><a href="globe.html">Globe</a></nav><div class="header-actions"><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+<main class="wrap ov" id="ov-main">
+<h1>What to fix first in your OpenVAS report</h1>
+<p class="lead">OpenVAS can list thousands of flaws. Drop in a report to see which ones attackers are already using, which have a public exploit, and which can wait.</p>
+<section class="ov-p" aria-label="Open a report">
+<label class="ov-drop" id="ov-drop"><b>Choose or drop a report</b>OpenVAS or Greenbone, XML or CSV<input type="file" id="ov-file" accept=".xml,.csv,text/xml,application/xml,text/csv"></label>
+<div class="ov-row"><button type="button" id="ov-demo">Try an example</button><span class="ov-n" id="ov-status" role="status"></span></div>
+<p class="ov-e" id="ov-err" role="alert" hidden></p>
+<p class="ov-n">Your report stays in this browser. It is never uploaded or saved, and this page has no ads or visitor counting.</p>
+</section>
+<section id="ov-res" hidden>
+<div class="ov-p"><h2 id="ov-title" tabindex="-1"></h2><p class="ov-n" id="ov-sub"></p><ul class="ov-t" id="ov-tiles"></ul>
+<div class="ov-row"><input type="search" id="ov-q" placeholder="Search finding, host or CVE" aria-label="Search findings"><span class="ov-n" id="ov-count" aria-live="polite"></span><button type="button" class="go" id="ov-csv">Download CSV</button><button type="button" id="ov-clear">Clear report</button></div></div>
+<ul class="ov-l" id="ov-list"></ul><p><button type="button" id="ov-more" hidden>Show more</button></p>
+<p class="ov-n" id="ov-src"></p>
+</section>
+<section class="ov-p"><h2>How to export the report</h2><ol><li>In OpenVAS (Greenbone Security Assistant), open <b>Scans</b>, then <b>Reports</b>, and pick your report.</li><li>Select the download icon at the top.</li><li>Choose <b>XML</b> or <b>CSV Results</b>, and save the file.</li></ol></section>
+<section class="ov-p"><h2>How the order is decided</h2><p><b>Fix now:</b> a CVE in the finding is on CISA’s exploited list, marked exploited in the EU vulnerability database, or reported as exploited in our brief.</p><p><b>Fix next:</b> it has a public exploit, suspected attacks, or at least a 10% estimated chance of attack in the next 30 days (EPSS).</p><p><b>Fix soon:</b> severity 7.0 or higher, with no sign of attacks in these lists.</p><p><b>Plan:</b> everything else.</p><p class="ov-n">Our Exploit-DB, EPSS and EU lists cover recent and exploited flaws, not every CVE. A missing match does not mean a flaw is safe. Findings with no CVE, such as weak passwords, are ranked by severity only, so read those yourself.</p></section>
+<section class="ov-p"><h2>This page does not scan</h2><p>It reads reports you already have. To run scans, install the free <a href="https://greenbone.github.io/docs/latest/" rel="noopener noreferrer">Greenbone Community Edition</a> on your own server, and scan only systems you own or have written permission to test.</p><p class="ov-n">OpenVAS and Greenbone belong to Greenbone AG. This site is independent and is not endorsed by them.</p></section>
+</main>
+<footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. <a href="./">Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+<script src="assets/sky.js?v=1" defer></script><script src="assets/detection-page.js?v=20261229u" defer></script><script src="assets/openvas.js?v=1" defer></script>
+</body>
+</html>
