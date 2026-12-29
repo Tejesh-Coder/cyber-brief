@@ -1,0 +1,14 @@
+name: Vendor source test
+# Temporary. Runs only on the claude/vendor-source-test branch and publishes nothing.
+on:
+  push:
+    branches: [claude/vendor-source-test]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tmp/probe.py
