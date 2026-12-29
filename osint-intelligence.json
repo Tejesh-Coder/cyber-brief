@@ -5,7 +5,7 @@
     "from": "2026-12-28",
     "to": "2026-12-30",
     "status": "partial",
-    "note": "Only the oss-security December index could be reviewed; CyberAlberta, FBI IC3, Gen, JFrog and Cloudflare pages could not be opened. 0 reports and 0 indicators added."
+    "note": "All 17 registered sources attempted; 16 public pages, original publications, indexes or provider documentation reviewed; X account unavailable. Four credential-required and six link-only/index-only providers remain without live ingestion; provider documentation is not feed access. Original 28 Dec disclosure dates retained (29 Dec archive). CERT-In, CISA KEV, Saudi NCA and banking reporting reviewed in read-only source-watch context, not duplicated here. Added 3 distinct public reports, 0 indicators; historical reports and indicators retained."
   },
   "sources": [
     {
@@ -15,8 +15,8 @@
       "url": "https://threatfox.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-28",
-      "note": "Community API documentation and fair-use conditions reviewed; Auth-Key required. No retrieval or mirroring.",
+      "lastChecked": "2026-12-30",
+      "note": "Community API documentation reviewed 30 Dec; Auth-Key required; no queries or live-feed retrieval.",
       "terms": "https://threatfox.abuse.ch/api/"
     },
     {
@@ -26,8 +26,8 @@
       "url": "https://urlhaus.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-28",
-      "note": "Community API documentation reviewed; Auth-Key required for exports and datasets. No retrieval or mirroring.",
+      "lastChecked": "2026-12-30",
+      "note": "Community API and export requirements reviewed; Auth-Key required. No data or feeds retrieved.",
       "terms": "https://urlhaus.abuse.ch/api/"
     },
     {
@@ -37,8 +37,8 @@
       "url": "https://bazaar.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-28",
-      "note": "Community API documentation reviewed; Auth-Key and fair-use conditions apply. No queries, samples or feeds retrieved.",
+      "lastChecked": "2026-12-30",
+      "note": "Community API documentation reviewed; Auth-Key required. No malware downloads, queries or submissions.",
       "terms": "https://bazaar.abuse.ch/api/"
     },
     {
@@ -48,8 +48,8 @@
       "url": "https://openphish.com/phishing_feeds.html",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-28",
-      "note": "Feed information and Terms of Use reviewed; no redistribution authorization established. Link only; no feed accessed.",
+      "lastChecked": "2026-12-30",
+      "note": "Feed documentation and Terms of Use reviewed. Redistribution authorization not established; no feed downloaded.",
       "terms": "https://openphish.com/terms.html"
     },
     {
@@ -59,8 +59,8 @@
       "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-28",
-      "note": "DROP documentation and Terms of Use reviewed; no blocklist retrieved or republished.",
+      "lastChecked": "2026-12-30",
+      "note": "DROP documentation and fair-use policy reviewed. No blocklist obtained or republished.",
       "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
     },
     {
@@ -70,8 +70,8 @@
       "url": "https://cert.pl/en/warning-list/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-28",
-      "note": "Warning List documentation reviewed; no domains retrieved or republished.",
+      "lastChecked": "2026-12-30",
+      "note": "Warning List documentation reviewed. No domains retrieved or republished.",
       "terms": ""
     },
     {
@@ -81,8 +81,8 @@
       "url": "https://www.circl.lu/doc/misp/feed-osint/",
       "mode": "Public index; link only",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-28",
-      "note": "Public MISP OSINT file index reviewed; file modification dates visible, not event dates. No event files downloaded or redistributed.",
+      "lastChecked": "2026-12-30",
+      "note": "Public MISP OSINT directory index reached; file modification dates visible 29 Dec, not original event dates. No event files downloaded.",
       "terms": ""
     },
     {
@@ -92,8 +92,8 @@
       "url": "https://otx.alienvault.com/api",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-28",
-      "note": "Registered API and alternate homepage loading-only; official LevelBlue OTX EULA and historical STIX/TAXII documentation reviewed. API key required; no ingestion.",
+      "lastChecked": "2026-12-30",
+      "note": "API landing page and official OTX EULA reviewed; credential-gated ingestion not enabled. No lookups or redistribution.",
       "terms": "https://www.levelblue.com/legal/otx-eula-terms"
     },
     {
@@ -103,8 +103,8 @@
       "url": "https://docs.greynoise.io/docs/using-the-greynoise-community-api",
       "mode": "Provider link / limited API",
       "status": "link-only",
-      "lastChecked": "2026-12-28",
-      "note": "Community API documentation reviewed; no lookups, credentials, response cache or redistribution.",
+      "lastChecked": "2026-12-30",
+      "note": "Community API documentation reviewed. No API lookup or response redistribution.",
       "terms": ""
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
       "mode": "Provider link / restricted API",
       "status": "link-only",
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "note": "Public versus premium API documentation reviewed; no lookup, enrichment or redistribution.",
       "terms": ""
     },
@@ -124,9 +124,9 @@
       "category": "Official threat advisory",
       "url": "https://cyberalberta.ca/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-28",
-      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
+      "status": "index-reviewed",
+      "lastChecked": "2026-12-30",
+      "note": "Original latest threat reports index reviewed; latest visible report 15 Dec already curated. No recent report verified.",
       "terms": ""
     },
     {
@@ -136,8 +136,8 @@
       "url": "https://www.ic3.gov/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-28",
-      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
+      "lastChecked": "2026-12-30",
+      "note": "IC3 homepage and 17 Dec public advisory reviewed. No new dated publication in the requested period verified.",
       "terms": ""
     },
     {
@@ -146,9 +146,9 @@
       "category": "Threat actor research",
       "url": "https://www.gendigital.com/blog/insights/research",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-28",
-      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
+      "status": "index-reviewed",
+      "lastChecked": "2026-12-30",
+      "note": "Research listing reviewed; latest visible research 23 Dec already curated. No new dated research verified.",
       "terms": ""
     },
     {
@@ -158,8 +158,8 @@
       "url": "https://research.jfrog.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-28",
-      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
+      "lastChecked": "2026-12-30",
+      "note": "Research index and original 22 Dec Milvus disclosure reviewed; newest visible 23 Dec already curated. No duplicate report imported.",
       "terms": ""
     },
     {
@@ -168,9 +168,9 @@
       "category": "Cloud threat research",
       "url": "https://blog.cloudflare.com/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-28",
-      "note": "Page could not be opened on 30 Dec 2026; last reviewed 2026-12-28. Search results showed no newer report.",
+      "status": "index-reviewed",
+      "lastChecked": "2026-12-30",
+      "note": "Original dated blog index reviewed; latest visible relevant material 22 Dec already represented. No new report verified.",
       "terms": ""
     },
     {
@@ -181,7 +181,7 @@
       "mode": "Public posts, manual review",
       "status": "unavailable",
       "lastChecked": "2026-12-25",
-      "note": "28 Dec: Registered X and alternate Twitter account URLs inaccessible; no posts reviewed. Prior lastChecked retained.",
+      "note": "30 Dec: registered X account and alternate Twitter URL attempted; neither accessible. Previous lastChecked retained.",
       "terms": "https://x.com/en/tos"
     },
     {
@@ -192,11 +192,121 @@
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-30",
-      "note": "December index reviewed (copy from early 29 Dec); newest messages dated 28 Dec 2026. Individual disclosures could not be opened, so none were added.",
+      "note": "December list index and 3 individual public CPAN security disclosures reviewed; original message dates 28 Dec, archive entries 29 Dec. No IOCs taken.",
       "terms": ""
     }
   ],
   "reports": [
+    {
+      "id": "oss-security-net-saml2-20261228",
+      "source": "oss-security",
+      "date": "2026-12-28",
+      "title": "Net::SAML2 disclosure: SAML assertion signature validation bypass",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/2",
+      "topics": [
+        "identity",
+        "vulnerabilities",
+        "authentication"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "CPAN Security Group disclosed an authentication bypass involving signature verification in encrypted SAML responses in Net::SAML2 versions 0.86 to before 0.91. Inventory Perl-based SSO integrations and update to 0.91 or later. The mailing-list archive is dated 29 December; the original message is dated 28 December. No active exploitation is established.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-160917"
+      ]
+    },
+    {
+      "id": "oss-security-mojolicious-20261228",
+      "source": "oss-security",
+      "date": "2026-12-28",
+      "title": "Mojolicious web framework disclosure: security and resource-handling weaknesses",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/1",
+      "topics": [
+        "web",
+        "vulnerabilities",
+        "denial-of-service"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "The public Perl security disclosure describes 12 issues affecting Mojolicious components, including browser markup interpretation, treatment of truncated responses and resource consumption. Review affected component versions and apply maintainer fixes; retest input handling and resource limits. The original message is dated 28 December, archived 29 December.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-110271",
+        "CVE-2026-110274",
+        "CVE-2026-110276",
+        "CVE-2026-110277",
+        "CVE-2026-136273",
+        "CVE-2026-146559",
+        "CVE-2026-146560",
+        "CVE-2026-146562",
+        "CVE-2026-146563",
+        "CVE-2026-146564",
+        "CVE-2026-160284",
+        "CVE-2026-160285"
+      ]
+    },
+    {
+      "id": "oss-security-template-toolkit-20261228",
+      "source": "oss-security",
+      "date": "2026-12-28",
+      "title": "Perl Template Toolkit disclosure: template trust-boundary issues",
+      "url": "https://openwall.com/lists/oss-security/2026/12/29/3",
+      "topics": [
+        "web",
+        "vulnerabilities",
+        "data-protection"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "The disclosure describes 43 weaknesses in versions before 3.107, including access control, cross-request data exposure, unsafe interpretation of inputs and file-access boundaries. Update dependencies and review whether untrusted users can influence templates. The original message is dated 28 December, archived 29 December.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-155543",
+        "CVE-2026-155544",
+        "CVE-2026-155545",
+        "CVE-2026-155546",
+        "CVE-2026-155547",
+        "CVE-2026-155548",
+        "CVE-2026-155549",
+        "CVE-2026-155550",
+        "CVE-2026-155551",
+        "CVE-2026-155552",
+        "CVE-2026-155553",
+        "CVE-2026-155554",
+        "CVE-2026-155555",
+        "CVE-2026-155556",
+        "CVE-2026-155557",
+        "CVE-2026-155560",
+        "CVE-2026-155561",
+        "CVE-2026-155563",
+        "CVE-2026-155564",
+        "CVE-2026-155567",
+        "CVE-2026-155600",
+        "CVE-2026-155601",
+        "CVE-2026-155602",
+        "CVE-2026-155603",
+        "CVE-2026-155605",
+        "CVE-2026-155606",
+        "CVE-2026-155607",
+        "CVE-2026-155608",
+        "CVE-2026-155609",
+        "CVE-2026-155610",
+        "CVE-2026-155611",
+        "CVE-2026-155612",
+        "CVE-2026-155613",
+        "CVE-2026-155614",
+        "CVE-2026-155615",
+        "CVE-2026-155616",
+        "CVE-2026-155617",
+        "CVE-2026-155618",
+        "CVE-2026-155619",
+        "CVE-2026-155621",
+        "CVE-2026-155623",
+        "CVE-2026-155624",
+        "CVE-2026-155684"
+      ]
+    },
     {
       "id": "oss-security-perl-email-mime-20261226",
       "source": "oss-security",
