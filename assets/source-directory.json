@@ -1,0 +1,1097 @@
+{
+ "updated": "2026-12-29",
+ "items": [
+  {
+   "c": "Vulnerability intelligence",
+   "n": "NIST NVD",
+   "u": "https://nvd.nist.gov/developers",
+   "s": "Used",
+   "t": "CVE records on Vendor Attacks, vulnerability search and the live feed"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "CISA KEV",
+   "u": "https://github.com/cisagov/kev-data",
+   "s": "Used",
+   "t": "Exploited list on Vendor Attacks, the vulnerability search and the daily brief"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "CVE Program",
+   "u": "https://github.com/CVEProject/cvelistV5",
+   "s": "Used",
+   "t": "CVE records, read through NVD, and a lookup link for each CVE"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "FIRST EPSS",
+   "u": "https://www.first.org/epss/",
+   "s": "Used",
+   "t": "Chance-of-attack scores"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "OSV",
+   "u": "https://osv.dev/",
+   "s": "Used",
+   "t": "Malicious packages, and flaws in open source packages"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "GitHub Advisory Database",
+   "u": "https://github.com/github/advisory-database",
+   "s": "Used",
+   "t": "Critical advisories, package flaws and malicious packages"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "European Vulnerability Database",
+   "u": "https://euvd.enisa.europa.eu/",
+   "s": "Used",
+   "t": "European exploited list"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "CERT/CC Vulnerability Notes",
+   "u": "https://www.kb.cert.org/vuls/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "VulnCheck KEV",
+   "u": "https://vulncheck.com/",
+   "s": "Used",
+   "t": "Research blog in the live feed"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "CIRCL Vulnerability Lookup",
+   "u": "https://vulnerability.circl.lu/",
+   "s": "Linked",
+   "t": "Lookup link for each CVE"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "Debian Security Tracker",
+   "u": "https://security-tracker.debian.org/",
+   "s": "Used",
+   "t": "Security advisories in the live feed"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "Ubuntu Security",
+   "u": "https://ubuntu.com/security",
+   "s": "Used",
+   "t": "Security advisories in the live feed"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "RustSec",
+   "u": "https://github.com/rustsec/advisory-db",
+   "s": "Used",
+   "t": "Advisories in the live feed and the vulnerability search"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "Go Vulnerability Database",
+   "u": "https://vuln.go.dev/",
+   "s": "Used",
+   "t": "Package flaws in the vulnerability search"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "PyPA Advisory Database",
+   "u": "https://github.com/pypa/advisory-database",
+   "s": "Used",
+   "t": "Package flaws in the vulnerability search"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "ThreatFox",
+   "u": "https://threatfox.abuse.ch/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "URLhaus",
+   "u": "https://urlhaus.abuse.ch/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "MalwareBazaar",
+   "u": "https://bazaar.abuse.ch/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "Feodo Tracker",
+   "u": "https://feodotracker.abuse.ch/",
+   "s": "Used",
+   "t": "Botnet servers on the IOC feed"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "SSL Blacklist",
+   "u": "https://sslbl.abuse.ch/",
+   "s": "Used",
+   "t": "Malicious certificates on the IOC feed"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "LevelBlue OTX",
+   "u": "https://otx.alienvault.com/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "MISP Default Feeds",
+   "u": "https://www.misp-project.org/feeds/",
+   "s": "Used",
+   "t": "Botvrij.eu, one of its default feeds, on the IOC feed"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "CIRCL",
+   "u": "https://www.circl.lu/",
+   "s": "Used",
+   "t": "Publications in the live feed, and hash lookups"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "Spamhaus DROP",
+   "u": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "DShield",
+   "u": "https://www.dshield.org/",
+   "s": "Used",
+   "t": "Daily posts in the live feed, and a lookup link for each IP address"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "Blocklist.de",
+   "u": "https://www.blocklist.de/",
+   "s": "Linked",
+   "t": "Lookup link for each IP address"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "PhishTank",
+   "u": "https://phishtank.org/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "OpenPhish",
+   "u": "https://openphish.com/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "IPsum",
+   "u": "https://github.com/stamparm/ipsum",
+   "s": "Used",
+   "t": "Malicious IP addresses on the 3D globe and the IOC feed"
+  },
+  {
+   "c": "Threat intelligence and IOCs",
+   "n": "MISP Galaxy",
+   "u": "https://github.com/MISP/misp-galaxy",
+   "s": "Used",
+   "t": "Threat actor names, targets and suspected countries"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE ATT&CK Enterprise",
+   "u": "https://attack.mitre.org/",
+   "s": "Used",
+   "t": "Threat actors page and Detection Studio"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE ATT&CK Mobile",
+   "u": "https://attack.mitre.org/matrices/mobile/",
+   "s": "Used",
+   "t": "Detection Studio, Mobile"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE ATT&CK ICS",
+   "u": "https://attack.mitre.org/matrices/ics/",
+   "s": "Used",
+   "t": "Detection Studio, OT / ICS"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE ATLAS",
+   "u": "https://atlas.mitre.org/",
+   "s": "Used",
+   "t": "Detection Studio, AI / ATLAS"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE FiGHT",
+   "u": "https://fight.mitre.org/",
+   "s": "Used",
+   "t": "Detection Studio, 5G / FiGHT"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE D3FEND",
+   "u": "https://d3fend.mitre.org/",
+   "s": "Used",
+   "t": "Defences for each threat actor"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE CAPEC",
+   "u": "https://capec.mitre.org/",
+   "s": "Linked",
+   "t": "Linked from techniques on the Threat actors page"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE CWE",
+   "u": "https://cwe.mitre.org/",
+   "s": "Used",
+   "t": "Weakness type for each flaw in the vulnerability search"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "MITRE EMB3D",
+   "u": "https://emb3d.mitre.org/",
+   "s": "Reference",
+   "t": "Threats to embedded and IoT devices, with fixes"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "OWASP Top 10",
+   "u": "https://owasp.org/www-project-top-ten/",
+   "s": "Reference",
+   "t": "The ten most serious web application risks"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "OWASP API Security",
+   "u": "https://owasp.org/www-project-api-security/",
+   "s": "Reference",
+   "t": "The ten most serious API risks"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "OWASP GenAI Security",
+   "u": "https://genai.owasp.org/",
+   "s": "Used",
+   "t": "AI risks on Vendor Attacks"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "OWASP ASVS",
+   "u": "https://owasp.org/www-project-application-security-verification-standard/",
+   "s": "Reference",
+   "t": "Security requirements to test an application against"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "NIST Cybersecurity Framework",
+   "u": "https://www.nist.gov/cyberframework",
+   "s": "Reference",
+   "t": "How to organise a security programme"
+  },
+  {
+   "c": "Knowledge frameworks",
+   "n": "NIST AI RMF",
+   "u": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "s": "Reference",
+   "t": "How to manage AI risk"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "SigmaHQ",
+   "u": "https://github.com/SigmaHQ/sigma",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Splunk Security Content",
+   "u": "https://github.com/splunk/security_content",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Elastic Detection Rules",
+   "u": "https://github.com/elastic/detection-rules",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Microsoft Sentinel",
+   "u": "https://github.com/Azure/Azure-Sentinel",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Sekoia Community",
+   "u": "https://github.com/SEKOIA-IO/Community",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "YARA Rules",
+   "u": "https://github.com/Yara-Rules/rules",
+   "s": "Reference",
+   "t": "An older YARA collection. We use YARA Forge, which is kept up to date"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "YARA Forge",
+   "u": "https://github.com/YARAHQ/yara-forge",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Emerging Threats Open",
+   "u": "https://rules.emergingthreats.net/",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Suricata",
+   "u": "https://suricata.io/",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Falco Rules",
+   "u": "https://github.com/falcosecurity/rules",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Wazuh Ruleset",
+   "u": "https://github.com/wazuh/wazuh-ruleset",
+   "s": "Reference",
+   "t": "Rules for Wazuh. Detection Studio has its own Wazuh examples"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Atomic Red Team",
+   "u": "https://github.com/redcanaryco/atomic-red-team",
+   "s": "Used",
+   "t": "Tests for each technique on the Threat actors page"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "OTRF Security Datasets",
+   "u": "https://github.com/OTRF/Security-Datasets",
+   "s": "Reference",
+   "t": "Recorded attack data to test detections with"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "CISA Cybersecurity Advisories",
+   "u": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "NSA Cybersecurity",
+   "u": "https://www.nsa.gov/Cybersecurity/",
+   "s": "Used",
+   "t": "We check it, but its website often blocks automated reading"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "FBI IC3",
+   "u": "https://www.ic3.gov/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "NCSC UK",
+   "u": "https://www.ncsc.gov.uk/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "CERT-EU",
+   "u": "https://cert.europa.eu/publications/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "ENISA",
+   "u": "https://www.enisa.europa.eu/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "CERT-In",
+   "u": "https://www.cert-in.org.in/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "Saudi NCA",
+   "u": "https://nca.gov.sa/",
+   "s": "Used",
+   "t": "We check it, but its website often blocks automated reading"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "Saudi CERT",
+   "u": "https://cert.gov.sa/",
+   "s": "Used",
+   "t": "We check it, but its website often blocks automated reading"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "Canadian Centre for Cyber Security",
+   "u": "https://www.cyber.gc.ca/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "Australian Cyber Security Centre",
+   "u": "https://www.cyber.gov.au/",
+   "s": "Used",
+   "t": "We check it, but its website often blocks automated reading"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "SingCERT",
+   "u": "https://www.csa.gov.sg/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "JPCERT/CC",
+   "u": "https://www.jpcert.or.jp/english/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "BSI Germany",
+   "u": "https://www.bsi.bund.de/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Government and CERT advisories",
+   "n": "CERT-FR",
+   "u": "https://www.cert.ssi.gouv.fr/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Google Threat Intelligence",
+   "u": "https://cloud.google.com/blog/topics/threat-intelligence",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Microsoft Security Blog",
+   "u": "https://www.microsoft.com/en-us/security/blog/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Palo Alto Unit 42",
+   "u": "https://unit42.paloaltonetworks.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Cisco Talos",
+   "u": "https://blog.talosintelligence.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "FortiGuard Labs",
+   "u": "https://www.fortiguard.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Securelist",
+   "u": "https://securelist.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "ESET WeLiveSecurity",
+   "u": "https://www.welivesecurity.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Sophos X-Ops",
+   "u": "https://news.sophos.com/en-us/category/threat-research/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "CrowdStrike Blog",
+   "u": "https://www.crowdstrike.com/en-us/blog/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Proofpoint Threat Insight",
+   "u": "https://www.proofpoint.com/us/blog/threat-insight",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Cloudflare Blog",
+   "u": "https://blog.cloudflare.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Akamai Security Research",
+   "u": "https://www.akamai.com/blog/security-research",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "SANS Internet Storm Center",
+   "u": "https://isc.sans.edu/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Trail of Bits",
+   "u": "https://blog.trailofbits.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Vendor research",
+   "n": "Google Project Zero",
+   "u": "https://googleprojectzero.blogspot.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "AWS Security Bulletins",
+   "u": "https://aws.amazon.com/security/security-bulletins/",
+   "s": "Used",
+   "t": "Live feed and Vendor Attacks"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Microsoft Security Response Center",
+   "u": "https://msrc.microsoft.com/",
+   "s": "Used",
+   "t": "Live feed and Vendor Attacks"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Google Cloud Security Bulletins",
+   "u": "https://cloud.google.com/support/bulletins",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Oracle Security Alerts",
+   "u": "https://www.oracle.com/security-alerts/",
+   "s": "Used",
+   "t": "Oracle flaws on Vendor Attacks, read through NVD"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Kubernetes Security",
+   "u": "https://kubernetes.io/docs/reference/issues-security/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Red Hat Security Data",
+   "u": "https://access.redhat.com/security/data",
+   "s": "Used",
+   "t": "Red Hat flaws on Vendor Attacks, read through NVD"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Alpine Security Database",
+   "u": "https://secdb.alpinelinux.org/",
+   "s": "Reference",
+   "t": "Fixed package versions for Alpine Linux"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "OpenSSF",
+   "u": "https://openssf.org/",
+   "s": "Used",
+   "t": "Blog in the live feed, and its malicious packages list"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "CNCF Security",
+   "u": "https://github.com/cncf/tag-security",
+   "s": "Reference",
+   "t": "Security guidance for cloud native projects"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Palo Alto Security Advisories",
+   "u": "https://security.paloaltonetworks.com/",
+   "s": "Used",
+   "t": "Live feed and Vendor Attacks"
+  },
+  {
+   "c": "Cloud and infrastructure",
+   "n": "Fortinet PSIRT",
+   "u": "https://www.fortiguard.com/psirt",
+   "s": "Used",
+   "t": "Live feed and Vendor Attacks"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "crt.sh",
+   "u": "https://crt.sh/",
+   "s": "Linked",
+   "t": "Lookup link on the IOC Lookup page"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "RIPEstat",
+   "u": "https://stat.ripe.net/",
+   "s": "Linked",
+   "t": "Lookup link on the IOC Lookup page"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "IANA RDAP",
+   "u": "https://www.iana.org/assignments/rdap-dns/rdap-dns.xhtml",
+   "s": "Linked",
+   "t": "Lookup link on the IOC Lookup page"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "CAIDA",
+   "u": "https://www.caida.org/catalog/datasets/",
+   "s": "Reference",
+   "t": "Internet measurement data for researchers"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "BGPView",
+   "u": "https://bgpview.io/",
+   "s": "Reference",
+   "t": "Routing lookups. It was offline when we last checked; RIPEstat does the same job"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "URLScan.io",
+   "u": "https://urlscan.io/",
+   "s": "Linked",
+   "t": "Lookup link on the IOC Lookup page"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "GreyNoise",
+   "u": "https://www.greynoise.io/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "VirusTotal",
+   "u": "https://www.virustotal.com/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "AbuseIPDB",
+   "u": "https://www.abuseipdb.com/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "Shodan",
+   "u": "https://www.shodan.io/",
+   "s": "Used",
+   "t": "Open ports on the IOC Lookup page"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "Censys",
+   "u": "https://search.censys.io/",
+   "s": "Linked",
+   "t": "Lookup link on the IOC Lookup page"
+  },
+  {
+   "c": "OSINT and infrastructure",
+   "n": "Ransomware.live",
+   "u": "https://www.ransomware.live/",
+   "s": "Linked",
+   "t": "Claims by ransomware gangs. Its terms do not allow us to copy the data"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "CICIDS2017",
+   "u": "https://www.unb.ca/cic/datasets/ids-2017.html",
+   "s": "Reference",
+   "t": "Network attack traffic from 2017 for testing detection models"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "CICIDS2018",
+   "u": "https://www.unb.ca/cic/datasets/ids-2018.html",
+   "s": "Reference",
+   "t": "Network attack traffic from 2018 for testing detection models"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "UNSW-NB15",
+   "u": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+   "s": "Reference",
+   "t": "Mixed normal and attack traffic with labels"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "CTU-13",
+   "u": "https://www.stratosphereips.org/datasets-ctu13",
+   "s": "Reference",
+   "t": "Botnet traffic mixed with normal traffic"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "IoT-23",
+   "u": "https://www.stratosphereips.org/datasets-iot23",
+   "s": "Reference",
+   "t": "Traffic from infected and clean IoT devices"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "Stratosphere Laboratory",
+   "u": "https://www.stratosphereips.org/datasets/",
+   "s": "Reference",
+   "t": "Labelled malware and normal traffic"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "LANL Cyber Security Datasets",
+   "u": "https://csr.lanl.gov/data/",
+   "s": "Reference",
+   "t": "Logins, processes and network events from a real enterprise"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "Splunk Attack Data",
+   "u": "https://github.com/splunk/attack_data",
+   "s": "Reference",
+   "t": "Recorded attacks for testing Splunk detections"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "EMBER",
+   "u": "https://github.com/elastic/ember",
+   "s": "Reference",
+   "t": "Features from Windows files for malware classifiers"
+  },
+  {
+   "c": "AI and ML datasets",
+   "n": "LogHub",
+   "u": "https://github.com/logpai/loghub",
+   "s": "Reference",
+   "t": "Log collections for testing log analysis"
+  },
+  {
+   "c": "News and academic research",
+   "n": "The Hacker News",
+   "u": "https://thehackernews.com/",
+   "s": "Used",
+   "t": "Daily brief and live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "BleepingComputer",
+   "u": "https://www.bleepingcomputer.com/",
+   "s": "Used",
+   "t": "Daily brief and live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "KrebsOnSecurity",
+   "u": "https://krebsonsecurity.com/",
+   "s": "Used",
+   "t": "Daily brief and live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "SecurityWeek",
+   "u": "https://www.securityweek.com/",
+   "s": "Used",
+   "t": "Daily brief and live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "Dark Reading",
+   "u": "https://www.darkreading.com/",
+   "s": "Used",
+   "t": "Daily brief and live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "The Record",
+   "u": "https://therecord.media/",
+   "s": "Used",
+   "t": "Daily brief and live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "CyberScoop",
+   "u": "https://cyberscoop.com/",
+   "s": "Used",
+   "t": "Daily brief and live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "Schneier on Security",
+   "u": "https://www.schneier.com/",
+   "s": "Used",
+   "t": "Live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "arXiv Computer Security",
+   "u": "https://arxiv.org/list/cs.CR/recent",
+   "s": "Used",
+   "t": "Newest security papers in the live feed"
+  },
+  {
+   "c": "News and academic research",
+   "n": "USENIX Security Research",
+   "u": "https://www.usenix.org/",
+   "s": "Reference",
+   "t": "Papers from a leading security conference"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "OpenCTI",
+   "u": "https://github.com/OpenCTI-Platform/opencti",
+   "s": "Used",
+   "t": "Our data can be imported into it, from the Threat actors page"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "MISP",
+   "u": "https://github.com/MISP/MISP",
+   "s": "Reference",
+   "t": "Platform for sharing threat data between teams"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "SpiderFoot",
+   "u": "https://github.com/smicallef/spiderfoot",
+   "s": "Reference",
+   "t": "Collects public information about a target automatically"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "n8n",
+   "u": "https://github.com/n8n-io/n8n",
+   "s": "Reference",
+   "t": "Connects apps and automates workflows"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "Apache NiFi",
+   "u": "https://nifi.apache.org/",
+   "s": "Reference",
+   "t": "Moves and transforms data between systems"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "Feedparser",
+   "u": "https://github.com/kurtmckee/feedparser",
+   "s": "Reference",
+   "t": "Reads RSS and Atom feeds in Python"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "PostgreSQL",
+   "u": "https://www.postgresql.org/",
+   "s": "Reference",
+   "t": "Database"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "pgvector",
+   "u": "https://github.com/pgvector/pgvector",
+   "s": "Reference",
+   "t": "Adds similarity search to PostgreSQL"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "Qdrant",
+   "u": "https://github.com/qdrant/qdrant",
+   "s": "Reference",
+   "t": "Database for similarity search"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "FastMCP",
+   "u": "https://github.com/jlowin/fastmcp",
+   "s": "Reference",
+   "t": "Builds tools that AI assistants can call"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "Ollama",
+   "u": "https://ollama.com/",
+   "s": "Reference",
+   "t": "Runs AI models on your own computer"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "GitHub Actions",
+   "u": "https://github.com/features/actions",
+   "s": "Used",
+   "t": "Runs the hourly and daily collection for this site"
+  },
+  {
+   "c": "Collection and AI tools",
+   "n": "Model Context Protocol",
+   "u": "https://modelcontextprotocol.io/",
+   "s": "Reference",
+   "t": "Open standard for connecting AI assistants to tools"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "CISA KEV JSON",
+   "u": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "s": "Used",
+   "t": "Exploited list on Vendor Attacks, the vulnerability search and the daily brief"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "CISA KEV CSV",
+   "u": "https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
+   "s": "Used",
+   "t": "Exploited list on Vendor Attacks, the vulnerability search and the daily brief"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "NVD API documentation",
+   "u": "https://nvd.nist.gov/developers/start-here",
+   "s": "Used",
+   "t": "CVE records on Vendor Attacks, vulnerability search and the live feed"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "FIRST EPSS data",
+   "u": "https://www.first.org/epss/data.html",
+   "s": "Used",
+   "t": "Chance-of-attack scores"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "OSV API docs",
+   "u": "https://google.github.io/osv.dev/api/",
+   "s": "Used",
+   "t": "Malicious packages, and flaws in open source packages"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "MITRE ATT&CK STIX",
+   "u": "https://github.com/mitre-attack/attack-stix-data",
+   "s": "Used",
+   "t": "Threat actors page and Detection Studio"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "MITRE ATLAS data",
+   "u": "https://github.com/mitre-atlas/atlas-data",
+   "s": "Used",
+   "t": "Detection Studio, AI / ATLAS"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "MITRE FiGHT repository",
+   "u": "https://github.com/mitre/FiGHT",
+   "s": "Used",
+   "t": "Detection Studio, 5G / FiGHT"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "ThreatFox API",
+   "u": "https://threatfox.abuse.ch/api/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "URLhaus API",
+   "u": "https://urlhaus.abuse.ch/api/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "MalwareBazaar API",
+   "u": "https://bazaar.abuse.ch/api/",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  },
+  {
+   "c": "Direct API and feed references",
+   "n": "VirusTotal API terms",
+   "u": "https://docs.virustotal.com/reference/public-vs-premium-api",
+   "s": "Linked",
+   "t": "Lookup link. We do not copy the data, because of its terms"
+  }
+ ]
+}

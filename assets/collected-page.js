@@ -23,6 +23,10 @@ async function init(){
   for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:it.type,malware:it.malware||"",source:(it.source||"")+" · unverified",url:/^https:\/\/x\.com\//.test(it.url||"")?it.url:"",date:it.date||"",x:true})}}
   if(g.updated&&$("ci-xinfo"))$("ci-xinfo").textContent=" X posts last read "+new Date(g.updated).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".";
  }catch{}
+ // SSL Blacklist, Feodo Tracker and Botvrij.eu, whose terms allow reuse
+ try{const r=await fetch("https://raw.githubusercontent.com/Tejesh-Coder/cyber-brief/live-data/open-iocs.json",{credentials:"omit"});const g=await r.json();
+  for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:it.type,malware:it.malware||"",source:it.source||"",url:/^https:\/\//.test(it.url||"")?it.url:"",date:it.date||"",x:false})}}
+ }catch{}
  // merge the globe's daily malicious-IP feed (IPsum) so those IPs are checkable here too
  try{const r=await fetch("assets/globe-live.json",{cache:"no-store"});const g=await r.json();
   for(const p of (g.points||[])){const v=String(p.ip).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:p.ip,type:"ipv4",malware:"",source:"IPsum blocklists ("+p.score+" lists)",url:"https://github.com/stamparm/ipsum",date:g.updated||"",x:false})}}

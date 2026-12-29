@@ -6,6 +6,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import live_feeds as L
 L.MAX=120_000_000
 ATTACK="https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json"
+CAPEC="https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json"
 MISP="https://raw.githubusercontent.com/MISP/misp-galaxy/main/clusters/threat-actor.json"
 P=os.path.join(L.OUT,"cti.json"); key=lambda s:re.sub(r"[^a-z0-9]","",str(s).lower())
 https=lambda u:u if isinstance(u,str) and re.match(r"https://[^\s\"'<>]+$",u) and len(u)<400 else ""
@@ -24,7 +25,7 @@ def attack():
         if not i: continue
         if o["type"]=="intrusion-set": A[o["id"]]={"id":i,"name":L.clean(o["name"],80),"aliases":[L.clean(a,60) for a in o.get("aliases",[]) if a!=o["name"]],"desc":text(o.get("description")),"url":https(r.get("url")),"from":"attack","tools":[],"tech":[],"changed":o.get("modified","")[:10]}
         elif o["type"] in("malware","tool"): S[i]={"n":L.clean(o["name"],60),"t":o["type"]}
-        elif o["type"]=="attack-pattern": T[i]={"n":L.clean(o["name"],90),"p":[k["phase_name"] for k in o.get("kill_chain_phases",[]) if k.get("kill_chain_name")=="mitre-attack"]}
+        elif o["type"]=="attack-pattern": T[i]={"n":L.clean(o["name"],90),**({"c":cap} if (cap:=[x["external_id"] for x in o.get("external_references",[]) if x.get("source_name")=="capec"][:3]) else {}),"p":[k["phase_name"] for k in o.get("kill_chain_phases",[]) if k.get("kill_chain_name")=="mitre-attack"]}
     camp={}
     for o in O:
         if o["type"]=="relationship" and live(o) and o.get("relationship_type")=="attributed-to": camp.setdefault(o["source_ref"],[]).append(o["target_ref"])
@@ -40,12 +41,25 @@ def attack():
     used={i for a in A.values() for i in a["tools"]}; ut={i for a in A.values() for i in a["tech"]}
     ver=next((o.get("x_mitre_version","") for o in O if o["type"]=="x-mitre-collection"),"")
     return list(A.values()),{k:v for k,v in S.items() if k in used},{k:v for k,v in T.items() if k in ut},ver
+def patterns(T):
+    """Adds the CAPEC attack patterns that MITRE's CAPEC list maps to each technique."""
+    M={}
+    for o in json.loads(L.get(CAPEC,wait=60))["objects"]:
+        if o.get("type")!="attack-pattern" or o.get("revoked") or o.get("x_capec_status") in("Deprecated","Obsolete"): continue
+        R=o.get("external_references",[]); c=next((r["external_id"] for r in R if r.get("source_name")=="capec"),"")
+        for r in R:
+            i=str(r.get("external_id",""))
+            if re.fullmatch(r"CAPEC-\d+",c) and r.get("source_name")=="ATTACK" and i in T: M.setdefault(i,set()).add(c)
+    for i,c in M.items(): T[i]["c"]=sorted(c,key=lambda x:int(x[6:]))[:3]
+    print(len(M),"techniques linked to CAPEC")
 def main():
     if "--discover" not in sys.argv and os.path.exists(P):
         try:
             if (L.NOW-dt.datetime.fromisoformat(json.load(open(P,encoding="utf-8"))["updated"].replace("Z","+00:00"))).total_seconds()<72000: print("threat actors are less than a day old"); return
         except Exception: pass
     A,S,T,ver=attack(); names={}
+    try: patterns(T)
+    except Exception as e: print('CAPEC not read:',type(e).__name__,str(e)[:120])
     for a in A:
         names.setdefault(key(a["name"]),a)
     for a in A:
