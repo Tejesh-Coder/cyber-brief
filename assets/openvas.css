@@ -11,3 +11,6 @@
 .ov-l h3{font-size:20px;line-height:1.3;margin:0 0 4px;font-weight:700}.ov-l .m{color:var(--mute);font-size:16px}.ov-l .w{margin:8px 0;font-weight:600}.ov-l .w span{display:block}.ov-l details{margin-top:6px}.ov-l summary{cursor:pointer;color:var(--acc);font-weight:600}.ov-l ul{margin:6px 0 0;padding-left:20px;font-size:16px}
 .ov-n{color:var(--mute);font-size:16px}.ov-e{border-left:8px solid #c8102e;padding:8px 16px;margin-top:16px}.ov ol{padding-left:22px;margin:0}
 @media(max-width:800px){.ov-t{grid-template-columns:1fr 1fr}.ov-p{padding:22px 18px}.ov-l>li{padding:18px}}
+.vs-f{display:flex;gap:10px;margin-top:14px}.vs-f input{flex:1;min-width:0;font:inherit;font-size:18px;min-height:54px;padding:0 20px;border:2px solid var(--ink);border-radius:27px;background:var(--card);color:var(--ink)}.ov .vs-f button{min-height:54px;padding:0 28px;border-radius:27px}
+.vs-x{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.ov .vs-x button{min-height:40px;padding:0 14px;font-weight:600;border-color:var(--line)}
+.ov-row label{display:inline-flex;gap:8px;align-items:center}.ov-row input[type=checkbox]{width:20px;height:20px}#vs-count{font-size:20px;font-weight:700;margin:0}.vs-a{display:flex;flex-wrap:wrap;gap:4px 20px}#vs-out{margin-bottom:20px}#vs-out .ov-l>li{margin-bottom:12px}
