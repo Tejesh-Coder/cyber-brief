@@ -48,7 +48,7 @@ const load=()=>fetch("assets/ai-discovered.json",{cache:"no-cache"}).then(r=>{if
  topAI=tally(I,x=>x.ai).slice(0,5).map(x=>x[0]);topV=tally(I,x=>x.v).slice(0,13).map(x=>x[0]);
  if(ai&&!tally(I,aiOf).some(x=>x[0]===ai))ai="";if(ot&&!tally(I,oOf).some(x=>x[0]===ot))ot="";
  const c=f=>I.filter(f).length,at=new Date(d.updated),old=Date.now()-at>864e5;
- $("ad-updated").textContent=`Last checked ${at.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}, your time. ${old?"The automatic check is running late.":"Checked automatically about every hour."}${d.trackerDate?` The tracker behind this list was last updated on ${day(d.trackerDate)}.`:""}`;
+ $("ad-updated").textContent=`Last checked ${at.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}, your time. ${old?"The automatic check is running late.":"Checked automatically several times a day."}${d.trackerDate?` The tracker behind this list was last updated on ${day(d.trackerDate)}.`:""}`;
  $("ad-nums").innerHTML=[["Flaws with public evidence",I.length],["AI named as the finder",c(x=>x.m==="ai")],["Critical severity",c(x=>x.s>=9)],["On the CISA exploited list",c(x=>x.x)]].map(([t,v])=>`<div><span>${t}</span><b>${v}</b></div>`).join("");
  map();rows();
 });
