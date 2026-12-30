@@ -945,131 +945,81 @@
     }
   ],
   "latestScan": {
-    "date": "2026-12-30",
-    "from": "2026-12-28",
-    "to": "2026-12-30",
+    "date": "2026-12-31",
+    "from": "2026-12-30",
+    "to": "2026-12-31",
     "status": "partial",
-    "note": "Attempted all 131 publication sources including 11 social accounts, plus FIRST and ITU directories (2/2 reviewed separately). 89/131 returned dated original listings/publications or the official CISA KEV data; older publications and incomplete listing access limit freshness for some sources. 28 inaccessible after direct and alternate/site-restricted attempts; 14 lacked dated relevant original evidence or exposed only older/undated/JS pages (enisa, germany, belgium, indonesia, vietnam, qatar, oman, israel, turkey, brazil, chile, i4c, microsoft, nvd). Official CISA mirror version 2026.12.29 confirms four CVEs added 29 Dec; these were already present, so no duplicate KEV records added. Overlap 28–30 Dec used for partial prior scans. No date or incident inferred from search snippets. No verified dated social posts.",
+    "note": "31 of 131 publication sources returned a page or results from their own site; 36 could not be opened or returned nothing, and the rest were not attempted. The eight CISA KEV additions of 30 December were confirmed through the Canadian Centre for Cyber Security because the CISA pages did not load.",
     "checked": [
       "certin",
       "certin-advisories",
-      "cisa-kev",
-      "cisa",
       "canada",
-      "cert-eu",
       "uk",
-      "france",
       "netherlands",
-      "switzerland",
-      "finland",
-      "poland",
-      "norway",
-      "sweden",
-      "australia",
-      "newzealand",
       "japan",
       "singapore",
       "hongkong",
-      "korea",
-      "taiwan",
-      "china",
-      "thailand",
-      "pakistan",
-      "bangladesh",
-      "srilanka",
       "saudi",
-      "argentina",
-      "colombia",
-      "morocco",
-      "rbi",
       "sebi",
-      "ms-threat",
-      "cisco",
-      "paloalto",
-      "google",
-      "apple",
       "aws",
-      "oracle",
-      "cloudflare",
-      "github-advisory",
       "unit42",
-      "crowdstrike",
-      "talos",
-      "jfrog",
-      "gitlab",
       "thn",
       "bleeping",
       "securityweek",
       "darkreading",
       "record",
-      "krebsonsecurity",
       "helpnet",
       "cybernews",
       "securityaffairs",
       "cyberscoop",
+      "huntress",
+      "sans-isc",
+      "ic3",
+      "ubuntu",
+      "debian",
+      "schneier",
+      "infosecurity",
+      "qatar",
+      "germany",
+      "x-unit42"
+    ],
+    "unavailable": [
+      "cisa-kev",
+      "cisa",
+      "cert-eu",
+      "enisa",
+      "australia",
+      "korea",
+      "sama",
+      "uae",
+      "bahrain",
+      "oman",
+      "israel",
+      "france",
+      "poland",
+      "spain",
+      "rbi",
+      "nciipc",
+      "krebsonsecurity",
       "theregister",
       "indianexpress",
       "economictimes",
       "deccanchronicle",
       "financialexpress",
       "toi",
-      "eset",
-      "volexity",
-      "huntress",
-      "shadowserver",
-      "abusech",
+      "jfrog",
+      "cloudflare",
       "greynoise",
-      "sans-isc",
-      "dfirreport",
-      "beaumont",
-      "certcc",
-      "nsa",
-      "ic3",
-      "circl",
-      "ubuntu",
-      "debian",
-      "rustsec",
-      "kubernetes",
-      "gcp",
+      "talos",
       "securelist",
-      "proofpoint",
-      "akamai",
-      "trailofbits",
-      "projectzero",
-      "openssf",
+      "eset",
       "vulncheck",
-      "schneier",
-      "arxiv"
-    ],
-    "unavailable": [
-      "italy",
-      "spain",
-      "malaysia",
-      "philippines",
-      "uae",
-      "bahrain",
-      "southafrica",
-      "kenya",
-      "egypt",
-      "nigeria",
-      "nciipc",
-      "sama",
-      "fortinet",
-      "f5",
-      "infosecurity",
+      "rustsec",
+      "certcc",
       "x-cisa",
-      "x-ncsc-uk",
       "x-cert-in",
-      "x-cert-pl",
       "x-msti",
-      "x-unit42",
-      "x-talos",
-      "x-mandiant",
-      "x-malwrhunter",
-      "x-bleeping",
-      "x-thn",
-      "fortiguard",
-      "sophos"
+      "x-malwrhunter"
     ]
   },
   "records": [
@@ -3516,6 +3466,630 @@
       "severity": "",
       "summary": "Akamai describes recent campaigns modifying legitimate cloud-hosted JavaScript to steal payment data. Monitor changes to first-party scripts, restrict write access and plan cache cleanup during remediation.",
       "cves": []
+    },
+    {
+      "id": "CVE-2026-13403",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Trellix HX Console request forgery",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "Request forgery in PDF generation allows command execution without a login; KEV due 2 January 2027.",
+      "cves": [
+        "CVE-2026-13403"
+      ]
+    },
+    {
+      "id": "CVE-2026-107105",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Trellix HX Console authentication bypass and file upload",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "Authentication bypass allows file upload to the security content directory; KEV due 2 January 2027.",
+      "cves": [
+        "CVE-2026-107105"
+      ]
+    },
+    {
+      "id": "CVE-2026-107101",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Trellix HX Console Host header authentication bypass",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "A spoofed Host header bypasses authentication; KEV due 2 January 2027.",
+      "cves": [
+        "CVE-2026-107101"
+      ]
+    },
+    {
+      "id": "CVE-2026-94182",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "PaperCut NG/MF weak Release Station authentication",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-94182",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "Weak authentication allows token theft without a login; KEV due 2 January 2027.",
+      "cves": [
+        "CVE-2026-94182"
+      ]
+    },
+    {
+      "id": "CVE-2026-160616",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "PaperCut NG/MF external API access control weakness",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160616",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "An authenticated ordinary user can change restricted configuration; KEV due 13 January 2027.",
+      "cves": [
+        "CVE-2026-160616"
+      ]
+    },
+    {
+      "id": "CVE-2026-160618",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "PaperCut MF file path control weakness",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160618",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "External control of a file path allows arbitrary file writes; KEV due 13 January 2027.",
+      "cves": [
+        "CVE-2026-160618"
+      ]
+    },
+    {
+      "id": "CVE-2026-160619",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "PaperCut MF unsafe deserialization",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160619",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "Java deserialization can lead to remote code execution; KEV due 2 January 2027.",
+      "cves": [
+        "CVE-2026-160619"
+      ]
+    },
+    {
+      "id": "CVE-2026-149566",
+      "date": "2026-12-30",
+      "source": "cisa-kev",
+      "kind": "kev",
+      "title": "Broadcom VMware vCenter command injection",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149566",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "known exploited",
+      "summary": "Command injection in the mail workflow, requiring administrator access; KEV due 2 January 2027.",
+      "cves": [
+        "CVE-2026-149566"
+      ]
+    },
+    {
+      "id": "AV26-1309",
+      "date": "2026-12-30",
+      "source": "canada",
+      "kind": "advisory",
+      "title": "Canadian Cyber Centre: Ubiquiti UniFi products",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/ubiquiti-security-advisory-av26-1309",
+      "topics": [
+        "vulnerabilities",
+        "network"
+      ],
+      "region": "Canada",
+      "sector": "",
+      "severity": "critical",
+      "summary": "Advisory covers many Ubiquiti products before 6.1.13, UniFi OS Server before 6.0.27 and Express 7 before 5.2.18.",
+      "cves": [
+        "CVE-2026-162355",
+        "CVE-2026-162356",
+        "CVE-2026-162357"
+      ]
+    },
+    {
+      "id": "AV26-1308",
+      "date": "2026-12-30",
+      "source": "canada",
+      "kind": "advisory",
+      "title": "Canadian Cyber Centre: HaloPSA",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/halo-security-advisory-av26-1308",
+      "topics": [
+        "vulnerabilities",
+        "exploitation"
+      ],
+      "region": "Canada",
+      "sector": "",
+      "severity": "critical",
+      "summary": "Affects HaloPSA before 2.250.115 and 2.264.9; the vendor says CVE-2026-160777 is exploited in the wild.",
+      "cves": [
+        "CVE-2026-160777"
+      ]
+    },
+    {
+      "id": "AV26-1304",
+      "date": "2026-12-29",
+      "source": "canada",
+      "kind": "advisory",
+      "title": "Canadian Cyber Centre: IBM Cloud Pak for Data System",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/ibm-security-advisory-av26-1304",
+      "topics": [
+        "vulnerabilities",
+        "cloud"
+      ],
+      "region": "Canada",
+      "sector": "",
+      "severity": "",
+      "summary": "Advisory on IBM Cloud Pak for Data System security updates.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-30-netscaler-sessions",
+      "date": "2026-12-30",
+      "source": "thn",
+      "kind": "news",
+      "title": "Attacker gathers NetScaler sessions through CVE-2026-19490",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "topics": [
+        "exploitation",
+        "identity",
+        "network"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "SOCRadar found a 24 December scan of 9,337 endpoints that returned 94 valid session cookies in eight seconds.",
+      "cves": [
+        "CVE-2026-19490"
+      ]
+    },
+    {
+      "id": "thn-2026-12-30-apache-syncope-breach",
+      "date": "2026-12-30",
+      "source": "thn",
+      "kind": "news",
+      "title": "Apache Software Foundation breached through a public Syncope demo",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "topics": [
+        "breach",
+        "supply",
+        "exploitation"
+      ],
+      "region": "Global",
+      "sector": "technology",
+      "severity": "high",
+      "summary": "An intruder reached internal systems, backups and credentials; the foundation says it does not believe source code or releases were affected.",
+      "cves": [
+        "CVE-2026-149407"
+      ]
+    },
+    {
+      "id": "thn-2026-12-30-p7-iphone-stealer",
+      "date": "2026-12-30",
+      "source": "thn",
+      "kind": "news",
+      "title": "P7 stealer infects iPhones through fake video sites",
+      "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "topics": [
+        "malware",
+        "fraud"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "The stealer targets Keychain, wallet and chat data and hides its server list in logo images; reported in more than 90 countries.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-30-rpg-stealer-macos",
+      "date": "2026-12-30",
+      "source": "thn",
+      "kind": "news",
+      "title": "RPG Stealer poses as a Chrome update on macOS",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "topics": [
+        "malware",
+        "identity"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "The macOS malware steals passwords and browser sessions; Apple has revoked the developer ID used to sign it.",
+      "cves": []
+    },
+    {
+      "id": "thn-2026-12-29-livewire-rce",
+      "date": "2026-12-29",
+      "source": "thn",
+      "kind": "news",
+      "title": "Laravel Livewire fixes a critical code execution flaw",
+      "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "topics": [
+        "vulnerabilities",
+        "supply"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "critical",
+      "summary": "GHSA-cj62-77f8-5j8p allows PHP code execution without a login in versions 4.3.2 to 4.4.13; fixed in 4.4.14.",
+      "cves": []
+    },
+    {
+      "id": "bleeping-2026-12-30-glibc-root",
+      "date": "2026-12-30",
+      "source": "bleeping",
+      "kind": "news",
+      "title": "Old glibc flaw gives local users root on many Linux distributions",
+      "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "Researchers demonstrated local root through an unfiltered environment variable; a patch was released on 8 December and no exploit code is public.",
+      "cves": [
+        "CVE-2026-136270"
+      ]
+    },
+    {
+      "id": "bleeping-2026-12-30-fake-it-support",
+      "date": "2026-12-30",
+      "source": "bleeping",
+      "kind": "news",
+      "title": "Fake IT support campaign moved 44 GB to cloud storage in 80 minutes",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "topics": [
+        "phishing",
+        "malware",
+        "breach"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "high",
+      "summary": "Unit 42 linked SynkLoader variants to three intrusions at one organisation, with data copied to Azure storage using AzCopy.",
+      "cves": []
+    },
+    {
+      "id": "record-2026-12-30-caravancrawler",
+      "date": "2026-12-30",
+      "source": "record",
+      "kind": "news",
+      "title": "AI agents used in attacks on Uzbek organisations",
+      "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+      "topics": [
+        "ai",
+        "exploitation",
+        "identity"
+      ],
+      "region": "Uzbekistan",
+      "sector": "government",
+      "severity": "high",
+      "summary": "Group-IB describes a 16-hour October campaign; the agents' own records claim access to 37 systems, including one honeypot.",
+      "cves": []
+    },
+    {
+      "id": "record-2026-12-30-rhode-island-courts",
+      "date": "2026-12-30",
+      "source": "record",
+      "kind": "news",
+      "title": "Rhode Island courts cancel hearings after a cyber incident",
+      "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+      "topics": [
+        "breach"
+      ],
+      "region": "United States",
+      "sector": "government",
+      "severity": "",
+      "summary": "Most state courts suspended hearings until 6 January after an incident that began on 27 December; ransomware has not been confirmed.",
+      "cves": []
+    },
+    {
+      "id": "securityweek-2026-12-30-eztaxreturn",
+      "date": "2026-12-30",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "ezTaxReturn breach affects about 2.6 million people",
+      "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+      "topics": [
+        "breach",
+        "identity"
+      ],
+      "region": "United States",
+      "sector": "finance",
+      "severity": "high",
+      "summary": "US state listings say names, Social Security numbers and tax documents were exposed; the cause is not known.",
+      "cves": []
+    },
+    {
+      "id": "helpnet-2026-12-30-phishing-hosting",
+      "date": "2026-12-30",
+      "source": "helpnet",
+      "kind": "news",
+      "title": "Report finds phishers favour free Google and Cloudflare services",
+      "url": "https://www.helpnetsecurity.com/2026/12/30/phisheye-phishing-website-hosting-report/",
+      "topics": [
+        "phishing",
+        "cloud",
+        "research"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Help Net Security covers a report on phishing sites that use free hosting services.",
+      "cves": []
+    },
+    {
+      "id": "helpnet-2026-12-30-ai-agent-controls",
+      "date": "2026-12-30",
+      "source": "helpnet",
+      "kind": "news",
+      "title": "Companies struggle to take back powers given to AI agents",
+      "url": "https://www.helpnetsecurity.com/2026/12/30/ai-agents-ai-agent-security-controls-reports/",
+      "topics": [
+        "ai",
+        "identity",
+        "research"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Help Net Security covers reports on the access companies have given to AI agents.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5601",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: Apache ActiveMQ and Artemis: multiple vulnerabilities",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5601",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "high",
+      "summary": "New CERT-Bund warning dated 30 December, rated high.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5602",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: rsyslog: denial-of-service vulnerabilities",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5602",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "medium",
+      "summary": "New CERT-Bund warning dated 30 December, rated medium.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5603",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: XWiki: multiple vulnerabilities",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5603",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "high",
+      "summary": "New CERT-Bund warning dated 30 December, rated high.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5604",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: OpenCTI: privilege escalation",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5604",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "medium",
+      "summary": "New CERT-Bund warning dated 30 December, rated medium.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5605",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: FFmpeg: multiple vulnerabilities",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5605",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "medium",
+      "summary": "New CERT-Bund warning dated 30 December, rated medium.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5606",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: Foxit PDF Editor: multiple vulnerabilities",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5606",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "medium",
+      "summary": "New CERT-Bund warning dated 30 December, rated medium.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5607",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: OpenBSD: multiple vulnerabilities",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5607",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "high",
+      "summary": "New CERT-Bund warning dated 30 December, rated high.",
+      "cves": []
+    },
+    {
+      "id": "WID-SEC-2026-5608",
+      "date": "2026-12-30",
+      "source": "germany",
+      "kind": "advisory",
+      "title": "CERT-Bund: GNOME Evolution: multiple vulnerabilities",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5608",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Germany",
+      "sector": "",
+      "severity": "medium",
+      "summary": "New CERT-Bund warning dated 30 December, rated medium.",
+      "cves": []
+    },
+    {
+      "id": "huntress-2026-12-29-cybercrime-2027",
+      "date": "2026-12-29",
+      "source": "huntress",
+      "kind": "vendor",
+      "title": "Huntress report covers attacks on AI infrastructure and 2027 cybercrime trends",
+      "url": "https://www.huntress.com/blog/cybercrime-trends-2027",
+      "topics": [
+        "ai",
+        "research"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Survey data says nearly one in five organisations saw attacks on their AI infrastructure.",
+      "cves": []
+    },
+    {
+      "id": "sans-isc-2026-12-29-toolshell-honeypot",
+      "date": "2026-12-29",
+      "source": "sans-isc",
+      "kind": "vendor",
+      "title": "SANS ISC diary examines ToolShell requests against a honeypot",
+      "url": "https://isc.sans.edu/diary/Scan+or+Attack+51+ToolShell+Requests+Hit+My+Honeypot+Guest+Diary/33658/",
+      "topics": [
+        "exploitation",
+        "research"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "A guest diary finds that most of the ToolShell requests seen by the honeypot came from scanners.",
+      "cves": [
+        "CVE-2025-53770",
+        "CVE-2025-53771"
+      ]
+    },
+    {
+      "id": "USN-9932-1",
+      "date": "2026-12-29",
+      "source": "ubuntu",
+      "kind": "vendor",
+      "title": "Ubuntu CharLS security update",
+      "url": "https://ubuntu.com/security/notices/USN-9932-1",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "A crafted image could expose sensitive information.",
+      "cves": [
+        "CVE-2026-160089"
+      ]
+    },
+    {
+      "id": "USN-9931-1",
+      "date": "2026-12-29",
+      "source": "ubuntu",
+      "kind": "vendor",
+      "title": "Ubuntu libjxl security update",
+      "url": "https://ubuntu.com/security/notices/USN-9931-1",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "A crafted image could crash the library or run programs.",
+      "cves": [
+        "CVE-2026-158231"
+      ]
     }
   ]
 }

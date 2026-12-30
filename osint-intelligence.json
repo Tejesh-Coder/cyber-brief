@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "latestScan": {
-    "date": "2026-12-30",
-    "from": "2026-12-28",
-    "to": "2026-12-30",
+    "date": "2026-12-31",
+    "from": "2026-12-30",
+    "to": "2026-12-31",
     "status": "partial",
-    "note": "All 17 registered sources attempted; 16 public pages, original publications, indexes or provider documentation reviewed; X account unavailable. Four credential-required and six link-only/index-only providers remain without live ingestion; provider documentation is not feed access. Original 28 Dec disclosure dates retained (29 Dec archive). CERT-In, CISA KEV, Saudi NCA and banking reporting reviewed in read-only source-watch context, not duplicated here. Added 3 distinct public reports, 0 indicators; historical reports and indicators retained."
+    "note": "Only the oss-security December index was reviewed; its individual posts and the CyberAlberta, FBI IC3, Gen, JFrog and Cloudflare pages could not be opened. Added 0 reports and 0 indicators."
   },
   "sources": [
     {
@@ -126,7 +126,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2026-12-30",
-      "note": "Original latest threat reports index reviewed; latest visible report 15 Dec already curated. No recent report verified.",
+      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
       "terms": ""
     },
     {
@@ -137,7 +137,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-30",
-      "note": "IC3 homepage and 17 Dec public advisory reviewed. No new dated publication in the requested period verified.",
+      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
       "terms": ""
     },
     {
@@ -148,7 +148,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2026-12-30",
-      "note": "Research listing reviewed; latest visible research 23 Dec already curated. No new dated research verified.",
+      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
       "terms": ""
     },
     {
@@ -159,7 +159,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-30",
-      "note": "Research index and original 22 Dec Milvus disclosure reviewed; newest visible 23 Dec already curated. No duplicate report imported.",
+      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
       "terms": ""
     },
     {
@@ -170,7 +170,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2026-12-30",
-      "note": "Original dated blog index reviewed; latest visible relevant material 22 Dec already represented. No new report verified.",
+      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
       "terms": ""
     },
     {
@@ -191,8 +191,8 @@
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-30",
-      "note": "December list index and 3 individual public CPAN security disclosures reviewed; original message dates 28 Dec, archive entries 29 Dec. No IOCs taken.",
+      "lastChecked": "2026-12-31",
+      "note": "December list index reviewed; newest entries 30 Dec. Individual posts could not be opened, so no report was added.",
       "terms": ""
     }
   ],
