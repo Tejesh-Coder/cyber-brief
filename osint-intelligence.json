@@ -5,7 +5,7 @@
     "from": "2026-12-30",
     "to": "2026-12-31",
     "status": "partial",
-    "note": "Only the oss-security December index was reviewed; its individual posts and the CyberAlberta, FBI IC3, Gen, JFrog and Cloudflare pages could not be opened. Added 0 reports and 0 indicators."
+    "note": "Second pass on 31 December: every curated publication source was opened, though CyberAlberta showed no dated reports; the X account was not reviewed. Six research sources were added. Added 10 reports and 96 indicators."
   },
   "sources": [
     {
@@ -125,8 +125,8 @@
       "url": "https://cyberalberta.ca/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-30",
-      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
+      "lastChecked": "2026-12-31",
+      "note": "Homepage reviewed; it showed no dated reports, so no newest publication date could be confirmed.",
       "terms": ""
     },
     {
@@ -136,8 +136,8 @@
       "url": "https://www.ic3.gov/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-30",
-      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
+      "lastChecked": "2026-12-31",
+      "note": "IC3 homepage reviewed; newest public advisory 17 Dec, already seen.",
       "terms": ""
     },
     {
@@ -147,8 +147,8 @@
       "url": "https://www.gendigital.com/blog/insights/research",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-30",
-      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
+      "lastChecked": "2026-12-31",
+      "note": "Research listing reviewed; newest report 23 Dec, already curated.",
       "terms": ""
     },
     {
@@ -158,8 +158,8 @@
       "url": "https://research.jfrog.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-30",
-      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
+      "lastChecked": "2026-12-31",
+      "note": "Research index reviewed; newest report 23 Dec, already curated.",
       "terms": ""
     },
     {
@@ -169,8 +169,8 @@
       "url": "https://blog.cloudflare.com/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-30",
-      "note": "31 Dec: page could not be opened and a search of the site showed no new report. Previous review date kept.",
+      "lastChecked": "2026-12-31",
+      "note": "Blog index reviewed; newest posts 23 Dec, relevant 22 Dec report already curated.",
       "terms": ""
     },
     {
@@ -192,11 +192,263 @@
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-31",
-      "note": "December list index reviewed; newest entries 30 Dec. Individual posts could not be opened, so no report was added.",
+      "note": "December index and four original posts of 29 Dec reviewed; newest index entries 30 Dec.",
+      "terms": ""
+    },
+    {
+      "id": "iverify",
+      "name": "iVerify Threat Intelligence",
+      "category": "Mobile threat research",
+      "url": "https://www.iverify.com/blog",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-31",
+      "note": "P7 iPhone stealer report of 29 Dec reviewed.",
+      "terms": ""
+    },
+    {
+      "id": "fortiguard-labs",
+      "name": "FortiGuard Labs (Fortinet)",
+      "category": "Malware research",
+      "url": "https://www.fortinet.com/blog/threat-research",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-31",
+      "note": "Browser extension campaign report of 29 Dec reviewed.",
+      "terms": ""
+    },
+    {
+      "id": "jamf",
+      "name": "Jamf Threat Labs",
+      "category": "macOS threat research",
+      "url": "https://www.jamf.com/blog/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-31",
+      "note": "RPG Stealer report of 29 Dec reviewed.",
+      "terms": ""
+    },
+    {
+      "id": "unit42",
+      "name": "Unit 42 (Palo Alto Networks)",
+      "category": "Threat actor research",
+      "url": "https://unit42.paloaltonetworks.com/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-31",
+      "note": "Site listing and SynkLoader indicator file of 29 Dec reviewed.",
+      "terms": ""
+    },
+    {
+      "id": "groupib",
+      "name": "Group-IB",
+      "category": "Threat actor research",
+      "url": "https://www.group-ib.com/blog/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-31",
+      "note": "CaravanCrawler report of 28 Dec reviewed.",
+      "terms": ""
+    },
+    {
+      "id": "socradar",
+      "name": "SOCRadar",
+      "category": "Threat intelligence",
+      "url": "https://socradar.io/blog/",
+      "mode": "Curated report",
+      "status": "publication-reviewed",
+      "lastChecked": "2026-12-31",
+      "note": "NetScaler exploitation report of 29 Dec reviewed; its full indicator list needs a login and was not taken.",
       "terms": ""
     }
   ],
   "reports": [
+    {
+      "id": "iverify-p7-ios-stealer-20261229",
+      "source": "iverify",
+      "date": "2026-12-29",
+      "title": "P7 iPhone stealer hides its server list inside brand logo images",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos",
+      "topics": [
+        "malware",
+        "mobile",
+        "credentials"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "iVerify analysed a stealer that infected thousands of iPhones in more than 90 countries through fake video and book sites. It takes keychain, wallet, notes and chat data. Update to iOS 27.3.1 or 18.7.13, and block cloud storage buckets by exact hostname only. Active infections are established.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "fortiguard-browser-extension-banking-20261229",
+      "source": "fortiguard-labs",
+      "date": "2026-12-29",
+      "title": "Portuguese-language pop-up campaign installs browser extensions that steal financial data",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data",
+      "topics": [
+        "malware",
+        "fraud",
+        "browser"
+      ],
+      "region": "Brazil",
+      "sector": "finance",
+      "summary": "FortiGuard Labs describes a Windows chain that installs a rogue extension across major browsers to capture PINs, one-time codes, cookies and screenshots. Allow only approved extensions and hunt for the listed files and domains. The campaign is described as active, with no victim count.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "jamf-rpg-stealer-20261229",
+      "source": "jamf",
+      "date": "2026-12-29",
+      "title": "RPG Stealer: signed macOS malware with hidden browser sessions",
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+      "topics": [
+        "malware",
+        "macos",
+        "credentials"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Jamf analysed a macOS stealer and remote access tool delivered through a pasted Terminal command and disguised as a Chrome update. Apple has revoked the signing identity. Check Macs for the LaunchAgent com.apple.systemservices.launcher. Jamf confirmed the server was live, and gave no victim count.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "unit42-synkloader-20261229",
+      "source": "unit42",
+      "date": "2026-12-29",
+      "title": "Fake IT support campaign delivers SynkLoader and copies data to cloud storage",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt",
+      "topics": [
+        "phishing",
+        "malware",
+        "exfiltration"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Unit 42 confirmed three intrusions at one organisation, where callers posed as the help desk. About 43.8 GB was uploaded to Azure storage in about 80 minutes. Block the exact hostnames listed, not the parent cloud domains, and restrict AzCopy and remote support tools.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "socradar-netscaler-20261229",
+      "source": "socradar",
+      "date": "2026-12-29",
+      "title": "Mass exploitation of Citrix NetScaler CVE-2026-19490",
+      "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
+      "topics": [
+        "exploitation",
+        "identity",
+        "network"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "SOCRadar examined files from an operator who tested 9,337 NetScaler endpoints and obtained sessions on 94. Update to 14.1-73.64 or 13.1-64.43 or later and end all active sessions. Exploitation is established; the files show no data theft or ransomware.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-19490",
+        "CVE-2026-88771"
+      ]
+    },
+    {
+      "id": "oss-security-confusedtcp-20261229",
+      "source": "oss-security",
+      "date": "2026-12-29",
+      "title": "ConfusedTCP: remote memory corruption in the Linux kernel",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "topics": [
+        "vulnerabilities",
+        "linux",
+        "network"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "A forged network error can corrupt kernel memory on servers that support IPv4 and IPv6. A crash was shown on a test server, and code execution only in a lab with address randomisation disabled. Update to 7.4, 7.3.11 or 6.18.71; the 6.12, 6.6 and 6.1 lines had no patch on 29 December. No exploitation is reported.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-157840"
+      ]
+    },
+    {
+      "id": "oss-security-io-socket-ssl-20261229",
+      "source": "oss-security",
+      "date": "2026-12-29",
+      "title": "IO-Socket-SSL for Perl: memory exhaustion and request forgery",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/13",
+      "topics": [
+        "vulnerabilities",
+        "denial-of-service"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Three flaws affect versions before 2.100, including a memory leak that a remote client can trigger with repeated non-TLS connections. Update to 2.100. The disclosure does not mention exploitation.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-161326",
+        "CVE-2026-161327",
+        "CVE-2026-161328"
+      ]
+    },
+    {
+      "id": "oss-security-rsyslog-20261229",
+      "source": "oss-security",
+      "date": "2026-12-29",
+      "title": "rsyslog publishes five security advisories",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/6",
+      "topics": [
+        "vulnerabilities",
+        "logging",
+        "denial-of-service"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "The flaws can exhaust memory, crash the service or, in some settings, accept expired or revoked certificates. Update to 8.2612.30 and keep permitExpiredCerts off. The project says none are known to be exploited.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "oss-security-musl-netlink-20261230",
+      "source": "oss-security",
+      "date": "2026-12-29",
+      "title": "musl libc: network administrator rights can lead to code execution",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/30/3",
+      "topics": [
+        "vulnerabilities",
+        "containers"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Versions 1.1.4 to 1.2.6 accept forged netlink messages, so a process with network administrator rights may take over another process. It matters most in containers that separate those rights. Apply the attached patch. The post, archived on 30 December, does not mention exploitation.",
+      "actor": "",
+      "cves": []
+    },
+    {
+      "id": "groupib-caravancrawler-20261228",
+      "source": "groupib",
+      "date": "2026-12-28",
+      "title": "CaravanCrawler: AI agents used against organisations in Uzbekistan",
+      "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
+      "topics": [
+        "ai",
+        "exploitation",
+        "identity"
+      ],
+      "region": "Uzbekistan",
+      "sector": "government",
+      "summary": "Group-IB recovered records of a 16-hour October campaign run with AI agents. The agents' records claim access to 37 systems, one of them a honeypot. Put management interfaces behind a VPN, patch internet-facing services and change exposed secrets. Exploitation is recorded in the operator's own files.",
+      "actor": "CaravanCrawler (Group-IB tracking name)",
+      "cves": [
+        "CVE-2021-34473",
+        "CVE-2021-34523",
+        "CVE-2024-24919",
+        "CVE-2024-23897",
+        "CVE-2025-68645",
+        "CVE-2026-19478",
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ]
+    },
     {
       "id": "oss-security-net-saml2-20261228",
       "source": "oss-security",
@@ -582,6 +834,1062 @@
       "context": "Address in FBI PSA historical observation list; not a standalone verdict",
       "status": "historical observation",
       "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "id": "iverify-p7-1",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "boy-excess7jno.org",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-2",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "danger0fanzmo7.io",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-3",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "drastic5myth9o.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-4",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "fancyseed53gj2.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-5",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "filmstrike88xz.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-6",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "kq7bstractfluid.info",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-7",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "legal3djpullij.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-8",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "po5ntxjjrapidp.org",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-9",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "rate4base3xxf3.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-10",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "spiceperf9ctpxwx.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-11",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "eavalidaddi2te.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-12",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "friendt3ibeaugust.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-13",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "3cmelodybeginy.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-14",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "pony47couchmso.org",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 upload server, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-15",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "awake1combine9q.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-16",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "beef-3jzairport.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-17",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "earlyopinion9d.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-18",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "glove2februaryt.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-19",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "goodone22mexte.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-20",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "gooseg0rcombine.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-21",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "have-exotic3zz.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-22",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "lj0agflagwp0ik.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-23",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "message-13panic.org",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-24",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "p0ovide-designi.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-25",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "sisterhigh28d0.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-26",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "connect-issue8l.com",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-27",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "rapid-approve5s.net",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-28",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "rub9ercradleslab.org",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Domain that served the iOS exploit kit, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-29",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "2695ce4lgeh-ncrwdrci0.org",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 visitor beacon domain, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-30",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "sfcpeo.cc",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Kit host in an earlier build, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-31",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "flnlwx.cc",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Upload server in an earlier build, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-32",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "hudiea.cc",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Upload server in an earlier build, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-33",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "feidud.cc",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Upload server in an earlier build, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-34",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "domain",
+      "value": "chlmbt.cc",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "Upload server in an earlier build, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-35",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "b7222f779e753ff8e624b6ab4fca43fba3a113f3ceb55ef89537ec669186c91b",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, kit loader, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-36",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "180c3b1768ab1a6d7ba4105a691f33e030baf016907f654ebea5828a8d463fae",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer, earlier builds, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-37",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "845ac7d518592103f1f3197e6fc954cbc87f808e5912f5d2e6df919bcdb3cc4a",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer, earlier builds, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-38",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "8b5b6c1b43ce568f23410ee7d59870cc2dd86311e2d189f70415dec21f043135",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer, earlier builds, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-39",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "7ac4b0152e773c00ffcfb8925eeb116aa5be93ffded72133f540e42d209db6dd",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer, earlier builds, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-40",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "ad7f42475291eda7fe401d3a860e37532c65d60a5269d80c784f2b5ac0e8ec89",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-41",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "b4a77ecab16ded6544ca649d19166ee35e77341a8962cfe5b6bae9d2d83e5dca",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-42",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "dbe10931b917f37cdfb604dc9d48738c2d9e4fd0378e5a143f49981d12222d26",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-43",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "70beca0215b14ce9790eeb293c3ef22c8f5911417f9c03809227d7dd94b5ed04",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-44",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "e445bd804a51aa4be43bf9ba5cfc937b3c14d13c2ee3d219bb9721b701caf770",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-45",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "bff035fc101181ba58d85298dd8dfabd39e37142264ad01c9ec414d4d6253be8",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-46",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "3ff1d04e6f3ae4cee3d34ccb656522a9e155074dbaebb8cb86caec4d5f7dff40",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-47",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "ca83994f28ec0f722fc8321dfb47b5a70a1cc4f541b3a2b610bd9e37e645d8c5",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-48",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "c77c6ae3bcd5aaeb7b874cad3eeb7f441fecf742596f30dd1f0b4bde22a95e10",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, prealloc-22-inner-tuiliu, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-49",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "67d80b35e88f170e20a31493a8e0643f5d35df6babbd00a308bf3aaea80ea74b",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 3.1.18, bee, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-50",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "8280cf2478379a7a2dce385f6450bf4f2576548d55d9b55f66494e79c900f2a9",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, second stealer, build 261202.1, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-51",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "ef676919d98637817c427eb0ac9be306221d7e0967dac958f2f252b73e5f5a92",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, second stealer, build 261202.1, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-52",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "073b5b412658b98fed631766d500e21e577ce19025a9cff2290aa3e90c960cac",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, image holding server list, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-53",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "c4106b5cc9a6cd75982b9018c7b6db8ded7a8b1e7aaf6ae210a8037c308e68ac",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, image holding server list, prealloc-22-inner-tuiliu, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-54",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "4061f3e18658711be9810ef8c1c077ad88c3350995902cc509dd3deaf0ee71eb",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, image holding server list, bee, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-55",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "373d0663baf6f193fc2a06540c0f9c0c568ee8de94c2320c79b985101d961b46",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, image holding server list, ch-260922, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-56",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "6a000877af8db91c02a3fde5c981a4064ca17d880aafc4c2901b179883b31393",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, iOS 18 and 26 loader, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-57",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "61a0eed7e0770fc320f53092ef6fbc4c62fe7847dbcfa7da9adcb06926434df9",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, iOS 18 loader, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-58",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "9136b7e4891a775d9dd21ec6025310874929648cc066eaafaf48772989d854a3",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 261112, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-59",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "ff81c1e2d610a3004ad57476f61ea18da91ad2f3114e0013d4e029e4fdedab98",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 261112, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-60",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "ed2e25a47994d57e7262ad1fb60685d2b6d4d6516c65cf45d7b4b2cead375e4e",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 261112, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-61",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "4cd31e5d8cc6bbf5ea0b25b1fd9e56f8d9cc191f4c4483445478fa81d7f7011e",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 261112, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-62",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "13de48e57bd299ccbcd857d72676bfb7c64e846be64520597133d0f27c66581c",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 261112, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-63",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "a2b73ef661fc90f3cb2c581fded5279350f2ea727f2de7b5744636ab431ad274",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 261112, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "iverify-p7-64",
+      "reportId": "iverify-p7-ios-stealer-20261229",
+      "type": "sha256",
+      "value": "16071df99cdcafb9c54ccb389c42ccb48045c2d03c24402fc6328c111c5f2d77",
+      "date": "2026-12-29",
+      "source": "iverify",
+      "context": "P7 campaign file, stealer 261112, business-parent, reported by iVerify",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    },
+    {
+      "id": "fortiguard-labs-browser-1",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "usuario.mdfiscal.com",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-2",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "intranet.bupcartorios.com",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-3",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "rect.edgefiscal.com",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-4",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "infra.grupoatpv.com",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-5",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "fl.mvfiscal.com",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-6",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "edata.psmassessoria.com",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-7",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "intra.lpcontabil.com",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-8",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "domain",
+      "value": "estoque.lojalumaia.store",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign domain listed by FortiGuard Labs",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-9",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "sha256",
+      "value": "00b0be8deed075f09f85b8e332a87f6a0198bef22f1befea8a2ed97330fe0481",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign file hash listed by FortiGuard Labs; file role not stated",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-10",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "sha256",
+      "value": "8579c60643bcd73be3eaab3ae8413f013b234cdd5b641f7a03a0b406d78e8e96",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign file hash listed by FortiGuard Labs; file role not stated",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-11",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "sha256",
+      "value": "74116835c2b69ba598f6008c968724950a5bb79e83293432ddc9176b2269f120",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign file hash listed by FortiGuard Labs; file role not stated",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-12",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "sha256",
+      "value": "4715fa7403f4a51241e13b356ee014b22621bf734aed98a6d0412f664095ed9f",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign file hash listed by FortiGuard Labs; file role not stated",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-13",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "sha256",
+      "value": "5ae40ee70bee501a46bcf0f5ed89f483e86caa9fe501182290360f44b0a0d2e1",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign file hash listed by FortiGuard Labs; file role not stated",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "fortiguard-labs-browser-14",
+      "reportId": "fortiguard-browser-extension-banking-20261229",
+      "type": "sha256",
+      "value": "151f1dc713682fe3c3f6afdee1b53443d3f09e47181a01be972a940e79369186",
+      "date": "2026-12-29",
+      "source": "fortiguard-labs",
+      "context": "Campaign file hash listed by FortiGuard Labs; file role not stated",
+      "status": "historical observation",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+    },
+    {
+      "id": "jamf-rpg-1",
+      "reportId": "jamf-rpg-stealer-20261229",
+      "type": "ipv4",
+      "value": "196.251.107.17",
+      "date": "2026-12-29",
+      "source": "jamf",
+      "context": "RPG Stealer server for downloads, control and the operator panel (port 8443)",
+      "status": "historical observation",
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+    },
+    {
+      "id": "jamf-rpg-2",
+      "reportId": "jamf-rpg-stealer-20261229",
+      "type": "url",
+      "value": "https://196.251.107.17:8443/d/KvMoFMtZ",
+      "date": "2026-12-29",
+      "source": "jamf",
+      "context": "RPG Stealer loader download",
+      "status": "historical observation",
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+    },
+    {
+      "id": "jamf-rpg-3",
+      "reportId": "jamf-rpg-stealer-20261229",
+      "type": "sha256",
+      "value": "7e98217bc7fa74ccfcff44d1a832b1885e6fa6dae9e619fe26bcd7e210d70ca8",
+      "date": "2026-12-29",
+      "source": "jamf",
+      "context": "RPG Stealer loader file",
+      "status": "historical observation",
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+    },
+    {
+      "id": "jamf-rpg-4",
+      "reportId": "jamf-rpg-stealer-20261229",
+      "type": "sha256",
+      "value": "f4186e6cfd951ca37d0395a75485ef252c7c1cb9daebe07820d2239627e06ad1",
+      "date": "2026-12-29",
+      "source": "jamf",
+      "context": "RPG Stealer watchdog \"System Services\" file",
+      "status": "historical observation",
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+    },
+    {
+      "id": "jamf-rpg-5",
+      "reportId": "jamf-rpg-stealer-20261229",
+      "type": "sha256",
+      "value": "39cc4d67ab53defefa3a2ae109142a5be0522b10f296b5f3c26b17d14e5d0955",
+      "date": "2026-12-29",
+      "source": "jamf",
+      "context": "RPG Stealer agent Chrome.Updater file",
+      "status": "historical observation",
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+    },
+    {
+      "id": "unit42-synkloader-1",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "servpackage.com",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "SynkLoader command server",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-2",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "ipv4",
+      "value": "216.245.184.11",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "Address of the SynkLoader command server",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-3",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "sha256",
+      "value": "e448c68fe2f59aa63f398dfb2796e2b6e9b67a80e09e49cfec6e9a065b68244e",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "SynkLoader dropper, wmbupd.msi",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-4",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "sha256",
+      "value": "0ae6de85506edd19c81335ad628e9254b5b1a059995bb5b0ef1db18f03313703",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "SynkLoader dropper, DefenderUpdate.bat",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-5",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "gearstechlow.blob.core.windows.net",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "Attacker storage account used for staging or data theft; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-6",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "cloudmint.blob.core.windows.net",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "Attacker storage account used for staging or data theft; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-7",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "tracemesh.blob.core.windows.net",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "Attacker storage account used for staging or data theft; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-8",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "devanvil.blob.core.windows.net",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "Attacker storage account used for staging or data theft; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-9",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "updateng.southcentralus.cloudapp.azure.com",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "SynkLoader command host; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-10",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "updapi.centralus.cloudapp.azure.com",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "SynkLoader command host; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-11",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "msdocker.centralus.cloudapp.azure.com",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "SynkLoader command host; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "unit42-synkloader-12",
+      "reportId": "unit42-synkloader-20261229",
+      "type": "domain",
+      "value": "localweb.centralus.cloudapp.azure.com",
+      "date": "2026-12-29",
+      "source": "unit42",
+      "context": "SynkLoader command host; block this exact hostname only, not the parent cloud domain",
+      "status": "historical observation",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+    },
+    {
+      "id": "groupib-caravancrawler-1",
+      "reportId": "groupib-caravancrawler-20261228",
+      "type": "ipv4",
+      "value": "157.230.117.70",
+      "date": "2026-12-28",
+      "source": "groupib",
+      "context": "CaravanCrawler operator server on shared cloud hosting; may have been reassigned",
+      "status": "historical observation",
+      "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"
     }
   ]
 }

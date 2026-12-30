@@ -53,6 +53,13 @@
    "title": "New Linux network flaw, ConfusedTCP, reported on a public security list"
   },
   {
+   "v": "196.251.107.17",
+   "type": "ipv4",
+   "date": "2026-12-31",
+   "source": "Jamf Threat Labs",
+   "title": "RPG Stealer poses as a Chrome update to take over Mac browser sessions"
+  },
+  {
    "v": "CVE-2026-161211",
    "type": "cve",
    "date": "2026-12-30",

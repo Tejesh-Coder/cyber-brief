@@ -949,7 +949,7 @@
     "from": "2026-12-30",
     "to": "2026-12-31",
     "status": "partial",
-    "note": "31 of 131 publication sources returned a page or results from their own site; 36 could not be opened or returned nothing, and the rest were not attempted. The eight CISA KEV additions of 30 December were confirmed through the Canadian Centre for Cyber Security because the CISA pages did not load.",
+    "note": "Two passes on 31 December: 56 of 131 publication sources returned usable pages or results; 30 could not be opened or showed only old or undated pages, and the rest were not attempted. The eight CISA KEV additions of 30 December were confirmed through the Canadian Centre for Cyber Security because the CISA pages did not load.",
     "checked": [
       "certin",
       "certin-advisories",
@@ -981,45 +981,64 @@
       "infosecurity",
       "qatar",
       "germany",
-      "x-unit42"
+      "x-unit42",
+      "krebsonsecurity",
+      "france",
+      "cert-eu",
+      "poland",
+      "taiwan",
+      "certcc",
+      "korea",
+      "talos",
+      "ms-threat",
+      "securelist",
+      "greynoise",
+      "vulncheck",
+      "crowdstrike",
+      "proofpoint",
+      "volexity",
+      "dfirreport",
+      "abusech",
+      "shadowserver",
+      "beaumont",
+      "paloalto",
+      "fortinet",
+      "fortiguard",
+      "jfrog",
+      "cloudflare",
+      "rbi"
     ],
     "unavailable": [
       "cisa-kev",
       "cisa",
-      "cert-eu",
       "enisa",
       "australia",
-      "korea",
       "sama",
       "uae",
       "bahrain",
       "oman",
       "israel",
-      "france",
-      "poland",
       "spain",
-      "rbi",
       "nciipc",
-      "krebsonsecurity",
       "theregister",
       "indianexpress",
       "economictimes",
       "deccanchronicle",
       "financialexpress",
       "toi",
-      "jfrog",
-      "cloudflare",
-      "greynoise",
-      "talos",
-      "securelist",
       "eset",
-      "vulncheck",
       "rustsec",
-      "certcc",
       "x-cisa",
       "x-cert-in",
       "x-msti",
-      "x-malwrhunter"
+      "x-malwrhunter",
+      "italy",
+      "belgium",
+      "switzerland",
+      "google",
+      "akamai",
+      "cisco",
+      "github-advisory"
     ]
   },
   "records": [
@@ -4090,6 +4109,123 @@
       "cves": [
         "CVE-2026-158231"
       ]
+    },
+    {
+      "id": "CERTFR-2026-AVI-1757",
+      "date": "2026-12-30",
+      "source": "france",
+      "kind": "advisory",
+      "title": "CERT-FR: multiple vulnerabilities in Systancia products",
+      "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "France",
+      "sector": "",
+      "severity": "",
+      "summary": "CERT-FR notice dated 30 December on multiple vulnerabilities in Systancia products.",
+      "cves": []
+    },
+    {
+      "id": "twcert-2026-12-29-ai-review",
+      "date": "2026-12-29",
+      "source": "taiwan",
+      "kind": "news",
+      "title": "TWCERT/CC reviews AI security in 2026, from attack help to autonomous intrusion",
+      "url": "https://www.twcert.org.tw/tw/cp-104-11645-c0290-1.html",
+      "topics": [
+        "ai",
+        "research"
+      ],
+      "region": "Taiwan",
+      "sector": "",
+      "severity": "",
+      "summary": "Year-end review of how AI-enabled attacks moved from assisting attackers to autonomous intrusion.",
+      "cves": []
+    },
+    {
+      "id": "DSA-6738-1",
+      "date": "2026-12-29",
+      "source": "debian",
+      "kind": "vendor",
+      "title": "Debian Exim security update",
+      "url": "https://lists.debian.org/debian-security-announce/2026/msg00662.html",
+      "topics": [
+        "vulnerabilities"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "Debian security update for the Exim mail server package.",
+      "cves": []
+    },
+    {
+      "id": "fortiguard-2026-12-29-browser-extension-banking",
+      "date": "2026-12-29",
+      "source": "fortiguard",
+      "kind": "vendor",
+      "title": "Portuguese-language campaign uses browser extensions to steal financial data",
+      "url": "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data",
+      "topics": [
+        "malware",
+        "fraud",
+        "identity"
+      ],
+      "region": "Brazil",
+      "sector": "finance",
+      "severity": "high",
+      "summary": "A Windows infection chain installs a rogue extension that captures PINs, one-time codes, cookies and screenshots. Reported domains: usuario.mdfiscal.com, intranet.bupcartorios.com, rect.edgefiscal.com, infra.grupoatpv.com, fl.mvfiscal.com, edata.psmassessoria.com, intra.lpcontabil.com, estoque.lojalumaia.store.",
+      "cves": []
+    },
+    {
+      "id": "securityweek-2026-12-30-oscar-health",
+      "date": "2026-12-30",
+      "source": "securityweek",
+      "kind": "news",
+      "title": "Oscar Health breaches affect 8.1 million people",
+      "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+      "topics": [
+        "breach",
+        "identity"
+      ],
+      "region": "United States",
+      "sector": "health",
+      "severity": "high",
+      "summary": "Three separate incidents exposed contact details, Social Security numbers and health insurance information.",
+      "cves": []
+    },
+    {
+      "id": "securityaffairs-2026-12-30-leaked-cx",
+      "date": "2026-12-30",
+      "source": "securityaffairs",
+      "kind": "news",
+      "title": "Leaked.cx closes after a breach of 325,000 accounts",
+      "url": "https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html",
+      "topics": [
+        "breach"
+      ],
+      "region": "Global",
+      "sector": "",
+      "severity": "",
+      "summary": "The forum and marketplace closed after attackers took passwords, messages and crypto payment data.",
+      "cves": []
+    },
+    {
+      "id": "cybernews-2026-12-30-rent-platform",
+      "date": "2026-12-30",
+      "source": "cybernews",
+      "kind": "news",
+      "title": "US rent platform exposed tenant details in 31.7 million files",
+      "url": "https://cybernews.com/security/nutiliti-rent-platform-tenant-data-exposure/",
+      "topics": [
+        "breach",
+        "cloud"
+      ],
+      "region": "United States",
+      "sector": "",
+      "severity": "",
+      "summary": "Cybernews reports that a US rent platform left tenant details exposed in 31.7 million files.",
+      "cves": []
     }
   ]
 }
