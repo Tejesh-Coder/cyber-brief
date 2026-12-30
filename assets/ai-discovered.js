@@ -1,12 +1,12 @@
 /* AI-discovered vulnerabilities: map, filters and list. Data: assets/ai-discovered.json */
 (()=>{"use strict";
 const $=id=>document.getElementById(id),E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const COL=["#f2a65a","#3ee0c8","#6ea8ff","#b795ff","#ff86ae","#9fb0c6"],OTHER="Other AI systems",REST="Other vendors";
-let I=[],ai="",kd="",vd="",n=40,topAI=[],topV=[],first=true;
+const COL=["#f2a65a","#3ee0c8","#6ea8ff","#b795ff","#ff86ae","#e6dc6a","#9fb0c6"],OTHER="Other AI systems",REST="Other vendors";
+let I=[],ALL=[],span=36,ai="",kd="",vd="",n=40,topAI=[],topV=[],first=true;
 const aiOf=x=>[...new Set(x.ai.map(a=>topAI.includes(a)?a:OTHER))],vOf=x=>topV.includes(x.v)?x.v:REST,isV=x=>!vd||x.v===vd||(vd===REST&&!topV.includes(x.v));
 const day=d=>d?new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
 const tally=(L,f)=>{const m=new Map();for(const x of L)for(const k of [].concat(f(x)))m.set(k,(m.get(k)||0)+1);return[...m].sort((a,b)=>(/^Other/.test(a[0])-/^Other/.test(b[0]))||b[1]-a[1])};
-const colour=a=>COL[a===OTHER?5:Math.min(topAI.indexOf(a),5)];
+const colour=a=>COL[a===OTHER?6:Math.min(topAI.indexOf(a),6)];
 const CX=500,CY=370,P=(r,a)=>[CX+r*Math.cos(a),CY+r*Math.sin(a)].map(v=>v.toFixed(1)).join(" ");
 const arc=(a,b,r,R)=>{const f=b-a>Math.PI?1:0;return`M${P(R,a)}A${R} ${R} 0 ${f} 1 ${P(R,b)}L${P(r,b)}A${r} ${r} 0 ${f} 0 ${P(r,a)}Z`};
 /* Each sector is a weakness type, each bar a vendor, each colour the AI system credited. Lines join types that affect the same vendors. */
@@ -45,7 +45,7 @@ function list(mapOnly){
 }
 const band=s=>s>=9?9:s>=7?7:s>=4?4:0,NAME={9:"Critical",7:"High",4:"Medium",0:"Low"},CLS={9:"caution",7:"review",4:"",0:""};
 function rows(){
- const L=list();$("ad-count").textContent=L.length?`${L.length} of ${I.length} flaws, newest first`:"No flaw matches. Clear a filter or try another word.";
+ const L=list();$("ad-count").textContent=L.length?`${L.length} of ${I.length} flaws from the ${TEXT[span]}, newest first`:"No flaw matches. Clear a filter or try another word.";
  $("ad-on").innerHTML=[ai&&["ai",ai],kd&&["kd",kd],vd&&["vd",vd]].filter(Boolean).map(([k,t])=>`<button type="button" class="am-more" data-c="${k}" aria-label="Remove filter ${E(t)}">${E(t)} ✕</button>`).join("");
  $("ad-rows").innerHTML=L.slice(0,n).map(i=>`<tr><td><a href="https://www.cve.org/CVERecord?id=${i.id}" target="_blank" rel="noopener noreferrer"><b>${i.id}</b></a>${i.x?` <span class="am-chk kev">Exploited</span>`:""}<small>${E(i.t)}</small></td><td data-l="Vendor">${E(i.v)}<small>${E(i.p)}</small></td><td class="n" data-l="Score">${i.s==null?"Not scored":`<span class="am-chk ${CLS[band(i.s)]}">${i.s.toFixed(1)} ${NAME[band(i.s)]}</span>`}</td><td data-l="AI system">${E(i.ai.join(", "))}<small>${i.m==="ai"?"AI named as the finder":"People working with AI"}</small></td><td data-l="Weakness">${E(i.k)}<small>${E(i.w)}</small></td><td data-l="Evidence"><a href="${E(i.u)}" target="_blank" rel="noopener noreferrer">${E(i.e)} ↗</a>${i.c?`<small class="cr">Credit: ${E(i.c)}</small>`:""}</td><td data-l="Published">${day(i.d)}</td></tr>`).join("");
  $("ad-more").hidden=L.length<=n;
@@ -53,16 +53,30 @@ function rows(){
 const mq=matchMedia("(max-width:760px)"),fit=()=>$("ad-svg").setAttribute("viewBox",mq.matches?"190 60 620 620":"110 38 780 668");fit();mq.onchange=fit;
 const all=()=>{n=40;map();rows()};
 const pick=(t,k)=>{if(t==="a")ai=ai===k?"":k;else if(t==="k")kd=kd===k?"":k;else vd=vd===k?"":k;all()};
-const load=()=>fetch("assets/ai-discovered.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
- I=d.items.filter(x=>/^CVE-\d{4}-\d+$/.test(x.id)&&/^https:\/\//.test(x.u)&&Array.isArray(x.ai));
- topAI=tally(I,x=>x.ai).slice(0,5).map(x=>x[0]);topV=tally(I,x=>x.v).slice(0,13).map(x=>x[0]);
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],TEXT={36:"last 3 years",12:"last 12 months",6:"last 6 months",1:"last month"};
+/* Everything on the page follows the chosen period. */
+function period(){
+ const now=new Date(),from=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-span,now.getUTCDate())).toISOString().slice(0,10);
+ I=ALL.filter(x=>x.d>=from);
+ topAI=tally(I,x=>x.ai).slice(0,6).map(x=>x[0]);topV=tally(I,x=>x.v).slice(0,13).map(x=>x[0]);
  if(ai&&!tally(I,aiOf).some(x=>x[0]===ai))ai="";if(kd&&!I.some(x=>x.k===kd))kd="";if(vd&&!I.some(isV))vd="";
- const c=f=>I.filter(f).length,at=new Date(d.updated),old=Date.now()-at>864e5;
- $("ad-updated").textContent=`Last checked ${at.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}, your time. ${old?"The automatic check is running late.":"Checked automatically several times a day."}${d.trackerDate?` The tracker behind this list was last updated on ${day(d.trackerDate)}.`:""}`;
+ const c=f=>I.filter(f).length;
  $("ad-nums").innerHTML=[["Flaws with public evidence",I.length],["AI named as the finder",c(x=>x.m==="ai")],["Critical severity",c(x=>x.s>=9)],["On the CISA exploited list",c(x=>x.x)]].map(([t,v])=>`<div><span>${t}</span><b>${v}</b></div>`).join("");
+ for(const b of $("ad-span").children)b.setAttribute("aria-pressed",+b.dataset.m===span);
+ const mo=[];for(let i=35;i>=0;i--){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,1));mo.push([d.toISOString().slice(0,7),`${M[d.getUTCMonth()]} ${d.getUTCFullYear()}`,d.getUTCMonth(),d.getUTCFullYear()])}
+ const cnt=mo.map(m=>ALL.filter(x=>x.d.slice(0,7)===m[0]).length),top=Math.max(...cnt,1),old=ALL.filter(x=>x.d.slice(0,7)>=mo[0][0]).map(x=>x.d).sort()[0];
+ $("ad-months").innerHTML=mo.map((m,i)=>`<li class="${m[0]>=from.slice(0,7)?"":"out"}" title="${m[1]}: ${cnt[i]}"><b>${cnt[i]||""}</b><i style="height:${(cnt[i]/top*100).toFixed(1)}%"></i><span>${m[2]===0||i===0?m[3]:""}</span><em>${m[1]}: ${cnt[i]} flaws</em></li>`).join("");
+ $("ad-range").textContent=old?`The oldest flaw with public evidence of AI credit in this period was published on ${day(old)}. Empty months mean we found no such evidence, not that AI found nothing.`:"";
  map();rows();
+}
+const load=()=>fetch("assets/ai-discovered.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
+ ALL=d.items.filter(x=>/^CVE-\d{4}-\d+$/.test(x.id)&&/^https:\/\//.test(x.u)&&Array.isArray(x.ai));
+ const at=new Date(d.updated),old=Date.now()-at>864e5;
+ $("ad-updated").textContent=`Last checked ${at.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}, your time. ${old?"The automatic check is running late.":"Checked automatically several times a day."}${d.trackerDate?` The tracker behind this list was last updated on ${day(d.trackerDate)}.`:""}`;
+ period();
 });
 load().then(()=>{
+ $("ad-span").onclick=e=>{const b=e.target.closest("button");if(b){span=+b.dataset.m;n=40;period()}};
  setInterval(()=>{if(!document.hidden)load().catch(()=>{})},9e5);
  $("ad-sync").onclick=async()=>{const b=$("ad-sync");b.disabled=true;b.textContent="Checking…";try{await load();b.textContent="Up to date"}catch{b.textContent="Could not check"}setTimeout(()=>{b.disabled=false;b.textContent="Check for updates"},2500)};
  const svg=$("ad-svg"),tip=$("ad-tip");
