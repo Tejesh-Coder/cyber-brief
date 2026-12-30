@@ -4,6 +4,55 @@
  "families": {},
  "all": [
   {
+   "v": "CVE-2026-13403",
+   "type": "cve",
+   "date": "2026-12-31",
+   "source": "ForeThreat",
+   "title": "CISA lists three exploited Trellix HX Console flaws, one rated 10.0"
+  },
+  {
+   "v": "CVE-2026-94182",
+   "type": "cve",
+   "date": "2026-12-31",
+   "source": "WindowsForum",
+   "title": "PaperCut and VMware vCenter flaws added to the exploited list"
+  },
+  {
+   "v": "CVE-2026-149566",
+   "type": "cve",
+   "date": "2026-12-31",
+   "source": "WindowsForum",
+   "title": "PaperCut and VMware vCenter flaws added to the exploited list"
+  },
+  {
+   "v": "CVE-2026-19490",
+   "type": "cve",
+   "date": "2026-12-31",
+   "source": "The Hacker News",
+   "title": "Attacker collects 94 Citrix NetScaler sessions in eight seconds"
+  },
+  {
+   "v": "usuario.mdfiscal.com",
+   "type": "domain",
+   "date": "2026-12-31",
+   "source": "Cyber Press",
+   "title": "Fake browser extension captures banking passwords, PINs and one-time codes"
+  },
+  {
+   "v": "CVE-2026-136270",
+   "type": "cve",
+   "date": "2026-12-31",
+   "source": "BleepingComputer",
+   "title": "26-year-old glibc flaw gives local users root on many Linux systems"
+  },
+  {
+   "v": "CVE-2026-157840",
+   "type": "cve",
+   "date": "2026-12-31",
+   "source": "oss-security",
+   "title": "New Linux network flaw, ConfusedTCP, reported on a public security list"
+  },
+  {
    "v": "CVE-2026-161211",
    "type": "cve",
    "date": "2026-12-30",
@@ -37,6 +86,13 @@
    "date": "2026-12-30",
    "source": "MLQ.ai",
    "title": "CAREL building and refrigeration controllers exploited through predictable credentials"
+  },
+  {
+   "v": "CVE-2026-160777",
+   "type": "cve",
+   "date": "2026-12-30",
+   "source": "Canadian Centre for Cyber Security",
+   "title": "Canadian Cyber Centre: HaloPSA"
   },
   {
    "v": "CVE-2026-152654",
