@@ -1,0 +1,18 @@
+/* AI-discovered vulnerabilities */
+.ad-page .va-main section+section{margin-top:30px}
+.ad-map{padding:10px;border-radius:14px;margin:0 0 14px}.ad-map svg{display:block;width:100%;height:auto;max-height:720px}
+.ad-map p{margin:0;min-height:24px;text-align:center;font-size:14.5px;font-weight:600;color:var(--ink)}
+.ad-map text{font:600 16px Inter,sans-serif;fill:var(--ink)}.ad-map text tspan+tspan{font-weight:400;font-size:14px;fill:var(--mute)}
+.ad-map .big{font-size:46px;font-weight:800;text-anchor:middle}.ad-map .cap{font-size:15px;font-weight:500;text-anchor:middle;fill:var(--mute)}
+.ad-map .halo{paint-order:stroke;stroke:var(--card);stroke-width:9px;stroke-linejoin:round}
+.ad-rib{opacity:.42;transition:opacity .15s}.ad-map .dim{opacity:.07}.ad-map .lit{opacity:.85}
+.ad-seg{cursor:pointer}.ad-seg:hover path{filter:brightness(1.15)}.ad-seg.off{opacity:.3}
+.ad-lists{display:grid;grid-template-columns:1fr 1.6fr;gap:18px}.ad-lists h3{margin:0 0 8px;font-size:16px}
+.ad-chips{display:flex;flex-wrap:wrap;gap:8px}.ad-chips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.ad-chips i{width:11px;height:11px;border-radius:50%}.ad-chips b{font-variant-numeric:tabular-nums;color:var(--mute)}
+.ad-chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accent-ink)}.ad-chips button[aria-pressed=true] b{color:inherit}
+.ad-table td:first-child{min-width:320px;max-width:440px}.ad-table small.cr{font-style:normal}
+.ad-table .kev{color:#fff;background:var(--hot-fill);border-color:var(--hot-fill)}
+@media (max-width:760px){.ad-map text:not(.big):not(.cap){display:none}.ad-map .big{font-size:60px}.ad-map .cap{font-size:25px}.ad-lists{grid-template-columns:1fr}.ad-table td:first-child{min-width:0;max-width:none}}
+@media (prefers-reduced-motion:reduce){.ad-rib{transition:none}}
+.ad-table .am-chk{white-space:nowrap}
