@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="assets/polish.css?v=20">
 <link rel="stylesheet" href="assets/vendor-attacks.css?v=4">
 <link rel="stylesheet" href="assets/ai-models.css?v=4">
-<link rel="stylesheet" href="assets/ai-discovered.css?v=2">
+<link rel="stylesheet" href="assets/ai-discovered.css?v=3">
 <meta name="google-adsense-account" content="ca-pub-3314489662761635">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -51,10 +51,11 @@
 
  <section aria-labelledby="ad-maph">
   <h2 id="ad-maph">Who found what</h2>
-  <p class="va-hint">AI systems are on the left. Lines show where their flaws were found, and thicker lines mean more flaws. Select any name to filter the list.</p>
-  <div class="va-groups" id="ad-side" role="group" aria-label="Map shows"><button type="button" data-s="v" aria-pressed="true">By vendor</button><button type="button" data-s="k" aria-pressed="false">By weakness</button></div>
-  <div class="ad-map card"><svg id="ad-svg" viewBox="0 0 1000 700" role="img" aria-label="Map linking AI systems to the vendors and weaknesses they found"></svg><p id="ad-tip" aria-live="polite"></p></div>
-  <div class="ad-lists"><div><h3>AI system</h3><div class="ad-chips" id="ad-ai" role="group" aria-label="AI system"></div></div><div><h3 id="ad-oh">Vendor</h3><div class="ad-chips" id="ad-other" role="group" aria-label="Vendor or weakness"></div></div></div>
+  <p class="va-hint">Each bar is a vendor, and a longer bar means more flaws. Colour shows which AI is credited, and a red dot marks a flaw attackers have used. Lines join weakness types that affect the same vendors. Select a bar or a name to filter the list.</p>
+  <div class="ad-map"><svg id="ad-svg" viewBox="110 38 780 668" role="img" aria-label="Circular chart of flaws by weakness type, vendor and AI system. The buttons below give the same filters."></svg><p id="ad-tip"></p></div>
+  <h3>AI system</h3><div class="ad-chips" id="ad-ai" role="group" aria-label="AI system"></div>
+  <h3>Weakness</h3><div class="ad-chips" id="ad-kind" role="group" aria-label="Weakness"></div>
+  <h3>Vendor</h3><div class="ad-chips" id="ad-vend" role="group" aria-label="Vendor"></div>
   <p class="va-note">These counts show how openly AI credit is published, not which AI is best. Some projects name the AI in the CVE record, and many do not.</p>
  </section>
 
@@ -83,7 +84,7 @@
 <footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. Data from the CVE Program, CISA and Securin. <a href="./">Home</a> · <a href="sources.html">Sources</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 
 <script src="assets/live-data.js?v=7" defer></script>
-<script src="assets/ai-discovered.js?v=3" defer></script>
+<script src="assets/ai-discovered.js?v=4" defer></script>
 <script src="assets/polish.js?v=5" defer></script>
 </body>
 </html>
