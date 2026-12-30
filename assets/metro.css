@@ -11,7 +11,7 @@ html body[class*="mt-"] header.top::after{content:"";display:block;position:abso
 html body[class*="mt-"] header.top>.wrap{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:8px 26px;min-height:0;padding:16px 0 20px}
 body[class*="mt-"] header.top .brand{color:var(--ink)}body[class*="mt-"] header.top .brand :is(span,small){color:var(--mute);font-size:14px}body[class*="mt-"] header.top .brand b{font-size:20px;font-weight:800;letter-spacing:-.01em}
 body[class*="mt-"] .brand img{animation:none!important;filter:none!important;box-shadow:none!important}
-.mt-nav,.osint-page header.top nav{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.mt-nav,.osint-page header.top nav{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
 html body[class*="mt-"] header.top :is(.mt-nav,nav) a{flex:none;color:var(--mute);background:none;border:0;padding:8px 0;min-height:0;font-size:16px;font-weight:400;text-decoration:none;white-space:nowrap}
 html body[class*="mt-"] header.top :is(.mt-nav,nav) a:hover{color:var(--ink);text-decoration:underline}html body[class*="mt-"] header.top :is(.mt-nav,nav) a[aria-current]{color:var(--ink);font-weight:700}
 html body[class*="mt-"] header.top :is(.control,.nav button,.nav select,button#theme){background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:20px;font-size:15px;min-height:40px}

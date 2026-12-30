@@ -9,7 +9,7 @@ a{color:var(--link)}h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}
 .w{max-width:1420px;margin:0 auto;padding:0 28px}
 .hd .w{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-top:16px;padding-bottom:16px}
 .brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}.brand img{border-radius:9px}
-.hd nav{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 24px}.hd nav a{flex:none;color:var(--mute);text-decoration:none;font-size:16px;padding:8px 0;white-space:nowrap}.hd nav a:hover{color:var(--ink);text-decoration:underline}.hd nav a[aria-current]{color:var(--ink);font-weight:700}
+.hd nav{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 14px}.hd nav a{flex:none;color:var(--mute);text-decoration:none;font-size:16px;padding:8px 0;white-space:nowrap}.hd nav a:hover{color:var(--ink);text-decoration:underline}.hd nav a[aria-current]{color:var(--ink);font-weight:700}
 .tg{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:20px;background:none;color:var(--ink);cursor:pointer}
 main.w{padding-top:8px;padding-bottom:64px}
 .main-stop{border:8px solid var(--ink);border-radius:44px;padding:clamp(24px,3vw,44px) clamp(22px,3.6vw,52px);display:grid;grid-template-columns:1.6fr 1fr;gap:20px 56px;align-items:center}
