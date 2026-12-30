@@ -20,3 +20,8 @@
 .ad-table .am-chk{white-space:nowrap}
 .ad-syncrow{margin:0 0 14px}.ad-syncrow .am-more{margin:0;background:var(--acc);border-color:var(--acc);color:var(--accent-ink)}.ad-syncrow .am-more:disabled{opacity:.75}
 .ad-map .ad-num{font-size:11.5px;font-weight:500;text-anchor:middle;fill:#a9b9cc;paint-order:stroke;stroke:#101b2e;stroke-width:5px}
+.ad-time{padding:16px 18px;border-radius:14px;margin:0 0 8px}.ad-page .va-main .ad-time h2{margin:0 0 12px;font-size:18px}.ad-time p{margin:10px 0 0}
+#ad-months{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(36,1fr);gap:3px;height:170px}#ad-months li{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;position:relative;padding-bottom:20px}
+#ad-months i{display:block;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;flex:0 1 auto}#ad-months b{font-size:12px;text-align:center;font-variant-numeric:tabular-nums}#ad-months span{position:absolute;bottom:0;left:0;font-size:12.5px;color:var(--mute)}
+#ad-months em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ad-months .out{opacity:.3}
+@media (max-width:760px){#ad-months{gap:2px}#ad-months b{display:none}}

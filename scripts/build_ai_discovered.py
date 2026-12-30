@@ -23,6 +23,12 @@ KIND=[("Memory safety",{119,120,121,122,125,126,127,131,190,191,193,415,416,476,
 ("Files and paths",{22,23,24,25,29,35,36,59,61,73,367,377,378,379,426,427,428,434,494}),
 ("Encryption and certificates",{295,296,297,298,299,310,311,312,319,320,321,322,323,325,326,327,328,329,330,331,335,338,340,757,780,916,1240}),
 ("Crash or overload",{362,364,400,404,405,407,409,662,667,674,770,772,774,776,789,799,833,835,834,1333,606,920})]
+# Flaws the tracker has no evidence for, added from the finder's own announcement. Checked by hand on 30 December 2026.
+X="https://xbow.com/labs/advisories"
+EXTRA=[("CVE-2024-9143","Google OSS-Fuzz AI","Autonomous","https://security.googleblog.com/2024/11/leveling-up-fuzzing-finding-more.html"),
+("CVE-2025-37899","OpenAI","Human+AI","https://sean.heelan.io/2025/05/22/how-i-used-o3-to-find-cve-2025-37899/"),
+("CVE-2024-50334","XBOW","Autonomous","https://xbow.com/blog/xbow-scoold-vuln")]+[("CVE-"+i,"XBOW","Autonomous",X) for i in(
+"2024-52597 2024-52598 2024-53844 2024-53930 2024-53982 2025-0133 2025-8264 2025-8868 2025-24853 2025-24854 2025-24961 2025-25189 2025-25190 2025-25284 2025-25286 2025-25295 2025-25296 2025-25297 2025-27092 2025-27136 2025-27888 2025-30220 2025-32013 2025-49493 2025-58360").split()]
 def kind(w):
     for n in w:
         for k,s in KIND:
@@ -51,6 +57,8 @@ def main():
             c=[x.strip() for x in l.strip().strip("|").split(" | ")]
             if l.startswith("| [CVE-") and len(c)==14 and c[7] in("Autonomous","Human+AI"): rows.append(c)
     if len(rows)<300: sys.exit(f"Only {len(rows)} rows found; the tracker layout may have changed. Nothing written.")
+    have={re.search(r"CVE-\d{4}-\d+",c[0]).group(0) for c in rows}
+    rows+=[[i,"","","","","",a,m,f"[Finder's announcement]({u})"] for i,a,m,u in EXTRA if i not in have]
     kev={v["cveID"]:v["dateAdded"] for v in json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"))["vulnerabilities"]}
     if len(kev)<1000: sys.exit("The CISA list looks incomplete. Nothing written.")
     sig=hashlib.sha256((seen_txt+open(os.path.abspath(__file__),encoding="utf-8").read()).encode()).hexdigest()[:16]
@@ -78,7 +86,10 @@ def main():
         if rec and not cred: return None      # the official record no longer names an AI system
         who=[ORG.get(x,x) for x in c[6].split(" + ") if x!="Calif"] or ["Calif"]
         return {"id":cid,"d":(a.get("datePublic") or d["cveMetadata"].get("datePublished") or "")[:10],"v":SHORT.get(na(af.get("vendor")),na(af.get("vendor"))) or tidy(c[2]).replace("_"," "),"p":na(af.get("product")) or tidy(c[3]),"t":cut(title,170),"s":score,"k":kind(cw),"w":f"CWE-{cw[0]}" if cw else "","ai":who,"m":"ai" if c[7]=="Autonomous" else "team","c":cut("; ".join(cred),200),"e":m.group(1),"u":m.group(2),"x":kev.get(cid,"")}
-    with ThreadPoolExecutor(12) as ex: L=[x for x in ex.map(one,rows) if x]
+    def safe(c):
+        try: return one(c)
+        except Exception as e: print("Skipped",c[0][:20],e); return None
+    with ThreadPoolExecutor(12) as ex: L=[x for x in ex.map(safe,rows) if x]
     seen={}; [seen.setdefault(x["id"],x) for x in L]
     L=sorted(seen.values(),key=lambda x:(x["d"],x["id"]),reverse=True)
     if old and len(L)<.8*len(old["items"]): sys.exit(f"Only {len(L)} entries, down from {len(old['items'])}. Previous list kept.")
