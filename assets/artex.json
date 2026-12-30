@@ -1,0 +1,1005 @@
+{
+"checked": "2026-12-30",
+"items": [
+{
+"t": "IP address",
+"v": "31.40.205.155",
+"c": "Main source of account sign-ups, data reads and login probing",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "IP address",
+"v": "173.254.220.78",
+"c": "Scouting and account-recovery probing",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "IP address",
+"v": "103.100.158.103",
+"c": "Unit 42 says monitor only",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "IP address",
+"v": "152.233.51.12",
+"c": "Unit 42 says monitor only",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "Domain",
+"v": "lanmao666.xyz",
+"c": "Hosts an AI gateway. Unit 42 has not shown that the attackers run it",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "Domain",
+"v": "lanmao666.com",
+"c": "Hosts an AI gateway. Unit 42 has not shown that the attackers run it",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "Header",
+"v": "WWW-Authenticate: Basic realm=\"ARTEX\"",
+"c": "Seen on ARTEX servers. Newer copies may not send it",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "User agent",
+"v": "artex-auth-pentest",
+"c": "Example the FBI gives. Search for any user agent containing artex",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "User agent",
+"v": "Mozilla/5.0 (spa-api-recon)",
+"c": "Seen in an extortion case",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt",
+"d": "2026-12-15"
+},
+{
+"t": "User agent",
+"v": "Mozilla/5.0 (spa-api-recon spider)",
+"c": "Seen in an extortion case",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt",
+"d": "2026-12-15"
+},
+{
+"t": "User agent",
+"v": "Mozilla/5.0 (artex-recon)",
+"c": "Seen in an extortion case",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt",
+"d": "2026-12-15"
+},
+{
+"t": "User agent",
+"v": "Mozilla/5.0 (security-testing; authorized)",
+"c": "Describes itself as a security test",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "User agent",
+"v": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit",
+"c": "Describes itself as a security test",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "User agent",
+"v": "artex-readonly/1.0",
+"c": "Seen in AWS logs, first reported by Datadog",
+"s": "Assumed Breach",
+"u": "https://www.assumed-breach.com/blog/artex-agentic-attacks",
+"d": "2026-11-19"
+},
+{
+"t": "User agent",
+"v": "artex-pentest/1.0",
+"c": "Seen in AWS logs, first reported by Datadog",
+"s": "Assumed Breach",
+"u": "https://www.assumed-breach.com/blog/artex-agentic-attacks",
+"d": "2026-11-19"
+},
+{
+"t": "User agent",
+"v": "artex-audit/1.0",
+"c": "Seen in AWS logs, first reported by Datadog",
+"s": "Assumed Breach",
+"u": "https://www.assumed-breach.com/blog/artex-agentic-attacks",
+"d": "2026-11-19"
+},
+{
+"t": "User agent",
+"v": "artex-verify/1.0",
+"c": "Seen in AWS logs, first reported by Datadog",
+"s": "Assumed Breach",
+"u": "https://www.assumed-breach.com/blog/artex-agentic-attacks",
+"d": "2026-11-19"
+},
+{
+"t": "User agent",
+"v": "ARTEX-worker/1.0",
+"c": "Seen in AWS logs, first reported by Datadog",
+"s": "Assumed Breach",
+"u": "https://www.assumed-breach.com/blog/artex-agentic-attacks",
+"d": "2026-11-19"
+},
+{
+"t": "User agent",
+"v": "Mozilla/5.0 ARTeX",
+"c": "Seen in AWS logs, first reported by Datadog",
+"s": "Assumed Breach",
+"u": "https://www.assumed-breach.com/blog/artex-agentic-attacks",
+"d": "2026-11-19"
+},
+{
+"t": "Test username",
+"v": "zz_no_such_user_9f3a",
+"c": "Made-up login used to study error messages",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "Test username",
+"v": "zzq.nonexistent9x7",
+"c": "Made-up login used to study error messages",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "Test username",
+"v": "zzzrandom12345",
+"c": "Made-up login used to study error messages",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "Test username",
+"v": "nonexistent-i3185",
+"c": "Made-up login used to study error messages",
+"s": "Unit 42",
+"u": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+"d": "2026-10-30"
+},
+{
+"t": "IP address",
+"v": "103.158.45.246",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.152.181.15",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "193.86.97.83",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "220.134.98.202",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "80.78.226.43",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "109.120.37.30",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.160.21.61",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "193.86.97.86",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "220.174.100.46",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "81.177.186.247",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "109.237.233.52",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.19.2.152",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "193.86.97.89",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "220.83.251.183",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "84.245.108.83",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "112.120.34.17",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.25.249.207",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "194.1.227.97",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "23.227.197.229",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "87.229.96.242",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "121.143.99.191",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.52.173.122",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "197.248.143.246",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "23.227.198.206",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "87.255.201.8",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "122.117.135.202",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.67.78.178",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "202.126.93.163",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "31.31.226.238",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "89.203.148.103",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "122.45.170.63",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.74.60.80",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "211.21.221.71",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "34.156.218.56",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "89.28.166.14",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "128.0.182.166",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.90.164.218",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "211.73.189.137",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "45.161.237.184",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "91.103.248.111",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "146.70.100.98",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.90.164.4",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "211.73.189.140",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "45.172.90.130",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "91.205.93.210",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "149.255.35.138",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "185.93.93.158",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "211.75.35.49",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "45.5.45.97",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "91.234.162.115",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "151.237.57.129",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "187.103.56.47",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "212.158.152.157",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "45.71.45.246",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "91.92.103.116",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "167.250.91.129",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "187.15.92.155",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "212.158.152.61",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "46.167.234.222",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "93.183.128.31",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "172.82.66.119",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "187.15.95.47",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "212.49.22.46",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "46.175.172.34",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "146.70.143.155",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "176.121.7.75",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "188.120.212.214",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "212.81.208.106",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "46.23.55.118",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "89.40.206.70",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "176.226.140.53",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "188.130.130.111",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "213.184.245.27",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "46.23.55.171",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "178.77.217.52",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "176.62.228.82",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "188.75.131.212",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "213.191.117.153",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "46.33.102.18",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "181.188.202.22",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "176.62.229.206",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "188.75.152.58",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "213.81.174.19",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "49.238.57.250",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "193.228.206.214",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "177.129.204.54",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "189.1.185.123",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "216.183.125.200",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "59.126.49.238",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "193.86.97.133",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "177.52.118.155",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "190.47.106.10",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "216.183.125.201",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "60.249.180.219",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "220.132.193.35",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "178.72.246.229",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "191.187.225.252",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "220.117.140.186",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "66.165.246.73",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "220.133.207.128",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "80.250.56.25",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+},
+{
+"t": "IP address",
+"v": "80.253.237.154",
+"c": "Seen during the activity. The FBI says to confirm before blocking",
+"s": "FBI",
+"u": "https://www.ic3.gov/PSA/2026/PSA261205",
+"d": "2026-12-05"
+}
+]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wLY/sYWlmKK39HwlikYcgEo4x+bkgByxzyBOtYkBbVY=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://raw.githubusercontent.com https://ipwho.is https://ipinfo.io https://internetdb.shodan.io https://dns.google https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://tej890.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTEX: attacks, detection and indicators | Cyber AI Threat Daily News</title>
+<meta name="description" content="ARTEX is an AI attack framework used in real break-ins. See the main cases, how to spot it, what to do first, indicators from the FBI and Unit 42, and data to practise on.">
+<meta name="keywords" content="ARTEX AI attack framework, ARTEX IOCs, ARTEX detection, agentic offensive framework, AI cyberattack">
+<meta property="og:title" content="ARTEX: attacks, detection and indicators">
+<meta property="og:description" content="ARTEX is an AI attack framework used in real break-ins. See the main cases, how to spot it, what to do first, indicators from the FBI and Unit 42, and data to practise on.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7cc8fb">
+<link rel="canonical" href="https://cyberaithreatdailynews.news/artex.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("site-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="assets/dashboard.css?v=5">
+<link rel="stylesheet" href="assets/polish.css?v=20">
+<link rel="stylesheet" href="assets/vendor-attacks.css?v=4">
+<link rel="stylesheet" href="assets/ai-models.css?v=4">
+<link rel="stylesheet" href="assets/artex.css?v=1">
+<meta name="google-adsense-account" content="ca-pub-3314489662761635">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
+<script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta property="og:image" content="https://cyberaithreatdailynews.news/assets/share/site.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Cyber AI Threat Daily News" href="/feed.xml">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/metro.css?v=3">
+<link rel="stylesheet" href="/assets/sky.css?v=1">
+<script src="/assets/sky.js?v=1" defer></script>
+</head>
+
+<body class="mt-amber portal va-page ax-page">
+<a class="skip" href="#ax-main">Skip to the page</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="./" aria-label="Cyber AI Threat Daily News home"><img src="icon-64.png" width="44" height="44" alt=""><div><b>ARTEX</b><span>Cyber AI Threat Daily News</span></div></a>
+ <nav class="mt-nav" aria-label="Site"><a href="./">Today</a><a href="dashboard.html">Dashboard</a><a href="vendor-attacks.html">Vendor attacks</a><a href="ioc-lookup.html">IOC lookup</a><a href="collected-iocs.html">IOC feed</a><a href="openvas.html">OpenVAS</a><a href="trending-malware.html">Malware</a><a href="threat-actors.html">Threat actors</a><a href="detection-engineering.html">Detection Studio</a><a href="ai-models.html">AI models</a><a href="ai-discovered.html">AI-found flaws</a><a href="osint-intelligence.html">OSINT</a><a href="regional-threats.html">Regions</a><a href="globe.html">Globe</a></nav><div class="header-actions"><button class="control" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</div></header>
+
+<main class="wrap va-main" id="ax-main">
+ <h1>ARTEX: what defenders need to know</h1>
+ <p class="va-intro">ARTEX is an AI tool that can run a cyberattack from first scan to data theft with little human help. It was made for authorised security testing, but criminals and state-linked groups now use it in real break-ins.</p>
+ <p class="va-small">Checked on 30 December 2026. Written from the public reports linked below.</p>
+ <div class="va-nums"><div><span>First released</span><b>July 2026</b></div><div><span>Original code closed</span><b>8 Oct 2026</b></div><div><span>Fastest reported cases</span><b>Under 3 hours</b></div><div><span>Exposed ARTEX consoles</span><b>1,600+</b></div></div>
+ <p class="va-hint">“Under 3 hours” is from choosing a target to privileged access. The console count is from the FBI in early November, and not every console belongs to an attacker. <a href="https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></p>
+ <nav class="va-groups ax-jump" aria-label="On this page"><a href="#first">What to do</a><a href="#spot">How to spot it</a><a href="#cases">Real attacks</a><a href="#iocs">Indicators</a><a href="#practice">Practise</a><a href="#about">Background</a></nav>
+
+ <section id="first"><h2>What to do first</h2>
+  <p class="va-hint">CISA says these tools change the speed and scale of attacks, not the methods. The basics still work, but they have to happen faster. <a href="https://www.insideprivacy.com/artificial-intelligence/cisa-and-fbi-issue-alerts-on-malicious-use-of-agentic-ai-frameworks/" target="_blank" rel="noopener noreferrer">Covington on the CISA and FBI alerts ↗</a></p>
+  <ol class="ax-steps">
+   <li><b>Decide now who can cut access without waiting.</b> Agree in advance to isolate a server or block an account automatically, then review it afterwards.</li>
+   <li><b>Fix internet-facing flaws fast.</b> Unit 42 suggests isolating or shielding the system within 24 hours and patching fully within 72.</li>
+   <li><b>Close what doesn’t need to be public.</b> Start with admin pages, test systems, and API documentation or source maps that show how your apps work.</li>
+   <li><b>Protect password reset and sign-up pages.</b> Add rate limits and bot checks. Unit 42 saw break-ins that used these pages and no software flaw.</li>
+   <li><b>Replace long-lived keys and app secrets.</b> Use short-lived access instead, and check third-party apps that can reach Microsoft 365 or Google Workspace.</li>
+   <li><b>Staff alerts at night and on holidays.</b> At DIVD, a warning sat unanswered for more than seven hours.</li>
+  </ol>
+  <p class="va-small">From <a href="https://www.ic3.gov/PSA/2026/PSA261205" target="_blank" rel="noopener noreferrer">FBI alert ↗</a> <a href="https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/" target="_blank" rel="noopener noreferrer">Unit 42 on ARTEX ↗</a> <a href="https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/" target="_blank" rel="noopener noreferrer">Unit 42 on defence ↗</a></p>
+ </section>
+
+ <section id="spot"><h2>How to spot it</h2>
+  <p class="va-hint">Look for behaviour first. Attackers can change names, addresses and user agents in seconds.</p>
+  <div class="va-list">
+   <article class="va-card"><h3>Machine rhythm</h3><p>Short bursts of 1 to 14 requests about a second apart, then a pause of 25 to 31 seconds while the AI decides what to do next.</p></article>
+   <article class="va-card"><h3>Fast self-correction</h3><p>A failed request is changed and tried again at once. After almost every write, it reads the result back to check that it worked.</p></article>
+   <article class="va-card"><h3>Instant use of stolen logins</h3><p>A password or key is used within about a minute of being found. New accounts may be created within seconds of each other.</p></article>
+   <article class="va-card"><h3>Many app secrets tested</h3><p>In Microsoft Entra, look for errors AADSTS7000215 (wrong secret) or AADSTS7000222 (expired secret), followed by a success from the same place.</p></article>
+   <article class="va-card"><h3>Made-up usernames</h3><p>Logins for accounts that could not exist, such as names starting “zz”, used to learn how your error messages differ.</p></article>
+   <article class="va-card"><h3>Numbered names</h3><p>Files, folders and accounts that contain “artex”, or that use “i” followed by a number, such as i4028.</p></article>
+   <article class="va-card"><h3>Web server starting a shell</h3><p>IIS, PHP, Apache or Tomcat starting cmd, PowerShell, bash, curl or certutil.</p></article>
+   <article class="va-card"><h3>Bursts in cloud logs</h3><p>Google counted 27 AWS events in 23 seconds during one check of what a stolen key could do.</p></article>
+  </div>
+  <p class="va-small">From <a href="https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/" target="_blank" rel="noopener noreferrer">Unit 42 ↗</a> <a href="https://www.ic3.gov/PSA/2026/PSA261205" target="_blank" rel="noopener noreferrer">FBI ↗</a> <a href="https://www.assumed-breach.com/blog/artex-agentic-attacks" target="_blank" rel="noopener noreferrer">Assumed Breach on AWS and Entra ↗</a> <a href="https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> <a href="https://andpalmier.com/posts/artex-source-behind-iocs/" target="_blank" rel="noopener noreferrer">Andrea Palmieri’s code analysis ↗</a>. For ready-made hunting queries, see our <a href="detection-engineering.html">Detection Studio</a>.</p>
+ </section>
+
+ <section id="cases"><h2>Real attacks</h2><div class="va-list"><article class="va-card"><div class="va-tags"><time>Sep 2026</time></div><h3>DIVD, Netherlands</h3><p>Attackers, probably using ARTEX, chained two unknown flaws in the Zammad help desk software. They stayed for about 26 hours and took 2,806 files. The first alert came 15 minutes after the break-in, but nobody answered it for more than seven hours.</p><div class="va-links"><a href="https://www.divd.nl/documents/DIVD-2026-00014-forensics-report.pdf" target="_blank" rel="noopener noreferrer">DIVD forensic report ↗</a></div></article><article class="va-card"><div class="va-tags"><time>Oct 2026</time></div><h3>ConnectWise Cloud Backup</h3><p>Microsoft blames the China-linked group Storm-0940. It used stolen app credentials to try to enter customers’ Microsoft 365 accounts. Some break-ins went from choosing a target to privileged access in under three hours.</p><div class="va-links"><a href="https://therecord.media/china-cyber-connectwise-ai" target="_blank" rel="noopener noreferrer">The Record ↗</a></div></article><article class="va-card"><div class="va-tags"><time>Sep to Oct 2026</time></div><h3>South Korean financial firms</h3><p>A group that CrowdStrike thinks speaks Chinese and wants money went after loan and staff systems. About 67,000 people were affected.</p><div class="va-links"><a href="https://www.vectra.ai/blog/artex-in-real-attacks-three-campaigns-since-september" target="_blank" rel="noopener noreferrer">Vectra AI ↗</a></div></article><article class="va-card"><div class="va-tags"><time>Oct 2026</time></div><h3>Vapor Panda espionage</h3><p>CrowdStrike first reported more than 200 targets in 14 countries, with at least nine broken into. It later raised the target count to about 290.</p><div class="va-links"><a href="https://www.vectra.ai/blog/artex-in-real-attacks-three-campaigns-since-september" target="_blank" rel="noopener noreferrer">Vectra AI ↗</a><a href="https://techreport.com/news/software/vapor-panda-artex-ai-espionage-crowdstrike/" target="_blank" rel="noopener noreferrer">TechReport ↗</a></div></article><article class="va-card"><div class="va-tags"><time>Dec 2026</time></div><h3>Ivanti cloud service</h3><p>Ivanti took its IT service management cloud offline. It says attackers used automated tools, including ARTEX, and reached login details that customers had shared.</p><div class="va-links"><a href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></div></article><article class="va-card"><div class="va-tags"><time>Dec 2026</time></div><h3>Orlando Health, United States</h3><p>The hospital group took systems offline on 20 December and moved to paper records. It says ARTEX was used, and that it believes the attack is contained.</p><div class="va-links"><a href="https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html" target="_blank" rel="noopener noreferrer">Security Affairs ↗</a></div></article></div></section>
+
+ <section id="iocs"><h2>Indicators</h2>
+  <p class="va-note">Use these to search your logs, not as a block list. Addresses change hands, and the FBI says to confirm each one before blocking. A match does not prove an attack, and no match does not mean you are safe.</p>
+  <section class="card va-controls" aria-label="Indicator filters"><label>Search<input type="search" id="ax-q" placeholder="Address, user agent or source"></label><label>Type<select id="ax-t"><option value="">All types</option></select></label><label>Source<select id="ax-s"><option value="">All sources</option></select></label></section>
+  <p class="va-small" id="ax-n" role="status">Loading…</p>
+  <p><button type="button" class="ax-btn" id="ax-copy">Copy shown</button> <button type="button" class="ax-btn" id="ax-csv">Download CSV</button></p>
+  <div class="va-tablewrap" tabindex="0" role="region" aria-label="Indicators"><table class="va-table ax-table"><thead><tr><th>Indicator</th><th>Type</th><th>What it is</th><th>Source</th><th>Reported</th></tr></thead><tbody id="ax-rows"></tbody></table></div>
+  <button type="button" class="ax-btn" id="ax-more" hidden>Show more</button>
+ </section>
+
+ <section id="practice"><h2>Practise finding it</h2>
+  <ul class="va-plain ax-res">
+   <li><time>Lab</time><div><a href="https://tryhackme.com/room/detectingartexattacks" target="_blank" rel="noopener noreferrer">ARTEX: Agentic Attacks Detection ↗</a><p>A 90-minute TryHackMe room on hunting ARTEX activity and fixing detection rules. You need an account.</p></div></li>
+   <li><time>Data</time><div><a href="https://agenticir.si/artifacts/air-ds-2026-001" target="_blank" rel="noopener noreferrer">ARTEX vs Mizan Chain: Simulation Evidence ↗</a><p>About 405 GB of logs, network captures, memory and disk images from a test attack on 15 machines. Free for non-commercial use. It contains real attack tools, so open it only on an isolated machine.</p></div></li>
+   <li><time>Research</time><div><a href="https://agenticir.si/" target="_blank" rel="noopener noreferrer">Agentic Incident Response ↗</a><p>Write-ups of that test. The AI reached a domain admin certificate in 1 hour 47 minutes and full control of the cloud tenant in 4 hours 14 minutes. Nobody acted on any alert.</p></div></li>
+   <li><time>Report</time><div><a href="https://dciftci.github.io/ai-artex-detection/" target="_blank" rel="noopener noreferrer">ARTEX Detection Report ↗</a><p>One researcher’s step-by-step detection notes on a single ARTEX case. We have not checked it against another source.</p></div></li>
+   <li><time>Case study</time><div><a href="https://www.divd.nl/documents/DIVD-2026-00014-forensics-report.pdf" target="_blank" rel="noopener noreferrer">DIVD forensic report ↗</a><p>A full public investigation of a real break-in, with a minute-by-minute timeline.</p></div></li>
+  </ul>
+ </section>
+
+ <section id="about"><h2>Background</h2>
+  <ul class="va-plain">
+   <li><time>Jul 2026</time><div>A developer called Autumn-27 publishes ARTEX as free, open source software.</div></li>
+   <li><time>Aug 2026</time><div>First known misuse, according to the FBI.</div></li>
+   <li><time>8 Oct 2026</time><div>The original code is closed. By then it had been copied more than 12,000 times, so it is still easy to find. <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt" target="_blank" rel="noopener noreferrer">Unit 42 ↗</a></div></li>
+   <li><time>13 Nov 2026</time><div>The FBI sends a technical warning to industry. <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener noreferrer">FBI FLASH ↗</a></div></li>
+   <li><time>30 Nov 2026</time><div>CISA publishes advice on ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. <a href="https://www.insideprivacy.com/artificial-intelligence/cisa-and-fbi-issue-alerts-on-malicious-use-of-agentic-ai-frameworks/" target="_blank" rel="noopener noreferrer">Summary ↗</a></div></li>
+   <li><time>5 Dec 2026</time><div>The FBI issues a public alert with 102 addresses. <a href="https://www.ic3.gov/PSA/2026/PSA261205" target="_blank" rel="noopener noreferrer">FBI alert ↗</a></div></li>
+   <li><time>Dec 2026</time><div>Unit 42 reports that servers it can detect running tools like this rose 113% between October and December. <a href="https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/" target="_blank" rel="noopener noreferrer">Unit 42 ↗</a></div></li>
+  </ul>
+  <p>ARTEX does not have its own AI. It sends its work to outside AI models, including commercial and open ones. Many unrelated groups use it, so finding ARTEX does not tell you who is attacking.</p>
+  <p>See also: <a href="ai-models.html">AI models and other AI attack tools</a>, <a href="threat-actors.html">threat actors</a> and <a href="ai-discovered.html">flaws discovered by AI</a>.</p>
+ </section>
+
+ <section class="card va-foot"><p><b>About this page:</b> a reading list shared by Cyber Triage on LinkedIn prompted it. We looked for the original reports ourselves and did not copy the list. This page links to no copy of ARTEX.</p><p><b>Corrections:</b> <a href="contact.html">tell us</a> if something is wrong or out of date.</p></section>
+</main>
+
+<footer class="site-foot"><div class="wrap"><p>Cyber AI Threat Daily News. Based on public reports linked on this page. <a href="./">Home</a> · <a href="sources.html">Sources</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+
+<script src="assets/artex.js?v=1" defer></script>
+<script src="assets/polish.js?v=5" defer></script>
+</body>
+</html>

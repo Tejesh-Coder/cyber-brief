@@ -1,0 +1,11 @@
+/* ARTEX page */
+.ax-page .va-main>section{margin-top:34px;scroll-margin-top:20px}.ax-page .va-main p{line-height:1.6}
+.ax-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}.ax-jump a:hover{border-color:var(--acc);color:var(--acc)}
+.ax-steps{margin:0 0 12px;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:12px}
+.ax-steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 60px;line-height:1.55;font-size:15px}.ax-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--accent-ink);font-weight:800;display:grid;place-items:center}.ax-steps b{display:block}
+.ax-page .va-plain{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:0 0 14px}.ax-page .va-plain li:first-child{border-top:0}
+.ax-page .va-tags time{margin-left:0}
+.ax-btn{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;margin:0 0 10px}#ax-more{margin-top:12px}
+.ax-table{min-width:820px}.ax-table code{font:600 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.ax-table td:first-child{max-width:380px}
+@media (max-width:760px){.ax-table{min-width:0}.ax-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ax-table tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.ax-table td{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:4px 0;border:0}.ax-table td::before{content:attr(data-l);color:var(--mute);font-size:13px}.ax-table td:first-child{display:block;max-width:none}.ax-table td:first-child::before{content:none}}
+.ax-page .va-list+.va-small{margin-top:14px}
