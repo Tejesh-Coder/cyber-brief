@@ -21,7 +21,8 @@ const RE={
  email:/\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}\b/gi,
  cidr:/\b(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}\/(?:3[0-2]|[12]?\d)\b/g,
  ipv4:/\b(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}\b/g,
- ipv6:/(?<![:\w])(?:[0-9a-f]{1,4}:){2,7}(?::|[0-9a-f]{1,4})(?:[0-9a-f:]*)(?![:\w])/gi,
+ cidr6:/(?<![\w:.])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}\/(?:12[0-8]|1[01]\d|\d{1,2})\b/gi,
+ ipv6:/(?<![\w:.])(?:(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}|(?:[0-9a-f]{1,4}:){1,7}:|(?:[0-9a-f]{1,4}:){1,6}:[0-9a-f]{1,4}|(?:[0-9a-f]{1,4}:){1,5}(?::[0-9a-f]{1,4}){1,2}|(?:[0-9a-f]{1,4}:){1,4}(?::[0-9a-f]{1,4}){1,3}|(?:[0-9a-f]{1,4}:){1,3}(?::[0-9a-f]{1,4}){1,4}|(?:[0-9a-f]{1,4}:){1,2}(?::[0-9a-f]{1,4}){1,5}|[0-9a-f]{1,4}:(?::[0-9a-f]{1,4}){1,6}|:(?:(?::[0-9a-f]{1,4}){1,7}|:)|::(?:ffff(?::0{1,4})?:)?(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)|(?:[0-9a-f]{1,4}:){1,4}:(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d))(?![\w:.])/gi,
  sha256:/\b[a-f0-9]{64}\b/gi, sha1:/\b[a-f0-9]{40}\b/gi, md5:/\b[a-f0-9]{32}\b/gi,
  cve:/\bCVE-\d{4}-\d{4,7}\b/gi,
  domain:/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23}\b/gi
@@ -36,9 +37,12 @@ function extract(text){
  (noSha256.match(RE.sha1)||[]).forEach(h=>add(h.toLowerCase(),"sha1"));
  (noSha256.replace(RE.sha1," ").match(RE.md5)||[]).forEach(h=>add(h.toLowerCase(),"md5"));
  (t.match(RE.cve)||[]).forEach(c=>add(c.toUpperCase(),"cve"));
- (t.match(RE.cidr)||[]).forEach(c=>add(c,"cidr"));
- (t.replace(RE.cidr," ").match(RE.ipv4)||[]).forEach(i=>add(i,"ipv4"));
- (t.match(RE.ipv6)||[]).forEach(i=>{if(validV6(i))add(i.toLowerCase(),"ipv6")});
+ (t.match(RE.cidr6)||[]).forEach(c=>{if(validV6(c.split("/")[0]))add(c.toLowerCase(),"cidr6")});
+ let tip=t.replace(RE.cidr6," ");
+ (tip.match(RE.ipv6)||[]).forEach(i=>{if(validV6(i))add(i.toLowerCase(),"ipv6")});
+ tip=tip.replace(RE.ipv6," ");
+ (tip.match(RE.cidr)||[]).forEach(c=>add(c,"cidr"));
+ (tip.replace(RE.cidr," ").match(RE.ipv4)||[]).forEach(i=>add(i,"ipv4"));
  const emailHosts=new Set(emails.map(e=>e.split("@")[1].toLowerCase()));
  const stripped=t.replace(RE.email," ");
  (stripped.match(RE.domain)||[]).forEach(d=>{d=d.toLowerCase().replace(/\.$/,"");const tld=d.split(".").pop();
@@ -52,6 +56,7 @@ const v4n=ip=>ip.split(".").reduce((a,o)=>a*256+ +o,0);
 const R4=[["0.0.0.0",8,"This network"],["10.0.0.0",8,"Private (RFC 1918)"],["100.64.0.0",10,"Carrier-grade NAT"],["127.0.0.0",8,"Loopback"],["169.254.0.0",16,"Link-local"],["172.16.0.0",12,"Private (RFC 1918)"],["192.0.0.0",24,"IETF protocol"],["192.0.2.0",24,"Documentation"],["192.168.0.0",16,"Private (RFC 1918)"],["198.18.0.0",15,"Benchmarking"],["198.51.100.0",24,"Documentation"],["203.0.113.0",24,"Documentation"],["224.0.0.0",4,"Multicast"],["240.0.0.0",4,"Reserved"]];
 function reserved(v,type){
  if(type==="cidr")return reserved(v.split("/")[0],"ipv4");
+ if(type==="cidr6")return reserved(v.split("/")[0],"ipv6");
  if(type==="ipv4"){const n=v4n(v);for(const [b,m,l] of R4){const s=2**(32-m),bn=v4n(b);if(n>=bn&&n<bn+s)return l}return ""}
  if(type==="ipv6"){const x=v.toLowerCase();if(x==="::1")return "Loopback";if(/^fe[89ab]/.test(x))return "Link-local";if(/^f[cd]/.test(x))return "Unique local";if(/^ff/.test(x))return "Multicast";if(/^2001:db8/.test(x))return "Documentation";if(x==="::")return "Unspecified";}
  return "";
@@ -61,7 +66,7 @@ function reserved(v,type){
 async function getJSON(url,opt){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);let r;try{r=await fetch(url,{...opt,cache:"no-store",signal:ac.signal})}finally{clearTimeout(tm)}if(r.status===404)return {__404:true};if(!r.ok)throw new Error(r.status);return r.json()}
 const BAD_TAGS=new Set(["malware","c2","compromised","botnet"]),WATCH_TAGS=new Set(["tor","scanner","proxy","vpn","honeypot","starlink"]);
 async function enrichIP(row,opt){
- const q=row.type==="cidr"?row.v.split("/")[0]:row.v;
+ const q=(row.type==="cidr"||row.type==="cidr6")?row.v.split("/")[0]:row.v;
  if(opt.geo){
   let ok=false;
   try{const g=await getJSON(`https://ipwho.is/${encodeURIComponent(q)}?fields=success,country_code,city,region,connection`);
@@ -69,7 +74,7 @@ async function enrichIP(row,opt){
   if(!ok){try{const g=await getJSON(`https://ipinfo.io/${encodeURIComponent(q)}/json`);if(!g.__404){row.country=g.country||"";row.city=[g.city,g.region].filter(Boolean).join(", ");row.org=g.org||"";row.host=g.hostname||"";if(g.bogon)row.reserved="Bogon";ok=true}}catch{}}
   if(!ok)row.errs.push("geo");
  }
- if(opt.ports&&row.type!=="cidr"){try{const s=await getJSON(`https://internetdb.shodan.io/${encodeURIComponent(q)}`);if(!s.__404){row.ports=s.ports||[];row.tags=s.tags||[];row.vulns=s.vulns||[];if(!row.host&&s.hostnames?.length)row.host=s.hostnames[0]}else row.ports=[]}catch(e){row.errs.push("ports")}}
+ if(opt.ports&&row.type!=="cidr"&&row.type!=="cidr6"){try{const s=await getJSON(`https://internetdb.shodan.io/${encodeURIComponent(q)}`);if(!s.__404){row.ports=s.ports||[];row.tags=s.tags||[];row.vulns=s.vulns||[];if(!row.host&&s.hostnames?.length)row.host=s.hostnames[0]}else row.ports=[]}catch(e){row.errs.push("ports")}}
  const tags=row.tags||[];
  if(tags.some(t=>BAD_TAGS.has(t)))row.verdict=["Suspicious","bad"];
  else if(tags.some(t=>WATCH_TAGS.has(t)))row.verdict=["Watch: "+tags.filter(t=>WATCH_TAGS.has(t)).join(", "),"warn"];
@@ -132,8 +137,9 @@ function domainTags(d,resolvedNone){
 function reputation(r){
  const t=[];
  if(r.reserved&&r.reserved!=="Bogon")return [["Internal / reserved","info"]];
- if(r.type==="ipv4"||r.type==="ipv6"||r.type==="cidr"){
+ if(r.type==="ipv4"||r.type==="ipv6"||r.type==="cidr"||r.type==="cidr6"){
   if(r.type==="cidr"){const m=+r.v.split("/")[1];t.push([`IPv4 range · ${(2**(32-m)).toLocaleString()} address${m===32?"":"es"}`,"info"]);}
+  if(r.type==="cidr6")t.push([`IPv6 range · /${r.v.split("/")[1]}`,"info"]);
   if(RESOLVERS.has(r.v))t.push(["Public DNS resolver","ok"]);
   if(r.org&&CLOUD.test(r.org))t.push(["Cloud / hosting provider","info"]);
   (r.tags||[]).forEach(x=>{if(ITAG[x])t.push(ITAG[x])});
@@ -166,7 +172,7 @@ function applyReputation(r){
 /* ---------- pivots ---------- */
 function pivots(r){
  const v=encodeURIComponent(r.v),L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>`;
- if(r.type==="cidr"){const net=encodeURIComponent(r.v);return [L(`https://www.abuseipdb.com/check-block/${net}`,"AbuseIPDB"),L(`https://www.shodan.io/search?query=net%3A${net}`,"Shodan"),L(`https://viz.greynoise.io/query?gnql=${net}`,"GreyNoise"),L(`https://search.censys.io/search?resource=hosts&q=ip%3A${net}`,"Censys"),L(`https://stat.ripe.net/app/launchpad/${net}`,"RIPEstat"),L(`https://bgp.he.net/net/${r.v}`,"bgp.he.net")].join(" ");}
+ if(r.type==="cidr"||r.type==="cidr6"){const net=encodeURIComponent(r.v);return [L(`https://www.abuseipdb.com/check-block/${net}`,"AbuseIPDB"),L(`https://www.shodan.io/search?query=net%3A${net}`,"Shodan"),L(`https://viz.greynoise.io/query?gnql=${net}`,"GreyNoise"),L(`https://search.censys.io/search?resource=hosts&q=ip%3A${net}`,"Censys"),L(`https://stat.ripe.net/app/launchpad/${net}`,"RIPEstat"),L(`https://bgp.he.net/net/${r.v}`,"bgp.he.net")].join(" ");}
  if(r.type==="ipv4"||r.type==="ipv6")return [L(`https://www.virustotal.com/gui/ip-address/${v}`,"VT"),L(`https://www.abuseipdb.com/check/${v}`,"AbuseIPDB"),L(`https://viz.greynoise.io/ip/${v}`,"GreyNoise"),L(`https://www.shodan.io/host/${v}`,"Shodan"),L(`https://talosintelligence.com/reputation_center/lookup?search=${v}`,"Talos"),L(`https://otx.alienvault.com/indicator/ip/${v}`,"OTX"),L(`https://search.censys.io/hosts/${v}`,"Censys"),L(`https://isc.sans.edu/ipinfo/${v}`,"SANS DShield"),L(`https://stat.ripe.net/app/launchpad/${v}`,"RIPEstat"),L(`https://www.blocklist.de/en/search.html?ip=${v}`,"Blocklist.de")].join(" ");
  if(r.type==="domain")return [L(`https://www.virustotal.com/gui/domain/${v}`,"VT"),L(`https://urlscan.io/search/#domain:${v}`,"urlscan"),L(`https://otx.alienvault.com/indicator/domain/${v}`,"OTX"),L(`https://talosintelligence.com/reputation_center/lookup?search=${v}`,"Talos"),L(`https://crt.sh/?q=${v}`,"crt.sh"),L(`https://rdap.org/domain/${v}`,"RDAP")].join(" ");
  if(r.type==="url")return [L(`https://www.virustotal.com/gui/search/${encodeURIComponent(v)}`,"VT"),L(`https://urlhaus.abuse.ch/browse.php?search=${v}`,"URLhaus"),L(`https://urlscan.io/search/#${v}`,"urlscan")].join(" ");
@@ -178,8 +184,8 @@ function pivots(r){
 
 /* ---------- state + render ---------- */
 let rows=[],filter="all",running=false;
-const TYPE={ipv4:"IPv4",ipv6:"IPv6",cidr:"IPv4 range",domain:"Domain",url:"URL",email:"Email",md5:"MD5",sha1:"SHA-1",sha256:"SHA-256",cve:"CVE"};
-const group=t=>t==="ipv4"||t==="ipv6"||t==="cidr"?"ip":["md5","sha1","sha256"].includes(t)?"hash":t;
+const TYPE={ipv4:"IPv4",ipv6:"IPv6",cidr:"IPv4 range",cidr6:"IPv6 range",domain:"Domain",url:"URL",email:"Email",md5:"MD5",sha1:"SHA-1",sha256:"SHA-256",cve:"CVE"};
+const group=t=>t==="ipv4"||t==="ipv6"||t==="cidr"||t==="cidr6"?"ip":["md5","sha1","sha256"].includes(t)?"hash":t;
 const excluded=()=>new Set(($("opt-cc").value||"").toUpperCase().split(/[^A-Z]+/).filter(Boolean));
 function visible(){
  const ex=excluded(),q=$("ioc-q").value.trim().toLowerCase();
@@ -249,7 +255,7 @@ const rowOf=r=>[r.v,TYPE[r.type],r.verdict?.[0]||"",(r.rep||[]).map(x=>x[0]).joi
 function download(blob,name){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 const stamp=()=>new Date().toISOString().slice(0,10);
 $("ioc-csv").onclick=()=>{const cell=x=>{let t=String(x??"");if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};download(new Blob(["\ufeff"+[HEAD,...visible().map(rowOf)].map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),`ioc-lookup-${stamp()}.csv`)};
-$("ioc-copy").onclick=e=>{const b=e.currentTarget,t=[HEAD,...visible().map(rowOf)].map(r=>r.join("\t")).join("\n");const ok=()=>{const o=b.textContent;b.textContent="Copied ✓";setTimeout(()=>b.textContent=o,1600)};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(ok,()=>{b.textContent="Copy blocked"});else{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch{}ta.remove()}};
+$("ioc-copy").onclick=e=>{const b=e.currentTarget,t=[HEAD,...visible().map(rowOf)].map(r=>r.map(x=>{let s=String(x??"");return /^[\s]*[=+@-]/.test(s)?"'"+s:s}).join("\t")).join("\n");const ok=()=>{const o=b.textContent;b.textContent="Copied ✓";setTimeout(()=>b.textContent=o,1600)};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(ok,()=>{b.textContent="Copy blocked"});else{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch{}ta.remove()}};
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
 function zip(files){const enc=new TextEncoder(),parts=[],central=[];let off=0;
@@ -377,7 +383,7 @@ window.iocLoadFeed=loadFeed;
  try{const r=await fetch("assets/threat-domains.json",{cache:"no-store"});const g=await r.json();
   for(const it of (g.items||[])){const v=String(it.v).toLowerCase();if(!have.has(v)){have.add(v);data.push({v:it.v,type:"domain",malware:it.cat||"",source:it.source||"blocklist",url:it.url||"",date:it.date||g.updated||"",x:false})}}
  }catch{}
- const grp=t=>["md5","sha1","sha256"].includes(t)?"hash":(t==="ipv4"||t==="ipv6"||t==="cidr")?"ipv4":t;
+ const grp=t=>["md5","sha1","sha256"].includes(t)?"hash":(t==="ipv4"||t==="ipv6"||t==="cidr"||t==="cidr6")?"ipv4":t;
  const draw=()=>{
   const ty=$("col-type").value,xo=$("col-x").checked,q=($("col-q").value||"").trim().toLowerCase();
   const rows=data.filter(e=>(ty==="all"||grp(e.type)===ty)&&(!xo||e.x)&&(!q||(e.v+" "+(e.malware||"")+" "+(e.source||"")).toLowerCase().includes(q)))
