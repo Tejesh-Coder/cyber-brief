@@ -16,3 +16,4 @@
 @media (max-width:760px){.ad-map text:not(.big):not(.cap){display:none}.ad-map .big{font-size:60px}.ad-map .cap{font-size:25px}.ad-lists{grid-template-columns:1fr}.ad-table td:first-child{min-width:0;max-width:none}}
 @media (prefers-reduced-motion:reduce){.ad-rib{transition:none}}
 .ad-table .am-chk{white-space:nowrap}
+.ad-syncrow{margin:0 0 14px}.ad-syncrow .am-more{margin:0;background:var(--acc);border-color:var(--acc);color:var(--accent-ink)}.ad-syncrow .am-more:disabled{opacity:.75}
