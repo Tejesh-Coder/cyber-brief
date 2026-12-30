@@ -29,6 +29,7 @@ EXTRA=[("CVE-2024-9143","Google OSS-Fuzz AI","Autonomous","https://security.goog
 ("CVE-2025-37899","OpenAI","Human+AI","https://sean.heelan.io/2025/05/22/how-i-used-o3-to-find-cve-2025-37899/"),
 ("CVE-2024-50334","XBOW","Autonomous","https://xbow.com/blog/xbow-scoold-vuln")]+[("CVE-"+i,"XBOW","Autonomous",X) for i in(
 "2024-52597 2024-52598 2024-53844 2024-53930 2024-53982 2025-0133 2025-8264 2025-8868 2025-24853 2025-24854 2025-24961 2025-25189 2025-25190 2025-25284 2025-25286 2025-25295 2025-25296 2025-25297 2025-27092 2025-27136 2025-27888 2025-30220 2025-32013 2025-49493 2025-58360").split()]
+NAMES={"CVE-2024-53930":("WikiDocs","WikiDocs"),"CVE-2025-8264":("Z-Push","Z-Push")}
 def kind(w):
     for n in w:
         for k,s in KIND:
@@ -58,7 +59,7 @@ def main():
             if l.startswith("| [CVE-") and len(c)==14 and c[7] in("Autonomous","Human+AI"): rows.append(c)
     if len(rows)<300: sys.exit(f"Only {len(rows)} rows found; the tracker layout may have changed. Nothing written.")
     have={re.search(r"CVE-\d{4}-\d+",c[0]).group(0) for c in rows}
-    rows+=[[i,"","","","","",a,m,f"[Finder's announcement]({u})"] for i,a,m,u in EXTRA if i not in have]
+    rows+=[[i,"",*NAMES.get(i,("Not stated","")),"","",a,m,f"[Finder's announcement]({u})"] for i,a,m,u in EXTRA if i not in have]
     kev={v["cveID"]:v["dateAdded"] for v in json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"))["vulnerabilities"]}
     if len(kev)<1000: sys.exit("The CISA list looks incomplete. Nothing written.")
     sig=hashlib.sha256((seen_txt+open(os.path.abspath(__file__),encoding="utf-8").read()).encode()).hexdigest()[:16]
