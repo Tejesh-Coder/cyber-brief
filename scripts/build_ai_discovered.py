@@ -2,8 +2,10 @@
 """Build assets/ai-discovered.json: CVEs that a public source credits to an AI system.
 Securin's public tracker is used only to find candidate CVE ids and evidence links. Titles, products,
 scores, weaknesses, dates and credits come from the official CVE records, and exploitation from CISA KEV.
-Run from the repo root: python3 scripts/build_ai_discovered.py"""
-import json,re,sys,datetime as dt,urllib.request,os
+The hourly job runs it with a folder: python3 scripts/build_ai_discovered.py live-out
+Run by hand from the repo root without a folder to refresh the published copy in assets/.
+The CVE records are read again when the tracker changes or once a day; CISA KEV is read every time."""
+import json,re,sys,hashlib,datetime as dt,urllib.request,os
 from concurrent.futures import ThreadPoolExecutor
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T="https://raw.githubusercontent.com/securin-public/frontier-ai-cve-tracker/HEAD/"
@@ -31,15 +33,30 @@ MAIL=re.compile(r"\s*[(<]?[\w.+-]+@[\w-]+\.[\w.]+[)>]?")
 SHORT={"Apache Software Foundation":"Apache","Legion of the Bouncy Castle Inc.":"Bouncy Castle","The Document Foundation":"LibreOffice","Wireshark Foundation":"Wireshark","Joomla! Project":"Joomla","nodejs":"Node.js","rejetto":"Rejetto","jfrog":"JFrog","twigphp":"Symfony","The Libreswan Project":"Libreswan","mastodon":"Mastodon","frrouting":"FRRouting","HP Inc.":"HP"}
 def cut(s,n): return s if len(s)<=n else s[:n].rsplit(" ",1)[0]+"…"
 def main():
-    rows=[]
+    out_path=os.path.join(sys.argv[1] if len(sys.argv)>1 else os.path.join(ROOT,"assets"),"ai-discovered.json")
+    now=dt.datetime.now(dt.timezone.utc).replace(microsecond=0); stamp=now.isoformat().replace("+00:00","Z")
+    old=None
+    for p in(out_path,os.path.join(ROOT,"assets/ai-discovered.json")):
+        try: old=json.load(open(p,encoding="utf-8")); break
+        except Exception: pass
+    def save(o):
+        with open(out_path+".tmp","w",encoding="utf-8") as f: json.dump(o,f,ensure_ascii=False,separators=(",",":")); f.write("\n")
+        os.replace(out_path+".tmp",out_path)
+    rows=[]; seen_txt=""
     for i in range(1,30):
         try: txt=get(T+f"CVES-part{i}.md")
         except Exception: break
+        seen_txt+=txt
         for l in txt.splitlines():
             c=[x.strip() for x in l.strip().strip("|").split(" | ")]
             if l.startswith("| [CVE-") and len(c)==14 and c[7] in("Autonomous","Human+AI"): rows.append(c)
     if len(rows)<300: sys.exit(f"Only {len(rows)} rows found; the tracker layout may have changed. Nothing written.")
     kev={v["cveID"]:v["dateAdded"] for v in json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"))["vulnerabilities"]}
+    if len(kev)<1000: sys.exit("The CISA list looks incomplete. Nothing written.")
+    sig=hashlib.sha256((seen_txt+open(os.path.abspath(__file__),encoding="utf-8").read()).encode()).hexdigest()[:16]
+    if old and old.get("sig")==sig and old.get("read") and (now-dt.datetime.fromisoformat(old["read"].replace("Z","+00:00"))).total_seconds()<86400:
+        for x in old["items"]: x["x"]=kev.get(x["id"],"")
+        old["updated"]=stamp; save(old); print("Tracker unchanged;",len(old["items"]),"entries checked against CISA KEV"); return
     def one(c):
         cid=re.search(r"CVE-\d{4}-\d+",c[0]).group(0); y,n=cid.split("-")[1:]
         d=json.loads(get(f"https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/{y}/{n[:-3] or 0}xxx/{cid}.json"))
@@ -64,8 +81,9 @@ def main():
     with ThreadPoolExecutor(12) as ex: L=[x for x in ex.map(one,rows) if x]
     seen={}; [seen.setdefault(x["id"],x) for x in L]
     L=sorted(seen.values(),key=lambda x:(x["d"],x["id"]),reverse=True)
+    if old and len(L)<.8*len(old["items"]): sys.exit(f"Only {len(L)} entries, down from {len(old['items'])}. Previous list kept.")
     up=re.search(r"Last updated: (\d{4}-\d\d-\d\d)",get(T+"README.md"))
-    out={"schema":1,"updated":dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date().isoformat(),"trackerDate":up.group(1) if up else "","items":L}
-    with open(os.path.join(ROOT,"assets/ai-discovered.json"),"w",encoding="utf-8") as f: json.dump(out,f,ensure_ascii=False,separators=(",",":")); f.write("\n")
+    out={"schema":1,"updated":stamp,"read":stamp,"sig":sig,"trackerDate":up.group(1) if up else "","items":L}
+    save(out)
     print(len(L),"entries;",sum(x["e"]=="CVE record" for x in L),"confirmed in the CVE record;",sum(bool(x["x"]) for x in L),"in CISA KEV")
 if __name__=="__main__": main()
