@@ -57,7 +57,7 @@ window.fetch=async(input,init)=>{
   if(Array.isArray(l?.items)&&l.items.length)return json(l);
   return native(input,init);
  }
- if(name==="globe-live.json"||name==="threat-domains.json"||name==="vendor-attacks.json"||name==="vendor-direct.json"||name==="ai-models.json"){
+ if(name==="globe-live.json"||name==="threat-domains.json"||name==="vendor-attacks.json"||name==="vendor-direct.json"||name==="ai-models.json"||name==="ai-discovered.json"){
   const list=name==="globe-live.json"?"points":name==="ai-models.json"?"models":"items",[r,l]=await Promise.all([native(input,init),live(name)]);
   if(!Array.isArray(l?.[list])||!l[list].length)return r;if(!r.ok)return json(l);
   const copy=r.clone();try{return String(l.updated||"")>=String((await r.json()).updated||"")?json(l):copy}catch{return copy}

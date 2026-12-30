@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "items": [
   {
    "c": "Vulnerability intelligence",
@@ -105,6 +105,20 @@
    "u": "https://github.com/pypa/advisory-database",
    "s": "Used",
    "t": "Package flaws in the vulnerability search"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "Securin AI-discovered CVE tracker",
+   "u": "https://github.com/securin-public/frontier-ai-cve-tracker",
+   "s": "Used",
+   "t": "Used to find the entries on AI-discovered vulnerabilities"
+  },
+  {
+   "c": "Vulnerability intelligence",
+   "n": "HexBrain",
+   "u": "https://hexbrainai.com/",
+   "s": "Linked",
+   "t": "Map of public HackerOne bug reports. We link to it and do not copy its data"
   },
   {
    "c": "Threat intelligence and IOCs",
