@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
  "families": {},
  "all": [
@@ -72,6 +72,13 @@
    "date": "2026-12-29",
    "source": "The Hacker News",
    "title": "PaperCut releases fixes for flaws already used in attacks"
+  },
+  {
+   "v": "CVE-2026-84726",
+   "type": "cve",
+   "date": "2026-12-29",
+   "source": "Canadian Centre for Cyber Security",
+   "title": "Canadian Cyber Centre: Hitachi HA Monitor Option"
   },
   {
    "v": "CVE-2026-125632",
