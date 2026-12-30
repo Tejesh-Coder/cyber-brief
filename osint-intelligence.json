@@ -2,10 +2,10 @@
   "schema": 1,
   "latestScan": {
     "date": "2026-12-31",
-    "from": "2026-12-30",
+    "from": "2026-12-29",
     "to": "2026-12-31",
     "status": "partial",
-    "note": "Second pass on 31 December: every curated publication source was opened, though CyberAlberta showed no dated reports; the X account was not reviewed. Six research sources were added. Added 10 reports and 96 indicators."
+    "note": "All 23 registered sources attempted; 22 public pages, publication indexes or provider documentation accessible, one X account inaccessible (Twitter retry also failed). Four credential-required and six link/index-only providers have no live ingestion; documentation is not feed ingestion. CyberAlberta homepage lacks confirmed dated recent reports. CERT-In and CISA KEV reviewed in read-only source-watch context. Added 1 distinct disclosure; 0 indicators; prior reports and indicators retained. The 30 Dec Mojolicious follow-up was reviewed but not counted as a separate incident."
   },
   "sources": [
     {
@@ -15,8 +15,8 @@
       "url": "https://threatfox.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-30",
-      "note": "Community API documentation reviewed 30 Dec; Auth-Key required; no queries or live-feed retrieval.",
+      "lastChecked": "2026-12-31",
+      "note": "Community API documentation reviewed 31 Dec; Auth-Key required; no queries or live-feed retrieval.",
       "terms": "https://threatfox.abuse.ch/api/"
     },
     {
@@ -26,7 +26,7 @@
       "url": "https://urlhaus.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "Community API and export requirements reviewed; Auth-Key required. No data or feeds retrieved.",
       "terms": "https://urlhaus.abuse.ch/api/"
     },
@@ -37,7 +37,7 @@
       "url": "https://bazaar.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "Community API documentation reviewed; Auth-Key required. No malware downloads, queries or submissions.",
       "terms": "https://bazaar.abuse.ch/api/"
     },
@@ -48,7 +48,7 @@
       "url": "https://openphish.com/phishing_feeds.html",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "Feed documentation and Terms of Use reviewed. Redistribution authorization not established; no feed downloaded.",
       "terms": "https://openphish.com/terms.html"
     },
@@ -59,7 +59,7 @@
       "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "DROP documentation and fair-use policy reviewed. No blocklist obtained or republished.",
       "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
     },
@@ -70,7 +70,7 @@
       "url": "https://cert.pl/en/warning-list/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "Warning List documentation reviewed. No domains retrieved or republished.",
       "terms": ""
     },
@@ -81,7 +81,7 @@
       "url": "https://www.circl.lu/doc/misp/feed-osint/",
       "mode": "Public index; link only",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "Public MISP OSINT directory index reached; file modification dates visible 29 Dec, not original event dates. No event files downloaded.",
       "terms": ""
     },
@@ -92,8 +92,8 @@
       "url": "https://otx.alienvault.com/api",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-30",
-      "note": "API landing page and official OTX EULA reviewed; credential-gated ingestion not enabled. No lookups or redistribution.",
+      "lastChecked": "2026-12-31",
+      "note": "31 Dec: API landing page loads a shell; official OTX EULA reviewed. Credential-gated ingestion not enabled; no lookups.",
       "terms": "https://www.levelblue.com/legal/otx-eula-terms"
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://docs.greynoise.io/docs/using-the-greynoise-community-api",
       "mode": "Provider link / limited API",
       "status": "link-only",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "Community API documentation reviewed. No API lookup or response redistribution.",
       "terms": ""
     },
@@ -114,7 +114,7 @@
       "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
       "mode": "Provider link / restricted API",
       "status": "link-only",
-      "lastChecked": "2026-12-30",
+      "lastChecked": "2026-12-31",
       "note": "Public versus premium API documentation reviewed; no lookup, enrichment or redistribution.",
       "terms": ""
     },
@@ -181,7 +181,7 @@
       "mode": "Public posts, manual review",
       "status": "unavailable",
       "lastChecked": "2026-12-25",
-      "note": "30 Dec: registered X account and alternate Twitter URL attempted; neither accessible. Previous lastChecked retained.",
+      "note": "31 Dec: registered X account and alternate Twitter URL retried, both unavailable. Previous lastChecked retained.",
       "terms": "https://x.com/en/tos"
     },
     {
@@ -192,7 +192,7 @@
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-31",
-      "note": "December index and four original posts of 29 Dec reviewed; newest index entries 30 Dec.",
+      "note": "December index and 30 December archive reviewed, including original CPAN Audio::Scan and updated Mojolicious reports. No IOC files obtained.",
       "terms": ""
     },
     {
@@ -263,6 +263,25 @@
     }
   ],
   "reports": [
+    {
+      "id": "oss-security-audio-scan-20261229",
+      "source": "oss-security",
+      "date": "2026-12-29",
+      "title": "Perl Audio::Scan disclosure: out-of-bounds read in media metadata parsing",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/30/1",
+      "topics": [
+        "vulnerabilities",
+        "media-parsing",
+        "software-dependencies"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "The CPAN Security Group reported a buffer over-read affecting Audio::Scan before version 1.15 during parsing of untrusted audio metadata. Inventory upload and metadata-processing services using the module, upgrade to version 1.15 or later, and validate file-handling controls. Original disclosure message dated 29 December, archived 30 December. No active exploitation established.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-114632"
+      ]
+    },
     {
       "id": "iverify-p7-ios-stealer-20261229",
       "source": "iverify",
