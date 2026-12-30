@@ -3,6 +3,8 @@
 const $=id=>document.getElementById(id),root=document.documentElement;
 const E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch{return ""}};
+const CONF={"confirmed":["Confirmed","The vendor, an official agency or the affected organisation published this, and we opened that page."],"reported":["Reported","A reputable outlet or researcher says this. We have not confirmed it on the primary source."],"unconfirmed":["Unconfirmed","A claim or early signal. Do not act on it alone."]};
+const conf=x=>{const c=Object.hasOwn(CONF,x?.conf)?CONF[x.conf]:null;return c?`<a class="cf ${x.conf}" href="about.html#confidence" title="${c[1]}">${c[0]}</a>`:''};
 const long=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 const paint=()=>{$("theme").textContent=root.dataset.theme==="dark"?"Light":"Dark"};paint();
 $("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("site-theme",root.dataset.theme)}catch{}paint()};
@@ -27,13 +29,13 @@ function draw(){
 }
 function show(B){
  const b=B[0],L=b.lead||{},page=`/briefs/${b.date}.html`,u=safe(L.url);
- $("when").textContent="Today’s main stop, "+long(b.date);$("title").textContent=L.title||"";
+ $("when").textContent="Today’s main stop, "+long(b.date);$("title").textContent=L.title||"";$("leadconf").innerHTML=conf(L);
  if(b.date<new Date(Date.now()+108e5).toISOString().slice(0,10))$("when").textContent="Latest main stop, "+long(b.date);
  $("why").textContent=L.why||L.summary||"";$("act").innerHTML=L.action?"<b>Do this now:</b> "+E(L.action):"";
  $("go").innerHTML=`<a class="btn" href="${page}">Read the full brief</a>`+(u?`<a href="${E(u)}" rel="noopener">Source: ${E(L.source||"article")}</a>`:"");
  const G=LINES.map(([k,c,n,s])=>[c,n,s,(b.items||[]).filter(i=>lineOf(i)===k).sort((x,y)=>rank(x)-rank(y))]).filter(g=>g[3].length);
  $("lines").innerHTML=G.map(([c,n,s,I])=>`<section class="ln ${c}"><h2>${n}<span>${s}</span></h2><ol>`+I.slice(0,MAX).map(i=>{const h=safe(i.url),t=E(i.title);
-  return `<li><span class="t">${E(i.tag)}</span><h3>${h?`<a href="${E(h)}" rel="noopener">${t}</a>`:t}</h3><p>${E(i.action||i.summary)}</p>${i.source?`<p class="s">Source: ${E(i.source)}</p>`:""}</li>`}).join("")+(I.length>MAX?`<li class="m"><a href="${page}">${I.length-MAX} more in the full brief</a></li>`:"")+"</ol></section>").join("");
+  return `<li><span class="t">${E(i.tag)}</span>${conf(i)}<h3>${h?`<a href="${E(h)}" rel="noopener">${t}</a>`:t}</h3><p>${E(i.action||i.summary)}</p>${i.source?`<p class="s">Source: ${E(i.source)}</p>`:""}</li>`}).join("")+(I.length>MAX?`<li class="m"><a href="${page}">${I.length-MAX} more in the full brief</a></li>`:"")+"</ol></section>").join("");
  draw();
  const P=b.patch||[];$("patch").hidden=!P.length;$("patchlist").innerHTML=P.map(p=>`<li><em>${E(p.status)}</em><b>${E(p.product)}</b><span>${E(p.fix)}</span></li>`).join("");
  const V=b.vulns||[],z=V.filter(v=>v.status==="zero-day").length,x=V.filter(v=>v.status==="exploited").length+z;

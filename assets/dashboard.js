@@ -10,6 +10,8 @@ let briefs=[],cur=null,cat='all',q='',vf='all',vq='',selectedDate='',dateScoped=
 const dt=d=>{const [y,m,dd]=String(d).split('-').map(Number);return new Date(y,(m||1)-1,dd||1)};
 const fmt=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const short=d=>{const x=dt(d);return isNaN(x)?String(d):x.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+const CONF={"confirmed":["Confirmed","The vendor, an official agency or the affected organisation published this, and we opened that page."],"reported":["Reported","A reputable outlet or researcher says this. We have not confirmed it on the primary source."],"unconfirmed":["Unconfirmed","A claim or early signal. Do not act on it alone."]};
+const conf=x=>{const c=Object.hasOwn(CONF,x?.conf)?CONF[x.conf]:null;return c?`<a class="cf ${x.conf}" href="about.html#confidence" title="${c[1]}">${c[0]}</a>`:''};
 const link=(u,s)=>url(u)?`<a href="${esc(url(u))}" target="_blank" rel="noopener">${esc(s||'Source')} ↗</a>`:esc(s||'');
 function buildCalendar(){
   const all=[...briefs.map(b=>b.date),archiveCalendar.from,archiveCalendar.to].filter(Boolean).sort();
@@ -64,7 +66,7 @@ function render(){
   const lvl=crit>=3?'Severe':crit>=1?'High':'Guarded';
   $('#dm').textContent='Threat level: '+lvl;$('#dm').className='lvl '+(lvl!=='Guarded'?'sev':'guarded');$('#share').disabled=false;
   const L=cur.lead||{};
-  $('#lead').innerHTML=`<figure class="feature-visual"><img src="assets/editorial-datacenter.webp" alt="Illustrative enterprise data centre" width="1180" height="666"><figcaption>Editorial illustration</figcaption></figure><div class="feature-copy"><span class="kicker">${esc(L.kicker||'Lead story')}</span><h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div>${window.attackChain?window.attackChain({...L,tag:L.kicker,cat:'lead'},{open:true}):''}<div class="src">${link(L.url,L.source)}</div></div>`;
+  $('#lead').innerHTML=`<figure class="feature-visual"><img src="assets/editorial-datacenter.webp" alt="Illustrative enterprise data centre" width="1180" height="666"><figcaption>Editorial illustration</figcaption></figure><div class="feature-copy"><span class="kicker">${esc(L.kicker||'Lead story')}</span>${conf(L)}<h2>${esc(L.title)}</h2><p class="sum">${esc(L.summary)}</p>${cur.note?`<div class="ed"><b>Editor's note · Venkata Tejesh Reddy Boreddy</b><p>${esc(cur.note)}</p></div>`:''}<div class="why"><div><b>Why it matters</b>${esc(L.why)}</div><div><b class="r">What to do</b>${esc(L.action)}</div></div>${window.attackChain?window.attackChain({...L,tag:L.kicker,cat:'lead'},{open:true}):''}<div class="src">${link(L.url,L.source)}</div></div>`;
   const sv={critical:0,high:1},xs=items.map((y,j)=>[y,j]).sort((a,b)=>(sv[a[0].sev]??2)-(sv[b[0].sev]??2)).slice(0,5);
   $('#latest').innerHTML=`<div class="rail-heading"><h2>Top stories</h2><span>${items.length} reports</span></div><div class="latest-list">${xs.map(([y,j])=>`<button data-j="${j}" data-sev="${esc(y.sev||'')}"><small>${esc(y.tag||'News')}</small><strong>${esc(y.title)}</strong><span class="story-arrow" aria-hidden="true">↗</span></button>`).join('')||'<p class="empty">No additional stories.</p>'}</div><a class="view-all" href="#${esc(cur.date)}/news/all">View all stories <span aria-hidden="true">→</span></a>`;
   radar(items);
@@ -80,7 +82,7 @@ function render(){
   const t=q.toLowerCase();
   const show=items.map((y,j)=>[y,j]).filter(([y])=>(cat==='all'||y.cat===cat)&&(!t||[y.title,y.summary,y.action,y.source].join(' ').toLowerCase().includes(t)));
   $('#ncount').textContent=show.length+' of '+items.length+' stories';
-  $('#feed').innerHTML=CATS.filter(([k])=>cat==='all'||cat===k).map(([k,l,,col])=>{const xs=show.filter(([y])=>y.cat===k);if(!xs.length)return '';return `<section class="sec" style="--c:${col}"><h2><i></i>${esc(l)}</h2><div class="items">${xs.map(([y,j])=>`<article class="it" id="it-${j}">${y.tag?`<span class="tag ${esc(y.sev||'')}">${esc(y.tag)}</span>`:''}<h3>${esc(y.title)}</h3><p>${esc(y.summary)}</p>${y.action?`<p class="act"><b>Do:</b> ${esc(y.action)}</p>`:''}<div class="src">${link(y.url,y.source)}</div></article>`).join('')}</div></section>`}).join('')||'<p class="empty">Nothing matches that filter.</p>';
+  $('#feed').innerHTML=CATS.filter(([k])=>cat==='all'||cat===k).map(([k,l,,col])=>{const xs=show.filter(([y])=>y.cat===k);if(!xs.length)return '';return `<section class="sec" style="--c:${col}"><h2><i></i>${esc(l)}</h2><div class="items">${xs.map(([y,j])=>`<article class="it" id="it-${j}">${y.tag?`<span class="tag ${esc(y.sev||'')}">${esc(y.tag)}</span>`:''}${conf(y)}<h3>${esc(y.title)}</h3><p>${esc(y.summary)}</p>${y.action?`<p class="act"><b>Do:</b> ${esc(y.action)}</p>`:''}<div class="src">${link(y.url,y.source)}</div></article>`).join('')}</div></section>`}).join('')||'<p class="empty">Nothing matches that filter.</p>';
   renderEditionLibrary();
   renderWorkspace();
 }
@@ -103,7 +105,7 @@ function vrender(){
   const rows=filteredVulns(),cv=x=>parseFloat(x.cvss)||0;
   $('#vcount').textContent=rows.length+' of '+vulns().length+' vulnerabilities';
   $('#export').disabled=!rows.length;
-  $('#vtable').innerHTML=rows.map(x=>{const st=VST[x.status]||[x.status||'Unknown'];return `<tr><td><span class="pill ${esc(x.status||'')}">${esc(st[0])}</span>${x.kev?`<span class="kev">${esc(x.kev)}</span>`:''}</td><td class="cve">${url(x.url)?`<a href="${esc(url(x.url))}" target="_blank" rel="noopener">${esc(x.cve||'No CVE')}</a>`:esc(x.cve||'No CVE')}</td><td class="prod"><b>${esc(x.product)}</b><span>${esc(x.flaw)}</span></td><td class="cvss${cv(x)>=9?' c':''}">${esc(x.cvss||'–')}</td><td>${esc(x.fix)}</td><td class="when">${esc(x.seen?short(x.seen):'')}</td></tr>`}).join('')||'<tr><td colspan="6">Nothing matches that filter.</td></tr>';
+  $('#vtable').innerHTML=rows.map(x=>{const st=VST[x.status]||[x.status||'Unknown'];return `<tr><td><span class="pill ${esc(x.status||'')}">${esc(st[0])}</span>${x.kev?`<span class="kev">${esc(x.kev)}</span>`:''}${conf(x)}</td><td class="cve">${url(x.url)?`<a href="${esc(url(x.url))}" target="_blank" rel="noopener">${esc(x.cve||'No CVE')}</a>`:esc(x.cve||'No CVE')}</td><td class="prod"><b>${esc(x.product)}</b><span>${esc(x.flaw)}</span></td><td class="cvss${cv(x)>=9?' c':''}">${esc(x.cvss||'–')}</td><td>${esc(x.fix)}</td><td class="when">${esc(x.seen?short(x.seen):'')}</td></tr>`}).join('')||'<tr><td colspan="6">Nothing matches that filter.</td></tr>';
 }
 function jump(j){
   const x=(cur.items||[])[j];if(!x)return;
@@ -128,7 +130,7 @@ $('#vq').addEventListener('input',e=>{vq=e.target.value;vrender()});
 $('#export').addEventListener('click',()=>{
   if(!cur)return;
   const cell=v=>{let t=String(v??'');if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
-  const rows=[['Status','CVE','Product','Flaw','CVSS','Fix','Seen','Source'],...filteredVulns().map(x=>[(VST[x.status]||[x.status])[0],x.cve,x.product,x.flaw,x.cvss,x.fix,x.seen,x.url])];
+  const rows=[['Status','CVE','Product','Flaw','CVSS','Fix','Seen','Source','Confidence'],...filteredVulns().map(x=>[(VST[x.status]||[x.status])[0],x.cve,x.product,x.flaw,x.cvss,x.fix,x.seen,x.url,(CONF[x.conf]||[''])[0]])];
   const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='cyber-threats-'+cur.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 });
@@ -316,7 +318,7 @@ function switchView(v,s,opts={}){
 function storyCard(x,{includeDate=false}={}){
   const category=CATS.find(([key])=>key===x.cat)?.[1]||'Headline';
   return `<article class="it catalog-card"${!includeDate&&!x.isLead&&Number.isInteger(x.index)?` id="story-${x.index}"`:''} style="--c:${x.isLead?'var(--acc)':CATS.find(([key])=>key===x.cat)?.[3]||'var(--line)'}">
-    <div class="story-meta"><span class="tag ${esc(x.sev||'')}">${esc(x.tag||category)}</span>${x.isLead?'<span class="lead-label">Lead story</span>':''}${includeDate?`<span class="story-date">${esc(short(x.date))}</span>`:''}</div>
+    <div class="story-meta"><span class="tag ${esc(x.sev||'')}">${esc(x.tag||category)}</span>${conf(x)}${x.isLead?'<span class="lead-label">Lead story</span>':''}${includeDate?`<span class="story-date">${esc(short(x.date))}</span>`:''}</div>
     <h3>${esc(x.title)}</h3><p>${esc(x.summary||'')}</p>
     ${x.why?`<p class="catalog-why"><strong>Why it matters:</strong> ${esc(x.why)}</p>`:''}${x.action?`<p class="act"><b>Recommended action:</b> ${esc(x.action)}</p>`:''}${window.attackChain?window.attackChain(x):''}
     <div class="catalog-footer"><div class="src">${link(x.url,x.source)}</div>${includeDate?`<a href="#${esc(x.date)}/overview/dashboard" class="edition-link">Open day</a>`:''}</div></article>`;

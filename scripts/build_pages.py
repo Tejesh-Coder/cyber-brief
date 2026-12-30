@@ -9,6 +9,9 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SITE="https://
 E=lambda x:html.escape(str(x or ""),quote=True); safe=lambda u:u if re.match(r"https://[^\s\"'<>]+$",u or "") else ""
 CAT={"exploited":"Exploited now","breach":"Breaches and incidents","ai":"AI security","research":"Threat research","policy":"Policy and regulation"}
 ST={"zero-day":"Exploited, zero-day","exploited":"Exploited","suspected":"Exploitation suspected","poc":"Public exploit","not-exploited":"No known exploitation"}
+CONF={"confirmed":["Confirmed","The vendor, an official agency or the affected organisation published this, and we opened that page."],"reported":["Reported","A reputable outlet or researcher says this. We have not confirmed it on the primary source."],"unconfirmed":["Unconfirmed","A claim or early signal. Do not act on it alone."]}
+def conf(x):
+    c=CONF.get(x.get("conf")); return f'<a class="cf {x["conf"]}" href="/about.html#confidence" title="{E(c[1])}">{c[0]}</a>' if c else ""
 long=lambda d:(lambda x:f"{x.day} {x:%B %Y}")(dt.date.fromisoformat(d))
 def cut(s,n):
     s=re.sub(r"\s+"," ",str(s or "")).strip(); return s if len(s)<=n else s[:n-1].rsplit(" ",1)[0]+"…"
@@ -30,7 +33,7 @@ def shell(title,desc,path,body,img,ld=None,kind="website"):
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/brief-page.css?v=4">
+<link rel="stylesheet" href="/assets/brief-page.css?v=5">
 <link rel="stylesheet" href="/assets/sky.css?v=1"><script src="/assets/sky.js?v=1" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3314489662761635" crossorigin="anonymous"></script>
 <script data-goatcounter="https://tej890.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -42,16 +45,16 @@ def shell(title,desc,path,body,img,ld=None,kind="website"):
 '''
 def src(x): return f'<p class="s"><a href="{E(safe(x.get("url")))}" rel="noopener">Source: {E(x.get("source") or "read more")}</a></p>' if safe(x.get("url")) else ""
 def brief(b,prev,nxt,img):
-    d=b["date"]; L=b.get("lead") or {}; items=b.get("items") or []; o=[f'<p class="k"><time datetime="{d}">{long(d)}</time>{" · "+E(L["kicker"]) if L.get("kicker") else ""}</p><h1>{E(L.get("title"))}</h1><p class="lead">{E(L.get("summary"))}</p>']
+    d=b["date"]; L=b.get("lead") or {}; items=b.get("items") or []; o=[f'<p class="k"><time datetime="{d}">{long(d)}</time>{" · "+E(L["kicker"]) if L.get("kicker") else ""}</p><h1>{E(L.get("title"))}</h1>{f"<p>{conf(L)}</p>" if conf(L) else ""}<p class="lead">{E(L.get("summary"))}</p>']
     if L.get("why"): o.append(f'<p><b>Why it matters:</b> {E(L["why"])}</p>')
     if L.get("action"): o.append(f'<p class="act"><b>What to do:</b> {E(L["action"])}</p>')
     o.append(src(L))
     if b.get("patch"): o.append('<section><h2>Patch first</h2><div class="t"><table><thead><tr><th>Product</th><th>CVE</th><th>Status</th><th>Fix</th></tr></thead><tbody>'+"".join(f'<tr><td>{E(p.get("product"))}</td><td>{E(p.get("cve"))}</td><td>{E(p.get("status"))}</td><td>{E(p.get("fix"))}</td></tr>' for p in b["patch"])+'</tbody></table></div></section>')
     for c in [*CAT,*sorted({i.get("cat") or "" for i in items}-set(CAT))]:
         g=[i for i in items if (i.get("cat") or "")==c]
-        if g: o.append(f'<section><h2>{E(CAT.get(c,"More stories"))}</h2>'+"".join(f'<article><h3>{E(i.get("title"))}</h3><p>{E(i.get("summary"))}</p>'+(f'<p class="act"><b>What to do:</b> {E(i["action"])}</p>' if i.get("action") else "")+src(i)+'</article>' for i in g)+'</section>')
+        if g: o.append(f'<section><h2>{E(CAT.get(c,"More stories"))}</h2>'+"".join(f'<article>{conf(i)}<h3>{E(i.get("title"))}</h3><p>{E(i.get("summary"))}</p>'+(f'<p class="act"><b>What to do:</b> {E(i["action"])}</p>' if i.get("action") else "")+src(i)+'</article>' for i in g)+'</section>')
     V=b.get("vulns") or []
-    if V: o.append(f'<section><h2>Vulnerabilities tracked ({len(V)})</h2><div class="t"><table><thead><tr><th>CVE</th><th>Product</th><th>Flaw</th><th>Status</th><th>Fix</th></tr></thead><tbody>'+"".join('<tr><td>'+(f'<a href="{E(safe(v.get("url")))}" rel="noopener">{E(v.get("cve"))}</a>' if safe(v.get("url")) else E(v.get("cve")))+f'</td><td>{E(v.get("product"))}</td><td>{E(v.get("flaw"))}</td><td>{E(ST.get(v.get("status"),v.get("status")))}{"<br>"+E(v["kev"]) if v.get("kev") else ""}</td><td>{E(v.get("fix"))}</td></tr>' for v in V)+'</tbody></table></div></section>')
+    if V: o.append(f'<section><h2>Vulnerabilities tracked ({len(V)})</h2><div class="t"><table><thead><tr><th>CVE</th><th>Product</th><th>Flaw</th><th>Status</th><th>Fix</th></tr></thead><tbody>'+"".join('<tr><td>'+(f'<a href="{E(safe(v.get("url")))}" rel="noopener">{E(v.get("cve"))}</a>' if safe(v.get("url")) else E(v.get("cve")))+f'</td><td>{E(v.get("product"))}</td><td>{E(v.get("flaw"))}</td><td>{E(ST.get(v.get("status"),v.get("status")))}{"<br>"+E(v["kev"]) if v.get("kev") else ""}{"<br>"+conf(v) if conf(v) else ""}</td><td>{E(v.get("fix"))}</td></tr>' for v in V)+'</tbody></table></div></section>')
     if b.get("note"): o.append(f'<section><h2>Editor\'s note</h2><p>{E(b["note"])}</p></section>')
     o.append('<nav class="pn" aria-label="Other briefs">'+(f'<a href="/briefs/{prev}.html">← {long(prev)}</a>' if prev else "<span></span>")+(f'<a href="/briefs/{nxt}.html">{long(nxt)} →</a>' if nxt else '<a href="/briefs/">All briefs</a>')+'</nav>')
     t=cut(L.get("title"),95); desc=cut(L.get("summary"),155); path=f"briefs/{d}.html"
