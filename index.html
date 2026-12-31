@@ -26,12 +26,40 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to today’s brief</a>
-<header class="hd"><div class="w"><a class="brand" href="./"><img src="icon-64.png" width="40" height="40" alt="">Cyber AI Threat Daily News</a><nav aria-label="Site"><a href="./" aria-current="page">Today</a><a href="dashboard.html">Dashboard</a><a href="vendor-attacks.html">Vendor attacks</a><a href="ioc-lookup.html">IOC lookup</a><a href="collected-iocs.html">IOC feed</a><a href="openvas.html">OpenVAS</a><a href="trending-malware.html">Malware</a><a href="threat-actors.html">Threat actors</a><a href="detection-engineering.html">Detection Studio</a><a href="ai-models.html">AI models</a><a href="ai-discovered.html">AI-found flaws</a><a href="osint-intelligence.html">OSINT</a><a href="regional-threats.html">Regions</a><a href="globe.html">Globe</a></nav><button class="tg" id="theme" type="button" aria-label="Switch colour theme">Dark</button></div></header>
+<header class="hd"><div class="w"><a class="brand" href="./"><img src="icon-64.png" width="40" height="40" alt="">Cyber AI Threat Daily News</a><nav aria-label="Site"><a href="./" aria-current="page">Today</a><a href="dashboard.html">Dashboard</a><a href="#defense-insights">Defense insights</a><a href="vendor-attacks.html">Vendor attacks</a><a href="ioc-lookup.html">IOC lookup</a><a href="collected-iocs.html">IOC feed</a><a href="openvas.html">OpenVAS</a><a href="trending-malware.html">Malware</a><a href="threat-actors.html">Threat actors</a><a href="detection-engineering.html">Detection Studio</a><a href="ai-models.html">AI models</a><a href="ai-discovered.html">AI-found flaws</a><a href="osint-intelligence.html">OSINT</a><a href="regional-threats.html">Regions</a><a href="globe.html">Globe</a></nav><button class="tg" id="theme" type="button" aria-label="Switch colour theme">Dark</button></div></header>
 <main class="w" id="main">
 <section class="main-stop"><div><p class="k" id="when">Today’s main stop</p><h1 id="title">Loading today’s brief</h1><p id="leadconf" style="margin-top:14px"></p></div><div class="r"><p id="why"></p><p id="act"></p><div class="go" id="go"></div></div></section>
 <svg class="tracks" id="tracks" aria-hidden="true"></svg>
 <div class="lines" id="lines"></div>
 <section class="box patch" id="patch" hidden><h2>Service changes: patch first</h2><p class="n"><span id="count"></span> <a href="dashboard.html#vulnerabilities/all">See every flaw</a></p><ul id="patchlist"></ul></section>
+<section class="box patch" id="defense-insights" aria-labelledby="defense-insights-title">
+<h2 id="defense-insights-title">Cybersecurity &amp; AI defense insights</h2>
+<p class="n">31 December 2026 &middot; Research-based priorities for security teams</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px">
+<article style="border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0">
+<a class="cf reported" href="about.html#confidence">Reported</a>
+<h3 style="margin:10px 0 8px">Banking: validate cyber resilience</h3>
+<p style="color:var(--mute)">Reuters reports that India's central bank requested more than two dozen cyberattack and fraud simulations. The underlying advisory has not been publicly verified here.</p>
+<p style="margin-top:10px"><strong>Defense checklist:</strong> Exercise identity compromise, payment fraud, API abuse and incident containment in authorized test environments. Measure detection, response and recovery times, and track remediation evidence.</p>
+<p style="margin-top:12px"><a href="briefs/2026-12-31.html">Read today's banking brief</a> &middot; <a href="https://www.reuters.com/world/india/india-asks-banks-simulate-cyberattacks-ai-powered-threats-mount-sources-say-2026-12-30/" rel="noopener">Reuters, 30 Dec</a></p>
+</article>
+<article style="border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0">
+<a class="cf confirmed" href="about.html#confidence">Confirmed</a>
+<h3 style="margin:10px 0 8px">Cryptography: accelerate migration planning</h3>
+<p style="color:var(--mute)">NIST revised its transition timetable on 30 December following advances in cryptanalysis. The update prioritizes earlier migration away from vulnerable public-key algorithms, including certain elliptic curves. It does not establish that all existing encryption is broken.</p>
+<p style="margin-top:10px"><strong>Defense checklist:</strong> Inventory TLS, VPN, PKI and signing dependencies; prioritize long-lived sensitive information; test ML-KEM, ML-DSA and SLH-DSA where supported; coordinate changes with vendors.</p>
+<p style="margin-top:12px"><a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition" rel="noopener">NIST, 30 Dec</a> &middot; <a href="https://csrc.nist.gov/projects/crypto-transitions" rel="noopener">Algorithm transition schedule</a></p>
+</article>
+<article style="border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0">
+<a class="cf confirmed" href="about.html#confidence">Confirmed</a>
+<h3 style="margin:10px 0 8px">AI security: protect model development environments</h3>
+<p style="color:var(--mute)">Google disclosed an intrusion into an isolated cloud test environment in which code associated with two Gemini models was copied through an employee-credential-related weakness. Google reported no evidence of model modification or access to customer, user or training data.</p>
+<p style="margin-top:10px"><strong>Defense checklist:</strong> Enforce least privilege and phishing-resistant authentication, isolate model testing, restrict artifact exports and alert on unusual access to model repositories.</p>
+<p style="margin-top:12px"><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener">Google, 29 Dec</a> &middot; <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" rel="noopener">SEC filing</a></p>
+</article>
+</div>
+<div class="go" style="margin-top:22px"><a class="btn" href="https://www.linkedin.com/company/145659145/" rel="noopener">Follow us on LinkedIn</a><a href="detection-engineering.html">Explore Detection Studio</a></div>
+</section>
 <div class="two">
 <section class="box" id="arr" hidden><h2>Arriving now</h2><p class="n" id="arrnote"></p><ul class="arr" id="arrlist"></ul></section>
 <div><section class="box"><h2>Check an indicator</h2><p class="n">IP address, domain, URL or file hash. Free, no sign-up.</p><form class="chk" id="chk"><input id="ioc" aria-label="Indicator to check" placeholder="Paste it here" autocomplete="off" spellcheck="false"><button class="btn">Check</button></form></section>
