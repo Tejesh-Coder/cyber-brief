@@ -39,8 +39,18 @@
    "revision": "a75d8c60219e454740c88a104b2526ad94bb03ba",
    "license": "DRL-1.1",
    "licenseUrl": "https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md",
-   "notice": "# Licenses\n\nThe content of this repository is released under the following licenses:\n\n- The Sigma specification (https://github.com/SigmaHQ/sigma-specification) and the Sigma logo are public domain\n- The rules contained in the SigmaHQ repository (https://github.com/SigmaHQ) are released under the [Detection Rule License (DRL) 1.1](https://github.com/SigmaHQ/Detection-Rule-License)\n",
+   "notice": "# Detection Rule License (DRL) 1.1\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this rule set and associated documentation files (the \"Rules\"), to deal in the Rules without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Rules, and to permit persons to whom the Rules are furnished to do so, subject to the following conditions:\n\nIf you share the Rules (including in modified form), you must retain the following if it is supplied within the Rules:\n\n1. identification of the authors(s) (\"author\" field) of the Rule and any others designated to receive attribution, in any reasonable manner requested by the Rule author (including by pseudonym if designated).\n\n2. a URI or hyperlink to the Rule set or explicit Rule to the extent reasonably practicable\n\n3. indicate the Rules are licensed under this Detection Rule License, and include the text of, or the URI or hyperlink to, this Detection Rule License to the extent reasonably practicable\n\nIf you use the Rules (including in modified form) on data, messages based on matches with the Rules must retain the following if it is supplied within the Rules:\n\n1. identification of the authors(s) (\"author\" field) of the Rule and any others designated to receive attribution, in any reasonable manner requested by the Rule author (including by pseudonym if designated).\n\nTHE RULES ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE RULES OR THE USE OR OTHER DEALINGS IN THE RULES.",
    "count": 141
+  },
+  {
+   "id": "wazuh",
+   "name": "Wazuh searches by SOCFortress",
+   "repo": "https://github.com/socfortress/CoPilot-Search-Queries",
+   "revision": "256e085531d82275af622951801f907f6308af43",
+   "license": "DRL-1.1",
+   "licenseUrl": "https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md",
+   "notice": "# Detection Rule License (DRL) 1.1\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this rule set and associated documentation files (the \"Rules\"), to deal in the Rules without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Rules, and to permit persons to whom the Rules are furnished to do so, subject to the following conditions:\n\nIf you share the Rules (including in modified form), you must retain the following if it is supplied within the Rules:\n\n1. identification of the authors(s) (\"author\" field) of the Rule and any others designated to receive attribution, in any reasonable manner requested by the Rule author (including by pseudonym if designated).\n\n2. a URI or hyperlink to the Rule set or explicit Rule to the extent reasonably practicable\n\n3. indicate the Rules are licensed under this Detection Rule License, and include the text of, or the URI or hyperlink to, this Detection Rule License to the extent reasonably practicable\n\nIf you use the Rules (including in modified form) on data, messages based on matches with the Rules must retain the following if it is supplied within the Rules:\n\n1. identification of the authors(s) (\"author\" field) of the Rule and any others designated to receive attribution, in any reasonable manner requested by the Rule author (including by pseudonym if designated).\n\nTHE RULES ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE RULES OR THE USE OR OTHER DEALINGS IN THE RULES.",
+   "count": 1403
   },
   {
    "id": "bert",
@@ -80,6 +90,18 @@
   "playbook-01-0fd4022549.txt",
   "sigma-01-f7914a3af0.txt",
   "sigma-02-49c69d2014.txt",
+  "wazuh-01-080385f03c.txt",
+  "wazuh-02-665b1069d2.txt",
+  "wazuh-03-281d5a5e51.txt",
+  "wazuh-04-d6da8e7466.txt",
+  "wazuh-05-8fa01d27e6.txt",
+  "wazuh-06-f78eb1fd5d.txt",
+  "wazuh-07-794e49fc1e.txt",
+  "wazuh-08-20c4dab6c2.txt",
+  "wazuh-09-4d9fe5e404.txt",
+  "wazuh-10-0c9b1fd2d0.txt",
+  "wazuh-11-dfaec5efc2.txt",
+  "wazuh-12-b4157abae1.txt",
   "bert-01-957aff76cd.txt",
   "bert-02-18795e33c8.txt",
   "bert-03-c49341442b.txt",
@@ -109,6 +131,6 @@
   "sentinel-23-13fefbff0c.txt",
   "sentinel-24-0d5cedfd94.txt"
  ],
- "count": 3489,
- "index": "index-27252de6f4.txt"
+ "count": 4892,
+ "index": "index-af35797f72.txt"
 }

@@ -41,6 +41,7 @@ sub(r'AI attacks and AI tools \([\d,]+\)',f'AI attacks and AI tools ({n(ai)})',1
 for s in nm['sources']:
  sub(rf'(<option value="{s["id"]}">[^<]*?)\([\d,]+\)',rf'\g<1>({n(s["count"])})',1)
  sub(rf'({re.escape(s["repo"])}"[^\n]*?data-l="Hunts">)[\d,]+',rf'\g<1>{n(s["count"])}',1)
+sub(r'Show the [\d,]+ Wazuh searches',f"Show the {n(ns['wazuh']['count'])} Wazuh searches",1)
 t=dt.datetime.now(dt.timezone.utc).date();sub(r'last changed on \d+ \w+ \d{4}',f'last changed on {t.day} {t:%B %Y}',1)
 PAGE.write_text(p)
 for f in LIB.iterdir(): f.unlink()
