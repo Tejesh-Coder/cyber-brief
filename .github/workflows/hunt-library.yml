@@ -41,6 +41,17 @@ jobs:
         run: |
           python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
           python3 scripts/hunt_collector.py ../src ../out
+      - name: Temporary look at Wazuh sources
+        run: |
+          mkdir -p ../out/look
+          for r in socfortress/Wazuh-Rules socfortress/CoPilot-Search-Queries nwclasantha/Advanced_Wazuh_Queries; do
+            n=$(basename $r); git clone -q --depth 1 https://github.com/$r ../look-$n || { echo "$r missing" >> ../out/look/missing.txt; continue; }
+            (cd ../look-$n; git log -1 --format='%H %cI'; git ls-files) > ../out/look/$n.files.txt
+            for f in ../look-$n/LICEN* ../look-$n/COPYING* ../look-$n/README*; do [ -f "$f" ] && cp "$f" ../out/look/$n.$(basename "$f").txt; done
+          done
+          cp ../look-Advanced_Wazuh_Queries/*.md ../out/look/ || true
+          (cd ../look-CoPilot-Search-Queries && git ls-files | grep -E 'ya?ml$' | awk 'NR%25==3' | head -8 | while read f; do echo "=== $f"; cat "$f"; done) > ../out/look/copilot-samples.txt || true
+          (cd ../look-Wazuh-Rules && git ls-files | grep -iE 'agentic' | head -80; for f in $(git ls-files | grep -iE 'agentic.*xml$' | head -2 | tr ' ' '?'); do echo "=== $f"; head -c 5000 $f; done) > ../out/look/agentic.txt || true
       - name: Save to the hunt-data branch
         if: github.event_name == 'push'
         env:
