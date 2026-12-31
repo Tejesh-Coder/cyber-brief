@@ -32,7 +32,7 @@ function show(B){
  $("when").textContent="Today’s main stop, "+long(b.date);$("title").textContent=L.title||"";$("leadconf").innerHTML=conf(L);
  if(b.date<new Date(Date.now()+108e5).toISOString().slice(0,10))$("when").textContent="Latest main stop, "+long(b.date);
  $("why").textContent=L.why||L.summary||"";$("act").innerHTML=L.action?"<b>Do this now:</b> "+E(L.action):"";
- $("go").innerHTML=`<a class="btn" href="${page}">Read the full brief</a>`+(u?`<a href="${E(u)}" rel="noopener">Source: ${E(L.source||"article")}</a>`:"");
+ $("go").innerHTML=`<a class="btn" href="${page}">Read the full brief</a>`+(u?`<a href="${E(u)}" rel="noopener">Source: ${E(L.source||"article")}</a>`:"")+'<a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent("https://cyberaithreatdailynews.news"+page)+'" rel="noopener">Share on LinkedIn</a>';
  const G=LINES.map(([k,c,n,s])=>[c,n,s,(b.items||[]).filter(i=>lineOf(i)===k).sort((x,y)=>rank(x)-rank(y))]).filter(g=>g[3].length);
  $("lines").innerHTML=G.map(([c,n,s,I])=>`<section class="ln ${c}"><h2>${n}<span>${s}</span></h2><ol>`+I.slice(0,MAX).map(i=>{const h=safe(i.url),t=E(i.title);
   return `<li><span class="t">${E(i.tag)}</span>${conf(i)}<h3>${h?`<a href="${E(h)}" rel="noopener">${t}</a>`:t}</h3><p>${E(i.action||i.summary)}</p>${i.source?`<p class="s">Source: ${E(i.source)}</p>`:""}</li>`}).join("")+(I.length>MAX?`<li class="m"><a href="${page}">${I.length-MAX} more in the full brief</a></li>`:"")+"</ol></section>").join("");
@@ -43,7 +43,7 @@ function show(B){
  $("pastlist").innerHTML=B.slice(1,6).map(p=>`<li><time datetime="${E(p.date)}">${long(p.date)}</time><a href="/briefs/${E(p.date)}.html">${E(p.lead?.title)}</a></li>`).join("");
 }
 fetch("briefs.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
- const B=a.filter(b=>/^\d{4}-\d\d-\d\d$/.test(b?.date)&&b.lead?.title);if(!B.length)throw 0;show(B)}).catch(()=>{$("title").textContent="Today’s brief could not be loaded";$("why").innerHTML='Reload the page, or open <a href="/briefs/">all daily briefs</a>.'});
+ const B=a.filter(b=>/^\d{4}-\d\d-\d\d$/.test(b?.date)&&b.lead?.title);if(!B.length)throw 0;show(B)}).catch(()=>{$("when").textContent="Archive highlight · Latest update unavailable";$("act").innerHTML='The latest data could not be loaded. Open <a href="/briefs/">all daily briefs</a>.'});
 let t,W0=innerWidth;$("tracks").classList.add("first");setTimeout(()=>$("tracks").classList.remove("first"),4000);
 addEventListener("resize",()=>{if(innerWidth===W0)return;W0=innerWidth;clearTimeout(t);t=setTimeout(draw,120)});document.fonts?.ready.then(draw);
 

@@ -1,0 +1,27 @@
+name: Website quality assurance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/website-quality.py'
+      - '.github/workflows/website-quality.yml'
+      - 'index.html'
+      - 'intelligence-center.html'
+      - 'daily-source-watch.json'
+      - 'briefs.json'
+      - 'assets/detection-library/manifest.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline repository quality checks
+        run: python3 scripts/website-quality.py
+      - name: Check deployed public pages
+        if: always()
+        run: python3 scripts/live-website-quality.py
