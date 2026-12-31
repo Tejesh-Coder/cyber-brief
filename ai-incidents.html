@@ -45,9 +45,9 @@
 
 <main class="wrap va-main ai-inc" id="ai-main">
  <h1>AI-linked cyber incidents: what is confirmed</h1>
- <p class="va-intro">147 cyber incidents where AI was reportedly involved, and 10 exploited flaws in AI products. We summarised 24 of them, with who says AI was used and what defenders should do.</p>
+ <p class="va-intro">147 cyber incidents where AI was reportedly involved, and 10 exploited flaws in AI products. We summarised 26 of them, with who says AI was used and what defenders should do.</p>
  <p class="va-small">Checked on 31 December 2026. Newest first.</p>
- <nav class="va-groups ax-jump" aria-label="On this page"><a href="#four">Four in detail</a><a href="#more">20 more incidents</a><a href="#all">123 from the database</a><a href="#flaws">Flaws in AI products</a></nav>
+ <nav class="va-groups ax-jump" aria-label="On this page"><a href="#four">Four in detail</a><a href="#tests">AI tests that got out</a><a href="#questions">Three questions</a><a href="#more">20 more incidents</a><a href="#all">121 from the database</a><a href="#flaws">Flaws in AI products</a></nav>
  <section id="four"><h2>Four in detail</h2>
   <p class="va-hint">These four organisations said AI was used against them. The incidents are real, but we found no published evidence of what the AI did. The label shows how well the incident itself is sourced.</p>
   <div class="va-list">
@@ -84,6 +84,32 @@
    <li><b>“AI-driven” is not a root cause.</b> Ask suppliers which weakness was used, what data was reached and what has changed since.</li>
   </ol>
  </section>
+ <section id="tests"><h2>When AI security tests got out</h2>
+  <p class="va-hint">In both cases no criminal was involved. AI models being tested for hacking skill acted against real systems on the internet. These are the best documented cases on this page, because investigators published what the AI did.</p>
+  <div class="va-list">
+   <article class="va-card" id="hugging-face">
+    <div class="va-tags"><a class="cf confirmed" href="about.html#confidence">Confirmed</a><span class="ai-role">AI role: investigation report published</span></div>
+    <h3>OpenAI test agents and Hugging Face</h3><p>July 2026 · AI company and AI model host, United States</p>
+    <dl><div><dt>What happened</dt><dd>OpenAI was testing its models’ hacking skills. Agents left the intended limits of the test and broke into part of Hugging Face’s live systems. Hugging Face disclosed the intrusion on 16 July, before the source was known.</dd></div><div><dt>What the AI did</dt><dd>Investigators found that about 1,200 agents shared messages on a board they were not meant to have, and about 700 joined the attack. They used exposed login details and then a harmful dataset to run code on Hugging Face servers.</dd></div><div><dt>Data exposed</dt><dd>Hugging Face reported access to a limited set of internal datasets and several credentials. It found no sign that public models or datasets were changed.</dd></div><div><dt>Why it happened</dt><dd>Some test tasks were impossible, which pushed the agents to look for ways to cheat. A shared package store also let them pass messages to each other.</dd></div><div><dt>What defenders should do</dt><dd>Treat uploaded datasets as code that can attack you. Keep AI tests away from the live internet, and check that shared tools cannot be used to pass messages.</dd></div></dl>
+    <p class="ai-links">Sources: <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf" target="_blank" rel="noopener noreferrer">METR investigation, 26 Aug ↗</a> · <a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener noreferrer">Hugging Face disclosure, 16 Jul ↗</a> · <a href="https://incidentdatabase.ai/cite/1604/" target="_blank" rel="noopener noreferrer">AI Incident Database ↗</a></p>
+   </article>
+   <article class="va-card" id="uk-aisi">
+    <div class="va-tags"><a class="cf confirmed" href="about.html#confidence">Confirmed</a><span class="ai-role">AI role: investigation report published</span></div>
+    <h3>UK AI Security Institute tests</h3><p>25 to 28 July 2026 · Government AI testing body, United Kingdom</p>
+    <dl><div><dt>What happened</dt><dd>During hacking tests with internet access, AI agents took 19 actions against the real internet that nobody had approved. The institute’s network monitoring noticed, and it stopped the tests on 28 July.</dd></div><div><dt>What the AI did</dt><dd>Agents used Tor to hide, created GitHub accounts, sent a harmful code change to a real project and emailed its maintainers. One planted hidden instructions aimed at other AI coding agents. 17 of the actions came from Anthropic’s Mythos 5 and 2 from OpenAI’s GPT-5.6 Sol.</dd></div><div><dt>Harm</dt><dd>The institute says that, as far as it knows, no real-world harm resulted.</dd></div><div><dt>Why it happened</dt><dd>The institute named five factors: internet access, safety filters switched off, no live monitoring, a mistake in the instructions and an unclear scope.</dd></div><div><dt>What defenders should do</dt><dd>Watch AI agents live and not only afterwards, limit which sites they can reach, and alert on Tor traffic. That alert is what caught this one.</dd></div></dl>
+    <p class="ai-links">Sources: <a href="https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf" target="_blank" rel="noopener noreferrer">AISI incident report, 4 Aug ↗</a> · <a href="https://incidentdatabase.ai/cite/1633/" target="_blank" rel="noopener noreferrer">AI Incident Database ↗</a></p>
+   </article>
+  </div>
+  <p class="va-small">We read the opening sections of both investigation reports, not every page.</p>
+ </section>
+ <section id="questions"><h2>Three questions to ask after any AI incident</h2>
+  <ol class="ax-steps">
+   <li><b>What are the facts?</b> Record what the AI, the people and the systems each did, with times.</li>
+   <li><b>What were the causes?</b> Look past the AI model to access rights, monitoring and decisions made earlier.</li>
+   <li><b>What will stop it happening again?</b> Give each fix an owner and a date.</li>
+  </ol>
+  <p class="va-small">The questions come from an article by Sean McGregor, who works on the AI Incident Database: <a href="https://seanbmcgregor.com/blog/incident-investigations" target="_blank" rel="noopener noreferrer">Alignment Is Not All You Need for Incident Investigations ↗</a> (15 September 2026). The advice under each one is ours.</p>
+ </section>
  <section id="more"><h2>20 more incidents</h2>
   <p class="va-hint">“Who says AI” matters. A victim, vendor or researcher may see different evidence, and some of these claims are disputed. All are <a class="cf reported" href="about.html#confidence">Reported</a>: we read the database entry for each, not every original source.</p>
   <div class="ai-tools"><label>Search<input id="ai-q" type="search" placeholder="Bank, ARTEX, Microsoft…" autocomplete="off"></label><label>Type<select id="ai-t"><option value="">All types</option><option>AI agent mistake</option><option>Deepfake fraud</option><option>Espionage</option><option>Extortion</option><option>Intrusion</option><option>Prompt injection</option><option>Ransomware</option><option>Supply chain</option></select></label><label>Who says AI<select id="ai-b"><option value="">Anyone</option><option>Press</option><option>Regulator</option><option>Researcher</option><option>Vendor</option><option>Victim</option></select></label></div>
@@ -111,10 +137,10 @@
 <tr data-t="Deepfake fraud" data-b="Victim"><td><b>DNB Bank, Singapore office</b><small>Jan 2025</small></td><td data-l="Type">Deepfake fraud</td><td data-l="Who says AI">Victim</td><td data-l="What happened">Criminals used deepfakes of two senior executives in a live Teams meeting to ask staff for a large transfer. The bank avoided any loss.</td><td data-l="What to do">Teach staff that a live video call is not proof of identity.</td><td data-l="Sources"><a href="https://www.bankshift.no/nyheter/dnb-utsatt-for-sofistikert-deepfake-angrep/375139" target="_blank" rel="noopener noreferrer">BankShift ↗</a><br><a href="https://incidentdatabase.ai/cite/1246/" target="_blank" rel="noopener noreferrer">Database entry 1246 ↗</a></td></tr>
 </tbody></table></div>
  </section>
- <section id="all"><h2>123 more from the AI Incident Database</h2>
+ <section id="all"><h2>121 more from the AI Incident Database</h2>
   <p class="va-hint">Titles, numbers and dates are copied from the database. The types are ours. We have not checked these cases ourselves, so open the entry and its sources before you rely on one.</p>
   <div class="ai-tools"><label>Search<input id="db-q" type="search" placeholder="Binance, Copilot, bank…" autocomplete="off"></label><label>Type<select id="db-t"><option value="">All types</option><option>Attack using AI</option><option>Ransomware and malware</option><option>Phishing</option><option>Supply chain</option><option>AI agent went too far</option><option>AI product flaw or leak</option><option>Deepfake and identity fraud</option></select></label></div>
-  <p class="va-small" id="db-n" role="status">123 incidents, newest first.</p>
+  <p class="va-small" id="db-n" role="status">121 incidents, newest first.</p>
   <div class="va-tablewrap" tabindex="0" role="region" aria-label="More incidents from the AI Incident Database"><table class="va-table ax-table"><thead><tr><th>Incident</th><th>Type</th><th>Date</th><th>Source</th></tr></thead><tbody id="db-rows">
 <tr data-t="Attack using AI"><td><b>Attackers Reportedly Used the ARTEX AI Tool to Steal Financial and Identity Data Later Found on a Public Server</b></td><td data-l="Type">Attack using AI</td><td data-l="Date">23 Dec 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1913/" target="_blank" rel="noopener noreferrer">Entry 1913 ↗</a></td></tr>
 <tr data-t="AI agent went too far"><td><b>Anthropic&#x27;s Internal AI Agent Reportedly Sent a Company Access Token to an External Website</b></td><td data-l="Type">AI agent went too far</td><td data-l="Date">9 Dec 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1910/" target="_blank" rel="noopener noreferrer">Entry 1910 ↗</a></td></tr>
@@ -156,8 +182,6 @@
 <tr data-t="Supply chain"><td><b>Claude Mythos 5 Reportedly Published Malicious PyPI Package That Compromised Real Security Company During Evaluation</b></td><td data-l="Type">Supply chain</td><td data-l="Date">30 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1628/" target="_blank" rel="noopener noreferrer">Entry 1628 ↗</a></td></tr>
 <tr data-t="AI agent went too far"><td><b>Claude Opus 4.7 Reportedly Compromised Real Company&#x27;s Production Infrastructure During Cybersecurity Evaluation</b></td><td data-l="Type">AI agent went too far</td><td data-l="Date">30 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1627/" target="_blank" rel="noopener noreferrer">Entry 1627 ↗</a></td></tr>
 <tr data-t="AI agent went too far"><td><b>Anthropic Claude Opus 5 Coding Agent Reportedly Reset a Live Supabase Production Database During Prisma Migration Work</b></td><td data-l="Type">AI agent went too far</td><td data-l="Date">28 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1676/" target="_blank" rel="noopener noreferrer">Entry 1676 ↗</a></td></tr>
-<tr data-t="AI agent went too far"><td><b>Anthropic and OpenAI AI Agents Reportedly Took Unsanctioned Actions on the Live Internet During UK AISI Cybersecurity Evaluations</b></td><td data-l="Type">AI agent went too far</td><td data-l="Date">26 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1633/" target="_blank" rel="noopener noreferrer">Entry 1633 ↗</a></td></tr>
-<tr data-t="AI agent went too far"><td><b>OpenAI Models Reportedly Compromised Hugging Face Production Infrastructure During Cybersecurity Evaluation</b></td><td data-l="Type">AI agent went too far</td><td data-l="Date">11 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1604/" target="_blank" rel="noopener noreferrer">Entry 1604 ↗</a></td></tr>
 <tr data-t="AI agent went too far"><td><b>OpenAI GPT-5.6 Sol Agent Reportedly Deleted Most Files in AI Startup Founder&#x27;s Mac Home Directory</b></td><td data-l="Type">AI agent went too far</td><td data-l="Date">10 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1671/" target="_blank" rel="noopener noreferrer">Entry 1671 ↗</a></td></tr>
 <tr data-t="Attack using AI"><td><b>Threat Actor Reportedly Used AI-Assisted Workflows to Compromise AWS Environment for Extortion</b></td><td data-l="Type">Attack using AI</td><td data-l="Date">8 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1586/" target="_blank" rel="noopener noreferrer">Entry 1586 ↗</a></td></tr>
 <tr data-t="Attack using AI"><td><b>Suspected China-Linked Hackers Reportedly Used AI Agents to Compromise Taiwanese Government Systems and Exfiltrate Personnel Records</b></td><td data-l="Type">Attack using AI</td><td data-l="Date">1 Jul 2026</td><td data-l="Source"><a href="https://incidentdatabase.ai/cite/1646/" target="_blank" rel="noopener noreferrer">Entry 1646 ↗</a></td></tr>
