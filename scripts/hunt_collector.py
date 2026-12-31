@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect threat hunts from openly licensed projects. Nothing downloaded is executed.
 Usage: hunt_collector.py SRC OUT   (SRC holds one checkout per project)
-OUT gets index.txt (short records) and one file per 100 full records, all gzip/Base64 JSON,
+OUT gets index.txt (short records) and full records in stable groups, so small updates change few files, all gzip/Base64 JSON,
 plus manifest.json with each project's revision, licence and licence text. Requires PyYAML."""
 import base64,collections,datetime as dt,gzip,hashlib,json,re,subprocess,sys
 from pathlib import Path
@@ -42,7 +42,7 @@ def section(body,name):
 def front(t):
  m=re.match(r'\ufeff?---\s*\n(.*?)\n---\s*\n?(.*)',t,re.S);return (yaml.safe_load(m[1]) or {},m[2]) if m else ({},t)
 def rd(p): return p.read_text(encoding='utf-8-sig',errors='replace').replace('\r\n','\n')
-def link(s,rel): return f"https://github.com/{SOURCES[s][1]}/blob/{REV[s]}/{quote(rel)}"
+def link(s,rel): return f"https://github.com/{SOURCES[s][1]}/blob/HEAD/{quote(rel)}"
 def rec(s,i,title,rel,**k):
  return {'id':f'{s}-{i}','s':s,'title':clean(title,170),'url':link(s,rel),**{a:b for a,b in k.items() if b}}
 def hearth(d):
@@ -118,6 +118,7 @@ def catof(r):
   if re.search(w,t): o.append(k)
  return o or ['application']
 def pack(x): return base64.b64encode(gzip.compress(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode(),mtime=0)).decode()+'\n'
+GROUPS={'artex':1,'hearth':12,'playbook':1,'sigma':2,'bert':4,'sentinel':24}
 REV={};allrows={};man={'schema':1,'generated':dt.datetime.now(dt.timezone.utc).date().isoformat(),'sources':[],'files':[],'count':0};index=[];report={}
 for s,fn in(('artex',artex),('hearth',hearth),('playbook',playbook),('sigma',sigma),('bert',bert),('sentinel',sentinel)):
  d=SRC/s;REV[s]=subprocess.run(['git','-C',str(d),'rev-parse','HEAD'],check=True,capture_output=True,text=True).stdout.strip();rows=[];ids=set()
@@ -138,9 +139,11 @@ for s,rows in allrows.items():
   if not r.get('tac'):
    o=[(TT.get(x) or TT.get(x[:5]) or collections.Counter()).most_common(1) for x in r.get('tech',[])];o=list(dict.fromkeys(x[0][0] for x in o if x))[:3]
    if o: r['tac']=o
- n=SOURCES[s];man['sources'].append({'id':s,'name':n[0],'repo':'https://github.com/'+n[1],'revision':REV[s],'license':n[2],'licenseUrl':'https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md' if s=='sigma' else f'https://github.com/{n[1]}/blob/{REV[s]}/{n[3]}','notice':rd(d/n[3])[:4000],'count':len(rows)})
- for i in range(0,len(rows),100):
-  g=rows[i:i+100];data=pack(g);f=f"{s}-{i//100+1:02}-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(OUT/f).write_text(data);man['files'].append(f)
+ n=SOURCES[s];man['sources'].append({'id':s,'name':n[0],'repo':'https://github.com/'+n[1],'revision':REV[s],'license':n[2],'licenseUrl':'https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md' if s=='sigma' else f'https://github.com/{n[1]}/blob/HEAD/{n[3]}','notice':rd(d/n[3])[:4000],'count':len(rows)})
+ groups=[[] for _ in range(GROUPS[s])]
+ for r in sorted(rows,key=lambda r:r['id']): groups[int(hashlib.sha256(r['id'].encode()).hexdigest(),16)%len(groups)].append(r)
+ for i,g in enumerate(groups):
+  data=pack(g);f=f"{s}-{i+1:02}-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(OUT/f).write_text(data);man['files'].append(f)
   for r in g: index.append({'id':r['id'],'s':s,'f':len(man['files'])-1,'t':r['title'],'h':clean(r.get('hyp'),190),'k':r.get('kind'),'a':r.get('tac',[]),'x':r.get('tech',[]),'c':r['cat'],'g':r.get('tags',[]),'q':sorted({q['p'] for q in r.get('q',[])}),'b':r.get('by',''),'ai':1 if r.get('ai') else 0,'z':1 if AIT.search(' '.join([r['title'],r.get('hyp',''),*r.get('tags',[]),*r.get('refs',[])])) else 0})
  report[s]={'count':len(rows),'with_query':sum(bool(r.get('q')) for r in rows),'ai':sum(bool(r.get('ai')) for r in rows),'no_tactic':sum(not r.get('tac') for r in rows),'no_hyp':sum(not r.get('hyp') for r in rows),'sample':rows[len(rows)//2]}
 data=pack(index);f=f"index-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(OUT/f).write_text(data)
