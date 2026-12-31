@@ -1,0 +1,42 @@
+name: AI incidents weekly update
+# Reads new incidents from the AI Incident Database's official API and opens a pull request for review. It never merges.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 0"
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: ai-incidents
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Look for new incidents
+        env:
+          AIID_API_TOKEN: ${{ secrets.AIID_API_TOKEN }}
+          PR_BODY: ${{ runner.temp }}/body.md
+        run: python3 scripts/update_aiid.py
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY: ${{ runner.temp }}/body.md
+        run: |
+          if git diff --quiet; then echo "Nothing new to review."; exit 0; fi
+          python3 scripts/website-quality.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B ai-incidents-update
+          git add ai-incidents.html assets/aiid-state.json
+          git commit -m "Add new AI incidents for review"
+          git push --force origin ai-incidents-update
+          if [ -z "$(gh pr list --head ai-incidents-update --base main --state open --json number -q '.[].number')" ]; then
+            gh pr create --head ai-incidents-update --base main --title "Review: new AI incidents" --body-file "$PR_BODY"
+          else
+            gh pr edit ai-incidents-update --body-file "$PR_BODY"
+          fi
