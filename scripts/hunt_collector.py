@@ -68,7 +68,7 @@ def playbook(d):
   logic=[x.strip() for x in re.findall(r'```\{code-block\}[^\n]*\n(.*?)```',b,re.S) if re.search(r'\bselect\b',x,re.I)]
   sets=[x.get('dataset') for x in(low.get('datasets') or []) if isinstance(x,dict) and str(x.get('dataset','')).startswith('https://')]
   yield rec('playbook',p.parent.name.split('-')[0]+'-'+hashlib.sha256(p.parent.name.encode()).hexdigest()[:4],m.get('title') or p.parent.name,n.relative_to(d).as_posix(),hyp=clean(low.get('hypothesis') or section(b,'hypothesis')),kind='Step-by-step hunt',
-   tac=tac([x for e in a for x in((e.get('tactics') or []) if isinstance(e,dict) else [])]) or tac([{'TA0002':'Execution','TA0003':'Persistence','TA0004':'Privilege Escalation','TA0005':'Defense Evasion','TA0006':'Credential Access','TA0007':'Discovery','TA0008':'Lateral Movement','TA0009':'Collection'}.get(x,'') for x in re.findall(r'TA\d{4}',json.dumps(m,default=str))]),
+   tac=tac([{'TA0002':'Execution','TA0003':'Persistence','TA0004':'Privilege Escalation','TA0005':'Defense Evasion','TA0006':'Credential Access','TA0007':'Discovery','TA0008':'Lateral Movement','TA0009':'Collection'}.get(x,'') for x in re.findall(r'TA\d{4}',json.dumps(m,default=str))]),
    tech=tech(json.dumps(m,default=str)+b[:3000]),why=[x for x in [clean(re.split(r'\n\s*\n|\n\|',section(b,'offensive tradecraft') or section(b,'technical context'))[0],600)] if x],data=sets[:4],
    q=[{'p':'SQL logic','c':x} for x in logic][:8],by=clean(', '.join(map(str,low.get('collaborators') or [])).replace('@','')),date=str(low.get('creation_date') or '')[:10].replace('/','-'),refs=refs(section(b,'references?')))
 def artex(d):
