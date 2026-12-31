@@ -60,7 +60,7 @@
    "license": "MIT",
    "licenseUrl": "https://github.com/Azure/Azure-Sentinel/blob/HEAD/LICENSE",
    "notice": "    MIT License\n\n    Copyright (c) Microsoft Corporation. All rights reserved.\n\n    Permission is hereby granted, free of charge, to any person obtaining a copy\n    of this software and associated documentation files (the \"Software\"), to deal\n    in the Software without restriction, including without limitation the rights\n    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n    copies of the Software, and to permit persons to whom the Software is\n    furnished to do so, subject to the following conditions:\n\n    The above copyright notice and this permission notice shall be included in all\n    copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n    SOFTWARE\n",
-   "count": 2189
+   "count": 2192
   }
  ],
  "files": [
@@ -95,20 +95,20 @@
   "sentinel-09-7e78fb38df.txt",
   "sentinel-10-68dd2a579b.txt",
   "sentinel-11-0e502ea6bd.txt",
-  "sentinel-12-51c8820d5d.txt",
+  "sentinel-12-5ada273ec2.txt",
   "sentinel-13-ed22e5a643.txt",
   "sentinel-14-1269142305.txt",
   "sentinel-15-8a4b650f54.txt",
   "sentinel-16-d89d240f60.txt",
   "sentinel-17-134bbafa5b.txt",
   "sentinel-18-0ca098acb8.txt",
-  "sentinel-19-5d8ba0ea72.txt",
-  "sentinel-20-ae201720ba.txt",
+  "sentinel-19-00e2ca7aab.txt",
+  "sentinel-20-9f49488be7.txt",
   "sentinel-21-b54b1840fb.txt",
   "sentinel-22-d0f9327c09.txt",
   "sentinel-23-13fefbff0c.txt",
   "sentinel-24-0d5cedfd94.txt"
  ],
- "count": 3486,
- "index": "index-42705d6a6f.txt"
+ "count": 3489,
+ "index": "index-27252de6f4.txt"
 }
