@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "latestScan": {
-    "date": "2026-12-31",
-    "from": "2026-12-29",
-    "to": "2026-12-31",
+    "date": "2027-01-01",
+    "from": "2026-12-31",
+    "to": "2027-01-01",
     "status": "partial",
-    "note": "All 23 registered sources attempted; 22 public pages, publication indexes or provider documentation accessible, one X account inaccessible (Twitter retry also failed). Four credential-required and six link/index-only providers have no live ingestion; documentation is not feed ingestion. CyberAlberta homepage lacks confirmed dated recent reports. CERT-In and CISA KEV reviewed in read-only source-watch context. Added 1 distinct disclosure; 0 indicators; prior reports and indicators retained. The 30 Dec Mojolicious follow-up was reviewed but not counted as a separate incident."
+    "note": "JFrog, Unit 42 and oss-security listings were reviewed. The Cloudflare, FBI IC3, Gen, CyberAlberta and iVerify pages could not be opened, and the other sources were not reviewed. 0 reports and 0 indicators added."
   },
   "sources": [
     {
@@ -126,7 +126,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2026-12-31",
-      "note": "Homepage reviewed; it showed no dated reports, so no newest publication date could be confirmed.",
+      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
       "terms": ""
     },
     {
@@ -137,7 +137,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-31",
-      "note": "IC3 homepage reviewed; newest public advisory 17 Dec, already seen.",
+      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
       "terms": ""
     },
     {
@@ -148,7 +148,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2026-12-31",
-      "note": "Research listing reviewed; newest report 23 Dec, already curated.",
+      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
       "terms": ""
     },
     {
@@ -158,7 +158,7 @@
       "url": "https://research.jfrog.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
+      "lastChecked": "2027-01-01",
       "note": "Research index reviewed; newest report 23 Dec, already curated.",
       "terms": ""
     },
@@ -170,7 +170,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2026-12-31",
-      "note": "Blog index reviewed; newest posts 23 Dec, relevant 22 Dec report already curated.",
+      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
       "terms": ""
     },
     {
@@ -191,8 +191,8 @@
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "December index and 30 December archive reviewed, including original CPAN Audio::Scan and updated Mojolicious reports. No IOC files obtained.",
+      "lastChecked": "2027-01-01",
+      "note": "December index reviewed (copy of early 31 Dec); newest messages 30 Dec. Individual messages could not be opened.",
       "terms": ""
     },
     {
@@ -203,7 +203,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2026-12-31",
-      "note": "P7 iPhone stealer report of 29 Dec reviewed.",
+      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
       "terms": ""
     },
     {
@@ -235,8 +235,8 @@
       "url": "https://unit42.paloaltonetworks.com/",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "Site listing and SynkLoader indicator file of 29 Dec reviewed.",
+      "lastChecked": "2027-01-01",
+      "note": "Site listing reviewed (copy of 30 Dec); newest post 30 Dec, an opinion article on testing the ARTEX framework, not added as a threat report.",
       "terms": ""
     },
     {

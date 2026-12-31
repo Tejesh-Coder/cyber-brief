@@ -1,8 +1,22 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
  "families": {},
  "all": [
+  {
+   "v": "CVE-2026-132519",
+   "type": "cve",
+   "date": "2027-01-01",
+   "source": "CyberScoop",
+   "title": "New exploit kit attacks iPhones that have not taken the latest iOS 27 updates"
+  },
+  {
+   "v": "CVE-2026-157642",
+   "type": "cve",
+   "date": "2027-01-01",
+   "source": "Ikotas Labs",
+   "title": "BunkerBuster flaw could let IPv6 traffic pass Linux host firewalls"
+  },
   {
    "v": "CVE-2026-13403",
    "type": "cve",
@@ -99,7 +113,8 @@
    "type": "cve",
    "date": "2026-12-30",
    "source": "Canadian Centre for Cyber Security",
-   "title": "Canadian Cyber Centre: HaloPSA"
+   "title": "Canadian Cyber Centre: HaloPSA",
+   "last": "2027-01-01"
   },
   {
    "v": "CVE-2026-152654",
