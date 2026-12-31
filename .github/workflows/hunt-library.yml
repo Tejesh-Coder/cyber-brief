@@ -1,0 +1,44 @@
+name: Hunt library
+# Collects threat hunts from openly licensed projects into the hunt-data branch only.
+# Never writes to main or draft: new hunts reach the site only after a check. Downloaded files are read, never run.
+on:
+  workflow_dispatch:
+  push:
+    branches: [hunt-library]
+    paths: ["scripts/hunt_collector.py", ".github/workflows/hunt-library.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: hunt-library
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read the sources
+        run: |
+          mkdir -p ../src
+          get(){ git clone -q --depth 1 "https://github.com/$1" "../src/$2"; }
+          get THORCollective/HEARTH hearth
+          get OTRF/ThreatHunter-Playbook playbook
+          get SecureDataSolutions/artex-hunting-pack artex
+          get Bert-JanP/Hunting-Queries-Detection-Rules bert
+          sparse(){ n=$2; git clone -q --depth 1 --filter=blob:none --no-checkout "https://github.com/$1" "../src/$n"; shift 2; git -C "../src/$n" sparse-checkout set --no-cone "$@"; git -C "../src/$n" checkout -q; }
+          sparse Azure/Azure-Sentinel sentinel '/Hunting Queries/**' '/Solutions/*/Hunting Queries/**' '/LICENSE'
+          sparse SigmaHQ/sigma sigma '/rules-threat-hunting/**' '/LICENSE'
+      - name: Build the library
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/hunt_collector.py ../src ../out
+      - name: Save to the hunt-data branch
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd ../out && git init -q -b hunt-data && git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Hunt library $(date -u +%FT%H:%MZ)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" hunt-data:hunt-data
