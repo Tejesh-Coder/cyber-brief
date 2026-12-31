@@ -29,7 +29,7 @@ if len(changed)>1000: why.append(f'{len(changed)} changed hunts is more than 1,0
 for i in dict.fromkeys(re.findall(r'data-hunt="([^"]+)"',page)):
  if i not in new: why.append(f'{i} is on a card but no longer exists')
  elif i not in old or any(old[i].get(k)!=new[i].get(k) for k in('title','hyp','q','by')): why.append(f'{i} changed, so its card needs a check')
-if sum(p.stat().st_size for p in NEW.glob('*.txt'))>8_000_000: why.append('the library is over 8 MB')
+if sum(p.stat().st_size for p in NEW.glob('*.txt'))>10_000_000: why.append('the library is over 10 MB')
 # page numbers and date
 n=lambda x:f'{x:,}';ai=sum(x['z'] for x in ni);p=page
 def sub(pat,rep,count=None):

@@ -14,6 +14,7 @@ SOURCES={
  'artex':('ARTEX hunting pack','SecureDataSolutions/artex-hunting-pack','MIT','LICENSE'),
  'bert':('Hunting Queries by Bert-Jan','Bert-JanP/Hunting-Queries-Detection-Rules','BSD-3-Clause','LICENSE'),
  'sentinel':('Microsoft Sentinel','Azure/Azure-Sentinel','MIT','LICENSE'),
+ 'wazuh':('Wazuh searches by SOCFortress','socfortress/CoPilot-Search-Queries','DRL-1.1','README.md'),
  'sigma':('Sigma threat hunting rules','SigmaHQ/sigma','DRL-1.1','LICENSE')}
 AVOID=re.compile(r'gbhackers|deloitte',re.I)
 TACTICS=['Reconnaissance','Resource Development','Initial Access','Execution','Persistence','Privilege Escalation','Defense Evasion','Stealth','Defense Impairment','Credential Access','Discovery','Lateral Movement','Collection','Command and Control','Exfiltration','Impact']
@@ -110,6 +111,43 @@ def sigma(d):
   tg=[str(x) for x in m.get('tags') or []];ls=m.get('logsource') or {}
   if not m.get('author'): skipped['sigma no author']+=1;continue
   yield rec('sigma',m['id'],m['title'],p.relative_to(d).as_posix(),hyp=clean(m.get('description'),700),kind='Ready query',tac=tac([x.split('.',1)[-1].replace('-','_') for x in tg]),tech=tech(' '.join(tg)),need=[clean(', '.join(f'{k}: {v}' for k,v in ls.items() if k!='definition'))],fp=clean('; '.join(map(str,m.get('falsepositives') or [])),500),q=[{'p':'Sigma','c':t.strip()}],by=clean(m['author']),date=str(m.get('date') or '').replace('/','-')[:10],refs=refs(' '.join(map(str,m.get('references') or []))))
+FIELD=re.compile(r'^(?:data_win_(?:system|eventdata)_\w+|data_audit_(?:type|exe|command|file_name|key|execve_a\d)|full_log)$')
+def wname(k):
+ m=re.match(r'data_win_(system|eventdata)_(\w+)$',k)
+ return f'data.win.{m[1]}.{m[2]}' if m else k.replace('_','.') if k.startswith('data_audit') else k
+class Skip(Exception): pass
+def wq(x):
+ """Same search with standard Wazuh field names, without the host, customer and time placeholders."""
+ if isinstance(x,list): return [y for y in map(wq,x) if y is not None]
+ if not isinstance(x,dict): return x
+ o={}
+ for k,v in x.items():
+  if k in('term','wildcard','match','match_phrase','prefix','regexp','terms','range'):
+   f=next(iter(v))
+   if '${' in json.dumps(v): return None
+   if not FIELD.match(f): raise Skip
+   o[k]={wname(f):v[f]}
+  elif k=='exists':
+   if not FIELD.match(v['field']): raise Skip
+   o[k]={'field':wname(v['field'])}
+  elif k in('bool','must','should','must_not','filter','minimum_should_match'): o[k]=wq(v)
+  else: raise Skip
+ return o
+def wazuh(d):
+ """Only searches converted from Sigma: the project says these keep the licence in their source block (DRL 1.1)."""
+ for p in sorted(d.glob('detections/**/*.y*ml')):
+  try: m=yaml.safe_load(rd(p))
+  except yaml.YAMLError: skipped['wazuh unreadable']+=1;continue
+  src=m.get('source') or {};sev=(m.get('response') or {}).get('severity')
+  if src.get('license')!='DRL-1.1' or src.get('repository')!='SigmaHQ/sigma' or not m.get('author'): skipped['wazuh other licence']+=1;continue
+  if sev not in('high','critical') or m.get('status')=='deprecated' or not (m.get('search') or {}).get('query'): skipped['wazuh lower severity']+=1;continue
+  try: q=wq(m['search']['query'])
+  except Skip: skipped['wazuh other fields']+=1;continue
+  q['bool'].setdefault('filter',[]).append({'range':{'timestamp':{'gte':'now-24h'}}})
+  desc=re.sub(r'\s*MITRE ATT&CK:[^.]*(?:\.\d+[^.]*)*\.?\s*$','',clean(m.get('description'),700))
+  fp=re.sub(r'\s*Baseline expected activity.*$','',clean(m.get('known_false_positives'),700))
+  yield rec('wazuh',m['id'],m['name'],p.relative_to(d).as_posix(),hyp=desc,kind='Ready query',tech=tech(json.dumps((m.get('tags') or {}).get('mitre_attack_id'))),cat=['network'] if '22_dns' in str(p) or '03_network' in str(p) else ['endpoint','windows'] if 'data.win' in json.dumps(q) else ['endpoint'],
+   need=[clean(x) for x in m.get('data_source') or []][:6],fp='' if fp.lower().strip('. ') in('unknown','none') else fp,q=[{'p':'Wazuh Dev Tools','n':'Converted from Sigma by '+clean(m.get('converted_by') or 'SOCFortress').split(' — ')[0]+' for SOCFortress. We changed the field names to standard Wazuh names and removed the host and customer filters.','c':'GET wazuh-archives-*/_search\n'+json.dumps({'size':100,'sort':[{'timestamp':'desc'}],'query':q},indent=2,ensure_ascii=False)}],by=clean(m['author']),date=str(m.get('date') or '')[:10],refs=[x for x in refs(' '.join(map(str,m.get('references') or []))) if 'attack.mitre.org' not in x])
 def catof(r):
  """Main place to look. HEARTH says it itself; for the rest it comes from the title, data and query."""
  if r.get('cat'): return r['cat']
@@ -118,9 +156,9 @@ def catof(r):
   if re.search(w,t): o.append(k)
  return o or ['application']
 def pack(x): return base64.b64encode(gzip.compress(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode(),mtime=0)).decode()+'\n'
-GROUPS={'artex':1,'hearth':12,'playbook':1,'sigma':2,'bert':4,'sentinel':24}
+GROUPS={'artex':1,'hearth':12,'playbook':1,'sigma':2,'wazuh':12,'bert':4,'sentinel':24}
 REV={};allrows={};man={'schema':1,'generated':dt.datetime.now(dt.timezone.utc).date().isoformat(),'sources':[],'files':[],'count':0};index=[];report={}
-for s,fn in(('artex',artex),('hearth',hearth),('playbook',playbook),('sigma',sigma),('bert',bert),('sentinel',sentinel)):
+for s,fn in(('artex',artex),('hearth',hearth),('playbook',playbook),('sigma',sigma),('wazuh',wazuh),('bert',bert),('sentinel',sentinel)):
  d=SRC/s;REV[s]=subprocess.run(['git','-C',str(d),'rev-parse','HEAD'],check=True,capture_output=True,text=True).stdout.strip();rows=[];ids=set()
  for r in fn(d):
   if AVOID.search(json.dumps(r)): skipped[s+' avoided source']+=1;continue
@@ -139,7 +177,7 @@ for s,rows in allrows.items():
   if not r.get('tac'):
    o=[(TT.get(x) or TT.get(x[:5]) or collections.Counter()).most_common(1) for x in r.get('tech',[])];o=list(dict.fromkeys(x[0][0] for x in o if x))[:3]
    if o: r['tac']=o
- n=SOURCES[s];man['sources'].append({'id':s,'name':n[0],'repo':'https://github.com/'+n[1],'revision':REV[s],'license':n[2],'licenseUrl':'https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md' if s=='sigma' else f'https://github.com/{n[1]}/blob/HEAD/{n[3]}','notice':rd(d/n[3])[:4000],'count':len(rows)})
+ n=SOURCES[s];man['sources'].append({'id':s,'name':n[0],'repo':'https://github.com/'+n[1],'revision':REV[s],'license':n[2],'licenseUrl':'https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md' if s in('sigma','wazuh') else f'https://github.com/{n[1]}/blob/HEAD/{n[3]}','notice':(rd(SRC/'drl/LICENSE.Detection.Rules.md') if s in('sigma','wazuh') else rd(d/n[3]))[:6000],'count':len(rows)})
  groups=[[] for _ in range(GROUPS[s])]
  for r in sorted(rows,key=lambda r:r['id']): groups[int(hashlib.sha256(r['id'].encode()).hexdigest(),16)%len(groups)].append(r)
  for i,g in enumerate(groups):

@@ -34,6 +34,8 @@ jobs:
           get OTRF/ThreatHunter-Playbook playbook
           get SecureDataSolutions/artex-hunting-pack artex
           get Bert-JanP/Hunting-Queries-Detection-Rules bert
+          get socfortress/CoPilot-Search-Queries wazuh
+          get SigmaHQ/Detection-Rule-License drl
           sparse(){ n=$2; git clone -q --depth 1 --filter=blob:none --no-checkout "https://github.com/$1" "../src/$n"; shift 2; git -C "../src/$n" sparse-checkout set --no-cone "$@"; git -C "../src/$n" checkout -q; }
           sparse Azure/Azure-Sentinel sentinel '/Hunting Queries/**' '/Solutions/*/Hunting Queries/**' '/LICENSE'
           sparse SigmaHQ/sigma sigma '/rules-threat-hunting/**' '/LICENSE'
@@ -41,22 +43,6 @@ jobs:
         run: |
           python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
           python3 scripts/hunt_collector.py ../src ../out
-      - name: Temporary look at Wazuh sources
-        run: |
-          mkdir -p ../out/look; git clone -q --depth 1 https://github.com/socfortress/CoPilot-Search-Queries ../look
-          python3 - <<'PY'
-          import yaml,glob,json,collections,gzip,base64
-          o=[];c=collections.Counter()
-          for p in sorted(glob.glob('../look/detections/**/*.y*ml',recursive=True)):
-              try: m=yaml.safe_load(open(p,encoding='utf-8'))
-              except Exception as e: c['bad']+=1;continue
-              s=m.get('source') or {};c[str(s.get('repository'))+'|'+str(s.get('license'))]+=1
-              if s.get('license')=='DRL-1.1': m['_p']=p[8:];o.append(m)
-          sh=set(__import__('os').path.basename(x) for x in glob.glob('../src/sigma/rules-threat-hunting/**/*.yml',recursive=True))
-          ids=set(str(yaml.safe_load(open(x,encoding='utf-8')).get('id')) for x in glob.glob('../src/sigma/rules-threat-hunting/**/*.yml',recursive=True) if 1) if sh else set()
-          c['hunting ids']=len(ids);c['hunting match']=sum(str((m.get('source') or {}).get('rule_id')) in ids for m in o)
-          open('../out/look/stats.json','w').write(json.dumps(c));open('../out/look/w.txt','w').write(base64.b64encode(gzip.compress(json.dumps(o,default=str).encode())).decode())
-          PY
       - name: Save to the hunt-data branch
         if: github.event_name == 'push'
         env:
