@@ -5,7 +5,7 @@
     "from": "2026-12-31",
     "to": "2027-01-01",
     "status": "partial",
-    "note": "JFrog, Unit 42 and oss-security listings were reviewed. The Cloudflare, FBI IC3, Gen, CyberAlberta and iVerify pages could not be opened, and the other sources were not reviewed. 0 reports and 0 indicators added."
+    "note": "All 23 registered sources attempted; 22 accessible public documentation/index/publication pages, X and alternate Twitter URL unavailable. Four credential-gated sources and six link/index-only providers not ingested. Original iVerify forensic report adds distinct primary evidence and limited historical SHA-256 values, not a duplicate news summary. oss-security index dated 31 Dec but individual disclosures inaccessible; no unverified records. CERT-In/CISA/Saudi context reviewed via public source-watch checks; no duplicate incident narrative. 1 report(s) and 2 historical indicator(s) added. No live-feed ingestion or reputation queries."
   },
   "sources": [
     {
@@ -15,8 +15,8 @@
       "url": "https://threatfox.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-31",
-      "note": "Community API documentation reviewed 31 Dec; Auth-Key required; no queries or live-feed retrieval.",
+      "lastChecked": "2027-01-01",
+      "note": "API documentation confirms an Auth-Key is required; no lookups or live feed ingestion.",
       "terms": "https://threatfox.abuse.ch/api/"
     },
     {
@@ -26,8 +26,8 @@
       "url": "https://urlhaus.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-31",
-      "note": "Community API and export requirements reviewed; Auth-Key required. No data or feeds retrieved.",
+      "lastChecked": "2027-01-01",
+      "note": "API and dataset documentation confirms Auth-Key requirement; no file or feed retrieval.",
       "terms": "https://urlhaus.abuse.ch/api/"
     },
     {
@@ -37,8 +37,8 @@
       "url": "https://bazaar.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-31",
-      "note": "Community API documentation reviewed; Auth-Key required. No malware downloads, queries or submissions.",
+      "lastChecked": "2027-01-01",
+      "note": "API documentation confirms Auth-Key requirement; no malware retrieval or submissions.",
       "terms": "https://bazaar.abuse.ch/api/"
     },
     {
@@ -48,8 +48,8 @@
       "url": "https://openphish.com/phishing_feeds.html",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-31",
-      "note": "Feed documentation and Terms of Use reviewed. Redistribution authorization not established; no feed downloaded.",
+      "lastChecked": "2027-01-01",
+      "note": "Feed documentation and Terms of Use reviewed; third-party redistribution and commercial use require authorization. No feed retrieved.",
       "terms": "https://openphish.com/terms.html"
     },
     {
@@ -59,8 +59,8 @@
       "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-31",
-      "note": "DROP documentation and fair-use policy reviewed. No blocklist obtained or republished.",
+      "lastChecked": "2027-01-01",
+      "note": "DROP documentation and fair-use policy reviewed; no blocklist retrieval or redistribution.",
       "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
     },
     {
@@ -70,8 +70,8 @@
       "url": "https://cert.pl/en/warning-list/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2026-12-31",
-      "note": "Warning List documentation reviewed. No domains retrieved or republished.",
+      "lastChecked": "2027-01-01",
+      "note": "Warning List documentation reviewed; no domain list obtained or redistributed.",
       "terms": ""
     },
     {
@@ -81,8 +81,8 @@
       "url": "https://www.circl.lu/doc/misp/feed-osint/",
       "mode": "Public index; link only",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "Public MISP OSINT directory index reached; file modification dates visible 29 Dec, not original event dates. No event files downloaded.",
+      "lastChecked": "2027-01-01",
+      "note": "Public directory reviewed; file modification dates visible 30 Dec, not event publication dates. No individual data files opened.",
       "terms": ""
     },
     {
@@ -92,8 +92,8 @@
       "url": "https://otx.alienvault.com/api",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2026-12-31",
-      "note": "31 Dec: API landing page loads a shell; official OTX EULA reviewed. Credential-gated ingestion not enabled; no lookups.",
+      "lastChecked": "2027-01-01",
+      "note": "Public landing page and LevelBlue OTX EULA reviewed; no sign-in, queries or feed redistribution.",
       "terms": "https://www.levelblue.com/legal/otx-eula-terms"
     },
     {
@@ -103,8 +103,8 @@
       "url": "https://docs.greynoise.io/docs/using-the-greynoise-community-api",
       "mode": "Provider link / limited API",
       "status": "link-only",
-      "lastChecked": "2026-12-31",
-      "note": "Community API documentation reviewed. No API lookup or response redistribution.",
+      "lastChecked": "2027-01-01",
+      "note": "Community API documentation reviewed; no IP lookups or responses obtained.",
       "terms": ""
     },
     {
@@ -114,8 +114,8 @@
       "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
       "mode": "Provider link / restricted API",
       "status": "link-only",
-      "lastChecked": "2026-12-31",
-      "note": "Public versus premium API documentation reviewed; no lookup, enrichment or redistribution.",
+      "lastChecked": "2027-01-01",
+      "note": "Public vs Premium API documentation reviewed; no reputation queries or redistribution.",
       "terms": ""
     },
     {
@@ -125,8 +125,8 @@
       "url": "https://cyberalberta.ca/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
+      "lastChecked": "2027-01-01",
+      "note": "Public site index reached; no new dated original threat report verified in review window.",
       "terms": ""
     },
     {
@@ -135,9 +135,9 @@
       "category": "Official threat advisory",
       "url": "https://www.ic3.gov/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
+      "status": "index-reviewed",
+      "lastChecked": "2027-01-01",
+      "note": "IC3 public alerts index reviewed; newest dated entries shown in December, no new verified report in review window.",
       "terms": ""
     },
     {
@@ -147,8 +147,8 @@
       "url": "https://www.gendigital.com/blog/insights/research",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
+      "lastChecked": "2027-01-01",
+      "note": "Research index reviewed, most recent listed research 23 Dec; no new eligible report.",
       "terms": ""
     },
     {
@@ -157,9 +157,9 @@
       "category": "AI and supply chain research",
       "url": "https://research.jfrog.com/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
+      "status": "index-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "Research index reviewed; newest report 23 Dec, already curated.",
+      "note": "Public research index reviewed, latest 23 Dec already curated.",
       "terms": ""
     },
     {
@@ -169,8 +169,8 @@
       "url": "https://blog.cloudflare.com/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
+      "lastChecked": "2027-01-01",
+      "note": "Public blog index reviewed; 22 Dec AI attack research already curated.",
       "terms": ""
     },
     {
@@ -181,7 +181,7 @@
       "mode": "Public posts, manual review",
       "status": "unavailable",
       "lastChecked": "2026-12-25",
-      "note": "31 Dec: registered X account and alternate Twitter URL retried, both unavailable. Previous lastChecked retained.",
+      "note": "1 Jan: X account and alternate Twitter URL inaccessible. Earlier successful lastChecked retained.",
       "terms": "https://x.com/en/tos"
     },
     {
@@ -190,9 +190,9 @@
       "category": "Open-source security research",
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
-      "status": "publication-reviewed",
+      "status": "index-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "December index reviewed (copy of early 31 Dec); newest messages 30 Dec. Individual messages could not be opened.",
+      "note": "Public index shows messages dated 31 Dec; attempted original Qt and gst123 disclosures, neither could be opened; no records added from title alone.",
       "terms": ""
     },
     {
@@ -202,8 +202,8 @@
       "url": "https://www.iverify.com/blog",
       "mode": "Curated report",
       "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "1 Jan: page could not be opened; the earlier review date is kept.",
+      "lastChecked": "2027-01-01",
+      "note": "31 Dec original d0wnp0ur technical report reviewed, including published limited SHA-256 evidence and test limitations; no domains accessed.",
       "terms": ""
     },
     {
@@ -212,9 +212,9 @@
       "category": "Malware research",
       "url": "https://www.fortinet.com/blog/threat-research",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "Browser extension campaign report of 29 Dec reviewed.",
+      "status": "index-reviewed",
+      "lastChecked": "2027-01-01",
+      "note": "Public research index reviewed, latest 29 Dec browser-extension report already curated.",
       "terms": ""
     },
     {
@@ -223,9 +223,9 @@
       "category": "macOS threat research",
       "url": "https://www.jamf.com/blog/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "RPG Stealer report of 29 Dec reviewed.",
+      "status": "index-reviewed",
+      "lastChecked": "2027-01-01",
+      "note": "Public index reviewed; 29 Dec Threat Labs report already curated.",
       "terms": ""
     },
     {
@@ -234,9 +234,9 @@
       "category": "Threat actor research",
       "url": "https://unit42.paloaltonetworks.com/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
+      "status": "index-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "Site listing reviewed (copy of 30 Dec); newest post 30 Dec, an opinion article on testing the ARTEX framework, not added as a threat report.",
+      "note": "Public research index reviewed; no additional distinct report verified in review window.",
       "terms": ""
     },
     {
@@ -245,9 +245,9 @@
       "category": "Threat actor research",
       "url": "https://www.group-ib.com/blog/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "CaravanCrawler report of 28 Dec reviewed.",
+      "status": "index-reviewed",
+      "lastChecked": "2027-01-01",
+      "note": "Public report index reviewed; no new distinct threat report verified in review window.",
       "terms": ""
     },
     {
@@ -256,9 +256,9 @@
       "category": "Threat intelligence",
       "url": "https://socradar.io/blog/",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2026-12-31",
-      "note": "NetScaler exploitation report of 29 Dec reviewed; its full indicator list needs a login and was not taken.",
+      "status": "index-reviewed",
+      "lastChecked": "2027-01-01",
+      "note": "Public index reviewed; 31 Dec Trellix and VMware findings overlap CISA KEV/news coverage. No gated data retrieved.",
       "terms": ""
     }
   ],
@@ -752,6 +752,27 @@
       "summary": "FBI describes automated attack activity using AI frameworks, including rapid requests and credential misuse. The agency warns that previously observed infrastructure can be reassigned and should be corroborated before action.",
       "actor": "",
       "cves": []
+    },
+    {
+      "id": "iverify-d0wnp0ur-20261231",
+      "source": "iverify",
+      "date": "2026-12-31",
+      "title": "d0wnp0ur mobile exploit kit: forensic test results and limited historical hashes",
+      "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit",
+      "topics": [
+        "mobile",
+        "malware",
+        "exploitation",
+        "credential-theft"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Original iVerify and Report URI technical research supplements news coverage with controlled-device evidence: researchers observed a harmless system file read and uploaded, but did not observe successful cookie or credential theft by the live kit. Review device patch compliance and preserve forensic evidence for suspected exposure. The authors published file hashes for historical hunting while withholding delivery domains.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-132519",
+        "CVE-2026-113897"
+      ]
     }
   ],
   "indicators": [
@@ -1909,6 +1930,28 @@
       "context": "CaravanCrawler operator server on shared cloud hosting; may have been reassigned",
       "status": "historical observation",
       "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"
+    },
+    {
+      "id": "iverify-d0wnp0ur-exploit-sha256-20261231",
+      "reportId": "iverify-d0wnp0ur-20261231",
+      "type": "sha256",
+      "value": "00831c857780ab35aa9b0a471d004c769579a843ca7ca41170d71b7a014b1f9b",
+      "date": "2026-12-31",
+      "source": "iverify",
+      "context": "Historical SHA-256 of attacker-edited Safari exploit script, first seen 28 December per iVerify's published indicator table. Search archived content; not a current reputation verdict.",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit"
+    },
+    {
+      "id": "iverify-d0wnp0ur-loader-sha256-20261231",
+      "reportId": "iverify-d0wnp0ur-20261231",
+      "type": "sha256",
+      "value": "20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448",
+      "date": "2026-12-31",
+      "source": "iverify",
+      "context": "Historical SHA-256 of loader version listed as first seen 30 December in iVerify's published indicator table. Corroborate any match in local telemetry.",
+      "status": "historical observation",
+      "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit"
     }
   ]
 }
