@@ -64,13 +64,13 @@ def playbook(d):
  for p in sorted(d.glob('docs/hunts/windows/*/metadata.yaml')):
   m=yaml.safe_load(rd(p)) or {};n=p.with_name('notebook.md');b=rd(n) if n.exists() else ''
   low={str(k).lower().replace(' ','_'):v for k,v in m.items()}
-  a=low.get('attack_mapping') or low.get('attack_mappings') or low.get('attack_coverage') or []
-  code=[x.strip() for x in re.findall(r'```\{?code-cell\}?[^\n]*\n(.*?)```',b,re.S)] or [x.strip() for x in re.findall(r'```[^\n]*\n(.*?)```',b,re.S)]
-  sql=[x for x in(re.search(r"'''(.*?)'''",c,re.S) for c in code) if x]
+  for x,y in(('â€”','—'),('â€™','’'),('â€œ','“'),('â€\x9d','”'),('â€“','–')): b=b.replace(x,y)
+  logic=[x.strip() for x in re.findall(r'```\{code-block\}[^\n]*\n(.*?)```',b,re.S) if re.search(r'\bselect\b',x,re.I)]
+  sets=[x.get('dataset') for x in(low.get('datasets') or []) if isinstance(x,dict) and str(x.get('dataset','')).startswith('https://')]
   yield rec('playbook',p.parent.name.split('-')[0]+'-'+hashlib.sha256(p.parent.name.encode()).hexdigest()[:4],m.get('title') or p.parent.name,n.relative_to(d).as_posix(),hyp=clean(low.get('hypothesis') or section(b,'hypothesis')),kind='Step-by-step hunt',
    tac=tac([x for e in a for x in((e.get('tactics') or []) if isinstance(e,dict) else [])]) or tac([{'TA0002':'Execution','TA0003':'Persistence','TA0004':'Privilege Escalation','TA0005':'Defense Evasion','TA0006':'Credential Access','TA0007':'Discovery','TA0008':'Lateral Movement','TA0009':'Collection'}.get(x,'') for x in re.findall(r'TA\d{4}',json.dumps(m,default=str))]),
-   tech=tech(json.dumps(m,default=str)+b[:3000]),why=lines(section(b,'offensive tradecraft|technical context|technical description'),4),fp=clean(section(b,'known bypasses|false positives'),700),
-   q=[{'p':'Spark SQL','c':x[1].strip()} for x in sql][:8],by=clean(', '.join(low['author']) if isinstance(low.get('author'),list) else low.get('author') or low.get('contributors') and ', '.join(low['contributors'])),date=str(low.get('creation_date') or '')[:10].replace('/','-'),refs=refs(section(b,'references?')))
+   tech=tech(json.dumps(m,default=str)+b[:3000]),why=[x for x in [clean(re.split(r'\n\s*\n|\n\|',section(b,'offensive tradecraft') or section(b,'technical context'))[0],600)] if x],data=sets[:4],
+   q=[{'p':'SQL logic','c':x} for x in logic][:8],by=clean(', '.join(map(str,low.get('collaborators') or [])).replace('@','')),date=str(low.get('creation_date') or '')[:10].replace('/','-'),refs=refs(section(b,'references?')))
 def artex(d):
  for f in('kql/03_behavior_hunts_defender.kql','kql/04_identity_and_dc_hunts_sentinel.kql'):
   t=rd(d/f)
@@ -117,7 +117,7 @@ def catof(r):
   if re.search(w,t): o.append(k)
  return o or ['application']
 def pack(x): return base64.b64encode(gzip.compress(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode(),mtime=0)).decode()+'\n'
-REV={};man={'schema':1,'generated':dt.datetime.now(dt.timezone.utc).date().isoformat(),'sources':[],'files':[],'count':0};index=[];report={}
+REV={};allrows={};man={'schema':1,'generated':dt.datetime.now(dt.timezone.utc).date().isoformat(),'sources':[],'files':[],'count':0};index=[];report={}
 for s,fn in(('artex',artex),('hearth',hearth),('playbook',playbook),('sigma',sigma),('bert',bert),('sentinel',sentinel)):
  d=SRC/s;REV[s]=subprocess.run(['git','-C',str(d),'rev-parse','HEAD'],check=True,capture_output=True,text=True).stdout.strip();rows=[];ids=set()
  for r in fn(d):
@@ -125,11 +125,23 @@ for s,fn in(('artex',artex),('hearth',hearth),('playbook',playbook),('sigma',sig
   if r['id'] in ids: skipped[s+' repeated id']+=1;continue
   ids.add(r['id']);r['cat']=catof(r);rows.append(r)
  if not rows: raise SystemExit(f'{s}: nothing collected')
+ allrows[s]=rows
+TT=collections.defaultdict(collections.Counter)
+for s in('sigma','hearth'):
+ for r in allrows[s]:
+  if len(r.get('tac',[]))==1:
+   for x in r.get('tech',[]): TT[x][r['tac'][0]]+=1;TT[x[:5]][r['tac'][0]]+=1
+for s,rows in allrows.items():
+ d=SRC/s
+ for r in rows:
+  if not r.get('tac'):
+   o=[(TT.get(x) or TT.get(x[:5]) or collections.Counter()).most_common(1) for x in r.get('tech',[])];o=list(dict.fromkeys(x[0][0] for x in o if x))[:3]
+   if o: r['tac']=o
  n=SOURCES[s];man['sources'].append({'id':s,'name':n[0],'repo':'https://github.com/'+n[1],'revision':REV[s],'license':n[2],'licenseUrl':'https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md' if s=='sigma' else f'https://github.com/{n[1]}/blob/{REV[s]}/{n[3]}','notice':rd(d/n[3])[:4000],'count':len(rows)})
  for i in range(0,len(rows),100):
   g=rows[i:i+100];data=pack(g);f=f"{s}-{i//100+1:02}-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(OUT/f).write_text(data);man['files'].append(f)
-  for r in g: index.append({'id':r['id'],'s':s,'f':len(man['files'])-1,'t':r['title'],'h':clean(r.get('hyp'),230),'k':r.get('kind'),'a':r.get('tac',[]),'x':r.get('tech',[]),'c':r['cat'],'g':r.get('tags',[]),'q':sorted({q['p'] for q in r.get('q',[])}),'b':r.get('by',''),'ai':1 if r.get('ai') else 0})
+  for r in g: index.append({'id':r['id'],'s':s,'f':len(man['files'])-1,'t':r['title'],'h':clean(r.get('hyp'),190),'k':r.get('kind'),'a':r.get('tac',[]),'x':r.get('tech',[]),'c':r['cat'],'g':r.get('tags',[]),'q':sorted({q['p'] for q in r.get('q',[])}),'b':r.get('by',''),'ai':1 if r.get('ai') else 0})
  report[s]={'count':len(rows),'with_query':sum(bool(r.get('q')) for r in rows),'ai':sum(bool(r.get('ai')) for r in rows),'no_tactic':sum(not r.get('tac') for r in rows),'no_hyp':sum(not r.get('hyp') for r in rows),'sample':rows[len(rows)//2]}
 data=pack(index);f=f"index-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(OUT/f).write_text(data)
 man['index']=f;man['count']=len(index);(OUT/'manifest.json').write_text(json.dumps(man,ensure_ascii=False,indent=1))
-(OUT/'report.json').write_text(json.dumps({'nb':[rd(x)[:9000] for x in sorted((SRC/'playbook').glob('docs/hunts/windows/*/notebook.md'))[3:5]],'md':[rd(x) for x in sorted((SRC/'playbook').glob('docs/hunts/windows/*/metadata.yaml'))[3:5]],'skipped':skipped,**report},ensure_ascii=False,indent=1));print(json.dumps({'skipped':skipped,**{k:v['count'] for k,v in report.items()}}))
+(OUT/'report.json').write_text(json.dumps({'skipped':skipped,**report},ensure_ascii=False,indent=1));print(json.dumps({'skipped':skipped,**{k:v['count'] for k,v in report.items()}}))
