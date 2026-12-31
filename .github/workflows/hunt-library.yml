@@ -1,6 +1,6 @@
 name: Hunt library
 # Collects threat hunts from openly licensed projects into the hunt-data branch only.
-# Never writes to main or draft. Downloaded files are read, never run.
+# Never writes to main or draft: new hunts reach the site only after a check. Downloaded files are read, never run.
 on:
   workflow_dispatch:
   push:
@@ -19,27 +19,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Look at the sources
+      - name: Read the sources
         run: |
-          mkdir -p src out
-          for r in THORCollective/HEARTH OTRF/ThreatHunter-Playbook SecureDataSolutions/artex-hunting-pack Bert-JanP/Hunting-Queries-Detection-Rules; do
-            n=$(basename $r); git clone -q --depth 1 https://github.com/$r src/$n
-            (cd src/$n; git log -1 --format='%H %cI'; git ls-files) > out/$n.files.txt
-            cp src/$n/LICENSE* out/$n.LICENSE.txt || true
-          done
-          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/Azure/Azure-Sentinel src/sentinel
-          (cd src/sentinel; git log -1 --format='%H %cI'; git ls-tree -r --name-only HEAD | grep -i 'hunting quer') > out/sentinel.files.txt
-          cp src/HEARTH/docs/HUNT-SCHEMA.md out/ || true
-          head -c 6000 src/HEARTH/hunts-data.js > out/hearth-data-head.txt || true
-          for d in Flames Embers Alchemy; do ls src/HEARTH/$d | head -40 | shuf -n 2 --random-source=<(yes) | while read f; do echo "=== $d/$f"; cat "src/HEARTH/$d/$f"; done; done > out/hearth-samples.txt
-          cp src/artex-hunting-pack/kql/*.kql src/artex-hunting-pack/docs/PLAYBOOK.md src/artex-hunting-pack/README.md out/ || true
-          find src/ThreatHunter-Playbook/docs -name '*.ipynb' -path '*hunts*' | head -2 | while read f; do echo "=== $f"; head -c 14000 "$f"; done > out/playbook-samples.txt
-          find src/Hunting-Queries-Detection-Rules -name '*.md' | sort | awk 'NR%60==5' | head -4 | while read f; do echo "=== $f"; head -c 3500 "$f"; done > out/bert-samples.txt
+          mkdir -p ../src
+          get(){ git clone -q --depth 1 "https://github.com/$1" "../src/$2"; }
+          get THORCollective/HEARTH hearth
+          get OTRF/ThreatHunter-Playbook playbook
+          get SecureDataSolutions/artex-hunting-pack artex
+          get Bert-JanP/Hunting-Queries-Detection-Rules bert
+          sparse(){ n=$2; git clone -q --depth 1 --filter=blob:none --no-checkout "https://github.com/$1" "../src/$n"; shift 2; git -C "../src/$n" sparse-checkout set --no-cone "$@"; git -C "../src/$n" checkout -q; }
+          sparse Azure/Azure-Sentinel sentinel '/Hunting Queries/**' '/Solutions/*/Hunting Queries/**' '/LICENSE'
+          sparse SigmaHQ/sigma sigma '/rules-threat-hunting/**' '/LICENSE'
+      - name: Build the library
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/hunt_collector.py ../src ../out
       - name: Save to the hunt-data branch
         env:
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          cd out && git init -q -b hunt-data && git add . 
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Hunt sources $(date -u +%FT%H:%MZ)"
+          cd ../out && git init -q -b hunt-data && git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Hunt library $(date -u +%FT%H:%MZ)"
           git push -q --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" hunt-data:hunt-data
