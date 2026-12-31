@@ -132,4 +132,4 @@ for s,fn in(('artex',artex),('hearth',hearth),('playbook',playbook),('sigma',sig
  report[s]={'count':len(rows),'with_query':sum(bool(r.get('q')) for r in rows),'ai':sum(bool(r.get('ai')) for r in rows),'no_tactic':sum(not r.get('tac') for r in rows),'no_hyp':sum(not r.get('hyp') for r in rows),'sample':rows[len(rows)//2]}
 data=pack(index);f=f"index-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(OUT/f).write_text(data)
 man['index']=f;man['count']=len(index);(OUT/'manifest.json').write_text(json.dumps(man,ensure_ascii=False,indent=1))
-(OUT/'report.json').write_text(json.dumps({'skipped':skipped,**report},ensure_ascii=False,indent=1));print(json.dumps({'skipped':skipped,**{k:v['count'] for k,v in report.items()}}))
+(OUT/'report.json').write_text(json.dumps({'nb':[rd(x)[:9000] for x in sorted((SRC/'playbook').glob('docs/hunts/windows/*/notebook.md'))[3:5]],'md':[rd(x) for x in sorted((SRC/'playbook').glob('docs/hunts/windows/*/metadata.yaml'))[3:5]],'skipped':skipped,**report},ensure_ascii=False,indent=1));print(json.dumps({'skipped':skipped,**{k:v['count'] for k,v in report.items()}}))
