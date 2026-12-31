@@ -62,7 +62,7 @@ for p in sorted(ROOT.glob("*.html"))+sorted((ROOT/"briefs").glob("*.html")):
     try:parser.feed(p.read_text(encoding="utf-8"))
     except Exception as exc:errors.append(f"{p.relative_to(ROOT)}: HTML parse error {exc}");continue
     rel=p.relative_to(ROOT)
-    if not parser.title or not parser.canonical:warnings.append(f"{rel}: title or canonical missing.")
+    if not parser.title or (not parser.canonical and p.name!="404.html"):warnings.append(f"{rel}: title or canonical missing.")
     if len(parser.ids)!=len(set(parser.ids)):warnings.append(f"{rel}: duplicate HTML ID.")
     for href in parser.links:
         u=urlsplit(href)
