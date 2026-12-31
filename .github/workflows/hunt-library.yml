@@ -1,13 +1,19 @@
 name: Hunt library
-# Collects threat hunts from openly licensed projects into the hunt-data branch only.
-# Never writes to main or draft: new hunts reach the site only after a check. Downloaded files are read, never run.
+# Collects threat hunts from openly licensed projects every Sunday. Downloaded files are read, never run.
+# The site owner approved publishing without review on 31 December 2026. An update that update_hunts.py holds,
+# that changes any other file, or that fails the quality check stays open as a pull request for the owner.
+# A push to the hunt-library branch only collects into the hunt-data branch, for testing.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * 0"
   push:
     branches: [hunt-library]
     paths: ["scripts/hunt_collector.py", ".github/workflows/hunt-library.yml"]
 permissions:
   contents: write
+  pull-requests: write
+  pages: write
 concurrency:
   group: hunt-library
   cancel-in-progress: false
@@ -18,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
           persist-credentials: false
       - name: Read the sources
         run: |
@@ -35,6 +42,7 @@ jobs:
           python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
           python3 scripts/hunt_collector.py ../src ../out
       - name: Save to the hunt-data branch
+        if: github.event_name == 'push'
         env:
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -42,3 +50,37 @@ jobs:
           cd ../out && git init -q -b hunt-data && git add .
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Hunt library $(date -u +%FT%H:%MZ)"
           git push -q --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" hunt-data:hunt-data
+      - name: Update the page
+        id: update
+        if: github.event_name != 'push'
+        env:
+          PR_BODY: ${{ runner.temp }}/body.md
+        run: python3 scripts/update_hunts.py ../out
+      - name: Publish through a pull request
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY: ${{ runner.temp }}/body.md
+          HOLD: ${{ steps.update.outputs.hold }}
+        run: |
+          git add threat-hunting.html assets/hunt-library
+          if git diff --cached --quiet; then echo "No new hunts."; exit 0; fi
+          quality=ok; python3 scripts/website-quality.py || quality=failed
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B hunt-library-update
+          git commit -qm "Update the hunt library"
+          gh auth setup-git
+          git push --force origin hunt-library-update
+          if [ -z "$(gh pr list --head hunt-library-update --base main --state open --json number -q '.[].number')" ]; then
+            gh pr create --head hunt-library-update --base main --title "Weekly hunt library update" --body-file "$PR_BODY"
+          else
+            gh pr edit hunt-library-update --body-file "$PR_BODY"
+          fi
+          other=$(git show --name-only --no-renames --format= HEAD | grep -vE '^(threat-hunting\.html|assets/hunt-library/[a-z0-9-]+\.txt|assets/hunt-library/manifest\.json)$' || true)
+          if [ "$quality" != ok ] || [ "$HOLD" != no ] || [ -n "$other" ]; then
+            echo "Left open for the owner. Quality: $quality. Hold: $HOLD. Other files: $other"; exit 0
+          fi
+          gh pr merge hunt-library-update --merge --match-head-commit "$(git rev-parse HEAD)"
+          # A merge made by a workflow may not start a site build, so ask for one.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "The change will go live with the next site build."
