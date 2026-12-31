@@ -34,6 +34,8 @@ jobs:
           get OTRF/ThreatHunter-Playbook playbook
           get SecureDataSolutions/artex-hunting-pack artex
           get Bert-JanP/Hunting-Queries-Detection-Rules bert
+          get socfortress/CoPilot-Search-Queries wazuh
+          get SigmaHQ/Detection-Rule-License drl
           sparse(){ n=$2; git clone -q --depth 1 --filter=blob:none --no-checkout "https://github.com/$1" "../src/$n"; shift 2; git -C "../src/$n" sparse-checkout set --no-cone "$@"; git -C "../src/$n" checkout -q; }
           sparse Azure/Azure-Sentinel sentinel '/Hunting Queries/**' '/Solutions/*/Hunting Queries/**' '/LICENSE'
           sparse SigmaHQ/sigma sigma '/rules-threat-hunting/**' '/LICENSE'
