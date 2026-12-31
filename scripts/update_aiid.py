@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Add new cyber incidents from the AI Incident Database (official API) to ai-incidents.html, for review in a pull request.
+"""Add new cyber incidents from the AI Incident Database (official API) to ai-incidents.html, through a pull request.
 Needs AIID_API_TOKEN in the environment. The token is never printed. Data: CC BY-SA 4.0, incidentdatabase.ai."""
 import datetime as dt,html,json,os,re,sys,urllib.error,urllib.request
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));PAGE=os.path.join(ROOT,"ai-incidents.html");STATE=os.path.join(ROOT,"assets/aiid-state.json")
 API="https://incidentdatabase.ai/api/graphql"
-# First match wins. A person checks the choice in the pull request.
+# First match wins.
 TYPES=[("Deepfake and identity fraud",r"deepfake|voice[- ]?clon|cloned voice|impersonat|identity fraud"),
 ("Ransomware and malware",r"ransomware|malware|stealer|extort"),("Phishing",r"phish"),
 ("Supply chain",r"supply chain|\bnpm\b|pypi|software update|malicious (?:package|skill)"),
@@ -34,7 +34,7 @@ def main():
         top=max(top,i)
         if i>last and i not in have and t and m and kind(t): new.append((dt.date.fromisoformat(m[0]),i,t,kind(t)))
     unseen=[int(x["incident_id"]) for x in got if int(x["incident_id"])>last]
-    if len(unseen)==len(got)>0: print("Warning: more than 100 new incidents, so older ones may be missing.")
+    if len(unseen)==len(got)>=100: print("Warning: more than 100 new incidents, so older ones may be missing.")
     print(f"{len(unseen)} incidents since number {last}; {len(new)} look cyber-related.")
     if not new:return
     a,b=page.index('<tbody id="db-rows">')+len('<tbody id="db-rows">'),page.index("</tbody>",page.index('<tbody id="db-rows">'))
@@ -50,5 +50,6 @@ def main():
     page=re.sub(r"\d{1,2} [A-Z][a-z]+ \d{4}(?= (?:export|data), and is)",f"{today.day} {today:%B %Y}",page,count=1).replace(f"{today.day} {today:%B %Y} export",f"{today.day} {today:%B %Y} data")
     open(PAGE,"w",encoding="utf-8").write(page);json.dump({"lastId":top},open(STATE,"w"));open(STATE,"a").write("\n")
     lines="\n".join(f"- {d} · {k} · [{plain(t)}](https://incidentdatabase.ai/cite/{i}/)" for d,i,t,k in sorted(new,reverse=True))
-    if os.environ.get("PR_BODY"): open(os.environ["PR_BODY"],"w",encoding="utf-8").write(f"{len(new)} new cyber incidents from the AI Incident Database. The page says these are not checked by us.\n\nCheck that each one fits the site and has the right type, then merge to publish. Close this pull request to skip it.\n\n{lines}\n")
+    if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"],"a").write(f"new={len(new)}\n")
+    if os.environ.get("PR_BODY"): open(os.environ["PR_BODY"],"w",encoding="utf-8").write(f"{len(new)} new cyber incidents from the AI Incident Database. The page says these are not checked by us.\n\nBatches of up to 15 publish by themselves when the checks pass. If this pull request is still open, check the list and merge it to publish.\n\n{lines}\n")
 if __name__=="__main__": main()

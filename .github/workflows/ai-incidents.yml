@@ -1,5 +1,7 @@
 name: AI incidents weekly update
-# Reads new incidents from the AI Incident Database's official API and opens a pull request for review. It never merges.
+# Reads new incidents from the AI Incident Database's official API and opens a pull request.
+# The site owner approved publishing without review on 31 December 2026. A batch of more than 15, one that
+# changes any other file, or one that fails the quality check stays open for the owner.
 on:
   workflow_dispatch:
   schedule:
@@ -7,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  pages: write
 concurrency:
   group: ai-incidents
 jobs:
@@ -18,6 +21,7 @@ jobs:
         with:
           ref: main
       - name: Look for new incidents
+        id: look
         env:
           AIID_API_TOKEN: ${{ secrets.AIID_API_TOKEN }}
           PR_BODY: ${{ runner.temp }}/body.md
@@ -26,9 +30,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_BODY: ${{ runner.temp }}/body.md
+          NEW: ${{ steps.look.outputs.new }}
         run: |
           if git diff --quiet; then echo "Nothing new to review."; exit 0; fi
-          python3 scripts/website-quality.py
+          quality=ok; python3 scripts/website-quality.py || quality=failed
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B ai-incidents-update
@@ -40,3 +45,10 @@ jobs:
           else
             gh pr edit ai-incidents-update --body-file "$PR_BODY"
           fi
+          files=$(git show --name-only --format= HEAD | sort | tr '\n' ' ')
+          if [ "$quality" != ok ] || [ "${NEW:-99}" -gt 15 ] || [ "$files" != "ai-incidents.html assets/aiid-state.json " ]; then
+            echo "Left open for the owner. Quality: $quality. New: ${NEW:-unknown}. Files: $files"; exit 0
+          fi
+          gh pr merge ai-incidents-update --merge --match-head-commit "$(git rev-parse HEAD)"
+          # A merge made by a workflow may not start a site build, so ask for one.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "The change will go live with the next site build."
