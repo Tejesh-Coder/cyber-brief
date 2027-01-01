@@ -97,6 +97,14 @@ def choose(rows,limit,kept,titles,logic):
   done.add(r['id']);titles.add(r['_title']);logic.add(r['_logic']);out.append({k:v for k,v in r.items() if not k.startswith('_') and v!=''})
  return sorted(out,key=lambda r:(r['category'],r['title'].lower()))
 def unpack(p): return json.loads(gzip.decompress(base64.b64decode(p.read_text())))
+def keep_list():
+ """Older rules the site owner asked to keep every day (scripts/detection_keep.json), with a copy of each from the site's own library."""
+ here=Path(__file__).resolve().parent;want=json.loads((here/'detection_keep.json').read_text());ids={i for v in want.values() for i in v};copy={}
+ for p in sorted((here.parent/'assets/detection-library').glob('*-*-*.txt')):
+  if p.name.split('-')[0] not in want: continue
+  for r in unpack(p):
+   if r['id'] in ids: copy[r['id']]=r
+ return want,copy
 def main():
  a=argparse.ArgumentParser();a.add_argument('out',type=Path);a.add_argument('--previous',type=Path);a.add_argument('--input',type=Path);v=a.parse_args()
  tmp=None
@@ -109,6 +117,7 @@ def main():
  except Exception: pass
  oldsrc={s['id']:s for s in old.get('sources',[])}
  m={'schema':2,'generated':TODAY.isoformat(),'updated':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z'),'sources':[],'files':[],'count':0,'new30':0,'categories':{},'stale':[]}
+ want,copies=keep_list()
  titles=set();logic=set();cats=collections.Counter();fresh=0;month=(TODAY-dt.timedelta(days=30)).isoformat()
  for source in LIMIT:
   info=B.SOURCES[source];prev=[f for f in old.get('files',[]) if f['source']==source];kept=set()
@@ -126,6 +135,13 @@ def main():
     if not r['created'] and seen[k]: r['created']=seen[k]
    known[source]=seen
    picked=choose(rows,LIMIT[source],kept,titles,logic)
+   have={r['id'] for r in picked};now={r['id']:{k:x for k,x in r.items() if not k.startswith('_') and x!=''} for r in rows if r['id'] in want.get(source,())};old_rules={}
+   for f in prev:
+    try: old_rules.update({r['id']:r for r in unpack(v.previous/f['path'])})
+    except Exception: pass
+   extra=[now.get(i) or old_rules.get(i) or copies.get(i) for i in want.get(source,()) if i not in have];extra=[r for r in extra if r];titles|={B.normalized(r['title']) for r in extra}
+   if want.get(source): print(f"{source}: {len(extra)} older rules added, {sum(r['id'] in now for r in extra)} of them still published upstream",flush=True)
+   picked+=extra
    for i in range(0,len(picked),100):
     g=picked[i:i+100];data=base64.b64encode(gzip.compress(json.dumps(g,ensure_ascii=False,separators=(',',':')).encode(),mtime=0)).decode()+'\n'
     name=f"{source}-{i//100+1:02}-{hashlib.sha256(data.encode()).hexdigest()[:10]}.txt";(v.out/name).write_text(data);m['files'].append({'path':name,'count':len(g),'source':source})
