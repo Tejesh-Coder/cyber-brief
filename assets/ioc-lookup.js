@@ -287,7 +287,7 @@ EDR: test file eicar.com MD5 44d88612fea8a8f36de82e1278abb02f
 netstat: ESTABLISHED 192.168.1.20:49832 1.1.1.1:443  2001:4860:4860::8888
 ticket: user reported email from billing@invoices-update[.]net about CVE-2026-131524`;
 $("ioc-sample").onclick=()=>{$("ioc-input").value=SAMPLE;$("ioc-input").dispatchEvent(new Event("input"))};
-$("ioc-clear").onclick=()=>{$("ioc-input").value="";rows=[];$("ioc-results").hidden=true;$("ioc-status").textContent="";$("ioc-input").dispatchEvent(new Event("input"))};
+$("ioc-clear").onclick=()=>{$("ioc-input").value="";rows=[];$("ioc-results").hidden=true;$("ioc-status").textContent="";$("ioc-input").dispatchEvent(new Event("input"));window.HuntQ?.update()};
 $("ioc-run").onclick=run;
 const chars=()=>{const n=$("ioc-input").value.length;$("ioc-chars").textContent=n?`(${n.toLocaleString()} of ${MAXCH.toLocaleString()} characters${n>MAXCH?", the rest is ignored":""})`:`(up to ${MAXCH.toLocaleString()} characters)`};
 $("ioc-input").addEventListener("input",chars);chars();
