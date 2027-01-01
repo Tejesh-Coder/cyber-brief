@@ -19,17 +19,30 @@ const list=(a,q=dq,sep=", ")=>a.map(q).join(sep);
 const re=v=>String(v).replace(/[.*+?^${}()|[\]\\/]/g,"\\$&");
 const hostOf=u=>{try{return new URL(/^[a-z]+:\/\//i.test(u)?u:"http://"+u).hostname.toLowerCase()}catch{return""}};
 
+/* Nothing pasted yet: start from the newest indicators in the site's own feed, so every platform has queries to copy. */
+let FEED=[],feedDate="",feedSrc=[],feedState="idle";
+const FEED_MAX={ipv4:25,ipv6:5,domain:25,url:15,hash:25,cve:10};
+async function loadFeed(){
+ if(feedState!=="idle")return;feedState="loading";
+ try{const r=await fetch("assets/collected-iocs.json");if(!r.ok)throw Error(r.status);const d=await r.json(),n={};
+  FEED=[...(d.iocs||[])].filter(x=>x&&x.v&&!x.x).sort((a,b)=>String(b.date).localeCompare(String(a.date))).filter(x=>{const k=/^(md5|sha1|sha256)$/.test(x.type)?"hash":x.type;n[k]=(n[k]||0)+1;return n[k]<=(FEED_MAX[k]||0)}).map(x=>({v:x.v,type:x.type,src:x.source,feed:true,verdict:["Reported","bad"],rep:[]}));
+  feedDate=d.updated||"";feedSrc=[...new Set(FEED.map(x=>x.src).filter(Boolean))].sort();feedState="ready"}catch{feedState="failed"}
+ build();
+}
+const usingFeed=()=>!getRows().length&&!nameTerms.length&&FEED.length>0;
+const niceDay=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)?new Date(x+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}):"";
+
 function collect(){
  const scope=$("hq-scope").value,priv=$("hq-priv").checked,good=$("hq-good").checked;
  const s={ip:new Set(),domain:new Set(),url:new Set(),md5:new Set(),sha1:new Set(),sha256:new Set(),email:new Set(),cve:new Set()};
- for(const r of getRows()){
+ for(const r of usingFeed()?FEED:getRows()){
   if(priv&&r.reserved)continue;
   if(good&&(GOOD.has(r.verdict?.[0])||(r.rep||[]).some(t=>GOOD.has(t[0]))))continue;
   if(scope==="flagged"&&!["bad","warn"].includes(r.verdict?.[1])&&!(r.rep||[]).some(t=>t[1]==="bad"||t[1]==="warn"))continue;
   const v=String(r.v).trim();if(!v)continue;
   if(r.type==="ipv4"||r.type==="ipv6")s.ip.add(v);
   else if(r.type==="domain")s.domain.add(v.toLowerCase());
-  else if(r.type==="url"){s.url.add(v);const h=hostOf(v);if(h&&!/^[\d.:\[\]]+$/.test(h))s.domain.add(h)}
+  else if(r.type==="url"){s.url.add(v);/* a reported link can sit on a normal website, so the feed does not turn it into a domain search */if(r.feed)continue;const h=hostOf(v);if(h&&!/^[\d.:\[\]]+$/.test(h))s.domain.add(h)}
   else if(s[r.type])s[r.type].add(r.type==="cve"?v.toUpperCase():v.toLowerCase());
  }
  const o={};let cut=false;for(const k in s){const a=[...s[k]];if(a.length>CAP)cut=true;o[k]=a.slice(0,CAP)}
@@ -146,17 +159,18 @@ function BN(terms,R){
 }
 
 function build(){
- const I=collect(),R=RANGE[$("hq-range").value]||RANGE["7d"];
+ if(!getRows().length&&!nameTerms.length)loadFeed();
+ const fed=usingFeed(),I=collect(),R=RANGE[$("hq-range").value]||RANGE["7d"];
  const qs=[...BN(nameTerms,R),...B[platform](I,R)];
  const cnt=[["IP",I.ip],["domain",I.domain],["URL",I.url],["hash",I.hash],["email",I.email],["CVE",I.cve]].filter(([,a])=>a.length).map(([l,a])=>`${a.length} ${l}${a.length>1?(l==="hash"?"es":"s"):""}`);
- $("hq-meta").textContent=(nameTerms.length?`Hunting for the ${nameTerms[0]} family by name · `:"")+(cnt.length?`Built from ${cnt.join(", ")} · `:"")+`last ${R[0]}${I.cut?` · capped at ${CAP} per type`:""}`;
- $("hq-out").innerHTML=qs.length?qs.map((x,i)=>`<article class="hq-card"><header><h3>${E(x.t)}</h3><button class="btn" type="button" data-copy="${i}">Copy</button></header><pre tabindex="0"><code>${E(x.q)}</code></pre>${x.n?`<p>${E(x.n)}</p>`:""}</article>`).join(""):`<p class="hq-empty">Paste logs or indicators in the box above and press <b>Extract &amp; check</b> — the hunting queries build from what's found. Or open this from a <a href="trending-malware.html">Trending Malware</a> card to hunt a family by name.</p>`;
+ $("hq-meta").textContent=(fed?`Using the newest indicators from our IOC feed${niceDay(feedDate)?`, updated ${niceDay(feedDate)}`:""}. Paste your own above to replace them. · `:"")+(nameTerms.length?`Hunting for the ${nameTerms[0]} family by name · `:"")+(cnt.length?`Built from ${cnt.join(", ")} · `:"")+`last ${R[0]}${I.cut?` · capped at ${CAP} per type`:""}`;
+ $("hq-out").innerHTML=qs.length?qs.map((x,i)=>`<article class="hq-card"><header><h3>${E(x.t)}</h3><button class="btn" type="button" data-copy="${i}">Copy</button></header><pre tabindex="0"><code>${E(x.q)}</code></pre>${x.n?`<p>${E(x.n)}</p>`:""}</article>`).join(""):`<p class="hq-empty">${getRows().length?"Your indicators were all left out by the options above. Set <b>Use</b> to “All indicators”, or untick a box.":feedState==="loading"?"Loading the newest indicators…":"Paste logs or indicators in the box above and press <b>Extract &amp; check</b>. The queries are built from what is found."}</p>`;
  $("hq-out").querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(qs[+b.dataset.copy].q,b));
  $("hq-copyall").disabled=$("hq-dl").disabled=!qs.length;
  $("hq-copyall").onclick=e=>copy(all(qs),e.currentTarget);
  $("hq-dl").onclick=()=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([all(qs)],{type:"text/plain"}));a.href=u;a.download=`hunt-${platform}-${new Date().toISOString().slice(0,10)}.txt`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)};
 }
-const all=qs=>`${PLATFORMS.find(p=>p[0]===platform)[1]} hunting queries, generated ${new Date().toISOString().slice(0,16).replace("T"," ")} UTC by cyberaithreatdailynews.news/ioc-lookup.html\nReview before running.\n\n`+qs.map(x=>`==== ${x.t} ====\n${x.q}${x.n?`\n-- Note: ${x.n}`:""}`).join("\n\n");
+const all=qs=>`${PLATFORMS.find(p=>p[0]===platform)[1]} hunting queries, generated ${new Date().toISOString().slice(0,16).replace("T"," ")} UTC by cyberaithreatdailynews.news/ioc-lookup.html\nReview before running.\n${usingFeed()?`Indicators: newest from the site\'s IOC feed, updated ${feedDate}. Reported by ${feedSrc.join(", ")}.\n`:""}\n`+qs.map(x=>`==== ${x.t} ====\n${x.q}${x.n?`\n-- Note: ${x.n}`:""}`).join("\n\n");
 function copy(t,b){const ok=()=>{const o=b.textContent;b.textContent="Copied ✓";setTimeout(()=>b.textContent=o,1500)};
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(ok,()=>{b.textContent="Copy blocked"});
  else{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch{}ta.remove()}}
