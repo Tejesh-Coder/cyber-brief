@@ -1,0 +1,318 @@
+{
+ "skipped": {
+  "wazuh lower severity": 1059,
+  "wazuh other licence": 543,
+  "wazuh other fields": 57,
+  "bert no description or query": 99,
+  "sentinel repeated id": 6,
+  "sentinel duplicate": 407,
+  "sentinel no useful description": 138
+ },
+ "artex": {
+  "count": 20,
+  "with_query": 20,
+  "ai": 0,
+  "no_tactic": 20,
+  "no_hyp": 8,
+  "sample": {
+   "id": "artex-B11",
+   "s": "artex",
+   "title": "Script files dropped into web folders with counting names (cl1217.jsp, f1219a.jsp, ...)",
+   "url": "https://github.com/SecureDataSolutions/artex-hunting-pack/blob/HEAD/kql/03_behavior_hunts_defender.kql",
+   "hyp": "Agents number their attempts. Several script files with digits in the name, one folder, one hour.",
+   "kind": "AI attacker hunt",
+   "cat": [
+    "endpoint"
+   ],
+   "tags": [
+    "artex",
+    "ai_attacker"
+   ],
+   "q": [
+    {
+     "p": "Defender KQL",
+     "c": "DeviceFileEvents\n| where Timestamp > ago(14d)\n| where ActionType in (\"FileCreated\", \"FileRenamed\")\n| where FileName matches regex @\"(?i)^[a-z_-]{1,12}\\d{2,6}[a-z]?\\.(jsp|jspx|php|aspx|ashx)$\"\n| where FolderPath has_any (\"wwwroot\", \"webapps\", \"htdocs\", @\"\\inetpub\\\", \"/var/www/\")\n| summarize Files = dcount(FileName), Names = make_set(FileName, 20), Writers = make_set(InitiatingProcessFileName, 5)\n            by DeviceName, Folder = tostring(parse_path(FolderPath).DirectoryPath), bin(Timestamp, 1h)\n| where Files >= 2\n| order by Files desc"
+    }
+   ],
+   "by": "Secure Data Solutions",
+   "status": "Not run on a live system by its authors"
+  }
+ },
+ "hearth": {
+  "count": 784,
+  "with_query": 6,
+  "ai": 59,
+  "no_tactic": 1,
+  "no_hyp": 0,
+  "sample": {
+   "id": "hearth-H225",
+   "s": "hearth",
+   "title": "Gamaredon USB-triggered document collection via WMI removable-drive event subscription",
+   "url": "https://github.com/THORCollective/HEARTH/blob/HEAD/Flames/H225.md",
+   "hyp": "An adversary registers a PowerShell WMI event subscription that watches for removable-drive insertion, and on USB attach harvests office documents and archives into a hidden staging folder named from the host MachineGuid — the GammaSteel removable-media collection loop.",
+   "kind": "Idea to prove",
+   "tac": [
+    "Discovery",
+    "Collection"
+   ],
+   "tech": [
+    "T1025",
+    "T1120"
+   ],
+   "tags": [
+    "discovery",
+    "collection",
+    "windows",
+    "gamaredon",
+    "gammasteel",
+    "wmi",
+    "removable_media",
+    "t1120",
+    "t1025"
+   ],
+   "need": [
+    "Endpoint process telemetry",
+    "PowerShell script-block logging",
+    "WMI-Activity ETW telemetry",
+    "Endpoint file telemetry"
+   ],
+   "cat": [
+    "endpoint",
+    "windows"
+   ],
+   "why": [
+    "The WMI removable-drive subscription is a distinctive, verbatim artifact. A InstanceCreationEvent filter on Win32_LogicalDisk with DriveType = 2 created by powershell.exe is rare outside of purpose-built USB-monitoring malware and is captured directly by 4104 and WMI-Activity ETW.",
+    "Discovery + collection together beat either alone. Removable-drive discovery is benign on its own and document reads are benign on their own; the malicious signal is the subscription arming a document-harvest burst into a hidden GUID-named folder within seconds of a USB attach.",
+    "Air-gapped and USB-borne intel theft is Gamaredon's stock in trade. This loop is how documents leave hosts that never touch the internet directly — catching the subscription gives defenders the earliest signal, before staging and exfil.",
+    "Cheap telemetry, high leverage. Script-block logging plus WMI-Activity ETW already exist in most Windows estates; no new sensor is needed to hunt the subscription and the collection burst."
+   ],
+   "fp": "Benign software (backup agents, endpoint DLP, MDM, some device-management tooling) legitimately watches for removable-drive insertion via WMI. Keep the alert focused on the malicious shape: a PowerShell process (often hidden window) registering a InstanceCreationEvent filter specifically on Win32_LogicalDisk with DriveType = 2, followed by document/archive reads from the newly mounted drive and writes into a HIDDEN folder whose name derives from the MachineGuid (attrib +h). Legitimate DLP/backup agents are signed, run from Program Files, and copy TO managed storage — not into a hidden GUID-named folder. Suppress known agents by signer/path.",
+   "notes": "PLATFORM: Windows. Two-part chain — real-time removable-media DISCOVERY (T1120) wired to document COLLECTION (T1025). Key on the verbatim GammaSteel artifacts. Discovery trigger (T1120) - Core filter: powershell.exe registering a WMI event subscription for removable media. Verbatim artifact: Register-WmiEvent -Query \"select * from InstanceCreationEvent within 5 where TargetInstance ISA 'Win32_LogicalDisk' and TargetInstance.DriveType = 2\". TELEMETRY: PowerShell 4104 script-block logging (the Register-WmiEvent / DriveType = 2 string), WMI-Activity ETW (Microsoft-Windows-WMI-Activity/Operational EID 5860/5861 temporary/permanent event consumers), Sysmon EID 19/20/21 (WmiEventFilter/Consumer/Binding) for the permanent-subscription variant, and Defender XDR DeviceEvents for WMI activity. Triage values: process command line, parent process, user, script-block text. Collection (T1025) - Core f",
+   "by": "Lauren Proehl",
+   "refs": [
+    "https://attack.mitre.org/techniques/T1120/",
+    "https://attack.mitre.org/techniques/T1025/",
+    "https://www.sekoia.com/blog/fsbs-matryoshka-3-3-gamaredons-gifts-that-keeps-unpacking-gammasteel",
+    "https://research.splunk.com/endpoint/38cbd42c-1098-41bb-99cf-9d6d2b296d83/",
+    "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/wmi_event/sysmon_wmi_event_subscription.yml",
+    "https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1025/T1025.md"
+   ]
+  }
+ },
+ "playbook": {
+  "count": 26,
+  "with_query": 26,
+  "ai": 0,
+  "no_tactic": 0,
+  "no_hyp": 0,
+  "sample": {
+   "id": "playbook-190810-088d",
+   "s": "playbook",
+   "title": "WMI Eventing",
+   "url": "https://github.com/OTRF/ThreatHunter-Playbook/blob/HEAD/docs/hunts/windows/190810-WMIEventing/notebook.md",
+   "hyp": "Adversaries might be leveraging WMI eventing for persistence in my environment.",
+   "kind": "Step-by-step hunt",
+   "tac": [
+    "Persistence"
+   ],
+   "tech": [
+    "T1546"
+   ],
+   "why": [
+    "From an offensive perspective WMI has the ability to trigger off nearly any conceivable event, making it a good technique for persistence."
+   ],
+   "data": [
+    "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip"
+   ],
+   "q": [
+    {
+     "p": "SQL logic",
+     "c": "SELECT `@timestamp`, Hostname, User, EventNamespace, Name, Query\nFROM dataTable\nWHERE Channel = \"Microsoft-Windows-Sysmon/Operational\"\n    AND EventID = 19"
+    },
+    {
+     "p": "SQL logic",
+     "c": "SELECT `@timestamp`, Hostname, User, Name, Type, Destination\nFROM dataTable\nWHERE Channel = \"Microsoft-Windows-Sysmon/Operational\"\n    AND EventID = 20"
+    },
+    {
+     "p": "SQL logic",
+     "c": "SELECT `@timestamp`, Hostname, User, Operation, Consumer, Filter\nFROM dataTable\nWHERE Channel = \"Microsoft-Windows-Sysmon/Operational\"\n    AND EventID = 21"
+    },
+    {
+     "p": "SQL logic",
+     "c": "SELECT `@timestamp`, Hostname, Message\nFROM dataTable\nWHERE Channel = \"Microsoft-Windows-WMI-Activity/Operational\"\n    AND EventID = 5861"
+    }
+   ],
+   "by": "Cyb3rWard0g, Cyb3rPandaH",
+   "date": "2019-08-10",
+   "refs": [
+    "https://www.blackhat.com/docs/us-15/materials/us-15-Graeber-Abusing-Windows-Management-Instrumentation-WMI-To-Build-A-Persistent%20Asynchronous-And-Fileless-Backdoor.pdf",
+    "https://twitter.com/mattifestation/status/899646620148539397",
+    "https://www.darkoperator.com/blog/2017/10/14/basics-of-tracking-wmi-activity"
+   ],
+   "cat": [
+    "endpoint"
+   ]
+  }
+ },
+ "sigma": {
+  "count": 141,
+  "with_query": 141,
+  "ai": 0,
+  "no_tactic": 0,
+  "no_hyp": 0,
+  "sample": {
+   "id": "sigma-f3a98ce4-6164-4dd4-867c-4d83de7eca51",
+   "s": "sigma",
+   "title": "Powershell Token Obfuscation - Powershell",
+   "url": "https://github.com/SigmaHQ/sigma/blob/HEAD/rules-threat-hunting/windows/powershell/powershell_script/posh_ps_token_obfuscation.yml",
+   "hyp": "Detects TOKEN OBFUSCATION technique from Invoke-Obfuscation in Powershell scripts. Use this rule as a threat-hunting baseline to find obfuscated scripts in your environment. Once tested and tuned, consider deploying a production detection rule based on this hunting rule.",
+   "kind": "Ready query",
+   "tac": [
+    "Stealth"
+   ],
+   "tech": [
+    "T1027.009"
+   ],
+   "need": [
+    "product: windows, category: ps_script"
+   ],
+   "fp": "Edge case might be possible with heavy use of string formatting or obfuscation in legitimate scripts.",
+   "q": [
+    {
+     "p": "Sigma",
+     "c": "title: Powershell Token Obfuscation - Powershell\nid: f3a98ce4-6164-4dd4-867c-4d83de7eca51\nrelated:\n    - id: deb9b646-a508-44ee-b7c9-d8965921c6b6\n      type: similar\nstatus: test\ndescription: |\n    Detects TOKEN OBFUSCATION technique from Invoke-Obfuscation in Powershell scripts.\n    Use this rule as a threat-hunting baseline to find obfuscated scripts in your environment.\n    Once tested and tuned, consider deploying a production detection rule based on this hunting rule.\nreferences:\n    - https://github.com/danielbohannon/Invoke-Obfuscation\nauthor: frack113\ndate: 2022-12-27\nmodified: 2025-10-19\ntags:\n    - attack.stealth\n    - attack.t1027.009\n    - detection.threat-hunting\nlogsource:\n    product: windows\n    category: ps_script\n    definition: 'Requirements: Script Block Logging must be enabled'\ndetection:\n    selection:\n        # Examples:\n        #   IN`V`o`Ke-eXp`ResSIOn (Ne`W-ob`ject Net.WebClient).DownloadString\n        #   &('In'+'voke-Expressi'+'o'+'n') (.('New-Ob'+'jec'+'t') Net.WebClient).DownloadString\n        #   &(\"{2}{3}{0}{4}{1}\"-f 'e','Expression','I','nvok','-') (&(\"{0}{1}{2}\"-f'N','ew-O','bject') Net.WebClient).DownloadString\n        - ScriptBlockText|re: '\\w+`(\\w+|-|.)`[\\w+|\\s]'\n        # - ScriptBlockText|re: '\\((\\'(\\w|-|\\.)+\\'\\+)+\\'(\\w|-|\\.)+\\'\\)' TODO: fixme\n        - ScriptBlockText|re: '\"(\\{\\d\\}){2,}\"\\s*-f'  # trigger on at least two placeholders. One might be used for legitimate string formatting\n        #   ${e`Nv:pATh}\n        - ScriptBlockText|re: '(?i)\\$\\{`?e`?n`?v`?:`?p`?a`?t`?h`?\\}'\n    filter_envpath:\n        ScriptBlockText|contains: '${env:path}' # TODO: Fix this. See https://github.com/SigmaHQ/sigma/pull/4964\n    filter_chocolatey:\n        ScriptBlockText|contains:\n            - 'it will return true or false instead'  # Chocolatey install script https://github.com/chocolatey/chocolatey\n            - 'The function also prevents `Get-ItemProperty` from failing' # https://docs.chocolatey.org/en-us/create/functions/get-uninstallregistrykey\n    filter_exchange:\n        Path|startswith: 'C:\\Program Files\\Microsoft\\Exchange Server\\'\n        Path|endswith: '\\bin\\servicecontrol.ps1'\n        ScriptBlockText|contains: '`r`n'\n    condition: selection and not 1 of filter_*\nfalsepositives:\n    - Edge case might be possible with heavy use of string formatting or obfuscation in legitimate scripts.\nlevel: medium\nregression_tests_path: regression_data/rules-threat-hunting/windows/powershell/powershell_script/posh_ps_token_obfuscation/info.yml"
+    }
+   ],
+   "by": "frack113",
+   "date": "2022-12-27",
+   "refs": [
+    "https://github.com/danielbohannon/Invoke-Obfuscation"
+   ],
+   "cat": [
+    "endpoint"
+   ]
+  }
+ },
+ "wazuh": {
+  "count": 1403,
+  "with_query": 1403,
+  "ai": 0,
+  "no_tactic": 219,
+  "no_hyp": 0,
+  "sample": {
+   "id": "wazuh-e1693bc8-7168-4eab-8718-cdcaa68a1738",
+   "s": "wazuh",
+   "title": "Suspicious WMIC Execution Via Office Process",
+   "url": "https://github.com/socfortress/CoPilot-Search-Queries/blob/HEAD/detections/eid_01_process_creation/suspicious_wmic_execution_via_office_process.yaml",
+   "hyp": "Office application called wmic to proxye execution through a LOLBIN process. This is often used to break suspicious parent-child chain (Office app spawns LOLBin).",
+   "kind": "Ready query",
+   "tech": [
+    "T1047",
+    "T1204.002",
+    "T1218.010"
+   ],
+   "cat": [
+    "endpoint",
+    "windows"
+   ],
+   "need": [
+    "Sysmon EventID 1 - Process Creation"
+   ],
+   "q": [
+    {
+     "p": "Wazuh Dev Tools",
+     "n": "Converted from Sigma by Moussa Amine for SOCFortress. We changed the field names to standard Wazuh names and removed the host and customer filters.",
+     "c": "GET wazuh-archives-*/_search\n{\n  \"size\": 100,\n  \"sort\": [\n    {\n      \"timestamp\": \"desc\"\n    }\n  ],\n  \"query\": {\n    \"bool\": {\n      \"must\": [\n        {\n          \"term\": {\n            \"data.win.system.eventID\": \"1\"\n          }\n        },\n        {\n          \"bool\": {\n            \"should\": [\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\WINWORD.EXE\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\EXCEL.EXE\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\POWERPNT.exe\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\MSPUB.exe\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\VISIO.exe\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\MSACCESS.EXE\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\EQNEDT32.EXE\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\ONENOTE.EXE\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\wordpad.exe\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.parentImage\": {\n                    \"value\": \"*\\\\\\\\wordview.exe\",\n                    \"case_insensitive\": true\n                  }\n                }\n              }\n            ],\n            \"minimum_should_match\": 1\n          }\n        },\n        {\n          \"bool\": {\n            \"should\": [\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.image\": {\n                    \"value\": \"*\\\\\\\\wbem\\\\\\\\WMIC.exe\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"term\": {\n                  \"data.win.eventdata.originalFileName\": {\n                    \"value\": \"wmic.exe\",\n                    \"case_insensitive\": true\n                  }\n                }\n              }\n            ],\n            \"minimum_should_match\": 1\n          }\n        },\n        {\n          \"wildcard\": {\n            \"data.win.eventdata.commandLine\": {\n              \"value\": \"*process*\",\n              \"case_insensitive\": true\n            }\n          }\n        },\n        {\n          \"wildcard\": {\n            \"data.win.eventdata.commandLine\": {\n              \"value\": \"*create*\",\n              \"case_insensitive\": true\n            }\n          }\n        },\n        {\n          \"wildcard\": {\n            \"data.win.eventdata.commandLine\": {\n              \"value\": \"*call*\",\n              \"case_insensitive\": true\n            }\n          }\n        },\n        {\n          \"bool\": {\n            \"should\": [\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.commandLine\": {\n                    \"value\": \"*regsvr32*\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.commandLine\": {\n                    \"value\": \"*rundll32*\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.commandLine\": {\n                    \"value\": \"*msiexec*\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.commandLine\": {\n                    \"value\": \"*mshta*\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.commandLine\": {\n                    \"value\": \"*verclsid*\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.commandLine\": {\n                    \"value\": \"*wscript*\",\n                    \"case_insensitive\": true\n                  }\n                }\n              },\n              {\n                \"wildcard\": {\n                  \"data.win.eventdata.commandLine\": {\n                    \"value\": \"*cscript*\",\n                    \"case_insensitive\": true\n                  }\n                }\n              }\n            ],\n            \"minimum_should_match\": 1\n          }\n        }\n      ],\n      \"filter\": [\n        {\n          \"range\": {\n            \"timestamp\": {\n              \"gte\": \"now-24h\"\n            }\n          }\n        }\n      ]\n    }\n  }\n}"
+    }
+   ],
+   "by": "Vadim Khrykov, Cyb3rEng",
+   "date": "2023-02-14",
+   "refs": [
+    "https://thedfirreport.com/2021/03/29/sodinokibi-aka-revil-ransomware/",
+    "https://github.com/vadim-hunter/Detection-Ideas-Rules/blob/02bcbfc2bfb8b4da601bb30de0344ae453aa1afe/Threat%20Intelligence/The%20DFIR%20Report/20210329_Sodinokibi_(aka_REvil"
+   ],
+   "tac": [
+    "Execution",
+    "Persistence"
+   ]
+  }
+ },
+ "bert": {
+  "count": 326,
+  "with_query": 326,
+  "ai": 0,
+  "no_tactic": 219,
+  "no_hyp": 0,
+  "sample": {
+   "id": "bert-aa3974d4",
+   "s": "bert",
+   "title": "Detect when Regsvr32.exe is created as subprocess by an Office Application",
+   "url": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules/blob/HEAD/Defender%20For%20Endpoint/Regsvr32StartedByOfficeApplication.md",
+   "hyp": "Regsvr32 can be abused to proxy execution of malicious code. It can be spawned from a Office Application to infect the system with malware. The Office applications would not spawn Regsvr32 themselfs.",
+   "kind": "Ready query",
+   "tech": [
+    "T1218",
+    "T1218.010"
+   ],
+   "q": [
+    {
+     "p": "Defender KQL",
+     "c": "let OfficeApplications = dynamic(['winword.exe', 'powerpnt.exe', 'excel.exe']);\nDeviceProcessEvents\n| where FileName == \"regsvr32.exe\"\n| where InitiatingProcessFileName has_any (OfficeApplications)\n| project\n     Timestamp,\n     DeviceName,\n     AccountName,\n     AccountDomain,\n     ProcessCommandLine,\n     InitiatingProcessCommandLine,\n     InitiatingProcessFileName"
+    },
+    {
+     "p": "Sentinel KQL",
+     "c": "let OfficeApplications = dynamic(['winword.exe', 'powerpnt.exe', 'excel.exe']);\nDeviceProcessEvents\n| where FileName == \"regsvr32.exe\"\n| where InitiatingProcessFileName has_any (OfficeApplications)\n| project\n     TimeGenerated,\n     DeviceName,\n     AccountName,\n     AccountDomain,\n     ProcessCommandLine,\n     InitiatingProcessCommandLine,\n     InitiatingProcessFileName"
+    }
+   ],
+   "by": "Bert-Jan and contributors",
+   "refs": [
+    "https://redcanary.com/threat-detection-report/threats/TA551/",
+    "https://threatpost.com/cybercriminals-windows-utility-regsvr32-malware/178333/"
+   ],
+   "cat": [
+    "endpoint"
+   ],
+   "tac": [
+    "Stealth",
+    "Persistence"
+   ]
+  }
+ },
+ "sentinel": {
+  "count": 2192,
+  "with_query": 2192,
+  "ai": 0,
+  "no_tactic": 213,
+  "no_hyp": 0,
+  "sample": {
+   "id": "sentinel-d5559c16-6959-4974-8051-c39d52886862",
+   "s": "sentinel",
+   "title": "Remote Management and Monitoring tool - TacticalRMM - Network Connection",
+   "url": "https://github.com/Azure/Azure-Sentinel/blob/HEAD/Hunting%20Queries/Microsoft%20365%20Defender/RemoteManagementMonitoring/rmm_TacticalRMM_netconn.yaml",
+   "hyp": "Remote Monitoring and Management (RMM) programs are IT to manage remote endpoints. Attackers have begun to abuse these programs to persist or provide C2 channels. https://github.com/jischell-msft/RemoteManagementMonitoringTools",
+   "kind": "Ready query",
+   "tac": [
+    "Command and Control"
+   ],
+   "tech": [
+    "T1219"
+   ],
+   "need": [
+    "MicrosoftThreatProtection"
+   ],
+   "q": [
+    {
+     "p": "Defender KQL",
+     "c": "let Time_start = now(-5d);\nlet Time_end = now();\n//\nDeviceNetworkEvents\n| where Timestamp between (Time_start..Time_end)\n| where RemoteUrl has 'tacticalrmm.io'\n    and InitiatingProcessVersionInfoCompanyName has_any (\n        'AmidaWare',\n        'Tactical Techs'\n    )\n| summarize FirstSeen=min(Timestamp), LastSeen=max(Timestamp), \n    Report=make_set(ReportId), Count=count() by DeviceId, DeviceName,\n    RemoteUrl"
+    }
+   ],
+   "by": "Microsoft Sentinel contributors",
+   "refs": [
+    "https://github.com/jischell-msft/RemoteManagementMonitoringTools"
+   ],
+   "cat": [
+    "network"
+   ]
+  }
+ }
+}
