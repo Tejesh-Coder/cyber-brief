@@ -367,6 +367,48 @@
   },
   {
    "c": "Detection engineering",
+   "n": "Google SecOps detection rules",
+   "u": "https://github.com/chronicle/detection-rules",
+   "s": "Used",
+   "t": "Detection Studio, collected daily"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "HEARTH",
+   "u": "https://github.com/THORCollective/HEARTH",
+   "s": "Used",
+   "t": "Threat hunting page, collected weekly"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Threat Hunter Playbook",
+   "u": "https://github.com/OTRF/ThreatHunter-Playbook",
+   "s": "Used",
+   "t": "Threat hunting page, collected weekly"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "Hunting Queries by Bert-Jan",
+   "u": "https://github.com/Bert-JanP/Hunting-Queries-Detection-Rules",
+   "s": "Used",
+   "t": "Threat hunting page, collected weekly"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "SOCFortress CoPilot searches",
+   "u": "https://github.com/socfortress/CoPilot-Search-Queries",
+   "s": "Used",
+   "t": "Threat hunting page, collected weekly"
+  },
+  {
+   "c": "Detection engineering",
+   "n": "ARTEX hunting pack",
+   "u": "https://github.com/SecureDataSolutions/artex-hunting-pack",
+   "s": "Used",
+   "t": "Threat hunting page, collected weekly"
+  },
+  {
+   "c": "Detection engineering",
    "n": "YARA Rules",
    "u": "https://github.com/Yara-Rules/rules",
    "s": "Reference",

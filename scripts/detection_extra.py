@@ -1,4 +1,4 @@
-"""More rule sources for the detection library: Falco, Emerging Threats Open (Suricata), YARA Forge and Sekoia.
+"""More rule sources for the detection library: Falco, Emerging Threats Open (Suricata), YARA Forge, Sekoia and Google SecOps.
 Each source is used only when its own licence file says what we expect. Rules are read as text, never run."""
 import hashlib, io, re, tarfile, urllib.request, zipfile
 from urllib.parse import quote
@@ -12,8 +12,9 @@ B.SOURCES.update({
  'falco':('Falco Rules','falcosecurity/rules','Apache-2.0',APACHE,17,120),
  'etopen':('Emerging Threats Open','https://rules.emergingthreats.net/','BSD-3-Clause','https://rules.emergingthreats.net/OPEN_download_instructions.html',16,400),
  'yara':('YARA Forge','YARAHQ/yara-forge','See each rule','https://github.com/YARAHQ/yara-forge',15,300),
- 'sekoia':('Sekoia Community','SEKOIA-IO/Community','','https://github.com/SEKOIA-IO/Community/blob/main/LICENSE.md',0,200)})
-LIMIT={'falco':120,'etopen':400,'yara':300,'sekoia':200}
+ 'sekoia':('Sekoia Community','SEKOIA-IO/Community','','https://github.com/SEKOIA-IO/Community/blob/main/LICENSE.md',0,200),
+ 'secops':('Google SecOps (Chronicle)','chronicle/detection-rules','Apache-2.0','https://github.com/chronicle/detection-rules/blob/main/LICENSE',11,450)})
+LIMIT={'falco':120,'etopen':400,'yara':300,'sekoia':200,'secops':450}
 def get(u):
  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'CyberAIThreatDailyNews-DetectionLibrary (+https://cyberaithreatdailynews.news)'}),timeout=150) as r: return r.read(250_000_000)
 def repo(name,branch):
@@ -90,4 +91,42 @@ def sekoia():
   if len(out)<3: print('sekoia file',rel,list(d)[:14],title[:80],B.text(d.get('id') or d.get('uuid'))[:40])
   out.append(row('sekoia',B.text(d.get('id') or d.get('uuid')) or hashlib.sha256(rel.encode()).hexdigest()[:12],title,raw.strip(),0,'Sigma YAML rule','https://github.com/SEKOIA-IO/Community/blob/'+rev+'/'+quote(rel),sev=B.text(d.get('level')).lower(),mitre=re.findall(r'(?i)\bt\d{4}(?:\.\d{3})?\b',B.text(d.get('tags'))),desc=B.text(d.get('description')),log=B.text(d.get('logsource')),author=B.text(d.get('author')) or 'Sekoia.io',fields='See the logsource in the rule',notes='Convert with a Sigma backend and test in your environment.',tune=B.text(d.get('falsepositives')),created=B.text(d.get('date')).replace('/','-')[:10] if re.match(r'\d{4}[-/]\d\d[-/]\d\d',B.text(d.get('date'))) else ''))
  print('sekoia folders:',kinds); return rev,t,[r for r in out if r]
-GET={'falco':falco,'etopen':etopen,'yara':yara,'sekoia':sekoia}
+TECH={'SAP':'Application / Other','Okta':'Identity / AD','OneLogin':'Identity / AD','GitHub':'Application / Other','Workspace':'Email / SaaS'}
+def part(t,name):
+ m=re.search(r'(?ms)^\s*'+name+r'\s*:[ \t]*(.*?)(?=^\s*(?:meta|events|match|outcome|condition|options)\s*:|^\}\s*\Z)',t);return m[1].strip('\n') if m else ''
+def udm(t):
+ """The events section of a simple one-event rule as a Google SecOps search, or '' when it cannot be turned into one."""
+ ev=part(t,'events');cond=re.sub(r'//[^\n]*','',part(t,'condition')).strip()
+ v=set(re.findall(r'\$(\w+)\.',ev))
+ if len(v)!=1 or cond not in('$'+next(iter(v)),'#'+next(iter(v))+' > 0'): return ''
+ e=next(iter(v));keep=[]
+ for l in ev.split('\n'):
+  if re.fullmatch(r'\s*\$'+e+r'\.[\w.\[\]"-]+\s*=\s*\$\w+\s*(//.*)?',l) or re.fullmatch(r'\s*\$\w+\s*=\s*\$'+e+r'\.[\w.\[\]"-]+\s*(//.*)?',l): continue
+  keep.append(l.replace('$'+e+'.',''))
+ keep=[x for x in(re.sub(r'("(?:[^"\\]|\\.)*"|`[^`]*`|(?<=[=\s(])/(?![/*])(?:[^/\\\n]|\\.)+/)|//[^\n]*',lambda m:m[1] or '',l).rstrip() for l in keep)]
+ o='\n'.join(l[4:] if l.startswith('    ') else l.strip() for l in keep).strip();o=re.sub(r'\n\s*\n+','\n',o)
+ bare=re.sub(r'//[^\n]*','',re.sub(r'"(?:[^"\\]|\\.)*"|`[^`]*`|(?<=[=\s(])/(?:[^/\\\n]|\\.)+/','',o))
+ if re.search(r'\$|%',bare) or bare.count('(')!=bare.count(')') or not re.search(r'\w',bare): return ''
+ return o
+def secops():
+ z,rev,root=repo('chronicle/detection-rules','main');note=licence('secops',z.read(root+'LICENSE').decode(),r'Apache License\s+Version 2\.0');out=[];n=0
+ for f in z.namelist():
+  rel=f[len(root):]
+  if not rel.startswith('rules/community/') or not rel.endswith('.yaral') or z.getinfo(f).file_size>60_000: continue
+  raw=z.read(f).decode('utf-8-sig','replace').replace('\r\n','\n').strip();rid=re.search(r'^\s*rule\s+(\w+)',raw,re.M);M=dict(re.findall(r'(?m)^\s*(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"',part(raw,'meta')))
+  if not rid or not part(raw,'events') or not M.get('author'): print('secops skipped',rel);continue
+  title=M.get('rule_name') or M.get('display_name') or re.sub(r'_+',' ',rid[1]).strip().capitalize()
+  sev={'info':'informational'}.get(M.get('severity','').lower(),M.get('severity','').lower());src=M.get('data_source') or M.get('log_source') or ''
+  drl='Detection-Rule-License' in M.get('license','');lists=sorted(set(re.findall(r'%(\w+)',part(raw,'events'))))
+  need=' It uses these lists, which you must create first: '+', '.join(lists)+'.' if lists else ''
+  link='https://github.com/chronicle/detection-rules/blob/'+rev+'/'+quote(rel);folder=rel.split('/')[2]
+  cat='Cloud / Infrastructure' if folder in('aws','gcp') else 'Application / Other' if folder in('sap','github') else 'Identity / AD' if folder in('okta','onelogin','authentication') else 'Email / SaaS' if folder=='workspace' else ''
+  r=row('secops',rid[1][:90],title,raw,11,'YARA-L 2.0 rule',link,sev=sev,mitre=re.findall(r'\bT\d{4}(?:\.\d{3})?\b',' '.join(M.get(k,'') for k in('technique','mitre_attack_url','mitre_attack_id','tags')).replace('/','.')),desc=M.get('description',''),log=', '.join(x for x in(src,M.get('platform','')) if x) or folder.upper(),author=M['author'],fields='Google SecOps UDM fields named in the rule',notes='Paste it into the Google SecOps Rules Editor and use Test Rule before you turn on alerts.'+need,cat=cat,tune=M.get('false_positives') or M.get('falsepositives') or '',lic=('DRL-1.1','https://github.com/SigmaHQ/Detection-Rule-License/blob/main/LICENSE.Detection.Rules.md') if drl else None,status=M.get('type','').capitalize())
+  if not r: continue
+  q=udm(raw)
+  if q:
+   n+=1;r['variants']['18']={'code':q,'fields':'UDM fields named in the search','notes':'We made this search from the rule above it: we removed the rule parts, the event name and the grouping. Not tested in Google SecOps. Set a short time range first.','mode':'UDM search (made from the rule)','ref':link}
+  # Keep Google's version even when another project has a rule with the same name.
+  r['_title']='secops'+r['_title'];out.append(r)
+ print(f'secops: {n} searches made from {len(out)} rules');return rev,note,out
+GET={'secops':secops,'falco':falco,'etopen':etopen,'yara':yara,'sekoia':sekoia}

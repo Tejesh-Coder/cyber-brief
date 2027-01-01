@@ -19,7 +19,7 @@ const targets=[
 ["Palo Alto Cortex XSIAM / XDR","XQL / correlation rule specification","Custom mapping and native query validation; do not assume a universal backend"],
 ["LogRhythm SIEM","AI Engine rule blocks, filters and thresholds","Custom implementation; map MPE fields and validate rule blocks in test environment"],
 ["FortiSIEM","Correlation rule conditions and subpatterns","Custom implementation; verify event types, attributes and aggregation"],
-["Google Security Operations","YARA-L 2.0 rule","Version-specific Sigma backend if available; otherwise custom UDM mapping and native validation"],
+["Google SecOps (Chronicle)","YARA-L 2.0 rule or UDM search","Version-specific Sigma backend if available; otherwise custom UDM mapping and native validation"],
 ["Wazuh","Decoder / Wazuh rule XML","Custom native rules; validate decoder fields and rule testing"],
 ["Rapid7 InsightIDR","LEQL / detection query","pySigma InsightIDR backend; confirm log set and parsing"],
 ["Other SIEM / SOAR","Vendor-neutral logic + native rule specification","Custom adapter and field mapping; syntax and operational validation required"]
