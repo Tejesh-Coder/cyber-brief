@@ -1,8 +1,22 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "note": "Indicators collected from this site's own briefs, X/Twitter watch feed and history. Extracted text only; verify before use.",
  "families": {},
  "all": [
+  {
+   "v": "CVE-2026-159194",
+   "type": "cve",
+   "date": "2027-01-02",
+   "source": "GitHub Advisory Database",
+   "title": "Forgejo flaw exposes repository secrets and has been used in an attack"
+  },
+  {
+   "v": "CVE-2026-114015",
+   "type": "cve",
+   "date": "2027-01-02",
+   "source": "The Hacker News",
+   "title": "Public tool reads HTTPS traffic from Apple devices that missed the December updates"
+  },
   {
    "v": "CVE-2026-132519",
    "type": "cve",
@@ -16,6 +30,20 @@
    "date": "2027-01-01",
    "source": "Ikotas Labs",
    "title": "BunkerBuster flaw could let IPv6 traffic pass Linux host firewalls"
+  },
+  {
+   "v": "149.88.98.71",
+   "type": "ipv4",
+   "date": "2027-01-01",
+   "source": "The Hacker News",
+   "title": "Foxit Admin Console breach leads to sign-ins in customers' Entra tenants"
+  },
+  {
+   "v": "dcrimbh62edsk9d8b9e0os7fbosxgc3nn.oast.pro",
+   "type": "domain",
+   "date": "2027-01-01",
+   "source": "The Hacker News",
+   "title": "Nuclei Templates v10.5.6 contained credential-stealing templates"
   },
   {
    "v": "CVE-2026-13403",
@@ -114,7 +142,7 @@
    "date": "2026-12-30",
    "source": "Canadian Centre for Cyber Security",
    "title": "Canadian Cyber Centre: HaloPSA",
-   "last": "2027-01-01"
+   "last": "2026-12-31"
   },
   {
    "v": "CVE-2026-152654",

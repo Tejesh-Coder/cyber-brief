@@ -1,12 +1,13 @@
 /* AI tools reported in real attacks. Written from the linked reports. "updated" = last time cases were added or corrected; "checked" = last full check of every entry.
    level: attack = a named source reports use in real attacks; watch = sold, discussed or tested, no confirmed attack shown. */
-window.AI_ATTACK_TOOLS={updated:"1 January 2027",checked:"27 December 2026",items:[
+window.AI_ATTACK_TOOLS={updated:"2 January 2027",checked:"27 December 2026",items:[
 {name:"ARTEX",group:"framework",level:"attack",cisa:true,what:"AI agents that run a hacking test from start to finish. Made for authorised testing.",did:[
  ["Ivanti took its IT service management cloud offline in December 2026 after an automated attack that it says used ARTEX. Attackers reached login details that customers had shared.","BleepingComputer","https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/"],
  ["CrowdStrike says the China-linked group Vapor Panda aimed it at about 290 organisations in nearly 60 countries. The number breached was not given.","TechReport","https://techreport.com/news/software/vapor-panda-artex-ai-espionage-crowdstrike/"],
  ["The US hospital group Orlando Health confirmed that an ARTEX attack disrupted its systems in December 2026.","BleepingComputer","https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"],
  ["Attacker servers showed AI agents doing much of the work in five campaigns against US government bodies and defence suppliers.","CyberScoop","https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers"],
- ["JFrog found password-stealing models that an ARTEX agent uploaded to Hugging Face. No outside victims were confirmed.","JFrog","https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/"]]},
+ ["JFrog found password-stealing models that an ARTEX agent uploaded to Hugging Face. No outside victims were confirmed.","JFrog","https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/"],
+ ["Halo says attackers scanned widely for its HaloPSA service desk software with AI attack tools, including ARTEX. The report does not say that ARTEX was used in the break-ins on servers that had not been patched.","The Hacker News","https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"]]},
 {name:"Cairn",group:"framework",level:"attack",cisa:true,what:"Several AI agents that share findings and work on many targets at once.",did:[
  ["Reuters and NorForge reported attempts on more than 1,200 websites from late September 2026, with more than 100 broken into. The researchers did not verify every success.","Cloud Security Alliance","https://labs.cloudsecurityalliance.org/research/csa-research-note-cairn-autonomous-agent-web-intrusions-2026/"],
  ["Zscaler says it was aimed at more than 50 organisations, and found an unknown flaw in Power BI Report Server during one break-in.","HOL","https://hol.org/blog/cairn-powerbi-zeroday"]]},
