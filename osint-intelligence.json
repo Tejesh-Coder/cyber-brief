@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "latestScan": {
-    "date": "2027-01-01",
-    "from": "2026-12-31",
-    "to": "2027-01-01",
+    "date": "2027-01-02",
+    "from": "2027-01-01",
+    "to": "2027-01-02",
     "status": "partial",
-    "note": "All 23 registered sources attempted; 22 accessible public documentation/index/publication pages, X and alternate Twitter URL unavailable. Four credential-gated sources and six link/index-only providers not ingested. Original iVerify forensic report adds distinct primary evidence and limited historical SHA-256 values, not a duplicate news summary. oss-security index dated 31 Dec but individual disclosures inaccessible; no unverified records. CERT-In/CISA/Saudi context reviewed via public source-watch checks; no duplicate incident narrative. 1 report(s) and 2 historical indicator(s) added. No live-feed ingestion or reputation queries."
+    "note": "Reviewed the JFrog and oss-security indexes. CyberAlberta, IC3, Gen, Cloudflare and iVerify could not be opened. 0 reports and 0 indicators were added."
   },
   "sources": [
     {
@@ -126,7 +126,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "Public site index reached; no new dated original threat report verified in review window.",
+      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: Public site index reached; no new dated original threat report verified in review window.",
       "terms": ""
     },
     {
@@ -137,7 +137,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "IC3 public alerts index reviewed; newest dated entries shown in December, no new verified report in review window.",
+      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: IC3 public alerts index reviewed; newest dated entries shown in December, no new verified report in review window.",
       "terms": ""
     },
     {
@@ -148,7 +148,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "Research index reviewed, most recent listed research 23 Dec; no new eligible report.",
+      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: Research index reviewed, most recent listed research 23 Dec; no new eligible report.",
       "terms": ""
     },
     {
@@ -158,8 +158,8 @@
       "url": "https://research.jfrog.com/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public research index reviewed, latest 23 Dec already curated.",
+      "lastChecked": "2027-01-02",
+      "note": "Research index reviewed; the newest post is dated 23 December 2026 and is already listed.",
       "terms": ""
     },
     {
@@ -170,7 +170,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "Public blog index reviewed; 22 Dec AI attack research already curated.",
+      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: Public blog index reviewed; 22 Dec AI attack research already curated.",
       "terms": ""
     },
     {
@@ -191,8 +191,8 @@
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public index shows messages dated 31 Dec; attempted original Qt and gst123 disclosures, neither could be opened; no records added from title alone.",
+      "lastChecked": "2027-01-02",
+      "note": "List index reviewed; the newest messages are dated 31 December 2026. Individual messages were not opened, so none were added.",
       "terms": ""
     },
     {
@@ -203,7 +203,7 @@
       "mode": "Curated report",
       "status": "publication-reviewed",
       "lastChecked": "2027-01-01",
-      "note": "31 Dec original d0wnp0ur technical report reviewed, including published limited SHA-256 evidence and test limitations; no domains accessed.",
+      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: 31 Dec original d0wnp0ur technical report reviewed, including published limited SHA-256 evidence and test limitations; no domains accessed.",
       "terms": ""
     },
     {

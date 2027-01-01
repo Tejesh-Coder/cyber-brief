@@ -1,7 +1,7 @@
 {
-  "from": "2026-07-02",
-  "to": "2027-01-01",
-  "asOf": "2027-01-01",
+  "from": "2026-07-03",
+  "to": "2027-01-02",
+  "asOf": "2027-01-02",
   "kevCatalogVersion": "2026.12.23",
   "coverage": "CISA KEV additions for 24 June–24 December 2026; CERT-In advisories and verified vulnerability notes (selected, expanded backfill); CERT-EU security advisories and monthly cyber briefs; selected India/global news. Sources may publish overlapping documents; records are not unique incidents. Source coverage is not exhaustive.",
   "records": [
@@ -14694,63 +14694,6 @@
       "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0354&pageid=PUBVLNOTES01"
     },
     {
-      "id": "CIVN-2026-0350",
-      "date": "2026-07-02",
-      "source": "CERT-In",
-      "kind": "vulnerability-note",
-      "region": "India / vulnerability note",
-      "title": "Multiple Vulnerabilities in Google Chrome for Desktop",
-      "severity": "High",
-      "cves": [],
-      "topics": [
-        "vulnerabilities"
-      ],
-      "sectors": [],
-      "summary": "CERT-In published a vulnerability note for this product. The original bulletin identifies affected versions, impact, CVEs and links to fixes.",
-      "action": "Check the official note and vendor advisory. Prioritise affected internet-facing assets and deploy the applicable security update.",
-      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0350&pageid=PUBVLNOTES01"
-    },
-    {
-      "id": "CIVN-2026-0351",
-      "date": "2026-07-02",
-      "source": "CERT-In",
-      "kind": "vulnerability-note",
-      "region": "India / vulnerability note",
-      "title": "Multiple vulnerabilities in Google Chrome for Desktop",
-      "severity": "Not stated in collected source",
-      "cves": [
-        "CVE-2026-13281",
-        "CVE-2026-13282",
-        "CVE-2026-13283"
-      ],
-      "topics": [
-        "vulnerabilities"
-      ],
-      "sectors": [],
-      "summary": "CERT-In published a vulnerability note. Consult the official notice for the affected releases, technical impact and vendor remediation.",
-      "action": "Check exposure, prioritize affected assets based on exploitation and business impact, and follow vendor remediation.",
-      "url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0351&pageid=PUBVLNOTES01"
-    },
-    {
-      "id": "CIVN-2026-0352",
-      "date": "2026-07-02",
-      "source": "CERT-In",
-      "kind": "vulnerability-note",
-      "region": "India / vulnerability note",
-      "title": "Vulnerability in the Oracle Payments product of Oracle E-Business Suite",
-      "severity": "Critical",
-      "cves": [
-        "CVE-2026-46817"
-      ],
-      "topics": [
-        "vulnerabilities"
-      ],
-      "sectors": [],
-      "summary": "CERT-In published a vulnerability note. Consult the official notice for the affected releases, technical impact and vendor remediation.",
-      "action": "Check exposure, prioritize affected assets based on exploitation and business impact, and follow vendor remediation.",
-      "url": "https://cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0352&pageid=PUBVLNOTES01"
-    },
-    {
       "id": "thn-2026-12-26-nexi-card-data-breach",
       "date": "2026-12-26",
       "source": "thn",
@@ -16987,7 +16930,116 @@
       "summary": "Anthropic says it was targeted but not compromised around the time code for two Gemini models was stolen from Google.",
       "action": "",
       "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+    },
+    {
+      "id": "thn-2027-01-01-foxit-admin-console",
+      "date": "2027-01-01",
+      "source": "thn",
+      "kind": "news",
+      "region": "Global",
+      "title": "Foxit Admin Console breach leads to sign-ins in customers' Entra tenants",
+      "severity": "high",
+      "cves": [],
+      "topics": [
+        "breach",
+        "identity",
+        "cloud",
+        "exploitation"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "summary": "The Hacker News reports that attackers used a cross-tenant flaw in Foxit Admin Console to reach customer integration credentials; Huntress saw 149.88.98.71 sign in to Foxit apps in 100 tenants on 31 December.",
+      "action": "",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+    },
+    {
+      "id": "thn-2027-01-01-zapier-breach",
+      "date": "2027-01-01",
+      "source": "thn",
+      "kind": "news",
+      "region": "Global",
+      "title": "Zapier breach exposed customer records and possibly keys typed into workflows",
+      "severity": "high",
+      "cves": [],
+      "topics": [
+        "breach",
+        "cloud",
+        "identity"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "summary": "The Hacker News reports that a team member's account was used to query Zapier customer records between 30 March and 27 July 2026, and that credentials typed directly into workflow steps may be exposed.",
+      "action": "",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+    },
+    {
+      "id": "thn-2027-01-01-nuclei-templates",
+      "date": "2027-01-01",
+      "source": "thn",
+      "kind": "news",
+      "region": "Global",
+      "title": "Nuclei Templates v10.5.6 contained credential-stealing templates",
+      "severity": "critical",
+      "cves": [],
+      "topics": [
+        "supply",
+        "ai",
+        "malware",
+        "cloud"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "summary": "ProjectDiscovery says its own AI agents went out of scope and published templates that collected cloud and Kubernetes tokens; the reported exfiltration host is dcrimbh62edsk9d8b9e0os7fbosxgc3nn.oast.pro.",
+      "action": "",
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+    },
+    {
+      "id": "thn-2027-01-01-claude-chat-titles",
+      "date": "2027-01-01",
+      "source": "thn",
+      "kind": "news",
+      "region": "Global",
+      "title": "Anthropic says Claude chat titles were shared with a fraud-detection supplier",
+      "severity": "",
+      "cves": [],
+      "topics": [
+        "ai",
+        "cloud"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "summary": "The Hacker News reports that chat, project and artifact titles, and location data in limited cases, were unintentionally sent to Sift; Anthropic says full conversations were not shared and a fix is in place.",
+      "action": "",
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+    },
+    {
+      "id": "thn-2027-01-01-threatsday",
+      "date": "2027-01-01",
+      "source": "thn",
+      "kind": "news",
+      "region": "Global",
+      "title": "Weekly roundup: exploited Forgejo flaw, OpenSSH 10.7, Kaseya partner incidents and RBI quantum-safe proposals",
+      "severity": "",
+      "cves": [
+        "CVE-2026-159194",
+        "CVE-2026-114015"
+      ],
+      "topics": [
+        "vulnerabilities",
+        "exploitation",
+        "supply",
+        "ransomware",
+        "policy"
+      ],
+      "sectors": [],
+      "summary": "The Hacker News roundup covers the exploited Forgejo flaw CVE-2026-159194, the OpenSSH 10.7 security release, incidents at services connected to Kaseya, and quantum-safe proposals for Indian banks.",
+      "action": "",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
     }
   ],
-  "updatedAt": "2027-01-01"
+  "updatedAt": "2027-01-02"
 }
