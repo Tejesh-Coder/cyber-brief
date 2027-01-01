@@ -259,7 +259,7 @@ const download=(name,content)=>{const a=document.createElement("a"),u=URL.create
 const platformName=p=>platforms[Number(p)];
 function variantHTML(c,p){
  const v=c.variants[p],mode=v.mode||"Query template",spec=/specification/.test(mode.toLowerCase());
- return '<details class="query-variant" data-variant="'+E(c.id)+'-'+p+'"><summary><span class="variant-title"><strong>'+E(platformName(p))+'</strong><span>'+E(c.collection?v.mode:docs[p][0])+'</span></span><span class="variant-mode">'+E(spec?"Rule specification":c.collection?"Original query":mode)+'</span></summary>'+
+ return '<details class="query-variant" data-variant="'+E(c.id)+'-'+p+'"><summary><span class="variant-title"><strong>'+E(platformName(p))+'</strong><span>'+E(c.collection?v.mode:docs[p][0])+'</span></span><span class="variant-mode">'+E(spec?"Rule specification":c.collection?(/made from/.test(mode)?"Adapted by us":"Original query"):mode)+'</span></summary>'+
  '<div class="variant-content"><div class="query-code-wrap"><div class="query-code-head"><span>'+E(mode)+'</span><div class="query-actions"><button class="btn" type="button" data-copy="'+E(c.id)+'" data-p="'+p+'">Copy</button><button class="btn" type="button" data-download="'+E(c.id)+'" data-p="'+p+'">Download</button></div></div><pre tabindex="0"><code>'+E(v.code)+'</code></pre></div>'+
  '<div class="variant-meta"><div><h4>Required fields</h4><p>'+E(v.fields)+'</p></div><div><h4>Mapping / validation</h4><p>'+E(v.notes)+'</p></div></div><a class="query-source-link" href="'+safeLink(v.ref||docs[p][1])+'" target="_blank" rel="noopener noreferrer">Platform documentation ↗</a></div></details>';
 }
