@@ -2,10 +2,10 @@
   "schema": 1,
   "latestScan": {
     "date": "2027-01-02",
-    "from": "2027-01-01",
+    "from": "2026-12-31",
     "to": "2027-01-02",
     "status": "partial",
-    "note": "Reviewed the JFrog and oss-security indexes. CyberAlberta, IC3, Gen, Cloudflare and iVerify could not be opened. 0 reports and 0 indicators were added."
+    "note": "23/23 registered sources attempted; 22 reached through original documentation, publication or index, including CyberAlberta old report only (current listing unavailable); X and alternate Twitter inaccessible. Four credential-required providers, six link/public-index-only providers; live IOC ingestion not enabled. Reviewed CERT-In, CISA and Saudi official context best-effort, with current advisory access gaps. 3 distinct curated reports, 0 new indicators; existing history retained. No live-feed verdicts."
   },
   "sources": [
     {
@@ -15,8 +15,8 @@
       "url": "https://threatfox.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2027-01-01",
-      "note": "API documentation confirms an Auth-Key is required; no lookups or live feed ingestion.",
+      "lastChecked": "2027-01-02",
+      "note": "Public API and fair-use documentation reviewed; Auth-Key required. No live API calls.",
       "terms": "https://threatfox.abuse.ch/api/"
     },
     {
@@ -26,8 +26,8 @@
       "url": "https://urlhaus.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2027-01-01",
-      "note": "API and dataset documentation confirms Auth-Key requirement; no file or feed retrieval.",
+      "lastChecked": "2027-01-02",
+      "note": "Public API and fair-use documentation reviewed; Auth-Key required. No URL lookup or feed retrieval.",
       "terms": "https://urlhaus.abuse.ch/api/"
     },
     {
@@ -37,8 +37,8 @@
       "url": "https://bazaar.abuse.ch/api/",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2027-01-01",
-      "note": "API documentation confirms Auth-Key requirement; no malware retrieval or submissions.",
+      "lastChecked": "2027-01-02",
+      "note": "Public API and fair-use documentation reviewed; Auth-Key required. No sample retrieval or submission.",
       "terms": "https://bazaar.abuse.ch/api/"
     },
     {
@@ -48,8 +48,8 @@
       "url": "https://openphish.com/phishing_feeds.html",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2027-01-01",
-      "note": "Feed documentation and Terms of Use reviewed; third-party redistribution and commercial use require authorization. No feed retrieved.",
+      "lastChecked": "2027-01-02",
+      "note": "Public feed descriptions and terms reviewed; redistribution and organizational use require permission. No feed fetched.",
       "terms": "https://openphish.com/terms.html"
     },
     {
@@ -59,8 +59,8 @@
       "url": "https://www.spamhaus.org/blocklists/do-not-route-or-peer/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2027-01-01",
-      "note": "DROP documentation and fair-use policy reviewed; no blocklist retrieval or redistribution.",
+      "lastChecked": "2027-01-02",
+      "note": "Public DROP description and fair-use terms reviewed; no blocklist retrieval or redistribution.",
       "terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/"
     },
     {
@@ -70,8 +70,8 @@
       "url": "https://cert.pl/en/warning-list/",
       "mode": "Provider link",
       "status": "link-only",
-      "lastChecked": "2027-01-01",
-      "note": "Warning List documentation reviewed; no domain list obtained or redistributed.",
+      "lastChecked": "2027-01-02",
+      "note": "Warning List documentation and permitted-use statements reviewed; no domain list retrieved.",
       "terms": ""
     },
     {
@@ -81,8 +81,8 @@
       "url": "https://www.circl.lu/doc/misp/feed-osint/",
       "mode": "Public index; link only",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public directory reviewed; file modification dates visible 30 Dec, not event publication dates. No individual data files opened.",
+      "lastChecked": "2027-01-02",
+      "note": "Public directory examined; 1 Jan file modification times are not event publication dates. No feed data opened.",
       "terms": ""
     },
     {
@@ -92,8 +92,8 @@
       "url": "https://otx.alienvault.com/api",
       "mode": "API, credential required",
       "status": "auth-required",
-      "lastChecked": "2027-01-01",
-      "note": "Public landing page and LevelBlue OTX EULA reviewed; no sign-in, queries or feed redistribution.",
+      "lastChecked": "2027-01-02",
+      "note": "Public access landing and OTX EULA reviewed; no sign-in, API calls or feed redistribution.",
       "terms": "https://www.levelblue.com/legal/otx-eula-terms"
     },
     {
@@ -103,8 +103,8 @@
       "url": "https://docs.greynoise.io/docs/using-the-greynoise-community-api",
       "mode": "Provider link / limited API",
       "status": "link-only",
-      "lastChecked": "2027-01-01",
-      "note": "Community API documentation reviewed; no IP lookups or responses obtained.",
+      "lastChecked": "2027-01-02",
+      "note": "Community API limits reviewed; no IP lookups or responses obtained.",
       "terms": ""
     },
     {
@@ -114,8 +114,8 @@
       "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
       "mode": "Provider link / restricted API",
       "status": "link-only",
-      "lastChecked": "2027-01-01",
-      "note": "Public vs Premium API documentation reviewed; no reputation queries or redistribution.",
+      "lastChecked": "2027-01-02",
+      "note": "Public versus Premium API restrictions reviewed; no queries or data redistribution.",
       "terms": ""
     },
     {
@@ -124,9 +124,9 @@
       "category": "Official threat advisory",
       "url": "https://cyberalberta.ca/",
       "mode": "Curated report",
-      "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: Public site index reached; no new dated original threat report verified in review window.",
+      "status": "publication-reviewed",
+      "lastChecked": "2027-01-02",
+      "note": "Registry landing and alternate blog inaccessible; original 15 Dec TLP:CLEAR report opened through public search, already curated. Current listing coverage incomplete.",
       "terms": ""
     },
     {
@@ -136,8 +136,8 @@
       "url": "https://www.ic3.gov/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: IC3 public alerts index reviewed; newest dated entries shown in December, no new verified report in review window.",
+      "lastChecked": "2027-01-02",
+      "note": "IC3 public alert and press release listings reviewed; latest visible alert dates in December, no eligible new original report verified.",
       "terms": ""
     },
     {
@@ -147,8 +147,8 @@
       "url": "https://www.gendigital.com/blog/insights/research",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: Research index reviewed, most recent listed research 23 Dec; no new eligible report.",
+      "lastChecked": "2027-01-02",
+      "note": "Research index reviewed; most recent visible research 23 Dec, already represented.",
       "terms": ""
     },
     {
@@ -159,7 +159,7 @@
       "mode": "Curated report",
       "status": "index-reviewed",
       "lastChecked": "2027-01-02",
-      "note": "Research index reviewed; the newest post is dated 23 December 2026 and is already listed.",
+      "note": "Research index reviewed; most recent visible research 23 Dec, already curated.",
       "terms": ""
     },
     {
@@ -169,8 +169,8 @@
       "url": "https://blog.cloudflare.com/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: Public blog index reviewed; 22 Dec AI attack research already curated.",
+      "lastChecked": "2027-01-02",
+      "note": "Blog index reviewed; 22 Dec threat research already represented.",
       "terms": ""
     },
     {
@@ -181,7 +181,7 @@
       "mode": "Public posts, manual review",
       "status": "unavailable",
       "lastChecked": "2026-12-25",
-      "note": "1 Jan: X account and alternate Twitter URL inaccessible. Earlier successful lastChecked retained.",
+      "note": "X and alternate Twitter account inaccessible. Previous actual lastChecked retained.",
       "terms": "https://x.com/en/tos"
     },
     {
@@ -190,9 +190,9 @@
       "category": "Open-source security research",
       "url": "https://www.openwall.com/lists/oss-security/",
       "mode": "Curated original public disclosure",
-      "status": "index-reviewed",
+      "status": "publication-reviewed",
       "lastChecked": "2027-01-02",
-      "note": "List index reviewed; the newest messages are dated 31 December 2026. Individual messages were not opened, so none were added.",
+      "note": "January archive and two 1 Jan original Apache disclosures reviewed. Northstar discussion omitted because disputed, not a verified compromise; older forwarded CPython advisory outside window.",
       "terms": ""
     },
     {
@@ -201,9 +201,9 @@
       "category": "Mobile threat research",
       "url": "https://www.iverify.com/blog",
       "mode": "Curated report",
-      "status": "publication-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "2 January: the page could not be opened, so the last checked date is unchanged. Previous note: 31 Dec original d0wnp0ur technical report reviewed, including published limited SHA-256 evidence and test limitations; no domains accessed.",
+      "status": "index-reviewed",
+      "lastChecked": "2027-01-02",
+      "note": "Public research index reviewed; 31 Dec d0wnp0ur original report already curated.",
       "terms": ""
     },
     {
@@ -213,8 +213,8 @@
       "url": "https://www.fortinet.com/blog/threat-research",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public research index reviewed, latest 29 Dec browser-extension report already curated.",
+      "lastChecked": "2027-01-02",
+      "note": "Public research index reviewed; 29 Dec browser-extension report already present.",
       "terms": ""
     },
     {
@@ -224,8 +224,8 @@
       "url": "https://www.jamf.com/blog/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public index reviewed; 29 Dec Threat Labs report already curated.",
+      "lastChecked": "2027-01-02",
+      "note": "Blog and security category reviewed; 29 Dec RPG Stealer report already present.",
       "terms": ""
     },
     {
@@ -234,9 +234,9 @@
       "category": "Threat actor research",
       "url": "https://unit42.paloaltonetworks.com/",
       "mode": "Curated report",
-      "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public research index reviewed; no additional distinct report verified in review window.",
+      "status": "publication-reviewed",
+      "lastChecked": "2027-01-02",
+      "note": "All articles index and 31 Dec EtherHiding report opened; no shared RPC service or historical indicator republished.",
       "terms": ""
     },
     {
@@ -246,8 +246,8 @@
       "url": "https://www.group-ib.com/blog/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public report index reviewed; no new distinct threat report verified in review window.",
+      "lastChecked": "2027-01-02",
+      "note": "Public research index reviewed and targeted recent-publication search attempted; no new original eligible report verified.",
       "terms": ""
     },
     {
@@ -257,8 +257,8 @@
       "url": "https://socradar.io/blog/",
       "mode": "Curated report",
       "status": "index-reviewed",
-      "lastChecked": "2027-01-01",
-      "note": "Public index reviewed; 31 Dec Trellix and VMware findings overlap CISA KEV/news coverage. No gated data retrieved.",
+      "lastChecked": "2027-01-02",
+      "note": "Public dated index reviewed; latest 31 Dec Trellix/VMware item overlaps existing KEV/news. No hosted investigation tools queried.",
       "terms": ""
     }
   ],
@@ -773,6 +773,63 @@
         "CVE-2026-132519",
         "CVE-2026-113897"
       ]
+    },
+    {
+      "id": "oss-security-kyuubi-ldap-20270101",
+      "source": "oss-security",
+      "date": "2027-01-01",
+      "title": "Apache Kyuubi LDAP access restrictions can be bypassed",
+      "url": "https://www.openwall.com/lists/oss-security/2027/01/01/4",
+      "topics": [
+        "vulnerabilities",
+        "identity",
+        "data-platforms"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Apache disclosed CVE-2026-86266 affecting Kyuubi 1.7.0 through 1.12.0. In certain LDAP bind-user deployments, valid credentials may permit a session despite configured access restrictions. Upgrade to 1.12.1 or newer and review LDAP and Kyuubi access logs for unexpected sessions. The disclosure does not establish exploitation in the wild.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-86266"
+      ]
+    },
+    {
+      "id": "oss-security-kyuubi-jdbc-20270101",
+      "source": "oss-security",
+      "date": "2027-01-01",
+      "title": "Apache Kyuubi Hive JDBC client code execution risk",
+      "url": "https://www.openwall.com/lists/oss-security/2027/01/01/5",
+      "topics": [
+        "vulnerabilities",
+        "software-dependencies",
+        "data-platforms"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Apache disclosed CVE-2026-102617 in Kyuubi 1.6.0 through 1.12.0. A compromised or untrusted remote service can influence class loading in the connecting JDBC client, potentially executing code within the client process. Update client dependencies to 1.12.1 or newer and limit connections to trusted services. No observed exploitation was established in the disclosure.",
+      "actor": "",
+      "cves": [
+        "CVE-2026-102617"
+      ]
+    },
+    {
+      "id": "unit42-etherhiding-20261231",
+      "source": "unit42",
+      "date": "2026-12-31",
+      "title": "Unit 42 examines blockchain-based malware command infrastructure",
+      "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+      "topics": [
+        "malware",
+        "botnets",
+        "network-security",
+        "command-and-control",
+        "blockchain"
+      ],
+      "region": "Global",
+      "sector": "",
+      "summary": "Unit 42 describes malware campaigns that use public blockchain smart contracts to retrieve command information and compares defensive investigation approaches across Aeternum, Smargaft and other examples. Network and endpoint teams should correlate suspicious process activity with unusual blockchain RPC usage, rather than treating shared legitimate RPC services as malicious. The 31 December research includes previously observed campaigns; it is not a current verdict on any address.",
+      "actor": "",
+      "cves": []
     }
   ],
   "indicators": [
