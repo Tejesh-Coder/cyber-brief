@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "note": "Indicators collected daily from public advisories, malware feeds and the X/Twitter intel accounts this site tracks. Verify before use; collected from reporting, not sensor telemetry.",
   "iocs": [
     {
@@ -4383,6 +4383,528 @@
       "source": "Bitdefender",
       "url": "https://www.bitdefender.com/en-us/blog/businessinsights/pendlock-rust-implant-malware-research",
       "date": "2026-12-15",
+      "x": false
+    },
+    {
+      "v": "134c5c2a557ca9a59377b9a64fe2e74a41d9a60ae6168c75a92c64a2e5b5d6e9",
+      "type": "sha256",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "77c2a8944b45d1af5bfdec5862934819293eba24918ae1c5f895b9d875b8fa34",
+      "type": "sha256",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "e10dab4cf90f22525a0f5152a31df65b037609ea00f76b826dd9a44e0b9a6f7a",
+      "type": "sha256",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642",
+      "type": "sha256",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "5f45d0e2378a7490187ae49d193a384347753e1361a620bae1050dd6e4d42e8c",
+      "type": "sha256",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "k-litepackage.com",
+      "type": "domain",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "klite-codec.com",
+      "type": "domain",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "furni-works.cc",
+      "type": "domain",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "hostanalytics.cc",
+      "type": "domain",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "https://k-litepackage.com/k_lite_codec_4.05.12.zip",
+      "type": "url",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "https://furni-works.cc/qc/index.php?action=knock",
+      "type": "url",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "31.7.63.250",
+      "type": "ipv4",
+      "malware": "HijackLoader",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-HijackLoader-SnappyClient-activity.txt",
+      "date": "2026-12-31",
+      "x": true
+    },
+    {
+      "v": "45.61.137.16",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "49.77.53.44",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "49.77.53.45",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "49.77.53.54",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "58.213.79.138",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "101.33.238.141",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "114.132.157.121",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "144.24.21.191",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "183.206.17.252",
+      "type": "ipv4",
+      "malware": "ARTEX",
+      "source": "Unit 42 (X)",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt",
+      "date": "2026-12-21",
+      "x": true
+    },
+    {
+      "v": "194.36.178.241",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "38.102.85.181",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "180.71.194.241",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "193.239.166.54",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "59.96.60.100",
+      "type": "ipv4",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "0d3f761873a729132988c52770e8aa379724e582bf37fc917c07e05bed1a7fa3",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "1a7e72ba208a6bf250530ff5b7796fda7aa23fb7db9ddcde0f894675b48529c0",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "1e2d3265e4b6eb47f79a5b0aa7c81e809aece78f302b328054dce44be4e11e96",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "3759c83512fb5e5012177285393a5ddcc3b221ca426373da997d5dd7dc029adb",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "5ca0e85ccae777ee3e0ffcf3588bc7fe03229753f4e9e49331426ef7a28c1257",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "65fd3e98119cdbbc9d47e6c521e35f3f382fadad31a3053bc019bdbf57ad687a",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "802d0178d4577b71094561bf590cb682c0fb4fcb8d5797e6ad4c2ade4f23edb9",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "904f2ba6d5a4d7d1987170f87d21b6d8c2cb32dc17bb2a3576e168ea2fd6dbb9",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "90a17fd47fe1042cd86ae32fba8d9a5ccdef6162578d9c384fe534112700fb64",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "a07b4c8cb8c9703ea2a93e02f8e37c18b2c1ded8a01c35061abc8aafd6749636",
+      "type": "sha256",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "ftp://194.36.178.241/upsupx3.txt",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://134.255.225.217:8082/get/IQUdpHFmpA/tesst.json",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://149.56.17.168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc.ps1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://149.56.17.168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/EfsRuntime.cs.gz?v=904f2ba6d5a4d7d1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://149.56.17.168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ps1",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://149.56.17.168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc-result.json",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://149.56.17.168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.err",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://149.56.17.168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ok",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://180.71.194.241:4999/s",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://180.71.194.241:5999/s",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://193.239.166.54:81/ip",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://193.239.166.54:81/report",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://193.239.166.54:81/report.php",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://193.239.166.54:81/upsupx3.txt",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://38.242.137.130:7000/get/J4I2BWp1pD/netsrv.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "http://59.96.60.100:6767/f",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://kaquanhao.oss-cn-hongkong.aliyuncs.com/svchost.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://pub-9156483da38d45109355f96a7ae12cc1.r2.dev/agent-windows.exe",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://pub-9156483da38d45109355f96a7ae12cc1.r2.dev/agent-windows-stable",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
+      "x": false
+    },
+    {
+      "v": "https://un.info.np/users/app_protected_files/af8edbbd-f352-4266-b02d-8c58c5c2206b/profile/20261294730111.aspx",
+      "type": "url",
+      "malware": "NemesIIS",
+      "source": "Huntress",
+      "url": "https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv",
+      "date": "2026-12-10",
       "x": false
     }
   ]
