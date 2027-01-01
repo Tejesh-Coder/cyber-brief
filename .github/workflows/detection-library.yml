@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [draft]
-    paths: ["scripts/detection_collector.py", "scripts/detection_extra.py", "scripts/build_detection_catalog.py", "briefs.json", ".github/workflows/detection-library.yml"]
+    paths: ["scripts/detection_collector.py", "scripts/detection_extra.py", "scripts/build_detection_catalog.py", "scripts/detection_keep.json", "briefs.json", ".github/workflows/detection-library.yml"]
 permissions:
   contents: write
 concurrency:
