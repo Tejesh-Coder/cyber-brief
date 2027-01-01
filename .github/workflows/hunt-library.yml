@@ -26,23 +26,11 @@ jobs:
         with:
           ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
           persist-credentials: false
-      - name: Read the sources
+      - name: Temporary look
         run: |
-          mkdir -p ../src
-          get(){ git clone -q --depth 1 "https://github.com/$1" "../src/$2"; }
-          get THORCollective/HEARTH hearth
-          get OTRF/ThreatHunter-Playbook playbook
-          get SecureDataSolutions/artex-hunting-pack artex
-          get Bert-JanP/Hunting-Queries-Detection-Rules bert
-          get socfortress/CoPilot-Search-Queries wazuh
-          get SigmaHQ/Detection-Rule-License drl
-          sparse(){ n=$2; git clone -q --depth 1 --filter=blob:none --no-checkout "https://github.com/$1" "../src/$n"; shift 2; git -C "../src/$n" sparse-checkout set --no-cone "$@"; git -C "../src/$n" checkout -q; }
-          sparse Azure/Azure-Sentinel sentinel '/Hunting Queries/**' '/Solutions/*/Hunting Queries/**' '/LICENSE'
-          sparse SigmaHQ/sigma sigma '/rules-threat-hunting/**' '/LICENSE'
-      - name: Build the library
-        run: |
-          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
-          python3 scripts/hunt_collector.py ../src ../out
+          mkdir -p ../out/look; git clone -q --depth 1 https://github.com/chronicle/detection-rules ../look
+          cd ../look; (git log -1 --format='%H %cI'; git ls-files) > ../out/look/files.txt; cp LICENSE README.md ../out/look/ || true
+          tar czf ../out/look/all.tgz $(git ls-files | grep -iE '\.(yaral|yaml|yml|md|txt|udm)$' | grep -v ' ')
       - name: Save to the hunt-data branch
         if: github.event_name == 'push'
         env:
