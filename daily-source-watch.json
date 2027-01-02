@@ -4680,7 +4680,7 @@
       "region": "Global",
       "sector": "technology",
       "severity": "high",
-      "summary": "The Hacker News reports that attackers used a cross-tenant flaw in Foxit Admin Console to reach customer integration credentials; Huntress saw 149.88.98.71 sign in to Foxit apps in 100 tenants on 31 December.",
+      "summary": "The Hacker News reports that attackers used a cross-tenant flaw in Foxit Admin Console to reach customer integration credentials; Huntress saw sign-in attempts against Foxit apps in 100 tenants on 31 December, linked to 149.88.98.71.",
       "cves": []
     },
     {
