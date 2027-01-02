@@ -27,6 +27,14 @@ function draw(){
   const d=Math.abs(x-x0)<3?`M${x0} 0V${H}`:`M${x0} 0V${y-q}Q${x0} ${y} ${x0+dir*q} ${y}H${x-dir*q}Q${x} ${y} ${x} ${y+q}V${H}`;
   return `<path pathLength="1" d="${d}" stroke="${c}"/>`+(still?"":`<g><rect x="-15" y="-7" width="30" height="14" rx="7" fill="#fff" stroke="#16202e" stroke-width="3"/><animateMotion dur="${5+i*.8}s" begin="${i*.7}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="${d}"/></g>`)}).join("");
 }
+/* Defense insights: the lead, the top bank story (or policy story) and the top AI story, attacks that used AI first. */
+function insights(b,page){
+ const I=(b.items||[]).filter(i=>i.title&&i.action).sort((x,y)=>rank(x)-rank(y)),ai=I.filter(i=>i.cat==="ai"),L=b.lead;
+ const A=ai.find(i=>/ransomware|ai attacks?/i.test(i.tag||""))||ai[0],K=I.find(i=>i.cat!=="ai"&&BANK.test((i.tag||"")+" "+i.title))||I.find(i=>i.cat==="policy");
+ const C=[["Top priority",L],["Banking and policy",K],["AI security",A]].filter(c=>c[1]&&c[1].action);if(!C.length)return;
+ $("insnote").textContent=long(b.date)+" · Priorities for security teams, from the daily brief";
+ $("inslist").innerHTML=C.map(([k,i])=>{const u=safe(i.url);return `<article style="border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0">${conf(i)}<p class="n" style="margin:10px 0 0">${k}</p><h3 style="margin:2px 0 8px">${E(i.title)}</h3><p style="color:var(--mute)">${E(i===L?i.why||i.summary:i.summary)}</p><p style="margin-top:10px"><strong>What to do:</strong> ${E(i.action)}</p><p style="margin-top:12px"><a href="${page}">Read the full brief</a>${u?` &middot; <a href="${E(u)}" rel="noopener">${E(i.source||"Source")}</a>`:""}</p></article>`}).join("");
+}
 function show(B){
  const b=B[0],L=b.lead||{},page=`/briefs/${b.date}.html`,u=safe(L.url);
  $("when").textContent="Today’s main stop, "+long(b.date);$("title").textContent=L.title||"";$("leadconf").innerHTML=conf(L);
@@ -40,6 +48,7 @@ function show(B){
  const P=b.patch||[];$("patch").hidden=!P.length;$("patchlist").innerHTML=P.map(p=>`<li><em>${E(p.status)}</em><b>${E(p.product)}</b><span>${E(p.fix)}</span></li>`).join("");
  const V=b.vulns||[],z=V.filter(v=>v.status==="zero-day").length,x=V.filter(v=>v.status==="exploited").length+z;
  $("count").textContent=V.length?`${V.length} flaws tracked, ${x} exploited, including ${z} zero-day${z===1?"":"s"}.`:"";
+ insights(b,page);
  $("pastlist").innerHTML=B.slice(1,6).map(p=>`<li><time datetime="${E(p.date)}">${long(p.date)}</time><a href="/briefs/${E(p.date)}.html">${E(p.lead?.title)}</a></li>`).join("");
 }
 fetch("briefs.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
